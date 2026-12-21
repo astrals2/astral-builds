@@ -1,6 +1,6 @@
 # Contributing
 
-1. Branch from `main`, run `npm install` and `npm run db:seed`.
+1. Branch from `master`, run `npm install` and `npm run db:seed`.
 2. Write the failing test first, then the change.
 3. Run `npm run check` and open a pull request that says what changed and how you checked it.
 
