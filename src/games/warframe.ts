@@ -60,12 +60,12 @@ function fits(weapon: GameItem, mod: GameItem): boolean {
 }
 
 /** Weapon damage by type after damage mods, elemental mods and combinations. */
-function damageTypes(weapon: GameItem, mods: GameItem[], damageBonus: number, use: (b: Bonus) => boolean) {
+function damageTypes(weapon: GameItem, mods: GameItem[], damageBonus: number, keep: (b: Bonus) => boolean) {
   const innate = (weapon.data?.damage ?? {}) as Record<string, number>
   const total = Object.values(innate).reduce((n, v) => n + v, 0), out: Record<string, number> = {}
   const queue: { type: string; value: number }[] = [], physical: Record<string, number> = {}
   const add = (type: string, value: number) => { const e = queue.find((q) => q.type === type); if (e) e.value += value; else queue.push({ type, value }) }
-  for (const m of mods) for (const b of parseMod(m).bonuses) if (b.key === 'type' && use(b)) {
+  for (const m of mods) for (const b of parseMod(m).bonuses) if (b.key === 'type' && keep(b)) {
     if ((BASIC as readonly string[]).includes(b.type!)) add(b.type!, total * b.value)
     else physical[b.type!] = (physical[b.type!] ?? 0) + b.value
   }
@@ -122,6 +122,7 @@ export const warframe: GameAdapter = {
   kinds: { primary: 'Primary weapons', secondary: 'Secondary weapons', melee: 'Melee weapons', warframe: 'Warframes', mod: 'Weapon mods' },
   statLabels: { damage: 'Total damage', crit_chance: 'Critical chance (%)', crit_mult: 'Critical multiplier', status_chance: 'Status chance (%)', fire_rate: 'Attacks per second', magazine: 'Magazine', reload: 'Reload (s)', multishot: 'Multishot', mastery: 'Mastery rank', disposition: 'Riven disposition', health: 'Health', shield: 'Shield', armor: 'Armour', energy: 'Energy', sprint: 'Sprint speed', drain: 'Max-rank drain', rank: 'Max rank' },
   limitations: [
+    'Charge time is not counted, so bows and other charged weapons score higher than they play.',
     'Enemy armour, resistances, status damage over time, headshots and damage quantisation are not modelled.',
     'Warframe mods, arcanes, Rivens, stances and Incarnon forms are not in the dataset yet.',
     'The first listed attack is used. Charge time and explosion damage are not added.',
@@ -142,7 +143,7 @@ export const warframe: GameAdapter = {
       if (other) issues.push({ level: 'error', slot: id, message: other === mod.name ? `${mod.name} is equipped twice.` : `${mod.name} and ${other} cannot be used together.` })
       seen.set(f, mod.name)
       const { ignored } = parseMod(mod)
-      if (ignored.length) issues.push({ level: 'warning', slot: id, message: `${mod.name}: not counted — ${ignored.join('; ').slice(0, 160)}` })
+      if (ignored.length) issues.push({ level: 'warning', slot: id, message: `${mod.name}, not counted: ${ignored.join('; ').slice(0, 160)}` })
     }
     const min = equippedMods(ctx).reduce((n, m) => n + Math.ceil((m.stats.drain ?? 0) / 2), 0)
     if (min > 60) issues.push({ level: 'error', message: `These mods need at least ${min} capacity even with every slot polarised. The limit is 60 with an Orokin Catalyst.` })
@@ -153,17 +154,17 @@ export const warframe: GameAdapter = {
     const frame = ctx.equipped.warframe, weapon = ctx.equipped.weapon, mods = equippedMods(ctx), input = ctx.config.inputs
     if (frame) metrics.ehp = (frame.stats.health ?? 0) * (1 + (frame.stats.armor ?? 0) / 300) + (frame.stats.shield ?? 0)
     if (!weapon) return { metrics, steps }
-    const use = (b: Bonus) => !b.conditional || input.conditional === true
+    const keep = (b: Bonus) => !b.conditional || input.conditional === true
     const total: Record<string, number> = {}
     let faction = 0
     for (const m of mods) for (const b of parseMod(m).bonuses) {
-      if (!use(b) || b.key === 'type') continue
+      if (!keep(b) || b.key === 'type') continue
       if (b.key === 'faction') { if (b.type === input.target_faction) faction += b.value; continue }
       total[b.key] = (total[b.key] ?? 0) + b.value * (b.bowDouble && weapon.type === 'Bow' ? 2 : 1)
     }
     if (mods.some(semiOnly)) total.fire_rate = 0
     const g = (k: string) => 1 + (total[k] ?? 0), s = weapon.stats
-    const types = damageTypes(weapon, mods, total.damage ?? 0, use)
+    const types = damageTypes(weapon, mods, total.damage ?? 0, keep)
     const hit = Object.values(types).reduce((n, v) => n + v, 0)
     const multishot = (s.multishot ?? 1) * g('multishot'), cc = Math.max(0, ((s.crit_chance ?? 0) / 100) * g('crit_chance')), cm = (s.crit_mult ?? 1) * g('crit_damage')
     const crit = 1 + cc * (cm - 1), rate = (s.fire_rate ?? 0) * Math.max(0.05, g('fire_rate')), status = ((s.status_chance ?? 0) / 100) * g('status')

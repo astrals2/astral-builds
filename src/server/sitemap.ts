@@ -1,0 +1,26 @@
+import 'server-only'
+import { HTML_LANG, LOCALES, localePath } from '@/lib/i18n'
+import { SITE_URL } from '@/lib/url'
+import { tierSpecs } from '@/games/tier-specs'
+import { pub } from './db'
+
+const xml = (body: string) => new Response(`<?xml version="1.0" encoding="UTF-8"?>\n${body}`, { headers: { 'content-type': 'application/xml; charset=utf-8', 'cache-control': 'public, max-age=3600' } })
+const games = () => pub((q) => q<{ slug: string }>(`select slug from games where status = 'available' order by position`))
+interface Entry { path: string; at?: Date; locales?: readonly (typeof LOCALES)[number][] }
+const urls = (list: Entry[]) => xml(`<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">${list.flatMap(({ path, at, locales = LOCALES }) => locales.map((l) => `<url><loc>${SITE_URL}${localePath(l, path)}</loc>${at ? `<lastmod>${new Date(at).toISOString()}</lastmod>` : ''}${locales.length > 1 ? locales.map((x) => `<xhtml:link rel="alternate" hreflang="${HTML_LANG[x]}" href="${SITE_URL}${localePath(x, path)}"/>`).join('') : ''}</url>`)).join('')}</urlset>`)
+
+export async function sitemapIndex() {
+  const names = ['pages', 'games', 'builds', 'guides', ...(await games()).map((g) => `items-${g.slug}`)]
+  return xml(`<sitemapindex xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">${names.map((n) => `<sitemap><loc>${SITE_URL}/sitemaps/${n}.xml</loc></sitemap>`).join('')}</sitemapindex>`)
+}
+/** Lists exactly the pages that allow indexing. */
+export async function sitemapPart(file: string): Promise<Response> {
+  const name = file.replace(/\.xml$/, '')
+  if (name === 'pages') return urls(['/', '/games', '/builds', '/guides', '/methodology', '/sources', '/privacy', '/terms', '/contact'].map((path) => ({ path })))
+  if (name === 'games') return urls((await games()).flatMap((g) => ['', '/builds', '/builder', '/simulator', '/optimizer', '/compare', '/items', ...(tierSpecs[g.slug] ? ['/tier-list'] : [])].map((s) => ({ path: `/games/${g.slug}${s}` }))))
+  if (name === 'builds') return urls(await pub((q) => q<Entry>(`select '/games/' || b.game_slug || '/builds/' || b.slug as path, b.updated_at as at from builds b join games g on g.slug = b.game_slug where g.status = 'available' and b.visibility = 'published' and b.freshness in ('current', 'awaiting_review') order by b.updated_at desc limit 15000`)))
+  if (name === 'guides') return urls((await pub((q) => q<Entry>(`select '/games/' || x.game_slug || '/guides/' || x.slug as path, x.updated_at as at from guides x join games g on g.slug = x.game_slug where g.status = 'available' and x.published`))).map((e) => ({ ...e, locales: ['en'] })))
+  const game = /^items-([a-z0-9-]+)$/.exec(name)?.[1]
+  const rows = game ? await pub((q) => q<Entry>(`select '/games/' || i.game_slug || '/items/' || i.id as path, i.updated_at as at from items i join games g on g.slug = i.game_slug where g.status = 'available' and i.game_slug = $1 and not i.removed order by i.id limit 15000`, [game])) : []
+  return rows.length ? urls(rows) : new Response('Not found', { status: 404 })
+}

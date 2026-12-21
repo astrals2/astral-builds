@@ -1,0 +1,83 @@
+@import 'tailwindcss';
+@import '@fontsource-variable/archivo/wdth.css';
+
+/* Colours carry meaning: accent = action, good/bad = signed change, prov-* = how a number was obtained. */
+:root {
+  color-scheme: dark;
+  --bg: oklch(0.205 0.022 225); --panel: oklch(0.242 0.024 225); --raised: oklch(0.29 0.026 225); --line: oklch(0.37 0.026 225); --line-strong: oklch(0.55 0.03 225);
+  --ink: oklch(0.95 0.008 220); --muted: oklch(0.77 0.02 220);
+  --accent: oklch(0.71 0.165 30); --accent-hover: oklch(0.76 0.15 32); --on-accent: oklch(0.2 0.05 30);
+  --good: oklch(0.8 0.13 165); --bad: oklch(0.78 0.13 350); --warn: oklch(0.83 0.13 80);
+  --prov-official: oklch(0.78 0.11 245); --prov-calculated: oklch(0.8 0.13 165); --prov-estimated: oklch(0.83 0.13 80); --prov-tested: oklch(0.82 0.1 200); --prov-community: oklch(0.79 0.11 300); --prov-unverified: oklch(0.77 0.02 220);
+  --series-1: #3987e5; --series-2: #d95926; --series-3: #199e70; --series-4: #c98500;
+  --shadow: 0 12px 32px oklch(0.1 0.02 225 / 0.55);
+}
+[data-theme='light'] {
+  color-scheme: light;
+  --bg: oklch(0.972 0.006 220); --panel: oklch(0.995 0.003 220); --raised: oklch(0.94 0.01 220); --line: oklch(0.86 0.014 220); --line-strong: oklch(0.6 0.03 225);
+  --ink: oklch(0.24 0.028 225); --muted: oklch(0.45 0.028 225);
+  --accent: oklch(0.54 0.18 30); --accent-hover: oklch(0.47 0.17 30); --on-accent: oklch(0.99 0.005 30);
+  --good: oklch(0.46 0.105 165); --bad: oklch(0.5 0.18 355); --warn: oklch(0.48 0.1 75);
+  --prov-official: oklch(0.47 0.14 250); --prov-calculated: oklch(0.46 0.105 165); --prov-estimated: oklch(0.48 0.1 75); --prov-tested: oklch(0.46 0.085 210); --prov-community: oklch(0.48 0.16 300); --prov-unverified: oklch(0.45 0.028 225);
+  --series-1: #2a78d6; --series-2: #eb6834; --series-3: #1baf7a; --series-4: #eda100;
+  --shadow: 0 12px 32px oklch(0.4 0.03 225 / 0.18);
+}
+@theme inline {
+  --color-bg: var(--bg); --color-panel: var(--panel); --color-raised: var(--raised); --color-line: var(--line); --color-ink: var(--ink); --color-muted: var(--muted);
+  --color-accent: var(--accent); --color-on-accent: var(--on-accent); --color-good: var(--good); --color-bad: var(--bad); --color-warn: var(--warn);
+  --font-sans: 'Archivo Variable', system-ui, sans-serif;
+  --radius-md: 5px; --radius-lg: 8px;
+}
+
+@layer base {
+  * { border-color: var(--line); }
+  html { background: var(--bg); color: var(--ink); scrollbar-color: var(--line-strong) transparent; -webkit-text-size-adjust: 100%; }
+  body { font-family: var(--font-sans); font-size: 1rem; line-height: 1.55; font-optical-sizing: auto; }
+  ::selection { background: var(--accent); color: var(--on-accent); }
+  :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 3px; }
+  h1, h2, h3 { font-stretch: 112%; font-weight: 700; line-height: 1.15; letter-spacing: -0.012em; text-wrap: balance; }
+  h1 { font-size: 1.95rem; } h2 { font-size: 1.32rem; } h3 { font-size: 1.05rem; }
+  a { text-underline-offset: 0.2em; text-decoration-thickness: 1px; }
+  button, select, summary, [role='button'], label:has(input) { cursor: pointer; }
+  :disabled { cursor: not-allowed; }
+  input, textarea { caret-color: var(--accent); accent-color: var(--accent); }
+  ::placeholder { color: var(--muted); opacity: 1; }
+  dialog { color: inherit; margin: auto; }
+  dialog::backdrop { background: oklch(0.12 0.02 225 / 0.65); }
+  @media (prefers-reduced-motion: reduce) { *, ::before, ::after { animation-duration: 1ms !important; transition-duration: 1ms !important; scroll-behavior: auto !important; } }
+}
+@layer components {
+  .wrap { width: 100%; max-width: 84rem; margin-inline: auto; padding-inline: clamp(1rem, 3vw, 2rem); }
+  .link { color: var(--ink); text-decoration: underline; text-decoration-color: var(--line-strong); }
+  .link:hover { text-decoration-color: var(--accent); }
+  .btn { display: inline-flex; align-items: center; justify-content: center; gap: 0.45rem; min-height: 2.5rem; padding: 0.35rem 0.9rem; border: 1px solid var(--line-strong); border-radius: 5px; font-weight: 600; font-size: 0.92rem; line-height: 1.2; background: transparent; color: var(--ink); text-decoration: none; transition: background-color 150ms, border-color 150ms; }
+  .btn:hover:not(:disabled) { background: var(--raised); }
+  .btn:disabled { opacity: 0.55; }
+  .btn-main { background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
+  .btn-main:hover:not(:disabled) { background: var(--accent-hover); border-color: var(--accent-hover); }
+  .btn-quiet { border-color: transparent; }
+  .btn-sm { min-height: 2rem; padding: 0.2rem 0.6rem; font-size: 0.85rem; }
+  .btn[aria-pressed='true'], .btn[aria-current='page'] { background: var(--raised); border-color: var(--accent); }
+  .field { width: 100%; min-height: 2.5rem; padding: 0.4rem 0.65rem; border: 1px solid var(--line-strong); border-radius: 5px; background: var(--bg); color: var(--ink); font-size: 0.95rem; }
+  .field:hover { border-color: var(--muted); }
+  .field[aria-invalid='true'] { border-color: var(--bad); }
+  .label { display: block; font-size: 0.87rem; font-weight: 600; margin-bottom: 0.25rem; }
+  .panel { background: var(--panel); border: 1px solid var(--line); border-radius: 8px; }
+  .muted { color: var(--muted); }
+  .prose { max-width: 70ch; }
+  .prose > * + * { margin-top: 0.85rem; } .prose > * + h2 { margin-top: 2rem; } .prose > * + h3 { margin-top: 1.5rem; }
+  .prose ul { list-style: disc; padding-inline-start: 1.25rem; } .prose li + li { margin-top: 0.3rem; }
+  .scroll-x { overflow-x: auto; overscroll-behavior-x: contain; }
+  .data { width: 100%; border-collapse: collapse; font-size: 0.9rem; font-variant-numeric: tabular-nums; }
+  .data th { text-align: start; font-stretch: 88%; font-weight: 600; font-size: 0.83rem; color: var(--muted); white-space: nowrap; vertical-align: bottom; }
+  .data tbody th { vertical-align: top; }
+  .data th, .data td { padding: 0.45rem 0.7rem; border-bottom: 1px solid var(--line); }
+  .data tbody tr:last-child > * { border-bottom: 0; }
+  .data tbody tr:hover { background: color-mix(in oklch, var(--raised) 55%, transparent); }
+  .data td { vertical-align: top; } .data .num { text-align: end; white-space: nowrap; }
+  .data tbody th { color: var(--ink); font-size: 0.9rem; font-stretch: 100%; white-space: normal; }
+  .tag { display: inline-flex; align-items: center; gap: 0.3rem; padding: 0.08rem 0.45rem; border: 1px solid var(--line-strong); border-radius: 4px; font-size: 0.8rem; font-stretch: 90%; font-weight: 550; white-space: nowrap; }
+  .cells { display: inline-grid; grid-template-columns: repeat(20, 1fr); gap: 1px; width: 100%; min-width: 7rem; height: 0.85rem; }
+  .cells > i { background: var(--raised); } .cells > i.on { background: var(--accent); }
+  .skip { position: absolute; inset-inline-start: 1rem; top: -4rem; } .skip:focus { top: 0.5rem; z-index: 60; background: var(--bg); }
+}

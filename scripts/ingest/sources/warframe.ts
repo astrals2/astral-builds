@@ -16,7 +16,8 @@ export async function warframe(): Promise<GameDataset> {
   const drops = (d: Any[]) => clean([...new Set((d ?? []).map((x) => x.location))].slice(0, 6).join("; "), 900) || undefined
   for (const [kind, list] of [['primary', primary], ['secondary', secondary], ['melee', melee]] as const)
     for (const w of list!) {
-      if (!w.damage?.total || !w.fireRate) continue
+      // Void-only guns belong to the Drifter and take no Warframe mods.
+      if (!w.damage?.total || !w.fireRate || w.damage.void === w.damage.total) continue
       items.push({
         id: slugify(w.name), kind, name: w.name, type: w.type, rarity: w.isPrime ? 'Prime' : undefined, description: clean(w.description, 400),
         stats: nums({ damage: w.damage.total, crit_chance: w.criticalChance * 100, crit_mult: w.criticalMultiplier, status_chance: w.procChance * 100,
@@ -50,7 +51,7 @@ export async function warframe(): Promise<GameDataset> {
     })
   }
   return {
-    game: 'warframe', version: `warframe-items ${pkg.version && pkg.version !== '0.0.0' ? pkg.version : today()}`, generatedAt: today(), items, aux: {},
+    game: 'warframe', version: `warframe-items ${/^0\.0\.0/.test(pkg.version ?? '0.0.0') ? `of ${today()}` : pkg.version}`, generatedAt: today(), items, aux: {},
     sources: [{ id: 'wfcd', name: 'WFCD warframe-items', url: 'https://github.com/WFCD/warframe-items', type: 'public_dataset', licence: 'MIT', reliability: 'high', verifiedAt: today(), notes: "Built from Digital Extremes' public export plus drop tables." }],
   }
 }

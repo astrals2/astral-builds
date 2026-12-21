@@ -1,0 +1,24 @@
+import Link from 'next/link'
+import { getAdapter } from '@/games/registry'
+import type { T } from '@/lib/i18n'
+import { listBuilds } from '@/modules/builds'
+import { listGames } from '@/modules/items'
+import { getDb, pub } from '@/server/db'
+import { one, pageNo } from '@/server/page'
+import { BuildTable } from './build-table'
+import { Empty, Pager } from './ui'
+
+const Pick = ({ name, label, value, options }: { name: string; label: string; value: string; options: [string, string][] }) => <div><label className="label" htmlFor={name}>{label}</label><select id={name} name={name} className="field max-w-60" defaultValue={value}>{options.map(([v, l]) => <option key={v} value={v}>{l}</option>)}</select></div>
+
+export async function BuildCatalog({ t, s, game, path }: { t: T; s: Record<string, string | string[] | undefined>; game?: string; path: string }) {
+  const f = { q: one(s.q).trim(), game: game ?? one(s.game), category: one(s.category), origin: one(s.origin), freshness: one(s.freshness), sort: one(s.sort) === 'rating' ? 'rating' as const : 'recent' as const }
+  const [r, games] = await Promise.all([listBuilds(await getDb(), null, { ...f, page: pageNo(s.page) }), game ? [] : pub(listGames)]), cats = game ? getAdapter(game)?.categories ?? [] : []
+  const link = (page: number) => t.href(`${path}?${new URLSearchParams({ ...Object.fromEntries(Object.entries(f).filter(([k, v]) => v && !(game && k === 'game'))), page: String(page) })}`)
+  return <><form className="mt-6 mb-4 flex flex-wrap items-end gap-3"><div className="w-56"><label className="label" htmlFor="q">{t('Title or summary')}</label><input id="q" name="q" className="field" defaultValue={f.q} /></div>
+    {!game && <Pick name="game" label={t('Game')} value={f.game} options={[['', t('All')], ...games.filter((g) => g.builds > 0).map((g): [string, string] => [g.slug, g.name])]} />}{cats.length > 0 && <Pick name="category" label={t('Category')} value={f.category} options={[['', t('All')], ...cats.map((c): [string, string] => [c.id, t.any(c.label)])]} />}
+    <Pick name="origin" label={t('Origin')} value={f.origin} options={[['', t('All')], ['platform', t('Computed by the platform')], ['verified', t('Verified by a moderator')], ['community', t('Community build')]]} />
+    <Pick name="freshness" label={t('Data status')} value={f.freshness} options={[['', t('All')], ['current', t('Current')], ['awaiting_review', t('Awaiting review')], ['possibly_outdated', t('Possibly outdated')], ['outdated', t('Outdated')]]} />
+    <Pick name="sort" label={t('Order')} value={f.sort} options={[['recent', t('Most recent')], ['rating', t('Best rated')]]} /><button className="btn">{t('Filter')}</button></form>
+    <p className="muted mb-2 text-sm" role="status">{t('{n} builds', { n: r.total })}</p>
+    {r.rows.length ? <BuildTable t={t} rows={r.rows} showGame={!game} /> : <Empty title={t('No build matches these filters')} action={<><Link className="btn" href={t.href(path)}>{t('Clear filters')}</Link>{game && <Link className="btn btn-main" href={t.href(`/games/${game}/builder`)}>{t('Create a build')}</Link>}</>} />}<Pager t={t} page={r.page} pages={r.pages} link={link} /></>
+}

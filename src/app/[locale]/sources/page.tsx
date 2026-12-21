@@ -1,0 +1,9 @@
+import Link from 'next/link'
+import { listSources } from '@/modules/items'
+import { pub } from '@/server/db'
+import { loc, meta, type Params } from '@/server/page'
+export async function generateMetadata({ params }: { params: Params }) { const t = loc((await params).locale); return meta(t, '/sources', { title: t('Sources'), description: t('Where every number comes from, under which licence, and when we last checked.') }) }
+export default async function Sources({ params }: { params: Params }) {
+  const t = loc((await params).locale), rows = await pub((q) => listSources(q)), REL = { high: t('High'), medium: t('Medium'), low: t('Low') }, TYPE = { official_api: t('Official API'), public_dataset: t('Public dataset'), community_reference: t('Community reference') }
+  return <><h1>{t('Sources')}</h1><p className="muted mt-2 mb-6 max-w-[70ch]">{t('Where every number comes from, under which licence, and when we last checked.')}</p><div className="panel scroll-x"><table className="data"><thead><tr><th>{t('Source')}</th><th>{t('Game')}</th><th>{t('Type')}</th><th>{t('Licence')}</th><th>{t('Reliability')}</th><th>{t('Published')}</th><th>{t('Checked')}</th></tr></thead><tbody>{rows.map((s) => <tr key={s.id}><th scope="row" className="min-w-56"><a className="link" href={s.url} target="_blank" rel="noopener noreferrer">{s.name}</a>{s.notes && <span className="muted block max-w-[50ch] text-sm font-normal" lang="en">{s.notes}</span>}</th><td><Link className="link" href={t.href(`/games/${s.game}`)}>{s.gameName}</Link></td><td>{TYPE[s.type]}</td><td className="min-w-40" lang="en">{s.licence}</td><td>{REL[s.reliability]}</td><td className="whitespace-nowrap">{s.publishedAt ? t.date(s.publishedAt) : t('Not stated')}</td><td className="whitespace-nowrap">{t.date(s.verifiedAt)}</td></tr>)}</tbody></table></div></>
+}

@@ -1,0 +1,11 @@
+import { NextResponse, type NextRequest } from 'next/server'
+import { z } from 'zod'
+import { listComments } from '@/modules/community'
+import { getDb } from '@/server/db'
+import { currentUser } from '@/server/session'
+
+export async function GET(req: NextRequest) {
+  const id = z.uuid().safeParse(req.nextUrl.searchParams.get('build'))
+  if (!id.success) return NextResponse.json({ error: 'Unknown build' }, { status: 400 })
+  return NextResponse.json(await listComments(await getDb(), (await currentUser())?.id ?? null, id.data), { headers: { 'cache-control': 'private, no-store' } })
+}

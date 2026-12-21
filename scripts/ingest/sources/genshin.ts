@@ -1,4 +1,5 @@
 import { readFileSync } from 'node:fs'
+// @ts-expect-error -- the package ships a type file that is not a module
 import genshin from 'genshin-db'
 import type { GameDataset, GameItem } from '../../../src/core/types'
 import { clean, nums, round, slugify, today } from '../util'

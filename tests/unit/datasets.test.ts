@@ -43,6 +43,10 @@ describe('known values', () => {
   })
 })
 
+it('leaves out Drifter weapons, which take no Warframe mods', () => {
+  expect(dataset('warframe').items.some((i) => i.id === 'sirocco')).toBe(false)
+})
+
 describe('ingestion allowlist', () => {
   it('refuses internal, plain-http and unknown hosts', () => {
     for (const u of ['http://mhw-db.com/x', 'https://127.0.0.1/', 'https://169.254.169.254/latest', 'https://mhw-db.com.evil.test/', 'https://user@mhw-db.com/', 'https://mhw-db.com:8443/', 'file:///etc/passwd'])

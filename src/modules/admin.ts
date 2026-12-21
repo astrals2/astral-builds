@@ -119,3 +119,4 @@ export async function overview(db: Db, user: SessionUser) {
   ])
   return { counts: counts[0]!, jobs, audit, review, users, events }
 }
+export const logImport = (db: Db, user: SessionUser, game: string, result: object) => log(db.system, user, 'data.import', game, result)

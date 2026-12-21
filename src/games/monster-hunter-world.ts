@@ -11,5 +11,5 @@ export const monsterHunterWorld = createMonsterHunter({
   sets: (i: GameItem) => (i.data?.set ? [String(i.data.set)] : []),
   kinds: { weapon: 'Weapons', head: 'Helms', chest: 'Mail', gloves: 'Vambraces', waist: 'Coils', legs: 'Greaves', charm: 'Charms', decoration: 'Decorations' },
   source: 'https://game8.co/games/Monster-Hunter-Wilds/archives/499631',
-  limitations: ['Skills whose description gives no number are listed but add nothing.', 'Hidden element, Critical Element, augments and custom upgrades are not modelled.', 'Sharpness and critical multipliers come from community testing, not Capcom.'],
+  limitations: ['The source has no Master Rank weapons: its list stops at rarity 8. Master Rank armour is included.', 'Skills whose description gives no number are listed but add nothing.', 'Hidden element, Critical Element, augments and custom upgrades are not modelled.', 'Sharpness and critical multipliers come from community testing, not Capcom.'],
 })
