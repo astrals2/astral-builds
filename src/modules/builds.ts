@@ -104,7 +104,7 @@ export async function saveBuild(db: Db, user: SessionUser, raw: BuildInput): Pro
   // The author has just rebuilt it on current data; staff verification no longer applies to the new content.
   if (v.id) await db.system(`update builds set freshness = 'current', freshness_note = '', verified_at = null, origin = case when origin = 'verified' then 'community' else origin end where id = $1`, [saved.id])
   else if (v.visibility === 'published') await db.system(
-    `insert into notifications (user_id, kind, message, href) select follower_id, 'build', $2, $3 from follows where creator_id = $1`, [user.id, `${user.displayName} published "${v.title}".`, `/games/${v.game}/builds/${saved.slug}`])
+    `insert into notifications (user_id, actor_id, kind, message, href) select follower_id, $1::text::uuid, 'build', $2, $3 from follows where creator_id = $1::text::uuid`, [user.id, `${user.displayName} published "${v.title}".`, `/games/${v.game}/builds/${saved.slug}`])
   return { id: saved.id, slug: saved.slug }
 }
 export async function restoreRevision(db: Db, user: SessionUser, buildId: string, revision: number) {

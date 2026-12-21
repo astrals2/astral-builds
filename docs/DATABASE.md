@@ -20,7 +20,7 @@ Every table has it on. `db.as(userId, fn)` opens a transaction, sets `app.user_i
 
 ## Freshness
 
-A build stores the data version and adapter version it was calculated with. When an import changes an item, builds that use it move to "awaiting review" and authors are told. Editing the date of a build never makes it current; only recalculating against the current version does.
+A build stores the data version and adapter version it was calculated with. When an import changes an item, builds that use it move to "awaiting review" and authors are told. Editing the date of a build never makes it current; only recalculating against the current version does. "Mark as current" recalculates too, and refuses a build that no longer works.
 
 ## Embedded database
 

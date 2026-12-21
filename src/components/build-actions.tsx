@@ -52,6 +52,11 @@ export function ReportForm({ type, id }: { type: 'build' | 'item' | 'comment' | 
     <p role="alert" className="text-bad">{state}</p><button className="btn btn-main self-start" disabled={busy}>{t('Send')}</button>
   </form>
 }
+export function DeleteDraft({ id, title }: { id: string; title: string }) {
+  const t = useT(), router = useRouter(), [open, setOpen] = useState(false), [msg, setMsg] = useState(''), [busy, go] = useTransition()
+  return <><button type="button" className="btn" onClick={() => setOpen(true)}><Trash size={17} aria-hidden />{t('Delete')}</button>
+    {open && <Dialog title={t('Delete this build?')} onClose={() => setOpen(false)}><p>{t('“{title}” and its comments and ratings will be deleted. This cannot be undone.', { title })}</p><p role="alert" className="text-bad">{msg}</p><button type="button" className="btn btn-main mt-4 self-start" disabled={busy} onClick={() => go(async () => { const r = await api.deleteBuild(id); if (r.ok) router.push(t.href('/my-builds')); else setMsg(t.any(r.error)) })}>{t('Delete build')}</button></Dialog>}</>
+}
 export function FollowButton({ handle }: { handle: string }) {
   const t = useT(), { me } = useMe(), router = useRouter(), [on, setOn] = useState<boolean | null>(null), [busy, go] = useTransition(), u = me?.user
   useEffect(() => { if (u) fetch(`/api/me?following=${handle}`).then((r) => r.json()).then((d: { following?: boolean }) => setOn(!!d.following), () => undefined) }, [u, handle])

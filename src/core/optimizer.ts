@@ -18,6 +18,8 @@ export interface OptimizeResult {
   initialScore: number | null
   /** True only when every combination was checked, so the result is proven best. */
   exhaustive: boolean
+  /** False when nothing found meets the limits and the game's rules. The result is then only the closest. */
+  feasible: boolean
   evaluations: number
 }
 
@@ -50,9 +52,11 @@ export function optimize(adapter: GameAdapter, start: BuildConfig, items: GameIt
     return slot.required ? list : [null, ...list]
   }
 
-  let config = structuredClone(start), best = rank(config)
-  const initial = best
-  const slots = adapter.slots.filter((s) => options.slots.includes(s.id))
+  let config = structuredClone(start)
+  const initial = rank(config), slots = adapter.slots.filter((s) => options.slots.includes(s.id))
+  // Start only from what the player owns. A required slot keeps its item when nothing owned fits it.
+  if (pool) for (const s of slots) { const id = config.slots[s.id]; if (id && !pool.has(id) && !(s.required && !candidates(s, config).length)) config = set(config, s.id, null) }
+  let best = rank(config)
   const lists = slots.map((s) => candidates(s, config))
   const space = lists.reduce((n, l) => n * Math.max(1, l.length), 1)
   // `accepts` may depend on other free slots, so only independent searches can claim proof.
@@ -125,5 +129,5 @@ export function optimize(adapter: GameAdapter, start: BuildConfig, items: GameIt
     }
   }
   const out = (r: Rank) => (Number.isFinite(r.score) ? sign * r.score : null)
-  return { config, score: out(best), initialScore: out(initial), exhaustive, evaluations }
+  return { config, score: out(best), initialScore: out(initial), exhaustive, feasible: best.errors === 0, evaluations }
 }

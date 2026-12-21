@@ -70,6 +70,17 @@ describe('optimizer', () => {
     const r = optimize(warframe, start, wf.items, wf.aux, { objective: 'burst_dps', slots: ['mod-1'], limits: [{ metric: 'drain', max: 10 }] })
     expect(evaluate(warframe, r.config, wf.items, wf.aux).result.metrics.drain!).toBeLessThanOrEqual(10)
   })
+  it('says so when nothing meets the limit', () => {
+    const start = ctx(warframe, { weapon: 'soma-prime' }).config
+    const r = optimize(warframe, start, wf.items, wf.aux, { objective: 'burst_dps', slots: ['mod-1'], limits: [{ metric: 'burst_dps', min: 1e12 }] })
+    expect(r).toMatchObject({ exhaustive: true, feasible: false })
+    expect(optimize(warframe, start, wf.items, wf.aux, { objective: 'burst_dps', slots: ['mod-1'] }).feasible).toBe(true)
+  })
+  it('drops items the player does not own from the slots it may change', () => {
+    const start = ctx(warframe, { weapon: 'soma-prime', 'mod-1': 'serration', 'mod-2': 'point-strike' }).config
+    const r = optimize(warframe, start, wf.items, wf.aux, { objective: 'burst_dps', slots: ['weapon', 'mod-1', 'mod-2'], pool: ['split-chamber'] })
+    expect(Object.values(r.config.slots).filter(Boolean).sort()).toEqual(['soma-prime', 'split-chamber'])
+  })
   it('redistributes attribute points without creating any', () => {
     const er = dataset('elden-ring')
     const start = ctx(eldenRing, { weapon: 'uchigatana' }, { class: 'Samurai', str: 40, dex: 15, int: 20, fai: 8, arc: 8, affinity: 'Keen', upgrade: 25 }).config

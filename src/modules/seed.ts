@@ -5,7 +5,10 @@ import { getAdapter } from '@/games/registry'
 
 export interface SeedBuild { game: string; slug: string; title: string; category: string; difficulty: number; summary: string; guide: string; config: BuildConfig; method: object }
 export interface SeedGuide { game: string; slug: string; title: string; summary: string; stage: string; body: string }
-/** Publish the derived builds. Recalculated here, so the stored numbers always match the live data. */
+/**
+ * Publish the derived builds. An existing one becomes current again only when the search was
+ * redone: the import has already recalculated it and decided whether it needs a review.
+ */
 export async function seedBuilds(db: Db, builds: SeedBuild[], datasets: Map<string, GameDataset>) {
   for (const b of builds) {
     const d = datasets.get(b.game), adapter = getAdapter(b.game)
@@ -16,8 +19,13 @@ export async function seedBuilds(db: Db, builds: SeedBuild[], datasets: Map<stri
       // Never touch a community build that happens to use the same address.
       const [row] = await q<{ id: string }>(
         `insert into builds (game_slug, slug, title, summary, guide, category, difficulty, origin, visibility, config, metrics, method, version_id, adapter_version) select $1, $2, $3, $4, $5, $6, $7::int, 'platform', 'published', $8::text::jsonb, $9::text::jsonb, $10::text::jsonb, current_version_id, $11 from games where slug = $1
-         on conflict (game_slug, slug) do update set title = excluded.title, summary = excluded.summary, guide = excluded.guide, category = excluded.category, difficulty = excluded.difficulty, config = excluded.config, metrics = excluded.metrics, method = excluded.method, version_id = excluded.version_id, adapter_version = excluded.adapter_version, freshness = 'current', freshness_note = '',
-           updated_at = case when builds.config is distinct from excluded.config then now() else builds.updated_at end where builds.origin = 'platform' returning id`,
+         on conflict (game_slug, slug) do update set title = excluded.title, summary = excluded.summary, guide = excluded.guide, category = excluded.category, difficulty = excluded.difficulty, config = excluded.config, method = excluded.method,
+           metrics = case when (builds.config is distinct from excluded.config or builds.method is distinct from excluded.method) then excluded.metrics else builds.metrics end,
+           version_id = case when (builds.config is distinct from excluded.config or builds.method is distinct from excluded.method) then excluded.version_id else builds.version_id end,
+           adapter_version = case when (builds.config is distinct from excluded.config or builds.method is distinct from excluded.method) then excluded.adapter_version else builds.adapter_version end,
+           freshness = case when (builds.config is distinct from excluded.config or builds.method is distinct from excluded.method) then 'current' else builds.freshness end,
+           freshness_note = case when (builds.config is distinct from excluded.config or builds.method is distinct from excluded.method) then '' else builds.freshness_note end,
+           updated_at = case when (builds.config is distinct from excluded.config or builds.method is distinct from excluded.method) then now() else builds.updated_at end where builds.origin = 'platform' returning id`,
         [b.game, b.slug, b.title, b.summary, b.guide, b.category, b.difficulty, JSON.stringify(config), JSON.stringify(result.metrics), JSON.stringify(b.method), adapter.adapterVersion])
       if (!row) return
       await q('delete from build_items where build_id = $1', [row.id])

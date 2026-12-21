@@ -9,7 +9,7 @@ import * as admin from '@/modules/admin'
 import * as auth from '@/modules/auth'
 import * as builds from '@/modules/builds'
 import * as community from '@/modules/community'
-import { hitLimit } from '@/modules/rate-limit'
+import { hitLimit, pseudonym } from '@/modules/rate-limit'
 import { getDb } from './db'
 import { clearSession, currentUser, sessionToken, startSession, visitorKey } from './session'
 
@@ -30,7 +30,8 @@ const asUser = <T>(name: string, perMinute: number, fn: (db: Db, user: auth.Sess
   return fn(db, user)
 })
 const guard = async (db: Db, name: string, limit: number, seconds: number) => { if (!(await hitLimit(db, `${name}:${await visitorKey()}`, limit, seconds))) throw new UserError('Too many attempts. Wait a minute and try again.') }
-const refreshBuilds = () => { revalidatePath('/[locale]/games/[game]/builds/[slug]', 'page'); revalidatePath('/[locale]/games/[game]', 'page'); revalidatePath('/[locale]', 'page') }
+/** Every cached page that can show a build's title. */
+const refreshBuilds = () => { revalidatePath('/[locale]/creators/[handle]', 'page'); revalidatePath('/[locale]/games/[game]/items/[id]', 'page'); revalidatePath('/[locale]/games/[game]/builds/[slug]', 'page'); revalidatePath('/[locale]/games/[game]', 'page'); revalidatePath('/[locale]', 'page') }
 const str = (v: unknown) => (typeof v === 'string' ? v : '')
 
 export const signUp = async (input: { email: string; password: string; handle: string; displayName: string }) => run(async (db) => {
@@ -40,7 +41,7 @@ export const signUp = async (input: { email: string; password: string; handle: s
 })
 export const signIn = async (email: string, password: string) => run(async (db) => {
   await guard(db, 'login', 10, 300)
-  if (!(await hitLimit(db, `login-account:${str(email).trim().toLowerCase().slice(0, 254)}`, 10, 900))) throw new UserError('Too many attempts. Wait a minute and try again.')
+  if (!(await hitLimit(db, `login-account:${pseudonym(str(email).trim().toLowerCase().slice(0, 254))}`, 10, 900))) throw new UserError('Too many attempts. Wait a minute and try again.')
   const user = await auth.authenticate(db, str(email), str(password))
   if (!user) throw new UserError('Email or password is not correct.')
   await startSession(user.id)

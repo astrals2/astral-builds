@@ -14,7 +14,9 @@ jobs:
       - uses: actions/setup-node@v4
         with: { node-version: 24, cache: npm }
       - run: npm ci
-      - run: npm run ingest | tee /tmp/summary.txt
+      # bash is named so that a failed source fails the job, not only the last command of the pipe.
+      - shell: bash
+        run: npm run ingest 2>&1 | tee /tmp/summary.txt
       # Pull requests opened with the default token do not start other workflows, so the tests run here.
       - run: npm test
       - name: Open a pull request

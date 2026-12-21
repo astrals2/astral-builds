@@ -10,7 +10,8 @@ const csp = [
 export default {
   poweredByHeader: false,
   serverExternalPackages: ['@electric-sql/pglite', 'postgres'],
-  experimental: { optimizePackageImports: ['@phosphor-icons/react'] },
+  experimental: { serverActions: { bodySizeLimit: '4mb' }, // dataset uploads by administrators
+    optimizePackageImports: ['@phosphor-icons/react'] },
   // The scheduled import reads these files at run time.
   outputFileTracingIncludes: { '/api/cron/ingest': ['./data/games/*.json'] },
   headers: async () => [{ source: '/:path*', headers: [

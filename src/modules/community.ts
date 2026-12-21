@@ -38,7 +38,7 @@ export async function addComment(db: Db, user: SessionUser, buildId: string, bod
     // The id is made here: RETURNING would need select rights the policy grants only after insert.
     return q<{ id: string }>('insert into comments (build_id, user_id, body) values ($1, app_uid(), $2) returning id', [buildId, text])
   })
-  await db.system(`insert into notifications (user_id, kind, message, href) select author_id, 'comment', $2, '/games/' || game_slug || '/builds/' || slug from builds where id = $1 and author_id is not null and author_id <> $3::text::uuid`, [buildId, `${user.displayName} commented on your build.`, user.id])
+  await db.system(`insert into notifications (user_id, actor_id, kind, message, href) select author_id, $3::text::uuid, 'comment', $2, '/games/' || game_slug || '/builds/' || slug from builds where id = $1 and author_id is not null and author_id <> $3::text::uuid`, [buildId, `${user.displayName} commented on your build.`, user.id])
   return c!.id
 }
 export const listComments = (db: Db, userId: string | null, buildId: string) => db.as(userId, (q) => q<{ id: string; body: string; handle: string; name: string; at: Date; hidden: boolean }>(

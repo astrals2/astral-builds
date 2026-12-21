@@ -4,6 +4,8 @@ import { destiny2 } from '@/games/destiny-2'
 import { eldenRing } from '@/games/elden-ring'
 import { genshinImpact } from '@/games/genshin-impact'
 import { helldivers2 } from '@/games/helldivers-2'
+import { evaluate } from '@/core/engine'
+import { adapters } from '@/games/registry'
 import { monsterHunterWilds } from '@/games/monster-hunter-wilds'
 import { monsterHunterWorld } from '@/games/monster-hunter-world'
 import { parseSkillText, skillScope } from '@/games/shared/monster-hunter'
@@ -146,7 +148,7 @@ describe('Warframe', () => {
 describe('Genshin Impact', () => {
   it('follows the published damage formula step by step', () => {
     const r = genshinImpact.calculate(ctx(genshinImpact, { character: 'hu-tao', weapon: 'staff-of-homa' }, {
-      talent: 'normal-1-hit-dmg', talent_level: 10, atk_pct: 0, flat_atk: 311, crit_rate: 0, crit_dmg: 0, em: 100, dmg_bonus: 46.6, reaction: 'amp15',
+      talent: 'normal-1-hit-dmg', damage_type: 'element', talent_level: 10, atk_pct: 0, flat_atk: 311, crit_rate: 0, crit_dmg: 0, em: 100, dmg_bonus: 46.6, reaction: 'amp15',
       character_level: 90, enemy_level: 90, enemy_res: 10, res_shred: 0, def_reduction: 0,
     }))
     const atk = 106.43 + 608.07 + 311
@@ -160,6 +162,15 @@ describe('Genshin Impact', () => {
     const at = (enemy_res: number) => genshinImpact.calculate(ctx(genshinImpact, { character: 'hu-tao', weapon: 'staff-of-homa' }, { talent: 'normal-1-hit-dmg', enemy_res })).metrics.non_crit!
     expect(at(-20) / at(0)).toBeCloseTo(1.1, 6)
     expect(at(80) / at(0)).toBeCloseTo(1 / 4.2, 6)
+  })
+  it('treats normal attacks as physical unless they are infused', () => {
+    const of = (character: string, weapon: string, inputs: object, sets = {}) => genshinImpact.calculate(ctx(genshinImpact, { character, weapon, ...sets }, { talent: 'normal-1-hit-dmg', dmg_bonus: 0, ...inputs })).metrics.non_crit!
+    const plain = of('hu-tao', 'staff-of-homa', {})
+    // Physical hits do not react, and take the physical bonus instead of the element's.
+    expect(of('hu-tao', 'staff-of-homa', { reaction: 'amp20' })).toBeCloseTo(plain, 6)
+    expect(of('hu-tao', 'staff-of-homa', { reaction: 'amp20', damage_type: 'element' })).toBeGreaterThan(plain * 1.9)
+    expect(of('hu-tao', 'staff-of-homa', {}, { 'set-1': 'bloodstained-chivalry' }) / plain).toBeCloseTo(1.25, 6)
+    expect(of('hu-tao', 'staff-of-homa', { damage_type: 'element' }, { 'set-1': 'bloodstained-chivalry' })).toBeCloseTo(plain, 6)
   })
   it('rejects a weapon the character cannot hold', () => {
     const bow = dataset('genshin-impact').items.find((i) => i.kind === 'weapon' && i.type === 'Bow')!
@@ -194,5 +205,21 @@ describe('Destiny 2', () => {
   it('states that damage is unavailable instead of inventing it', () => {
     expect(destiny2.metrics.some((m) => /dps|damage/i.test(m.id))).toBe(false)
     expect(destiny2.limitations.join(' ')).toMatch(/damage/i)
+  })
+})
+
+describe('every adapter', () => {
+  it('never presents a number as more certain than its formula', () => {
+    const doubt = { official: 0, tested: 1, calculated: 1, community: 2, estimated: 3, unverified: 4 }
+    for (const a of Object.values(adapters)) for (const m of a.metrics) {
+      const f = a.formulas.find((x) => x.id === m.formula)
+      if (f) expect(doubt[m.provenance], `${a.slug} ${m.id}`).toBeGreaterThanOrEqual(doubt[f.provenance])
+    }
+  })
+  it('does not count hidden element, as the limitation says', () => {
+    const d = dataset('monster-hunter-world'), a = adapters['monster-hunter-world']!
+    const hidden = d.items.filter((i) => (i.data?.element as { hidden?: boolean } | null)?.hidden)
+    expect(hidden.length).toBeGreaterThan(50)
+    for (const w of hidden) expect(evaluate(a, ctx(a, { weapon: w.id }).config, d.items, d.aux).result.metrics.element, w.id).toBe(0)
   })
 })

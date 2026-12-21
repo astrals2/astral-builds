@@ -3,7 +3,7 @@ import { createMonsterHunter } from './shared/monster-hunter'
 
 const gear = ['weapon', 'head', 'chest', 'gloves', 'waist', 'legs']
 export const monsterHunterWorld = createMonsterHunter({
-  slug: 'monster-hunter-world', adapterVersion: '1.0.0',
+  slug: 'monster-hunter-world', adapterVersion: '1.1.0',
   decoSlots: Array.from({ length: 12 }, (_, i) => ({ id: `deco-${i + 1}`, label: `Decoration ${i + 1}`, kinds: ['decoration'], group: 'Decorations' })),
   decoGroups: [{ prefix: 'deco-', from: gear }],
   sharpnessRaw: { red: 0.5, orange: 0.75, yellow: 1, green: 1.05, blue: 1.2, white: 1.32, purple: 1.39 },

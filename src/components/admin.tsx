@@ -8,7 +8,7 @@ const val = (f: FormData, k: string) => String(f.get(k) ?? '')
 /** Any admin form: runs an action, shows what happened, reloads the page data. */
 function Act({ children, run, label, className = '' }: { children?: ReactNode; run: (f: FormData) => Promise<api.Result>; label: string; className?: string }) {
   const t = useT(), router = useRouter(), [msg, setMsg] = useState(''), [ok, setOk] = useState(true), [busy, go] = useTransition()
-  return <form className={`flex flex-wrap items-end gap-2 ${className}`} onSubmit={(e) => { e.preventDefault(); const f = new FormData(e.currentTarget); go(async () => { const r = await run(f); setOk(r.ok); setMsg(r.ok ? t('Done.') : t.any(r.error)); if (r.ok) router.refresh() }) }}>{children}<button className="btn btn-sm" disabled={busy}>{busy ? '…' : label}</button><span role="status" className={`text-sm ${ok ? 'text-good' : 'text-bad'}`}>{msg}</span></form>
+  return <form className={`flex flex-wrap items-end gap-2 ${className}`} onSubmit={(e) => { e.preventDefault(); const f = new FormData(e.currentTarget); go(async () => { const r = await run(f).catch((): api.Result => ({ ok: false, error: 'Something went wrong. Try again.' })); setOk(r.ok); setMsg(r.ok ? t('Done.') : t.any(r.error)); if (r.ok) router.refresh() }) }}>{children}<button className="btn btn-sm" disabled={busy}>{busy ? '…' : label}</button><span role="status" className={`text-sm ${ok ? 'text-good' : 'text-bad'}`}>{msg}</span></form>
 }
 export function ResolveReport({ id }: { id: string }) {
   const t = useT()

@@ -2,34 +2,44 @@ import type { CalcContext, GameAdapter, GameItem, Issue } from '@/core/types'
 
 interface Hit { id: string; label: string; group: string; stat: 'atk' | 'hp' | 'def' | 'em'; times: number; values: number[] }
 const hits = (c: GameItem | undefined) => (c?.data?.hits as Hit[] | undefined) ?? []
+/** Bursts whose talent text says "deals Physical DMG". */
+const PHYSICAL_BURSTS: Record<string, RegExp> = { eula: /Lightfall|Per Stack/i, xinyan: /Skill DMG/i }
+/** The source does not label hits, so this follows the game's general rule. The reader can override it. */
+function damageType(c: GameItem | undefined, hit: Hit | undefined, choice: unknown): string {
+  const element = String(c?.data?.element ?? '')
+  if (choice === 'physical' || choice === 'element' || !hit) return choice === 'physical' ? 'physical' : element
+  const weaponHit = hit.group === 'Normal' && c?.data?.weapon !== 'Catalyst' && /\d-Hit|Charged Attack|Plunge|Slash|Mid-Air/i.test(hit.label) && !/Blade Roller|Fully-Charged/i.test(hit.label)
+  return weaponHit || /Physical/i.test(hit.label) || (hit.group === 'Burst' && PHYSICAL_BURSTS[c!.id]?.test(hit.label)) ? 'physical' : element
+}
+const chosen = (ctx: CalcContext) => { const list = hits(ctx.equipped.character); return list.find((h) => h.id === ctx.config.inputs.talent) ?? list[0] }
 const REACTIONS: Record<string, number> = { none: 0, amp15: 1.5, amp20: 2 }
 const BONUS: [RegExp, string][] = [[/^ATK \+(\d+(?:\.\d+)?)%/i, 'atk_pct'], [/^HP \+(\d+(?:\.\d+)?)%/i, 'hp_pct'], [/^DEF \+(\d+(?:\.\d+)?)%/i, 'def_pct'], [/^CRIT Rate \+(\d+(?:\.\d+)?)%/i, 'crit_rate'], [/^CRIT DMG \+(\d+(?:\.\d+)?)%/i, 'crit_dmg']]
 
-function setBonus(set: GameItem | undefined, element: string): Record<string, number> {
+function setBonus(set: GameItem | undefined, type: string): Record<string, number> {
   const t = String(set?.data?.two ?? '')
   for (const [re, id] of BONUS) { const m = re.exec(t); if (m) return { [id]: Number(m[1]) } }
   const em = /Elemental Mastery (?:is )?(?:increased by |\+)(\d+)/i.exec(t)
   if (em) return { em: Number(em[1]) }
   const dmg = /(\w+) DMG (?:Bonus )?\+(\d+(?:\.\d+)?)%/i.exec(t) ?? /(\w+) DMG Bonus\D+(\d+(?:\.\d+)?)%/i.exec(t)
-  return dmg && dmg[1]!.toLowerCase() === element ? { dmg: Number(dmg[2]) } : {}
+  return dmg && dmg[1]!.toLowerCase() === type ? { dmg: Number(dmg[2]) } : {}
 }
 function totals(ctx: CalcContext) {
-  const { character: c, weapon: w } = ctx.equipped, i = ctx.config.inputs, element = String(c?.data?.element ?? '')
-  const pieces = [ctx.equipped['set-1'], ctx.equipped['set-2']].map((s) => setBonus(s, element))
+  const { character: c, weapon: w } = ctx.equipped, i = ctx.config.inputs, type = damageType(c, chosen(ctx), i.damage_type)
+  const pieces = [ctx.equipped['set-1'], ctx.equipped['set-2']].map((s) => setBonus(s, type))
   const pick = (k: string) => (c?.stats[k] ?? 0) + (w?.stats[k] ?? 0) + pieces.reduce((n, p) => n + (p[k] ?? 0), 0)
   const n = (k: string) => Number(i[k])
   return {
-    element,
+    type,
     atk: ((c?.stats.atk ?? 0) + (w?.stats.base_atk ?? 0)) * (1 + (pick('atk_pct') + n('atk_pct')) / 100) + n('flat_atk'),
     hp: (c?.stats.hp ?? 0) * (1 + (pick('hp_pct') + n('hp_pct')) / 100) + n('flat_hp'),
     def: (c?.stats.def ?? 0) * (1 + (pick('def_pct') + n('def_pct')) / 100),
     em: pick('em') + n('em'), critRate: Math.max(0, Math.min(1, (5 + pick('crit_rate') + n('crit_rate')) / 100)), critDmg: (50 + pick('crit_dmg') + n('crit_dmg')) / 100,
-    dmg: (pick(`dmg_${element}`) + pieces.reduce((s, p) => s + (p.dmg ?? 0), 0) + n('dmg_bonus')) / 100,
+    dmg: (pick(`dmg_${type}`) + pieces.reduce((s, p) => s + (p.dmg ?? 0), 0) + n('dmg_bonus')) / 100,
   }
 }
 
 export const genshinImpact: GameAdapter = {
-  slug: 'genshin-impact', adapterVersion: '1.0.0',
+  slug: 'genshin-impact', adapterVersion: '1.1.0',
   slots: [
     { id: 'character', label: 'Character', kinds: ['character'], group: 'Character', required: true },
     { id: 'weapon', label: 'Weapon', kinds: ['weapon'], group: 'Character', required: true },
@@ -38,6 +48,7 @@ export const genshinImpact: GameAdapter = {
   ],
   inputs: [
     { id: 'talent', label: 'Hit', group: 'conditions', type: 'select', default: '', options: (ctx) => hits(ctx.equipped.character).map((h) => ({ value: h.id, label: h.label })) },
+    { id: 'damage_type', label: 'Damage type', group: 'conditions', type: 'select', default: 'auto', options: [{ value: 'auto', label: 'Usual for this hit' }, { value: 'element', label: 'The character’s element (infused)' }, { value: 'physical', label: 'Physical' }], help: 'Normal, charged and plunging attacks are physical unless the character uses a catalyst or is infused.' },
     { id: 'talent_level', label: 'Talent level', group: 'conditions', type: 'number', default: 10, min: 1, max: 15 },
     { id: 'reaction', label: 'Amplifying reaction', group: 'conditions', type: 'select', default: 'none', options: [{ value: 'none', label: 'None' }, { value: 'amp15', label: '1.5× (Pyro on Hydro, Cryo on Pyro)' }, { value: 'amp20', label: '2× (Hydro on Pyro, Pyro on Cryo)' }] },
     { id: 'flat_atk', label: 'Artifact flat ATK', group: 'attributes', type: 'number', default: 311, min: 0, max: 2000 },
@@ -56,9 +67,9 @@ export const genshinImpact: GameAdapter = {
     { id: 'def_reduction', label: 'Defence reduction', group: 'target', type: 'number', default: 0, min: 0, max: 90, unit: '%' },
   ],
   metrics: [
-    { id: 'average', label: 'Average hit', format: 'number', group: 'offence', higherIsBetter: true, provenance: 'calculated', objective: true, digits: 0, formula: 'damage' },
-    { id: 'non_crit', label: 'Hit without a crit', format: 'number', group: 'offence', higherIsBetter: true, provenance: 'calculated', digits: 0, formula: 'damage' },
-    { id: 'crit', label: 'Critical hit', format: 'number', group: 'offence', higherIsBetter: true, provenance: 'calculated', objective: true, digits: 0, formula: 'damage' },
+    { id: 'average', label: 'Average hit', format: 'number', group: 'offence', higherIsBetter: true, provenance: 'community', objective: true, digits: 0, formula: 'damage' },
+    { id: 'non_crit', label: 'Hit without a crit', format: 'number', group: 'offence', higherIsBetter: true, provenance: 'community', digits: 0, formula: 'damage' },
+    { id: 'crit', label: 'Critical hit', format: 'number', group: 'offence', higherIsBetter: true, provenance: 'community', objective: true, digits: 0, formula: 'damage' },
     { id: 'atk', label: 'Total ATK', format: 'number', group: 'offence', higherIsBetter: true, provenance: 'calculated', objective: true, digits: 0 },
     { id: 'crit_rate', label: 'CRIT Rate', format: 'percent', group: 'offence', higherIsBetter: true, provenance: 'calculated' },
     { id: 'crit_dmg', label: 'CRIT DMG', format: 'percent', group: 'offence', higherIsBetter: true, provenance: 'calculated' },
@@ -74,6 +85,7 @@ export const genshinImpact: GameAdapter = {
   kinds: { character: 'Characters', weapon: 'Weapons', 'artifact-set': 'Artifact sets' },
   statLabels: { hp: 'Base HP', atk: 'Base ATK', def: 'Base DEF', base_atk: 'Base ATK', crit_rate: 'CRIT Rate (%)', crit_dmg: 'CRIT DMG (%)', atk_pct: 'ATK (%)', hp_pct: 'HP (%)', def_pct: 'DEF (%)', em: 'Elemental Mastery', er: 'Energy Recharge (%)', healing: 'Healing Bonus (%)', ...Object.fromEntries(['physical', 'pyro', 'hydro', 'electro', 'cryo', 'anemo', 'geo', 'dendro'].map((e) => [`dmg_${e}`, `${e[0]!.toUpperCase()}${e.slice(1)} DMG (%)`])) },
   limitations: [
+    'The source does not say which hits are physical. The usual rule is applied; change "Damage type" for infusions and exceptions.',
     'Weapon passives, four-piece set effects, constellations and character passives are shown but not added. Enter their value under "Other DMG bonus".',
     'Two-piece bonuses are counted only when they are a plain stat.', 'Transformative and additive reactions, rotations and energy are not modelled.', 'Hits with several different multipliers are left out of the list.',
   ],
@@ -86,6 +98,8 @@ export const genshinImpact: GameAdapter = {
     const issues: Issue[] = [], { character: c, weapon: w } = ctx.equipped
     if (c && w && c.data?.weapon !== w.data?.weapon) issues.push({ level: 'error', slot: 'weapon', message: `${c.name} uses a ${String(c.data?.weapon)}, not a ${w.type}.` })
     if (ctx.equipped['set-2'] && ctx.equipped['set-1']?.id === ctx.equipped['set-2'].id) issues.push({ level: 'error', slot: 'set-2', message: 'Pick two different sets, or leave the second empty for four pieces.' })
+    const type = damageType(c, chosen(ctx), ctx.config.inputs.damage_type)
+    if (c && type === 'physical' && ctx.config.inputs.reaction !== 'none') issues.push({ level: 'warning', message: 'This hit is physical, so the amplifying reaction is not counted.' })
     if (c && !hits(c).length) issues.push({ level: 'warning', slot: 'character', message: `${c.name} has no single-value hits in the dataset, so damage is unavailable.` })
     return issues
   },
@@ -94,16 +108,16 @@ export const genshinImpact: GameAdapter = {
     if (!c) return { metrics, steps: [] }
     const t = totals(ctx), i = ctx.config.inputs
     Object.assign(metrics, { atk: t.atk, hp: t.hp, def: t.def, em: t.em, crit_rate: t.critRate, crit_dmg: t.critDmg })
-    const hit = hits(c).find((h) => h.id === i.talent) ?? hits(c)[0]
+    const hit = chosen(ctx)
     if (!hit) return { metrics, steps: [] }
     const level = Math.min(hit.values.length, Math.max(1, Math.round(Number(i.talent_level)))), talent = hit.values[level - 1]! * hit.times
     const res = (Number(i.enemy_res) - Number(i.res_shred)) / 100, resMult = res < 0 ? 1 - res / 2 : res < 0.75 ? 1 - res : 1 / (1 + 4 * res)
     const own = Number(i.character_level) + 100, defMult = own / (own + (Number(i.enemy_level) + 100) * (1 - Number(i.def_reduction) / 100))
-    const amp = REACTIONS[String(i.reaction)] ?? 0, reaction = amp ? amp * (1 + (2.78 * t.em) / (t.em + 1400)) : 1
+    const amp = t.type === 'physical' ? 0 : REACTIONS[String(i.reaction)] ?? 0, reaction = amp ? amp * (1 + (2.78 * t.em) / (t.em + 1400)) : 1
     const base = t[hit.stat] * talent, plain = base * (1 + t.dmg) * defMult * resMult * reaction
     Object.assign(metrics, { non_crit: plain, crit: plain * (1 + t.critDmg), average: plain * (1 + t.critRate * t.critDmg) })
     return { metrics, steps: [
-      { label: `${hit.stat.toUpperCase()} × talent`, value: base, detail: `${hit.label}, level ${level}: ${(talent * 100).toFixed(1)}%` }, { label: 'Damage bonus', value: 1 + t.dmg, format: 'multiplier' },
+      { label: `${hit.stat.toUpperCase()} × talent`, value: base, detail: `${hit.label}, level ${level}: ${(talent * 100).toFixed(1)}%` }, { label: 'Damage bonus', value: 1 + t.dmg, format: 'multiplier', detail: `${t.type[0]?.toUpperCase() ?? ''}${t.type.slice(1)} damage` },
       { label: 'Enemy defence', value: defMult, format: 'multiplier' }, { label: 'Enemy resistance', value: resMult, format: 'multiplier' }, { label: 'Reaction', value: reaction, format: 'multiplier' },
       { label: 'Average critical factor', value: 1 + t.critRate * t.critDmg, format: 'multiplier' }, { label: 'Average hit', value: metrics.average! },
     ] }

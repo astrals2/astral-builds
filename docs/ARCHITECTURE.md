@@ -20,7 +20,7 @@ Dependencies point one way: `app → components/server → modules → core`, an
 
 `evaluate(adapter, config, items, aux)` validates the setup and calculates the metrics. The builder, simulator and comparison call it in the browser. When a build is saved, the server calls it again and stores its own result; numbers sent by a browser are ignored. `analysis.ts` removes one item at a time to show what each is worth, and tries replacements to list alternatives.
 
-The optimizer is a local search with restarts inside a Web Worker. It reports the best result found, never a proven maximum. A budget and a seed make it repeatable.
+The optimizer is a local search with restarts inside a Web Worker. Small searches check every combination and say so; the rest report the best result found, not a proven maximum. When nothing meets the limits, the page says that instead. The same input always gives the same result.
 
 ## Rendering
 

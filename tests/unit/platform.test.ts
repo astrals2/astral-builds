@@ -1,11 +1,12 @@
 import { afterAll, beforeAll, describe, expect, it } from 'vitest'
 import type { Db } from '@/db/client'
 import { statements } from '@/db/migrate'
-import { authenticate, createSession, readSession, register, endSession, type SessionUser } from '@/modules/auth'
+import { authenticate, createSession, deleteAccount, readSession, register, endSession, type SessionUser } from '@/modules/auth'
 import { deleteBuild, forkBuild, getBuild, listBuilds, restoreRevision, saveBuild } from '@/modules/builds'
-import { addComment, rateBuild, reportTarget, toggleFavorite, toggleFollow } from '@/modules/community'
+import { addComment, listComments, rateBuild, reportTarget, toggleFavorite, toggleFollow } from '@/modules/community'
 import { applyDataset } from '@/modules/ingestion'
-import { hideBuild, hideComment, listReports, resolveReport, setGameStatus, setRole, verifyBuild } from '@/modules/admin'
+import { seedBuilds, type SeedBuild } from '@/modules/seed'
+import { hideBuild, hideComment, listReports, saveGuide, setSuspended, resolveReport, setGameStatus, setRole, verifyBuild } from '@/modules/admin'
 import { search } from '@/modules/search'
 import { hitLimit } from '@/modules/rate-limit'
 import { catalog } from '@/games/catalog'
@@ -164,6 +165,16 @@ describe('moderation', () => {
     await expect(setRole(db, admin, 'admin_user', 'user')).rejects.toThrow(/last admin/i)
     await setRole(db, admin, 'bruno', 'user')
   })
+  it('keeps contributors away from published guides and other people\'s drafts', async () => {
+    await setRole(db, admin, 'bruno', 'contributor')
+    const g = { game: 'warframe', slug: 'live-guide', title: 'Live guide', summary: 'A summary', stage: 'early' as const, body: 'A body that is long enough.', published: true }
+    await saveGuide(db, admin, g)
+    await expect(saveGuide(db, bruno, { ...g, title: 'Taken over', published: false })).rejects.toThrow(/moderator/i)
+    expect((await db.system("select title, published from guides where slug = 'live-guide'"))[0]).toEqual({ title: 'Live guide', published: true })
+    await saveGuide(db, bruno, { ...g, slug: 'own-draft', published: false }); await saveGuide(db, bruno, { ...g, slug: 'own-draft', title: 'Second try', published: false })
+    expect((await db.system("select title from guides where slug = 'own-draft'"))[0]).toEqual({ title: 'Second try' })
+    await setRole(db, admin, 'bruno', 'user')
+  })
   it('refuses to mark a game available without data', async () => {
     await expect(setGameStatus(db, admin, 'deepwoken', 'available', '')).rejects.toThrow(/data/i)
   })
@@ -185,6 +196,32 @@ describe('patches', () => {
     const b = await saveBuild(db, ana, draft({ title: 'Uses Point Strike', config: { slots: { weapon: 'soma-prime', 'mod-1': 'point-strike' }, inputs: {} } }))
     await applyDataset(db, { ...smallDataset('warframe', WF.filter((i) => i !== 'point-strike')), version: 'removal test' })
     expect((await getBuild(db, null, 'warframe', b.slug))!.freshness).toBe('outdated')
+    // A later import neither softens the status nor writes to the author again.
+    const told = async () => (await db.system('select 1 from notifications where user_id = $1', [ana.id])).length, before = await told()
+    const again = smallDataset('warframe', WF.filter((i) => i !== 'point-strike'))
+    await applyDataset(db, { ...again, version: 'later', items: again.items.map((i) => (i.id === 'hellfire' ? { ...i, description: 'New text' } : i)) })
+    expect((await getBuild(db, null, 'warframe', b.slug))!.freshness).toBe('outdated')
+    expect(await told()).toBe(before)
+    await expect(verifyBuild(db, admin, b.id)).rejects.toThrow(/no longer|do not exist/i)
+  })
+  it('asks for a review when an equipped item changes, even if no number moves', async () => {
+    const b = await saveBuild(db, ana, draft({ title: 'Has Rhino', config: { slots: { weapon: 'soma-prime', warframe: 'rhino-prime' }, inputs: {} } })), set = smallDataset('warframe', WF.filter((i) => i !== 'point-strike'))
+    await applyDataset(db, { ...set, version: 'rework', items: set.items.map((i) => (i.id === 'rhino-prime' ? { ...i, effects: ['Reworked ability'] } : i)) })
+    expect((await getBuild(db, null, 'warframe', b.slug))!).toMatchObject({ freshness: 'awaiting_review' })
+    // Marking it as current recalculates it on the live version.
+    await db.system(`update builds set metrics = '{}', version_id = (select min(id) from game_versions where game_slug = 'warframe') where id = $1`, [b.id])
+    await verifyBuild(db, admin, b.id)
+    const [row] = await db.system<{ live: boolean; dps: number; freshness: string }>(`select b.version_id = g.current_version_id as live, (b.metrics->>'burst_dps')::float8 as dps, b.freshness from builds b join games g on g.slug = b.game_slug where b.id = $1`, [b.id])
+    expect(row).toMatchObject({ live: true, freshness: 'current' }); expect(row!.dps).toBeGreaterThan(0)
+  })
+  it('does not call a seeded build current again just because the seed ran', async () => {
+    const set = smallDataset('warframe', WF.filter((i) => i !== 'point-strike')), sets = new Map([['warframe', set]])
+    const seed: SeedBuild = { game: 'warframe', slug: 'seeded', title: 'Seeded', category: 'primary', difficulty: 1, summary: 'x', guide: '', config: { slots: { weapon: 'soma-prime', 'mod-1': 'serration' }, inputs: {} }, method: { evaluations: 1 } }
+    const state = async () => (await db.system<{ freshness: string }>("select freshness from builds where slug = 'seeded'"))[0]!.freshness
+    await applyDataset(db, set); await seedBuilds(db, [seed], sets); expect(await state()).toBe('current')
+    const nerf = { ...set, version: 'nerf', items: set.items.map((i) => (i.id === 'serration' ? { ...i, effects: ['+50% Damage'] } : i)) }
+    await applyDataset(db, nerf); await seedBuilds(db, [seed], new Map([['warframe', nerf]])); expect(await state()).toBe('awaiting_review')
+    await seedBuilds(db, [{ ...seed, method: { evaluations: 2 } }], new Map([['warframe', nerf]])); expect(await state()).toBe('current')
   })
 })
 
@@ -202,5 +239,30 @@ describe('rate limiting', () => {
     const r = []
     for (let i = 0; i < 4; i++) r.push(await hitLimit(db, 'test:key', 3, 3600))
     expect(r).toEqual([true, true, true, false])
+  })
+})
+
+describe('privacy', () => {
+  it('hides the comments of a build that is no longer public', async () => {
+    const b = await saveBuild(db, ana, draft({ title: 'Goes back to draft' }))
+    await addComment(db, bruno, b.id, 'Visible for now')
+    expect(await listComments(db, null, b.id)).toHaveLength(1)
+    await saveBuild(db, ana, draft({ id: b.id, title: 'Goes back to draft', visibility: 'draft' }))
+    expect(await listComments(db, null, b.id)).toHaveLength(0)
+  })
+  it('leaves no name or address behind after an account is deleted', async () => {
+    const zed = await register(db, { email: 'zed.secret@example.test', password: 'correct horse battery', handle: 'zed_secret', displayName: 'Zed Secret' })
+    await toggleFollow(db, bruno, 'zed_secret'); const b = await saveBuild(db, zed, draft({ title: 'Farewell' }))
+    const other = await saveBuild(db, ana, draft({ title: 'Commented' })); await addComment(db, zed, other.id, 'hello')
+    await setSuspended(db, admin, 'zed_secret', true); await setSuspended(db, admin, 'zed_secret', false)
+    expect(b.id).toBeTruthy()
+    await deleteAccount(db, zed, 'correct horse battery')
+    const tables = await db.system<{ t: string }>("select table_name t from information_schema.tables where table_schema = 'public' and table_type = 'BASE TABLE'")
+    for (const { t } of tables) expect(await db.system(`select 1 from "${t}" x where x::text ~* 'zed.?secret'`), t).toEqual([])
+  })
+  it('clears old rate limit rows, whoever they belong to', async () => {
+    await hitLimit(db, 'old:key', 3, 60); await db.system("update rate_limits set expires_at = now() - interval '1 hour' where key = 'old:key'")
+    await hitLimit(db, 'new:key', 3, 60)
+    expect(await db.system("select 1 from rate_limits where key = 'old:key'")).toEqual([])
   })
 })

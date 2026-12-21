@@ -52,7 +52,7 @@ export async function applyDataset(db: Db, input: GameDataset): Promise<ApplyRes
       if (rows.length) await q(`insert into item_changes (game_slug, item_id, version_id, change, item_name, fields) select $1, x.id, $2::int, x.change, x.name, x.fields from jsonb_to_recordset($3::text::jsonb) as x(id text, change text, name text, fields jsonb)`, [dataset.game, version!.id, JSON.stringify(rows)])
     }
     await q(`update games set current_version_id = $2::int, updated_at = now() where slug = $1`, [dataset.game, version!.id])
-    const affectedBuilds = current ? await recheckBuilds(q, dataset, version!.id, new Set([...diff.removed])) : 0
+    const affectedBuilds = current ? await recheckBuilds(q, dataset, version!.id, new Map(diff.changed.map((c) => [c.id, c.name]))) : 0
     return { status: 'ok', added: diff.added.length, removed: diff.removed.length, changed: diff.changed.length, affectedBuilds }
   })
   await db.system('insert into ingestion_jobs (game_slug, status, message, added, removed, changed, affected_builds) values ($1,$2,$3,$4,$5,$6,$7)', [dataset.game, result.status, dataset.version, result.added, result.removed, result.changed, result.affectedBuilds])
@@ -67,16 +67,16 @@ function sorted(v: unknown): unknown {
 const normal = (i: GameItem): GameItem => ({ ...i, stats: sorted(i.stats) as GameItem['stats'], data: sorted(i.data ?? {}) as Record<string, unknown> })
 
 /**
- * Recalculate every build on the new data. A build stays current only if its numbers are
- * proven unchanged; anything else is flagged for a person to look at.
+ * Recalculate every build on the new data. A build stays current only if none of its items
+ * changed and its numbers are the same; anything else is flagged for a person to look at.
  */
-async function recheckBuilds(q: Query, dataset: GameDataset, versionId: number, removed: Set<string>): Promise<number> {
-  const adapter = getAdapter(dataset.game)!
+async function recheckBuilds(q: Query, dataset: GameDataset, versionId: number, changed: Map<string, string>): Promise<number> {
+  const adapter = getAdapter(dataset.game)!, live = new Set(dataset.items.map((i) => i.id))
   const builds = await q<{ id: string; slug: string; title: string; author_id: string | null; config: BuildConfig; metrics: Record<string, number | null>; freshness: string }>(
     `select id, slug, title, author_id, config, metrics, freshness from builds where game_slug = $1 and freshness not in ('legacy')`, [dataset.game])
   let affected = 0
   for (const b of builds) {
-    const used = Object.values(b.config.slots).filter((s): s is string => !!s), gone = used.filter((id) => removed.has(id))
+    const used = Object.values(b.config.slots).filter((s): s is string => !!s), gone = used.filter((id) => !live.has(id)), touched = used.flatMap((id) => changed.get(id) ?? [])
     const { result, issues } = evaluate(adapter, sanitizeConfig(adapter, b.config), dataset.items, dataset.aux)
     const moved = Object.entries(result.metrics).filter(([k, v]) => { const old = b.metrics[k] ?? null; return v === null || old === null ? v !== old : Math.abs(v - old) > 1e-6 * Math.max(1, Math.abs(old)) }).map(([k]) => k)
     const invalid = issues.find((i) => i.level === 'error')
@@ -84,10 +84,11 @@ async function recheckBuilds(q: Query, dataset: GameDataset, versionId: number, 
     if (gone.length) next = ['outdated', `No longer in the game data: ${gone.join(', ')}.`]
     else if (invalid) next = ['possibly_outdated', `No longer valid: ${invalid.message}`]
     else if (moved.length) next = ['awaiting_review', `Recalculated on ${dataset.version}. Changed: ${moved.slice(0, 6).join(', ')}.`]
+    else if (touched.length) next = ['awaiting_review', `Changed in the game data: ${touched.join(', ')}. No calculated number moved.`]
     if (!next) { await q('update builds set version_id = $2::int, adapter_version = $3 where id = $1', [b.id, versionId, adapter.adapterVersion]); continue }
     affected++
-    await q('update builds set freshness = $2::text::freshness, freshness_note = $3, metrics = $4::text::jsonb, verified_at = null where id = $1', [b.id, next[0], next[1].slice(0, 500), JSON.stringify(result.metrics)])
-    if (b.author_id) await q('insert into notifications (user_id, kind, message, href) values ($1, $2, $3, $4)', [b.author_id, 'patch', `"${b.title}" was affected by a data update and needs your review.`, `/games/${dataset.game}/builds/${b.slug}`])
+    await q('update builds set freshness = $2::text::freshness, freshness_note = case when visibility = \'hidden\' then freshness_note else $3 end, metrics = $4::text::jsonb, version_id = $5::int, adapter_version = $6, verified_at = null where id = $1', [b.id, next[0], next[1].slice(0, 500), JSON.stringify(result.metrics), versionId, adapter.adapterVersion])
+    if (b.author_id && b.freshness !== next[0]) await q('insert into notifications (user_id, kind, message, href) values ($1, $2, $3, $4)', [b.author_id, 'patch', `"${b.title}" was affected by a data update and needs your review.`, `/games/${dataset.game}/builds/${b.slug}`])
   }
   return affected
 }

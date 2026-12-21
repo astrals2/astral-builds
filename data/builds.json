@@ -42,9 +42,11 @@
   },
   "guide": "## When to use it\nLong fights where you empty several magazines.\n\n## When to avoid it\nHeavily armoured targets: enemy armour is not part of this calculation.\n\n## Adapting it\nSwap Primed and Galvanized mods for their basic versions while you farm them.",
   "method": {
+   "dataset": "warframe-items of 2026-12-21",
+   "adapter": "1.0.0",
    "objective": "sustained_dps",
    "exhaustive": false,
-   "evaluations": 3042,
+   "evaluations": 3043,
    "steps": [
     "All items in the dataset were candidates.",
     "Items that did not change the result were removed."
@@ -94,9 +96,11 @@
   },
   "guide": "## When to use it\nBefore you own expensive mods.\n\n## When to avoid it\nAssuming every mod here is quick to get: check where each one drops.\n\n## Adapting it\nReplace each mod with its Primed or Galvanized version as you get it.",
   "method": {
+   "dataset": "warframe-items of 2026-12-21",
+   "adapter": "1.0.0",
    "objective": "sustained_dps",
    "exhaustive": false,
-   "evaluations": 3349,
+   "evaluations": 3350,
    "steps": [
     "The search was limited to part of the item list; see the summary.",
     "Items that did not change the result were removed."
@@ -146,9 +150,11 @@
   },
   "guide": "## When to use it\nShort, close fights.\n\n## When to avoid it\nLong fights: the small magazine makes sustained damage much lower.\n\n## Adapting it\nIf reloading hurts, optimise for sustained DPS instead.",
   "method": {
+   "dataset": "warframe-items of 2026-12-21",
+   "adapter": "1.0.0",
    "objective": "burst_dps",
    "exhaustive": false,
-   "evaluations": 5679,
+   "evaluations": 5680,
    "steps": [
     "The search was limited to part of the item list; see the summary.",
     "Items that did not change the result were removed."
@@ -198,9 +204,11 @@
   },
   "guide": "## When to use it\nGeneral melee use with light attacks.\n\n## When to avoid it\nHeavy-attack builds: combo and stance multipliers are not modelled.\n\n## Adapting it\nAdd stance and combo mods by hand once the damage mods are in.",
   "method": {
+   "dataset": "warframe-items of 2026-12-21",
+   "adapter": "1.0.0",
    "objective": "burst_dps",
    "exhaustive": false,
-   "evaluations": 2936,
+   "evaluations": 2937,
    "steps": [
     "The search was limited to part of the item list; see the summary.",
     "Items that did not change the result were removed."
@@ -252,9 +260,11 @@
   },
   "guide": "## When to use it\nEnemies that can bleed.\n\n## When to avoid it\nEnemies immune to hemorrhage, where a Keen affinity does more.\n\n## Adapting it\nBelow level 125, take points out of vigor last.",
   "method": {
+   "dataset": "Regulation 1.17",
+   "adapter": "1.0.0",
    "objective": "bleed",
    "exhaustive": false,
-   "evaluations": 355,
+   "evaluations": 356,
    "steps": [
     "All items in the dataset were candidates.",
     "Items that did not change the result were removed."
@@ -306,9 +316,11 @@
   },
   "guide": "## When to use it\nMixed melee and sorcery play.\n\n## When to avoid it\nTargets that resist magic.\n\n## Adapting it\nIf you mainly cast, move Dexterity into Intelligence: spells scale with your staff, not with this number.",
   "method": {
+   "dataset": "Regulation 1.17",
+   "adapter": "1.0.0",
    "objective": "ar_total",
    "exhaustive": false,
-   "evaluations": 459,
+   "evaluations": 460,
    "steps": [
     "All items in the dataset were candidates.",
     "Items that did not change the result were removed."
@@ -360,9 +372,11 @@
   },
   "guide": "## When to use it\nSlow, heavy hits with both hands.\n\n## When to avoid it\nOne-handed use with a shield: the split changes.\n\n## Adapting it\nTurn off two-handing in the simulator to see the one-handed split.",
   "method": {
+   "dataset": "Regulation 1.17",
+   "adapter": "1.0.0",
    "objective": "ar_total",
    "exhaustive": false,
-   "evaluations": 214,
+   "evaluations": 215,
    "steps": [
     "All items in the dataset were candidates.",
     "Items that did not change the result were removed."
@@ -424,9 +438,11 @@
   },
   "guide": "## When to use it\nMonsters whose weak point you can reach reliably.\n\n## When to avoid it\nFights where you mostly hit hard parts.\n\n## Adapting it\nSwap decorations you do not own: the optimizer accepts a list of what you have.",
   "method": {
+   "dataset": "Iceborne",
+   "adapter": "1.1.0",
    "objective": "efr",
    "exhaustive": false,
-   "evaluations": 40252,
+   "evaluations": 40253,
    "steps": [
     "The search was limited to part of the item list; see the summary.",
     "Items that did not change the result were removed."
@@ -488,9 +504,11 @@
   },
   "guide": "## When to use it\nMonsters weak to fire.\n\n## When to avoid it\nMonsters that resist fire. Build one set per element.\n\n## Adapting it\nRepeat the search with a weapon of another element.",
   "method": {
+   "dataset": "Iceborne",
+   "adapter": "1.1.0",
    "objective": "element",
    "exhaustive": false,
-   "evaluations": 15837,
+   "evaluations": 15838,
    "steps": [
     "The search was limited to part of the item list; see the summary.",
     "Items that did not change the result were removed."
@@ -553,9 +571,11 @@
   },
   "guide": "## When to use it\nMonsters whose weak point you can reach reliably.\n\n## When to avoid it\nFights where you mostly hit hard parts.\n\n## Adapting it\nTurn on wounds in the simulator to see how much more affinity you get.",
   "method": {
+   "dataset": "API snapshot 2026-12-21",
+   "adapter": "1.0.0",
    "objective": "efr",
    "exhaustive": false,
-   "evaluations": 33733,
+   "evaluations": 33734,
    "steps": [
     "The search was limited to part of the item list; see the summary.",
     "Items that did not change the result were removed."
@@ -618,9 +638,11 @@
   },
   "guide": "## When to use it\nLearning a weapon, or judging a set without best-case assumptions.\n\n## When to avoid it\nElemental bow play: this search ignores element.\n\n## Adapting it\nTurn on conditional skills to see the ceiling.",
   "method": {
+   "dataset": "API snapshot 2026-12-21",
+   "adapter": "1.0.0",
    "objective": "efr",
    "exhaustive": false,
-   "evaluations": 12731,
+   "evaluations": 12732,
    "steps": [
     "The search was limited to part of the item list; see the summary.",
     "Items that did not change the result were removed."
@@ -643,6 +665,7 @@
    },
    "inputs": {
     "talent": "normal-charged-attack-dmg",
+    "damage_type": "element",
     "talent_level": 10,
     "reaction": "amp15",
     "flat_atk": 311,
@@ -674,9 +697,11 @@
   },
   "guide": "## When to use it\nTeams that apply Hydro steadily.\n\n## When to avoid it\nReading this as a full rotation: her skill converts HP to ATK, and that is not modelled.\n\n## Adapting it\nFour-piece Crimson Witch is worth more than its two-piece bonus shown here. Add it under \"Other DMG bonus\".",
   "method": {
+   "dataset": "genshin-db 5.2.17",
+   "adapter": "1.1.0",
    "objective": "average",
    "exhaustive": false,
-   "evaluations": 543,
+   "evaluations": 544,
    "steps": [
     "All items in the dataset were candidates.",
     "Items that did not change the result were removed."
@@ -699,6 +724,7 @@
    },
    "inputs": {
     "talent": "normal-frostflake-arrow-dmg",
+    "damage_type": "auto",
     "talent_level": 10,
     "reaction": "none",
     "flat_atk": 311,
@@ -730,9 +756,11 @@
   },
   "guide": "## When to use it\nRanged play with time to aim.\n\n## When to avoid it\nMobile enemies that interrupt charging.\n\n## Adapting it\nFor Melt teams, set the reaction and raise Elemental Mastery.",
   "method": {
+   "dataset": "genshin-db 5.2.17",
+   "adapter": "1.1.0",
    "objective": "average",
    "exhaustive": false,
-   "evaluations": 559,
+   "evaluations": 560,
    "steps": [
     "All items in the dataset were candidates.",
     "Items that did not change the result were removed."
@@ -789,9 +817,11 @@
   },
   "guide": "## When to use it\nYou want the stat without changing armour.\n\n## When to avoid it\nJudging fragments by stats alone: read their effects first.\n\n## Adapting it\nReplace any fragment whose effect you need more than its stat.",
   "method": {
+   "dataset": "Manifest 245114.26.10.13.2000-1-bnet.66137",
+   "adapter": "1.0.0",
    "objective": "stat_grenade",
    "exhaustive": false,
-   "evaluations": 2502,
+   "evaluations": 2503,
    "steps": [
     "All items in the dataset were candidates.",
     "Items that did not change the result were removed."

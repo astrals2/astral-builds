@@ -25,6 +25,7 @@ test('a build goes from draft to published, copied, discussed and moderated', as
   await guest.goto(url); await expect(guest.getByRole('heading', { level: 1, name: title })).toBeVisible(); await expect(guest.getByText('<script>alert(1)</script>')).toBeVisible()
   await expect(page.getByRole('button', { name: '5 of 5' })).toHaveCount(0)
 
+  await guest.goto(`/creators/${handle}`); await expect(guest.getByRole('link', { name: title })).toBeVisible()
   const c2 = await browser.newContext({ extraHTTPHeaders: { 'x-real-ip': `10.77.${Date.now() % 250}.2` } }), other = await c2.newPage()
   await signUp(other); await other.goto(url); await other.getByRole('button', { name: 'Favourite' }).click(); await expect(other.getByRole('button', { name: 'Favourite' })).toHaveAttribute('aria-pressed', 'true')
   await other.getByRole('button', { name: '5 of 5' }).click(); await expect(other.getByRole('button', { name: '5 of 5' })).toHaveAttribute('aria-pressed', 'true')
@@ -43,6 +44,7 @@ test('a build goes from draft to published, copied, discussed and moderated', as
   const report = mod.getByRole('listitem').filter({ hasText: `Please check ${handle}` }); await expect(report).toBeVisible(); await report.getByRole('button', { name: 'Close report' }).click(); await expect(report).toHaveCount(0)
   await mod.goto(url); await mod.getByRole('button', { name: 'Hide', exact: true }).click(); await mod.getByLabel('Reason, sent to the author').fill('Test'); await mod.getByRole('button', { name: 'Hide build' }).click(); await expect(mod).toHaveURL(/moderation/)
   await guest.goto(url); await expect(guest.getByRole('heading', { name: 'This build is not public' })).toBeVisible()
+  await guest.goto(`/creators/${handle}`); await expect(guest.getByRole('heading', { level: 1 })).toBeVisible(); await expect(guest.getByText(title)).toHaveCount(0)
   await mod.goto('/admin'); await expect(mod.getByRole('cell', { name: 'build.hide' }).first()).toBeVisible()
 })
 test('a slow connection never sends a signed-in person to sign in again', async ({ page }) => {
@@ -57,4 +59,17 @@ test('people can export and erase their account', async ({ page }) => {
   await page.goto('/settings'); await page.getByLabel('Name').fill('New name'); await page.getByRole('button', { name: 'Save profile' }).click(); await expect(page.getByText('Saved.')).toBeVisible()
   await page.getByLabel('Type your password to confirm').fill(PASSWORD); await page.getByRole('button', { name: 'Delete my account' }).click(); await expect(page).toHaveURL(/localhost:3111\/$/)
   expect((await page.goto(`/creators/${handle}`))!.status()).toBe(404)
+})
+test('a draft can be deleted, and older builds stay reachable', async ({ page }) => {
+  await signIn(page, 'admin@example.test')
+  await expect(page.locator('tbody tr')).toHaveCount(30); await page.getByRole('link', { name: 'Next' }).click(); await expect(page).toHaveURL(/page=2/)
+  const oldest = page.locator('tbody tr').last().getByRole('link').first(), title = (await oldest.textContent())!
+  await oldest.click(); await page.getByRole('button', { name: 'Delete', exact: true }).click(); await page.getByRole('button', { name: 'Delete build' }).click()
+  await expect(page).toHaveURL(/\/my-builds$/); await page.goto('/my-builds?page=2'); await expect(page.getByRole('link', { name: title, exact: true })).toHaveCount(0)
+})
+test('an administrator can upload a dataset larger than a megabyte', async ({ page }) => {
+  await signIn(page, 'admin@example.test'); await page.goto('/admin')
+  await page.locator('input[type=file]').setInputFiles('data/games/monster-hunter-wilds.json')
+  const form = page.locator('form', { has: page.locator('input[type=file]') }); await form.getByRole('button', { name: 'Import' }).click()
+  await expect(form.getByRole('status')).toHaveText('Done.', { timeout: 20_000 })
 })

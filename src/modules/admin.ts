@@ -1,8 +1,11 @@
 import { z } from 'zod'
 import { UserError } from '@/core/errors'
-import type { GameStatus } from '@/core/types'
+import { evaluate, sanitizeConfig } from '@/core/engine'
+import type { BuildConfig, GameStatus } from '@/core/types'
 import type { Db, Query } from '@/db/client'
+import { getAdapter } from '@/games/registry'
 import type { Role, SessionUser } from './auth'
+import { calcData } from './items'
 
 const RANK: Record<Role, number> = { user: 0, contributor: 1, moderator: 2, admin: 3 }
 export const can = (user: SessionUser | null, role: Role) => !!user && RANK[user.role] >= RANK[role]
@@ -22,11 +25,19 @@ export async function hideBuild(db: Db, user: SessionUser, id: string, reason: s
     await log(q, user, 'build.hide', id, { reason })
   })
 }
+/** Vouch for a build. It is recalculated first: a build that no longer works on live data cannot be called current. */
 export async function verifyBuild(db: Db, user: SessionUser, id: string) {
   await requireRole(db, user, 'moderator')
   await db.tx(async (q) => {
-    const rows = await q(`update builds set origin = case when origin = 'platform' then origin else 'verified' end, freshness = 'current', freshness_note = '', verified_at = now() where id = $1 and visibility = 'published' returning id`, [id])
-    if (!rows.length) throw new UserError('Only published builds can be verified.')
+    const [b] = await q<{ game: string; config: BuildConfig; version: number }>(`select b.game_slug as game, b.config, g.current_version_id::int as version from builds b join games g on g.slug = b.game_slug where b.id = $1 and b.visibility = 'published' for update of b for share of g`, [id])
+    const adapter = b && getAdapter(b.game)
+    if (!adapter) throw new UserError('Only published builds can be verified.')
+    const config = sanitizeConfig(adapter, b.config), ids = Object.values(config.slots).filter((s): s is string => !!s), data = await calcData(q, b.game, ids)
+    const gone = ids.filter((x) => !data.items.some((i) => i.id === x))
+    if (gone.length) throw new UserError(`These items are no longer in the game data: ${gone.join(', ')}.`)
+    const { issues, result } = evaluate(adapter, config, data.items, data.aux), error = issues.find((i) => i.level === 'error')
+    if (error) throw new UserError(`This build is no longer valid: ${error.message}`)
+    await q(`update builds set origin = case when origin = 'platform' then origin else 'verified' end, freshness = 'current', freshness_note = '', verified_at = now(), metrics = $2::text::jsonb, version_id = $3::int, adapter_version = $4 where id = $1`, [id, JSON.stringify(result.metrics), b.version, adapter.adapterVersion])
     await log(q, user, 'build.verify', id)
   })
 }
@@ -59,7 +70,7 @@ export async function setRole(db: Db, user: SessionUser, handle: string, role: R
     const [t] = await q<{ id: string; role: Role }>('select u.id, u.role from users u join profiles p on p.user_id = u.id where p.handle = $1 for update of u', [handle])
     if (!t) throw new UserError('That user was not found.')
     if (t.role === 'admin' && role !== 'admin' && (await q(`select 1 from users where role = 'admin'`)).length === 1) throw new UserError('This is the last admin account.')
-    await q('update users set role = $2::text::user_role where id = $1', [t.id, role]); await log(q, user, 'user.role', handle, { from: t.role, to: role })
+    await q('update users set role = $2::text::user_role where id = $1', [t.id, role]); await log(q, user, 'user.role', t.id, { from: t.role, to: role })
   })
 }
 export async function setSuspended(db: Db, user: SessionUser, handle: string, suspended: boolean) {
@@ -69,7 +80,7 @@ export async function setSuspended(db: Db, user: SessionUser, handle: string, su
     const [t] = await q<{ id: string }>('update users set suspended = $2 where id = (select user_id from profiles where handle = $1) returning id', [handle, suspended])
     if (!t) throw new UserError('That user was not found.')
     if (suspended) await q('delete from sessions where user_id = $1', [t.id])
-    await log(q, user, suspended ? 'user.suspend' : 'user.restore', handle)
+    await log(q, user, suspended ? 'user.suspend' : 'user.restore', t.id)
   })
 }
 export async function setGameStatus(db: Db, user: SessionUser, slug: string, status: GameStatus, note: string) {
@@ -99,10 +110,14 @@ export async function saveGuide(db: Db, user: SessionUser, raw: z.input<typeof g
   if (!p.success) throw new UserError(p.error.issues[0]!.message)
   const g = p.data
   // Contributors draft; publishing needs a moderator.
-  if (g.published) await requireRole(db, user, 'moderator')
+  const mayReplace = await requireRole(db, user, 'moderator').then(() => true, () => false)
+  if (g.published && !mayReplace) throw new UserError('You do not have permission to do that.')
   await db.tx(async (q) => {
-    await q(`insert into guides (game_slug, slug, title, summary, stage, body, published, version_id, author_id) select $1, $2, $3, $4, $5, $6, $7, current_version_id, $8 from games where slug = $1
-      on conflict (game_slug, slug) do update set title = excluded.title, summary = excluded.summary, stage = excluded.stage, body = excluded.body, published = excluded.published, version_id = excluded.version_id, updated_at = now()`, [g.game, g.slug, g.title, g.summary, g.stage, g.body, g.published, user.id])
+    if (!(await q('select 1 from games where slug = $1', [g.game])).length) throw new UserError('That game was not found.')
+    const rows = await q(`insert into guides (game_slug, slug, title, summary, stage, body, published, version_id, author_id) select $1, $2, $3, $4, $5, $6, $7, current_version_id, $8 from games where slug = $1
+      on conflict (game_slug, slug) do update set title = excluded.title, summary = excluded.summary, stage = excluded.stage, body = excluded.body, published = excluded.published, version_id = excluded.version_id, updated_at = now()
+      where $9::boolean or (not guides.published and guides.author_id = $8) returning id`, [g.game, g.slug, g.title, g.summary, g.stage, g.body, g.published, user.id, mayReplace])
+    if (!rows.length) throw new UserError('There is already a guide at that address. Ask a moderator to change it, or use another address.')
     await log(q, user, 'guide.save', `${g.game}/${g.slug}`, { published: g.published })
   })
 }
@@ -112,7 +127,7 @@ export async function overview(db: Db, user: SessionUser) {
   const [counts, jobs, audit, review, users, events] = await Promise.all([
     s<{ users: number; builds: number; items: number; reports: number }>(`select (select count(*)::int from users) as users, (select count(*)::int from builds where visibility = 'published') as builds, (select count(*)::int from items where not removed) as items, (select count(*)::int from reports where status = 'open') as reports`),
     s<{ id: number; game: string; status: string; message: string; added: number; removed: number; changed: number; affected: number; at: Date }>(`select id::int as id, game_slug as game, status, message, added, removed, changed, affected_builds as affected, started_at as at from ingestion_jobs order by id desc limit 20`),
-    s<{ id: number; action: string; target: string; actor: string | null; at: Date }>(`select a.id::int as id, a.action, a.target, p.handle as actor, a.created_at as at from audit_logs a left join profiles p on p.user_id = a.actor_id order by a.id desc limit 30`),
+    s<{ id: number; action: string; target: string; actor: string | null; at: Date }>(`select a.id::int as id, a.action, case when a.action like 'user.%' then coalesce('@' || (select t.handle from profiles t where t.user_id::text = a.target), 'deleted account') else a.target end as target, p.handle as actor, a.created_at as at from audit_logs a left join profiles p on p.user_id = a.actor_id order by a.id desc limit 30`),
     s<{ id: string; title: string; href: string; freshness: string; note: string }>(`select id, title, '/games/' || game_slug || '/builds/' || slug as href, freshness, freshness_note as note from builds where visibility = 'published' and freshness in ('awaiting_review', 'possibly_outdated', 'outdated') order by updated_at desc limit 50`),
     s<{ handle: string; role: Role; suspended: boolean; reputation: number }>(`select p.handle, u.role, u.suspended, p.reputation from users u join profiles p on p.user_id = u.id order by u.created_at desc limit 50`),
     s<{ event: string; subject: string; n: number }>(`select event, subject, sum(count)::int as n from daily_events where day > current_date - 30 group by 1, 2 order by n desc limit 40`),

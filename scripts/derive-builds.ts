@@ -40,7 +40,7 @@ const SPECS: Spec[] = [
     summary: 'High rank set searched for effective raw while hitting weak points.', when: 'Monsters whose weak point you can reach reliably.', avoid: 'Fights where you mostly hit hard parts.', adapt: 'Turn on wounds in the simulator to see how much more affinity you get.' },
   { game: 'monster-hunter-wilds', slug: 'bow-always-on-raw', title: 'Bow: raw without conditions', category: 'bow', objective: 'efr', difficulty: 2, equip: {}, slots: ['weapon', ...ARMOUR, ...range('weapon-deco-', 3), ...range('armor-deco-', 10)], pool: mhPool('Bow', /High/, 12),
     summary: 'Counts only skills that are always active, so the number does not depend on play.', when: 'Learning a weapon, or judging a set without best-case assumptions.', avoid: 'Elemental bow play: this search ignores element.', adapt: 'Turn on conditional skills to see the ceiling.' },
-  { game: 'genshin-impact', slug: 'hu-tao-charged-attack', title: 'Hu Tao: charged attack', category: 'main-dps', objective: 'average', difficulty: 3, equip: { character: 'hu-tao' }, slots: ['weapon', 'set-1', 'set-2'], inputs: { talent: 'normal-charged-attack-dmg', atk_pct: 0, hp_pct: 46.6, em: 100, crit_rate: 60, crit_dmg: 110, reaction: 'amp15' },
+  { game: 'genshin-impact', slug: 'hu-tao-charged-attack', title: 'Hu Tao: charged attack', category: 'main-dps', objective: 'average', difficulty: 3, equip: { character: 'hu-tao' }, slots: ['weapon', 'set-1', 'set-2'], inputs: { talent: 'normal-charged-attack-dmg', damage_type: 'element', atk_pct: 0, hp_pct: 46.6, em: 100, crit_rate: 60, crit_dmg: 110, reaction: 'amp15' },
     summary: 'Weapon and 2+2 sets compared on one charged attack with Vaporize.', when: 'Teams that apply Hydro steadily.', avoid: 'Reading this as a full rotation: her skill converts HP to ATK, and that is not modelled.', adapt: 'Four-piece Crimson Witch is worth more than its two-piece bonus shown here. Add it under "Other DMG bonus".' },
   { game: 'genshin-impact', slug: 'ganyu-frostflake-arrow', title: 'Ganyu: Frostflake Arrow', category: 'main-dps', objective: 'average', difficulty: 2, equip: { character: 'ganyu' }, slots: ['weapon', 'set-1', 'set-2'], inputs: { talent: 'normal-frostflake-arrow-dmg', crit_rate: 45, crit_dmg: 80 },
     summary: 'Weapon and 2+2 sets compared on one fully charged arrow.', when: 'Ranged play with time to aim.', avoid: 'Mobile enemies that interrupt charging.', adapt: 'For Melt teams, set the reaction and raise Elemental Mastery.' },
@@ -66,12 +66,12 @@ for (const s of SPECS) {
   }
   const { issues, result } = evaluate(adapter, r.config, d.items, d.aux)
   const error = issues.find((i) => i.level === 'error')
-  if (error || r.score == null) throw new Error(`${s.slug}: ${error?.message ?? 'no score'}`)
+  if (error || r.score == null || !r.feasible) throw new Error(`${s.slug}: ${error?.message ?? 'no score'}`)
   const metric = adapter.metrics.find((m) => m.id === s.objective)!
   const names = Object.entries(r.config.slots).filter(([, v]) => v).map(([, v]) => index.get(v!)!.name)
   builds.push({ game: s.game, slug: s.slug, title: s.title, category: s.category, difficulty: s.difficulty, summary: s.summary, config: r.config, metrics: result.metrics,
     guide: `## When to use it\n${s.when}\n\n## When to avoid it\n${s.avoid}\n\n## Adapting it\n${s.adapt}`,
-    method: { objective: s.objective, exhaustive: r.exhaustive, evaluations: r.evaluations, steps: [s.pool ? 'The search was limited to part of the item list; see the summary.' : 'All items in the dataset were candidates.', 'Items that did not change the result were removed.'] } })
+    method: { dataset: d.version, adapter: adapter.adapterVersion, objective: s.objective, exhaustive: r.exhaustive, evaluations: r.evaluations, steps: [s.pool ? 'The search was limited to part of the item list; see the summary.' : 'All items in the dataset were candidates.', 'Items that did not change the result were removed.'] } })
   console.log(`${s.game}/${s.slug}: ${metric.label} ${formatValue(r.initialScore, metric.format)} -> ${formatValue(r.score, metric.format)} | ${r.evaluations} evals ${Date.now() - t}ms${r.exhaustive ? ' exhaustive' : ''} | ${names.join(', ')}`)
 }
 writeFileSync('data/builds.json', JSON.stringify(builds, null, 1))
