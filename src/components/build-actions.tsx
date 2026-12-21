@@ -9,27 +9,29 @@ import { track } from './game-data'
 import { useMe, useT } from './i18n'
 import { ShareLink } from './workbench'
 
+const NOTHING: State = { favorite: false, score: null, collections: [] }
 interface State { favorite: boolean; score: number | null; collections: { id: string; name: string; has: boolean }[]; unlisted?: boolean }
 export function BuildActions({ id, game, slug, title, authorId, revisions }: { id: string; game: string; slug: string; title: string; authorId: string | null; revisions: { revision: number; note: string; at: string }[] }) {
   const t = useT(), { me } = useMe(), router = useRouter(), [s, setS] = useState<State | null>(null), [open, setOpen] = useState<'' | 'collect' | 'delete' | 'hide' | 'history'>(''), [msg, setMsg] = useState(''), [busy, go] = useTransition()
-  const u = me?.user, own = !!u && u.id === authorId, staff = u?.role === 'moderator' || u?.role === 'admin'
+  // Until we know who is here and what they saved, these buttons would act on a guess.
+  const u = me?.user, ready = !!me && (!u || !!s), own = !!u && u.id === authorId, staff = u?.role === 'moderator' || u?.role === 'admin'
   useEffect(() => { track('build_view', `${game}/${slug}`) }, [game, slug])
-  useEffect(() => { if (u) fetch(`/api/builds/${id}/me`).then((r) => (r.ok ? r.json() : null)).then(setS, () => undefined) }, [u, id])
+  useEffect(() => { if (u) fetch(`/api/builds/${id}/me`).then((r) => (r.ok ? r.json() : null)).then((d: State | null) => setS(d ?? NOTHING), () => setS(NOTHING)) }, [u, id])
   const login = `${t.href('/login')}?next=${encodeURIComponent(t.href(`/games/${game}/builds/${slug}`))}`
   const act = <T,>(p: () => Promise<api.Result<T>>, done: (d: T) => void) => go(async () => { if (me && !u) { router.push(login); return } const r = await p(); if (r.ok) { setMsg(''); done(r.data) } else setMsg(t.any(r.error)) })
   return <div className="flex flex-col gap-3">
     <div className="flex flex-wrap items-center gap-2">
       <Link className="btn btn-main" href={own ? t.href(`/games/${game}/builder?edit=${slug}`) : t.href(`/games/${game}/simulator?from=${slug}`)}>{own ? <><PencilSimple size={17} aria-hidden />{t('Edit')}</> : t('Open in the simulator')}</Link>
-      <button type="button" className="btn" disabled={busy} aria-pressed={!!s?.favorite} onClick={() => act(() => api.toggleFavorite(id), (d) => setS((x) => ({ collections: [], score: null, ...x, favorite: d })))}><Heart size={17} weight={s?.favorite ? 'fill' : 'regular'} aria-hidden />{t('Favourite')}</button>
-      <button type="button" className="btn" disabled={busy} onClick={() => act(() => api.forkBuild(game, slug), (d) => router.push(t.href(`/games/${game}/builder?edit=${d.slug}`)))}><Copy size={17} aria-hidden />{t('Copy and edit')}</button>
-      <button type="button" className="btn" onClick={() => (u ? setOpen('collect') : router.push(login))}><FolderPlus size={17} aria-hidden />{t('Collect')}</button>
+      <button type="button" className="btn" disabled={busy || !ready} aria-pressed={!!s?.favorite} onClick={() => act(() => api.toggleFavorite(id), (d) => setS((x) => ({ collections: [], score: null, ...x, favorite: d })))}><Heart size={17} weight={s?.favorite ? 'fill' : 'regular'} aria-hidden />{t('Favourite')}</button>
+      <button type="button" className="btn" disabled={busy || !ready} onClick={() => act(() => api.forkBuild(game, slug), (d) => router.push(t.href(`/games/${game}/builder?edit=${d.slug}`)))}><Copy size={17} aria-hidden />{t('Copy and edit')}</button>
+      <button type="button" className="btn" disabled={!ready} onClick={() => (u ? setOpen('collect') : router.push(login))}><FolderPlus size={17} aria-hidden />{t('Collect')}</button>
       <ShareLink path={() => t.href(`/games/${game}/builds/${slug}`)} />
       {revisions.length > 0 && <button type="button" className="btn" onClick={() => setOpen('history')}>{t('History')}</button>}
       {own && <button type="button" className="btn" onClick={() => setOpen('delete')}><Trash size={17} aria-hidden />{t('Delete')}</button>}
       {staff && <><button type="button" className="btn" disabled={busy} onClick={() => act(() => api.verifyBuild(id), () => router.refresh())}><SealCheck size={17} aria-hidden />{t('Verify')}</button><button type="button" className="btn" onClick={() => setOpen('hide')}>{t('Hide')}</button></>}
       <ReportButton type="build" id={id} />
     </div>
-    {!own && <fieldset className="flex items-center gap-1" disabled={busy}><legend className="float-start me-2 text-sm font-semibold">{t('Your rating')}</legend>{[1, 2, 3, 4, 5].map((n) => <button key={n} type="button" className="p-1" aria-pressed={s?.score === n} aria-label={t('{n} of 5', { n })} onClick={() => act(() => api.rateBuild(id, n), () => { setS((x) => ({ favorite: false, collections: [], ...x, score: n })); router.refresh() })}><Star size={21} weight={(s?.score ?? 0) >= n ? 'fill' : 'regular'} className={(s?.score ?? 0) >= n ? 'text-accent' : 'muted'} aria-hidden /></button>)}</fieldset>}
+    {!own && <fieldset className="flex items-center gap-1" disabled={busy || !ready}><legend className="float-start me-2 text-sm font-semibold">{t('Your rating')}</legend>{[1, 2, 3, 4, 5].map((n) => <button key={n} type="button" className="p-1" aria-pressed={s?.score === n} aria-label={t('{n} of 5', { n })} onClick={() => act(() => api.rateBuild(id, n), () => { setS((x) => ({ favorite: false, collections: [], ...x, score: n })); router.refresh() })}><Star size={21} weight={(s?.score ?? 0) >= n ? 'fill' : 'regular'} className={(s?.score ?? 0) >= n ? 'text-accent' : 'muted'} aria-hidden /></button>)}</fieldset>}
     <p role="alert" className="text-bad">{msg}</p>
     {open === 'collect' && <Dialog title={t('Add to a collection')} onClose={() => setOpen('')}>{s?.collections.length ? <ul className="divide-y">{s.collections.map((c) => <li key={c.id}><label className="flex min-h-11 items-center gap-3"><input type="checkbox" className="size-4" checked={c.has} onChange={() => act(() => api.toggleInCollection(c.id, id), (d) => setS({ ...s, collections: s.collections.map((x) => (x.id === c.id ? { ...x, has: d } : x)) }))} />{c.name}</label></li>)}</ul> : <p>{t('You have no collections yet.')}</p>}<Link className="btn mt-4 self-start" href={t.href('/collections')}>{t('Manage collections')}</Link></Dialog>}
     {open === 'history' && <Dialog title={t('History')} onClose={() => setOpen('')}><ul className="divide-y">{revisions.map((r, i) => <li key={r.revision} className="flex items-center gap-3 py-2"><span className="min-w-0 flex-1"><strong>{t('Version {n}', { n: r.revision })}</strong> <span className="muted text-sm">{t.date(r.at)}</span><span className="muted block text-sm">{r.note}</span></span>{own && i > 0 && <button type="button" className="btn btn-sm" disabled={busy} onClick={() => act(() => api.restoreRevision(id, r.revision), () => { setOpen(''); router.refresh() })}>{t('Restore')}</button>}</li>)}</ul></Dialog>}

@@ -22,7 +22,7 @@ export function UserRow({ handle, role, suspended }: { handle: string; role: str
 }
 export function GameStatusForm({ games }: { games: { slug: string; name: string }[] }) {
   const t = useT()
-  return <Act label={t('Save status')} run={(f) => api.setGameStatus(val(f, 'slug'), val(f, 'status') as 'legacy', val(f, 'note'))}><select name="slug" className="field w-64" aria-label={t('Game')}>{games.map((g) => <option key={g.slug} value={g.slug}>{g.name}</option>)}</select><select name="status" className="field w-auto" aria-label={t('Status')}><option value="available">{t('Available')}</option><option value="in_development">{t('In development')}</option><option value="awaiting_data">{t('Awaiting data')}</option><option value="legacy">{t('Discontinued')}</option></select><input name="note" className="field w-72" maxLength={300} placeholder={t('Reason shown to visitors')} aria-label={t('Reason shown to visitors')} /></Act>
+  return <Act label={t('Save status')} run={(f) => api.setGameStatus(val(f, 'slug'), val(f, 'status') as 'legacy', val(f, 'note'))}><select name="slug" className="field w-64" aria-label={t('Game')}>{games.map((g) => <option key={g.slug} value={g.slug}>{g.name}</option>)}</select><select name="status" className="field w-auto" aria-label={t('Status')}><option value="available">{t('Available')}</option><option value="in_development">{t('In development')}</option><option value="awaiting_data">{t('Awaiting data')}</option><option value="legacy">{t('Legacy')}</option></select><input name="note" className="field w-72" maxLength={300} placeholder={t('Reason shown to visitors')} aria-label={t('Reason shown to visitors')} /></Act>
 }
 export function AddGame({ sections }: { sections: string[] }) {
   const t = useT()

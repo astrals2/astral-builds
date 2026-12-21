@@ -1,7 +1,6 @@
 'use client'
 import { ArrowCounterClockwise, FloppyDisk, LinkSimple, PushPin } from '@phosphor-icons/react'
 import Link from 'next/link'
-import { useRouter } from 'next/navigation'
 import { useEffect, useMemo, useState } from 'react'
 import { contributions, marginals } from '@/core/analysis'
 import { contextFrom, decodeBuild, defaultConfig, encodeBuild, evaluateContext, sanitizeConfig } from '@/core/engine'
@@ -99,7 +98,7 @@ function Sweep({ data, config, base, goal }: { data: GameData; config: BuildConf
   </section>
 }
 function SaveForm({ game, data, config, saved, blocked }: { game: string; data: GameData; config: BuildConfig; saved?: SavedBuild | null; blocked: boolean }) {
-  const t = useT(), { me } = useMe(), router = useRouter(), [error, setError] = useState(''), [busy, setBusy] = useState(false)
+  const t = useT(), { me } = useMe(), [error, setError] = useState(''), [busy, setBusy] = useState(false)
   if (me && !me.user) return <section className="panel p-4"><h2>{t('Save this build')}</h2><p className="muted mt-1">{t('Sign in to save it. Your link keeps working without an account.')}</p><Link className="btn btn-main mt-3" href={t.href(`/login?next=${encodeURIComponent(t.href(`/games/${game}/builder`))}`)} onClick={() => sessionStorage.setItem('pending-build', window.location.hash)}>{t('Sign in')}</Link></section>
   const submit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault()
@@ -107,7 +106,8 @@ function SaveForm({ game, data, config, saved, blocked }: { game: string; data: 
     setBusy(true); setError('')
     const input: BuildInput = { ...(saved && { id: saved.id }), game, title: get('title'), summary: get('summary'), guide: get('guide'), category: get('category'), difficulty: Number(get('difficulty')) || null, visibility, config, note: get('note') }
     const r = await saveBuild(input)
-    if (r.ok) router.push(t.href(`/games/${game}/builds/${r.data.slug}`)); else { setError(t.any(r.error)); setBusy(false) }
+    // A full load: the browser may still hold this page as the draft or the older version.
+    if (r.ok) window.location.assign(t.href(`/games/${game}/builds/${r.data.slug}`)); else { setError(t.any(r.error)); setBusy(false) }
   }
   return <form className="panel flex flex-col gap-3 p-4" onSubmit={submit}><h2>{saved ? t('Save a new version') : t('Save this build')}</h2>
     <div><label className="label" htmlFor="title">{t('Title')}</label><input id="title" name="title" className="field" required minLength={3} maxLength={100} defaultValue={saved?.title} /></div>

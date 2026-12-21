@@ -125,7 +125,7 @@ export const warframe: GameAdapter = {
     'Charge time is not counted, so bows and other charged weapons score higher than they play.',
     'Enemy armour, resistances, status damage over time, headshots and damage quantisation are not modelled.',
     'Warframe mods, arcanes, Rivens, stances and Incarnon forms are not in the dataset yet.',
-    'The first listed attack is used. Charge time and explosion damage are not added.',
+    'The first listed attack is used. Explosion damage is not added.',
   ],
   accepts(ctx, slot, item) {
     if (!slot.id.startsWith('mod-')) return true

@@ -26,6 +26,9 @@ const results = await Promise.allSettled((only.length ? only : Object.keys(SOURC
   // A source that suddenly loses a third of its items is broken, not updated.
   if (previous && next.items.length < previous.items.length * 0.66) throw new Error(`${slug}: ${previous.items.length} -> ${next.items.length} items; refusing to overwrite`)
   const diff = previous ? diffDatasets(previous, next) : null
+  // Some sources only have a date for a version. A new date with the same facts is not an update.
+  const same = previous && diff && !diff.added.length && !diff.removed.length && !diff.changed.length && JSON.stringify(previous.aux) === JSON.stringify(next.aux)
+  if (same) return `${slug} [${previous.version}] unchanged`
   await writeFile(file, JSON.stringify(next))
   const kinds = Object.entries(Object.groupBy(next.items, (i) => i.kind)).map(([k, v]) => `${k} ${v!.length}`).join(', ')
   return `${slug} [${next.version}] ${next.items.length} items (${kinds})${diff ? ` | +${diff.added.length} -${diff.removed.length} ~${diff.changed.length}` : ''}`

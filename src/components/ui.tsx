@@ -24,7 +24,7 @@ export function Origin({ t, o }: { t: T; o: string }) {
   const [label, Icon] = ORIGIN[o as keyof typeof ORIGIN] ?? ORIGIN.community
   return <span className="tag"><Icon weight="bold" aria-hidden />{t(label)}</span>
 }
-export const STATUS = { available: 'Available', in_development: 'In development', awaiting_data: 'Awaiting data', legacy: 'Discontinued' } as const
+export const STATUS = { available: 'Available', in_development: 'In development', awaiting_data: 'Awaiting data', legacy: 'Legacy' } as const
 export function Status({ t, s }: { t: T; s: GameStatus }) {
   const color = { available: 'var(--good)', in_development: 'var(--warn)', awaiting_data: 'var(--muted)', legacy: 'var(--muted)' }[s]
   return <span className="tag" style={{ color, borderColor: 'currentColor' }}>{t(STATUS[s])}</span>

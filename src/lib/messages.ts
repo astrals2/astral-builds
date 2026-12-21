@@ -253,7 +253,6 @@ export const messages = {
   "Available": ["Disponível", "Disponible"],
   "In development": ["Em desenvolvimento", "En desarrollo"],
   "Awaiting data": ["Aguardando dados", "Pendiente de datos"],
-  "Discontinued": ["Descontinuado", "Descontinuado"],
   "Reason shown to visitors": ["Motivo mostrado aos visitantes", "Motivo que verán los visitantes"],
   "Add game": ["Adicionar jogo", "Añadir juego"],
   "Address": ["Endereço", "Dirección"],

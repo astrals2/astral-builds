@@ -21,6 +21,7 @@ test('a build goes from draft to published, copied, discussed and moderated', as
   await guest.goto(url); await expect(guest.getByRole('heading', { name: 'This build is not public' })).toBeVisible()
   await page.getByRole('link', { name: 'Continue editing' }).click(); await expect(page.getByLabel('Title')).toHaveValue(title); await page.getByLabel('What changed').fill('Ready'); await page.getByRole('button', { name: 'Publish' }).click()
   await expect(page.getByRole('heading', { level: 1, name: title })).toBeVisible()
+  await expect(page.getByText('This is a draft. Only you can see it.')).toHaveCount(0); await expect(page.getByRole('heading', { name: 'Equipment' })).toBeVisible()
   await guest.goto(url); await expect(guest.getByRole('heading', { level: 1, name: title })).toBeVisible(); await expect(guest.getByText('<script>alert(1)</script>')).toBeVisible()
   await expect(page.getByRole('button', { name: '5 of 5' })).toHaveCount(0)
 
@@ -43,6 +44,12 @@ test('a build goes from draft to published, copied, discussed and moderated', as
   await mod.goto(url); await mod.getByRole('button', { name: 'Hide', exact: true }).click(); await mod.getByLabel('Reason, sent to the author').fill('Test'); await mod.getByRole('button', { name: 'Hide build' }).click(); await expect(mod).toHaveURL(/moderation/)
   await guest.goto(url); await expect(guest.getByRole('heading', { name: 'This build is not public' })).toBeVisible()
   await mod.goto('/admin'); await expect(mod.getByRole('cell', { name: 'build.hide' }).first()).toBeVisible()
+})
+test('a slow connection never sends a signed-in person to sign in again', async ({ page }) => {
+  await signUp(page)
+  await page.route('**/api/me', async (r) => { await new Promise((ok) => setTimeout(ok, 1500)); await r.continue() })
+  await page.goto('/games/warframe/builds/soma-prime-sustained-damage'); await page.getByRole('button', { name: 'Collect' }).click()
+  await expect(page.getByRole('dialog', { name: 'Add to a collection' })).toBeVisible()
 })
 test('people can export and erase their account', async ({ page }) => {
   const handle = await signUp(page), data = await (await page.request.get('/api/me?export=1')).json()

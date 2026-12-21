@@ -19,7 +19,7 @@
     "user:role": "tsx scripts/user-role.ts",
     "ingest": "tsx scripts/ingest/run.ts",
     "derive:builds": "tsx scripts/derive-builds.ts",
-    "check": "npm run lint && npm run typecheck && npm test && npm run build"
+    "check": "npm run lint && npm run typecheck && npm test && npm run build && npm run test:e2e"
   },
   "dependencies": {
     "@electric-sql/pglite": "^0.6.4",
@@ -34,6 +34,7 @@
   },
   "devDependencies": {
     "@axe-core/playwright": "^4.14.1",
+    "@electric-sql/pglite-socket": "^0.3.4",
     "@playwright/test": "^1.66.1",
     "@tailwindcss/postcss": "^4.3.5",
     "@types/node": "^26.6.12",
@@ -47,5 +48,10 @@
     "tsx": "^4.23.16",
     "typescript": "^6.0.3",
     "vitest": "^5.1.2"
+  },
+  "overrides": {
+    "@electric-sql/pglite-socket": {
+      "@electric-sql/pglite": "$@electric-sql/pglite"
+    }
   }
 }
