@@ -1,5 +1,5 @@
 ---
-name: Saab Builds
+name: Astral Builds
 description: A frame-data chart for every game. Dense, legible, and honest about where each number comes from.
 colors:
   bg: "oklch(0.205 0.022 225)"

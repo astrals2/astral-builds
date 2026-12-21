@@ -20,7 +20,7 @@ export function meta(t: T, path: string, m: { title: string; description?: strin
   const url = SITE_URL + t.href(path), all = (l: Locale) => SITE_URL + localePath(l, path)
   return {
     title: m.title, description: m.description, alternates: { canonical: url, languages: { ...Object.fromEntries(LOCALES.map((l) => [HTML_LANG[l], all(l)])), 'x-default': all('en') } },
-    openGraph: { title: m.title, description: m.description, url, siteName: 'Saab Builds', type: 'website', locale: HTML_LANG[t.locale] }, twitter: { card: 'summary_large_image' }, ...(m.index === false && { robots: { index: false, follow: true } }),
+    openGraph: { title: m.title, description: m.description, url, siteName: 'Astral Builds', type: 'website', locale: HTML_LANG[t.locale] }, twitter: { card: 'summary_large_image' }, ...(m.index === false && { robots: { index: false, follow: true } }),
   }
 }
 export const gameOr404 = cache(async (slug: string) => { const g = await pub((q) => getGame(q, slug)); if (!g) notFound(); return g })

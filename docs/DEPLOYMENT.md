@@ -18,7 +18,7 @@ In the GitHub settings, allow Actions to create pull requests, or the weekly dat
 
 ## Before a public launch
 
-- A name that is not somebody's trademark
+- A trademark search for the name
 - Legal review of the data licences in `DATA_SOURCES.md` and of the privacy and terms pages
 - An email service, for password reset
 - A monitored contact address

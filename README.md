@@ -1,8 +1,6 @@
-# Saab Builds
+# Astral Builds
 
 A universal game build and theorycrafting platform. Every number can be opened: the formula, its variables, the source, and how far to trust it.
-
-"Saab Builds" is a working name taken from the project folder. It collides with the Saab trademark; choose another before launch.
 
 ## Run it
 

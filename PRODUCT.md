@@ -30,7 +30,7 @@ Reads game data from public datasets, normalised into versioned files with prove
 - English is primary; Brazilian Portuguese and Spanish are supported. Official in-game names are not translated.
 
 ## Brand Commitments
-- Working name "Saab Builds", taken from the project folder *(assumed; collides with the Saab trademark, clear it before launch)*.
+- Name "Astral Builds", chosen by the owner on 2026-12-21; no trademark search has been done.
 - Dark-first, with a light theme. Dense but uncluttered. No heavy gradients, blanket glassmorphism, neon borders, emoji icons or oversized cards.
 
 ## Evidence on Hand

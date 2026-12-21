@@ -12,14 +12,14 @@ import { loc, meta, type Params } from '@/server/page'
 const EXAMPLE = ['warframe', 'soma-prime-sustained-damage'] as const
 export async function generateMetadata({ params }: { params: Params }) {
   const t = loc((await params).locale)
-  return { ...meta(t, '/', { title: 'Saab Builds', description: t('Game builds with the maths shown: what each item adds, where the data came from and how sure we are.') }), title: { absolute: `Saab Builds: ${t('Builds you can check')}` } }
+  return { ...meta(t, '/', { title: 'Astral Builds', description: t('Game builds with the maths shown: what each item adds, where the data came from and how sure we are.') }), title: { absolute: `Astral Builds: ${t('Builds you can check')}` } }
 }
 export default async function Home({ params }: { params: Params }) {
   const t = loc((await params).locale), db = await getDb()
   const [games, build, recent] = await Promise.all([pub(listGames), getBuild(db, null, ...EXAMPLE), listBuilds(db, null, {})])
   const ready = games.filter((g) => g.status === 'available' || g.status === 'in_development'), v = build && (await buildView(build.game, build.config, build.method?.objective))
   return <div className="flex flex-col gap-14">
-    <JsonLd data={{ '@context': 'https://schema.org', '@type': 'WebSite', name: 'Saab Builds', url: SITE_URL }} />
+    <JsonLd data={{ '@context': 'https://schema.org', '@type': 'WebSite', name: 'Astral Builds', url: SITE_URL }} />
     <div className="grid grid-cols-[minmax(0,1fr)] items-start gap-10 lg:grid-cols-[minmax(0,1.6fr)_minmax(0,1fr)]">
       <section>
         <h1 className="text-[2.3rem]">{t('Builds you can check')}</h1>

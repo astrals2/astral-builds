@@ -8,7 +8,7 @@ import { dictFor, HTML_LANG } from '@/lib/i18n'
 import { SITE_URL } from '@/lib/url'
 import { loc } from '@/server/page'
 
-export const metadata: Metadata = { metadataBase: new URL(SITE_URL), title: { default: 'Saab Builds', template: '%s | Saab Builds' } }
+export const metadata: Metadata = { metadataBase: new URL(SITE_URL), title: { default: 'Astral Builds', template: '%s | Astral Builds' } }
 export const viewport: Viewport = { themeColor: '#0f1c21' }
 /** Pages are built on first visit and then cached. The build itself never touches the database. */
 export const generateStaticParams = () => []

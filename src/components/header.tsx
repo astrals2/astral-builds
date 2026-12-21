@@ -27,7 +27,7 @@ export function Header() {
   const u = me?.user
   return <header className="border-b bg-panel">
     <div className="wrap flex min-h-14 flex-wrap items-center gap-x-5 gap-y-1 py-1.5">
-      <Link href={t.href('/')} className="text-lg font-bold tracking-tight no-underline" style={{ fontStretch: '122%' }}>Saab Builds</Link>
+      <Link href={t.href('/')} className="text-lg font-bold tracking-tight no-underline" style={{ fontStretch: '122%' }}>Astral Builds</Link>
       <button type="button" className="btn btn-quiet btn-sm ms-auto md:hidden" aria-expanded={open} aria-controls="menu" onClick={() => setOpen(!open)}>{open ? <X size={20} aria-hidden /> : <List size={20} aria-hidden />}{t('Menu')}</button>
       <div id="menu" className={`${open ? 'flex' : 'hidden'} w-full flex-col gap-2 pb-3 md:flex md:w-auto md:flex-1 md:flex-row md:items-center md:pb-0`}>
         <nav aria-label={t('Main')} className="flex flex-col md:flex-row md:gap-1">{nav.map(([href, label]) => <Link key={href} href={t.href(href)} aria-current={path.startsWith(href) ? 'page' : undefined} className="rounded-md px-2.5 py-2 font-medium no-underline hover:bg-raised aria-[current=page]:underline aria-[current=page]:decoration-accent aria-[current=page]:decoration-2">{t(label)}</Link>)}</nav>
