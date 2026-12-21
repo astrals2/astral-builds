@@ -1,0 +1,52 @@
+import { readdirSync } from 'node:fs'
+import { describe, expect, it } from 'vitest'
+import { datasetSchema } from '@/core/dataset-schema'
+import { evaluate, defaultConfig } from '@/core/engine'
+import { adapters } from '@/games/registry'
+import { assertAllowed } from '../../scripts/ingest/http'
+import { dataset } from '../helpers'
+
+const slugs = readdirSync('data/games').filter((f) => f.endsWith('.json')).map((f) => f.replace('.json', ''))
+
+describe.each(slugs)('%s dataset', (slug) => {
+  const d = dataset(slug), adapter = adapters[slug]!
+  it('matches the schema and has unique ids', () => {
+    datasetSchema.parse(d)
+    expect(new Set(d.items.map((i) => i.id)).size).toBe(d.items.length)
+  })
+  it('only contains kinds the adapter knows, and fills every slot', () => {
+    expect(d.items.filter((i) => !adapter.kinds[i.kind]).map((i) => i.id)).toEqual([])
+    for (const s of adapter.slots) expect(d.items.some((i) => s.kinds.includes(i.kind)), s.id).toBe(true)
+  })
+  it('contains no markup', () => {
+    expect(d.items.filter((i) => /<[a-z/]/i.test(i.name + i.description + i.effects.join())).map((i) => i.id)).toEqual([])
+  })
+  it('never produces NaN or Infinity for any single item', () => {
+    for (const item of d.items) for (const slot of adapter.slots.filter((s) => s.kinds.includes(item.kind)).slice(0, 1)) {
+      const c = defaultConfig(adapter)
+      const { result } = evaluate(adapter, { ...c, slots: { ...c.slots, [slot.id]: item.id } }, [item], d.aux)
+      for (const [k, v] of Object.entries(result.metrics)) if (v !== null) expect(Number.isFinite(v), `${item.id} ${k}`).toBe(true)
+    }
+  })
+  it('describes every metric formula it references', () => {
+    for (const m of adapter.metrics) if (m.formula) expect(adapter.formulas.some((f) => f.id === m.formula), m.id).toBe(true)
+  })
+})
+
+describe('known values', () => {
+  const effect = (id: string) => dataset('warframe').items.find((i) => i.id === id)!.effects
+  it('uses released Warframe mods, not Flawed or unreleased copies', () => {
+    // https://wiki.warframe.com/w/Hellfire and /w/Hell's_Chamber
+    expect(effect('hellfire')).toEqual(['+90% Heat'])
+    expect(effect('hells-chamber')).toEqual(['+120% Multishot'])
+    expect(effect('serration')).toEqual(['+165% Damage'])
+  })
+})
+
+describe('ingestion allowlist', () => {
+  it('refuses internal, plain-http and unknown hosts', () => {
+    for (const u of ['http://mhw-db.com/x', 'https://127.0.0.1/', 'https://169.254.169.254/latest', 'https://mhw-db.com.evil.test/', 'https://user@mhw-db.com/', 'https://mhw-db.com:8443/', 'file:///etc/passwd'])
+      expect(() => assertAllowed(u), u).toThrow()
+    expect(assertAllowed('https://mhw-db.com/weapons').hostname).toBe('mhw-db.com')
+  })
+})

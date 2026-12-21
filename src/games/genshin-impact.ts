@@ -1,0 +1,111 @@
+import type { CalcContext, GameAdapter, GameItem, Issue } from '@/core/types'
+
+interface Hit { id: string; label: string; group: string; stat: 'atk' | 'hp' | 'def' | 'em'; times: number; values: number[] }
+const hits = (c: GameItem | undefined) => (c?.data?.hits as Hit[] | undefined) ?? []
+const REACTIONS: Record<string, number> = { none: 0, amp15: 1.5, amp20: 2 }
+const BONUS: [RegExp, string][] = [[/^ATK \+(\d+(?:\.\d+)?)%/i, 'atk_pct'], [/^HP \+(\d+(?:\.\d+)?)%/i, 'hp_pct'], [/^DEF \+(\d+(?:\.\d+)?)%/i, 'def_pct'], [/^CRIT Rate \+(\d+(?:\.\d+)?)%/i, 'crit_rate'], [/^CRIT DMG \+(\d+(?:\.\d+)?)%/i, 'crit_dmg']]
+
+function setBonus(set: GameItem | undefined, element: string): Record<string, number> {
+  const t = String(set?.data?.two ?? '')
+  for (const [re, id] of BONUS) { const m = re.exec(t); if (m) return { [id]: Number(m[1]) } }
+  const em = /Elemental Mastery (?:is )?(?:increased by |\+)(\d+)/i.exec(t)
+  if (em) return { em: Number(em[1]) }
+  const dmg = /(\w+) DMG (?:Bonus )?\+(\d+(?:\.\d+)?)%/i.exec(t) ?? /(\w+) DMG Bonus\D+(\d+(?:\.\d+)?)%/i.exec(t)
+  return dmg && dmg[1]!.toLowerCase() === element ? { dmg: Number(dmg[2]) } : {}
+}
+function totals(ctx: CalcContext) {
+  const { character: c, weapon: w } = ctx.equipped, i = ctx.config.inputs, element = String(c?.data?.element ?? '')
+  const pieces = [ctx.equipped['set-1'], ctx.equipped['set-2']].map((s) => setBonus(s, element))
+  const pick = (k: string) => (c?.stats[k] ?? 0) + (w?.stats[k] ?? 0) + pieces.reduce((n, p) => n + (p[k] ?? 0), 0)
+  const n = (k: string) => Number(i[k])
+  return {
+    element,
+    atk: ((c?.stats.atk ?? 0) + (w?.stats.base_atk ?? 0)) * (1 + (pick('atk_pct') + n('atk_pct')) / 100) + n('flat_atk'),
+    hp: (c?.stats.hp ?? 0) * (1 + (pick('hp_pct') + n('hp_pct')) / 100) + n('flat_hp'),
+    def: (c?.stats.def ?? 0) * (1 + (pick('def_pct') + n('def_pct')) / 100),
+    em: pick('em') + n('em'), critRate: Math.max(0, Math.min(1, (5 + pick('crit_rate') + n('crit_rate')) / 100)), critDmg: (50 + pick('crit_dmg') + n('crit_dmg')) / 100,
+    dmg: (pick(`dmg_${element}`) + pieces.reduce((s, p) => s + (p.dmg ?? 0), 0) + n('dmg_bonus')) / 100,
+  }
+}
+
+export const genshinImpact: GameAdapter = {
+  slug: 'genshin-impact', adapterVersion: '1.0.0',
+  slots: [
+    { id: 'character', label: 'Character', kinds: ['character'], group: 'Character', required: true },
+    { id: 'weapon', label: 'Weapon', kinds: ['weapon'], group: 'Character', required: true },
+    { id: 'set-1', label: 'Artifact set', kinds: ['artifact-set'], group: 'Artifacts' },
+    { id: 'set-2', label: 'Second set (2+2)', kinds: ['artifact-set'], group: 'Artifacts' },
+  ],
+  inputs: [
+    { id: 'talent', label: 'Hit', group: 'conditions', type: 'select', default: '', options: (ctx) => hits(ctx.equipped.character).map((h) => ({ value: h.id, label: h.label })) },
+    { id: 'talent_level', label: 'Talent level', group: 'conditions', type: 'number', default: 10, min: 1, max: 15 },
+    { id: 'reaction', label: 'Amplifying reaction', group: 'conditions', type: 'select', default: 'none', options: [{ value: 'none', label: 'None' }, { value: 'amp15', label: '1.5× (Pyro on Hydro, Cryo on Pyro)' }, { value: 'amp20', label: '2× (Hydro on Pyro, Pyro on Cryo)' }] },
+    { id: 'flat_atk', label: 'Artifact flat ATK', group: 'attributes', type: 'number', default: 311, min: 0, max: 2000 },
+    { id: 'atk_pct', label: 'Artifact ATK', group: 'attributes', type: 'number', default: 46.6, min: 0, max: 400, step: 0.1, unit: '%' },
+    { id: 'flat_hp', label: 'Artifact flat HP', group: 'attributes', type: 'number', default: 4780, min: 0, max: 20000 },
+    { id: 'hp_pct', label: 'Artifact HP', group: 'attributes', type: 'number', default: 0, min: 0, max: 400, step: 0.1, unit: '%' },
+    { id: 'def_pct', label: 'Artifact DEF', group: 'attributes', type: 'number', default: 0, min: 0, max: 400, step: 0.1, unit: '%' },
+    { id: 'crit_rate', label: 'Artifact CRIT Rate', group: 'attributes', type: 'number', default: 31.1, min: 0, max: 100, step: 0.1, unit: '%' },
+    { id: 'crit_dmg', label: 'Artifact CRIT DMG', group: 'attributes', type: 'number', default: 62.2, min: 0, max: 400, step: 0.1, unit: '%' },
+    { id: 'em', label: 'Artifact Elemental Mastery', group: 'attributes', type: 'number', default: 0, min: 0, max: 1500 },
+    { id: 'dmg_bonus', label: 'Other DMG bonus', group: 'attributes', type: 'number', default: 46.6, min: 0, max: 500, step: 0.1, unit: '%', help: 'Goblet, passives and team buffs.' },
+    { id: 'character_level', label: 'Your level', group: 'target', type: 'number', default: 90, min: 1, max: 100, help: 'Used for the defence term only; base stats are for level 90.' },
+    { id: 'enemy_level', label: 'Enemy level', group: 'target', type: 'number', default: 90, min: 1, max: 200 },
+    { id: 'enemy_res', label: 'Enemy resistance', group: 'target', type: 'number', default: 10, min: -100, max: 300, unit: '%' },
+    { id: 'res_shred', label: 'Resistance reduction', group: 'target', type: 'number', default: 0, min: 0, max: 200, unit: '%' },
+    { id: 'def_reduction', label: 'Defence reduction', group: 'target', type: 'number', default: 0, min: 0, max: 90, unit: '%' },
+  ],
+  metrics: [
+    { id: 'average', label: 'Average hit', format: 'number', group: 'offence', higherIsBetter: true, provenance: 'calculated', objective: true, digits: 0, formula: 'damage' },
+    { id: 'non_crit', label: 'Hit without a crit', format: 'number', group: 'offence', higherIsBetter: true, provenance: 'calculated', digits: 0, formula: 'damage' },
+    { id: 'crit', label: 'Critical hit', format: 'number', group: 'offence', higherIsBetter: true, provenance: 'calculated', objective: true, digits: 0, formula: 'damage' },
+    { id: 'atk', label: 'Total ATK', format: 'number', group: 'offence', higherIsBetter: true, provenance: 'calculated', objective: true, digits: 0 },
+    { id: 'crit_rate', label: 'CRIT Rate', format: 'percent', group: 'offence', higherIsBetter: true, provenance: 'calculated' },
+    { id: 'crit_dmg', label: 'CRIT DMG', format: 'percent', group: 'offence', higherIsBetter: true, provenance: 'calculated' },
+    { id: 'em', label: 'Elemental Mastery', format: 'number', group: 'offence', higherIsBetter: true, provenance: 'calculated', digits: 0 },
+    { id: 'hp', label: 'Max HP', format: 'number', group: 'defence', higherIsBetter: true, provenance: 'calculated', objective: true, digits: 0 },
+    { id: 'def', label: 'DEF', format: 'number', group: 'defence', higherIsBetter: true, provenance: 'calculated', objective: true, digits: 0 },
+  ],
+  formulas: [{
+    id: 'damage', name: 'Talent damage', expression: 'DMG = Stat × Talent% × (1 + Bonus%) × DEF × RES × Reaction × (1 + CritRate × CritDMG)', provenance: 'community', sourceUrl: 'https://library.keqingmains.com/combat-mechanics/damage/damage-formula',
+    variables: [{ symbol: 'Stat', meaning: 'ATK, HP, DEF or EM, depending on the talent' }, { symbol: 'DEF', meaning: '(Level + 100) ÷ ((Level + 100) + (Enemy + 100) × (1 − Reduction))' }, { symbol: 'RES', meaning: 'Below 0%: 1 − RES ÷ 2. From 0 to 75%: 1 − RES. Above: 1 ÷ (1 + 4 × RES)' }, { symbol: 'Reaction', meaning: '1.5 or 2, × (1 + 2.78 × EM ÷ (EM + 1400))' }],
+  }],
+  categories: [{ id: 'main-dps', label: 'Main DPS' }, { id: 'sub-dps', label: 'Sub-DPS' }, { id: 'support', label: 'Support' }, { id: 'healer', label: 'Healer' }, { id: 'free-to-play', label: 'Low investment' }],
+  kinds: { character: 'Characters', weapon: 'Weapons', 'artifact-set': 'Artifact sets' },
+  statLabels: { hp: 'Base HP', atk: 'Base ATK', def: 'Base DEF', base_atk: 'Base ATK', crit_rate: 'CRIT Rate (%)', crit_dmg: 'CRIT DMG (%)', atk_pct: 'ATK (%)', hp_pct: 'HP (%)', def_pct: 'DEF (%)', em: 'Elemental Mastery', er: 'Energy Recharge (%)', healing: 'Healing Bonus (%)', ...Object.fromEntries(['physical', 'pyro', 'hydro', 'electro', 'cryo', 'anemo', 'geo', 'dendro'].map((e) => [`dmg_${e}`, `${e[0]!.toUpperCase()}${e.slice(1)} DMG (%)`])) },
+  limitations: [
+    'Weapon passives, four-piece set effects, constellations and character passives are shown but not added. Enter their value under "Other DMG bonus".',
+    'Two-piece bonuses are counted only when they are a plain stat.', 'Transformative and additive reactions, rotations and energy are not modelled.', 'Hits with several different multipliers are left out of the list.',
+  ],
+  accepts(ctx, slot, item) {
+    if (slot.id !== 'weapon') return true
+    const c = ctx.equipped.character
+    return !c || item.data?.weapon === c.data?.weapon
+  },
+  validate(ctx) {
+    const issues: Issue[] = [], { character: c, weapon: w } = ctx.equipped
+    if (c && w && c.data?.weapon !== w.data?.weapon) issues.push({ level: 'error', slot: 'weapon', message: `${c.name} uses a ${String(c.data?.weapon)}, not a ${w.type}.` })
+    if (ctx.equipped['set-2'] && ctx.equipped['set-1']?.id === ctx.equipped['set-2'].id) issues.push({ level: 'error', slot: 'set-2', message: 'Pick two different sets, or leave the second empty for four pieces.' })
+    if (c && !hits(c).length) issues.push({ level: 'warning', slot: 'character', message: `${c.name} has no single-value hits in the dataset, so damage is unavailable.` })
+    return issues
+  },
+  calculate(ctx) {
+    const metrics: Record<string, number | null> = Object.fromEntries(genshinImpact.metrics.map((m) => [m.id, null])), c = ctx.equipped.character
+    if (!c) return { metrics, steps: [] }
+    const t = totals(ctx), i = ctx.config.inputs
+    Object.assign(metrics, { atk: t.atk, hp: t.hp, def: t.def, em: t.em, crit_rate: t.critRate, crit_dmg: t.critDmg })
+    const hit = hits(c).find((h) => h.id === i.talent) ?? hits(c)[0]
+    if (!hit) return { metrics, steps: [] }
+    const level = Math.min(hit.values.length, Math.max(1, Math.round(Number(i.talent_level)))), talent = hit.values[level - 1]! * hit.times
+    const res = (Number(i.enemy_res) - Number(i.res_shred)) / 100, resMult = res < 0 ? 1 - res / 2 : res < 0.75 ? 1 - res : 1 / (1 + 4 * res)
+    const own = Number(i.character_level) + 100, defMult = own / (own + (Number(i.enemy_level) + 100) * (1 - Number(i.def_reduction) / 100))
+    const amp = REACTIONS[String(i.reaction)] ?? 0, reaction = amp ? amp * (1 + (2.78 * t.em) / (t.em + 1400)) : 1
+    const base = t[hit.stat] * talent, plain = base * (1 + t.dmg) * defMult * resMult * reaction
+    Object.assign(metrics, { non_crit: plain, crit: plain * (1 + t.critDmg), average: plain * (1 + t.critRate * t.critDmg) })
+    return { metrics, steps: [
+      { label: `${hit.stat.toUpperCase()} × talent`, value: base, detail: `${hit.label}, level ${level}: ${(talent * 100).toFixed(1)}%` }, { label: 'Damage bonus', value: 1 + t.dmg, format: 'multiplier' },
+      { label: 'Enemy defence', value: defMult, format: 'multiplier' }, { label: 'Enemy resistance', value: resMult, format: 'multiplier' }, { label: 'Reaction', value: reaction, format: 'multiplier' },
+      { label: 'Average critical factor', value: 1 + t.critRate * t.critDmg, format: 'multiplier' }, { label: 'Average hit', value: metrics.average! },
+    ] }
+  },
+}

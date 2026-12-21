@@ -1,0 +1,33 @@
+import { mkdir, readFile, writeFile } from 'node:fs/promises'
+import { datasetSchema } from '../../src/core/dataset-schema'
+import { diffDatasets } from '../../src/core/diff'
+import type { GameDataset } from '../../src/core/types'
+import { uniqueIds } from './util'
+
+const SOURCES: Record<string, () => Promise<GameDataset>> = {
+  'monster-hunter-world': async () => (await import('./sources/monster-hunter')).world(),
+  'monster-hunter-wilds': async () => (await import('./sources/monster-hunter')).wilds(),
+  warframe: async () => (await import('./sources/warframe')).warframe(),
+  'elden-ring': async () => (await import('./sources/elden-ring')).eldenRing(),
+  'genshin-impact': async () => (await import('./sources/genshin')).genshinImpact(),
+  'helldivers-2': async () => (await import('./sources/helldivers')).helldivers2(),
+  'destiny-2': async () => (await import('./sources/destiny')).destiny2(),
+}
+
+const only = process.argv.slice(2)
+const unknown = only.filter((s) => !SOURCES[s])
+if (unknown.length) throw new Error(`Unknown game: ${unknown.join(', ')}. Known: ${Object.keys(SOURCES).join(', ')}`)
+await mkdir('data/games', { recursive: true })
+const results = await Promise.allSettled((only.length ? only : Object.keys(SOURCES)).map(async (slug) => {
+  const raw = await SOURCES[slug]!()
+  const next = datasetSchema.parse({ ...raw, items: uniqueIds(raw.items) }) as GameDataset
+  const file = `data/games/${slug}.json`
+  const previous = await readFile(file, 'utf8').then((t) => JSON.parse(t) as GameDataset, () => null)
+  // A source that suddenly loses a third of its items is broken, not updated.
+  if (previous && next.items.length < previous.items.length * 0.66) throw new Error(`${slug}: ${previous.items.length} -> ${next.items.length} items; refusing to overwrite`)
+  const diff = previous ? diffDatasets(previous, next) : null
+  await writeFile(file, JSON.stringify(next))
+  const kinds = Object.entries(Object.groupBy(next.items, (i) => i.kind)).map(([k, v]) => `${k} ${v!.length}`).join(', ')
+  return `${slug} [${next.version}] ${next.items.length} items (${kinds})${diff ? ` | +${diff.added.length} -${diff.removed.length} ~${diff.changed.length}` : ''}`
+}))
+for (const r of results) if (r.status === 'fulfilled') console.log(r.value); else { console.error('FAILED', r.reason); process.exitCode = 1 }

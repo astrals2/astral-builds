@@ -1,0 +1,59 @@
+import { createHash } from 'node:crypto'
+import { mkdir, readFile, stat, writeFile } from 'node:fs/promises'
+import { join } from 'node:path'
+
+/** Only these hosts may ever be contacted. Redirects are re-checked, so a source cannot steer us inward (SSRF). */
+export const ALLOWED_HOSTS = new Set([
+  'mhw-db.com', 'wilds.mhdb.io', 'raw.githubusercontent.com', 'api.github.com', 'www.bungie.net',
+])
+const CACHE = join(process.cwd(), '.cache', 'ingest')
+const MAX_BYTES = 260 * 1024 * 1024
+const DAY = 86_400_000
+const lastHit = new Map<string, number>()
+
+export function assertAllowed(raw: string): URL {
+  const url = new URL(raw)
+  if (url.protocol !== 'https:' || url.port || url.username || !ALLOWED_HOSTS.has(url.hostname))
+    throw new Error(`Refusing to fetch ${url.origin}: host is not on the ingestion allowlist`)
+  return url
+}
+
+async function request(raw: string): Promise<Buffer> {
+  let url = assertAllowed(raw)
+  for (let hop = 0; hop < 4; hop++) {
+    const wait = (lastHit.get(url.hostname) ?? 0) + 500 - Date.now()
+    if (wait > 0) await new Promise((r) => setTimeout(r, wait))
+    lastHit.set(url.hostname, Date.now())
+    const res = await fetch(url, {
+      redirect: 'manual', signal: AbortSignal.timeout(90_000),
+      headers: { 'user-agent': 'build-platform-ingest/0.1' },
+    })
+    const location = res.headers.get('location')
+    if (res.status >= 300 && res.status < 400 && location) { url = assertAllowed(new URL(location, url).href); continue }
+    if (!res.ok) throw Object.assign(new Error(`${res.status} from ${url.href}`), { retry: res.status === 429 || res.status >= 500 })
+    const body = Buffer.from(await res.arrayBuffer())
+    if (body.length > MAX_BYTES) throw new Error(`Response from ${url.href} is over the size limit`)
+    return body
+  }
+  throw new Error(`Too many redirects from ${raw}`)
+}
+
+/** GET JSON with a one-day disk cache, per-host spacing and bounded retries. */
+export async function getJson<T = unknown>(url: string, maxAge = DAY): Promise<T> {
+  const file = join(CACHE, createHash('sha256').update(url).digest('hex') + '.json')
+  const cached = await stat(file).catch(() => null)
+  if (cached && Date.now() - cached.mtimeMs < maxAge) return JSON.parse(await readFile(file, 'utf8')) as T
+  for (let attempt = 1; ; attempt++) {
+    try {
+      const body = await request(url)
+      const parsed = JSON.parse(body.toString('utf8')) as T
+      await mkdir(CACHE, { recursive: true })
+      await writeFile(file, body)
+      return parsed
+    } catch (error) {
+      const retry = (error as { retry?: boolean }).retry ?? (error as Error).name === 'TypeError'
+      if (!retry || attempt >= 3) throw error
+      await new Promise((r) => setTimeout(r, 1000 * 2 ** attempt))
+    }
+  }
+}

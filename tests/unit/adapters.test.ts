@@ -1,0 +1,169 @@
+import { readFileSync } from 'node:fs'
+import { describe, expect, it } from 'vitest'
+import { destiny2 } from '@/games/destiny-2'
+import { eldenRing } from '@/games/elden-ring'
+import { genshinImpact } from '@/games/genshin-impact'
+import { helldivers2 } from '@/games/helldivers-2'
+import { monsterHunterWilds } from '@/games/monster-hunter-wilds'
+import { monsterHunterWorld } from '@/games/monster-hunter-world'
+import { parseSkillText } from '@/games/shared/monster-hunter'
+import { warframe } from '@/games/warframe'
+import { ctx, dataset } from '../helpers'
+
+describe('Elden Ring', () => {
+  const cases = JSON.parse(readFileSync('tests/fixtures/elden-ring-oracle.json', 'utf8')) as {
+    weapon: string; affinity: string; attributes: Record<string, number>; twoHanding: boolean; upgrade: number; attack: Record<string, number>; spell: Record<string, number>
+  }[]
+  const metric = ['ar_physical', 'ar_magic', 'ar_fire', 'ar_lightning', 'ar_holy', 'poison', 'scarlet_rot', 'bleed', 'frost', 'sleep', 'madness', 'death_blight']
+  it(`matches the independent calculator on ${cases.length} weapon setups`, () => {
+    expect(cases.length).toBeGreaterThan(200)
+    const items = dataset('elden-ring').items
+    for (const c of cases) {
+      const id = items.find((i) => i.name === c.weapon)!.id
+      const { metrics } = eldenRing.calculate(ctx(eldenRing, { weapon: id }, { ...c.attributes, two_handing: c.twoHanding, upgrade: c.upgrade, affinity: c.affinity }))
+      metric.forEach((m, i) => expect(metrics[m] ?? 0, `${c.weapon} ${c.affinity} +${c.upgrade} ${m}`).toBeCloseTo(c.attack[i] ?? 0, 6))
+      const spell = Math.max(0, ...Object.values(c.spell))
+      if (spell) expect(metrics.spell_scaling).toBeCloseTo(spell, 6)
+    }
+  })
+  it('derives level from attributes', () => {
+    // Vagabond starts at level 9 with 15/10/11/14/13/9/9/7.
+    const r = eldenRing.calculate(ctx(eldenRing, {}, { vigor: 15, mind: 10, endurance: 11, str: 14, dex: 13, int: 9, fai: 9, arc: 7 }))
+    expect(r.metrics.level).toBe(9)
+  })
+  it('warns when requirements are not met and rejects an unsupported affinity', () => {
+    const issues = eldenRing.validate(ctx(eldenRing, { weapon: 'uchigatana' }, { affinity: 'Unique' }))
+    expect(issues.some((i) => i.level === 'error' && /affinity/i.test(i.message))).toBe(true)
+    // Somber weapons have a single variant, so the affinity setting is ignored for them.
+    const somber = eldenRing.validate(ctx(eldenRing, { weapon: 'moonveil' }, { str: 10, dex: 10, int: 10, affinity: 'Heavy' }))
+    expect(somber.some((i) => i.level === 'error')).toBe(false)
+    expect(somber.some((i) => i.level === 'warning' && /INT/.test(i.message))).toBe(true)
+  })
+})
+
+describe('Monster Hunter shared rules', () => {
+  it('reads attack and affinity from skill text', () => {
+    expect(parseSkillText('Attack +4% Bonus: +9')).toEqual({ attackPct: 4, attack: 9 })
+    expect(parseSkillText('While active, grants Attack +28 and increases Affinity by 20%')).toEqual({ attack: 28, affinity: 20 })
+    expect(parseSkillText('Attacks that hit weak spots have 30% increased affinity, with an extra 20% on wounded parts.')).toEqual({ affinity: 30, woundAffinity: 20 })
+    expect(parseSkillText('While active, increases attack power by 40% and increases defense by 150 points.')).toEqual({ attackPct: 40, defense: 150 })
+    expect(parseSkillText('Increases damage dealt by critical hits by 40%.')).toEqual({ critDamage: 40 })
+    expect(parseSkillText('Fire attack +20% Bonus: +60')).toEqual({ elementPct: 20, element: 60 })
+  })
+})
+
+describe('Monster Hunter: World', () => {
+  it('multiplies raw by sharpness and affinity', () => {
+    // Purgation's Atrocity: 210 raw, best sharpness blue (x1.2), no affinity, dragon 150 (x1.0625).
+    const r = monsterHunterWorld.calculate(ctx(monsterHunterWorld, { weapon: 'purgations-atrocity' }))
+    expect(r.metrics.efr).toBeCloseTo(210 * 1.2, 6)
+    expect(r.metrics.element).toBeCloseTo(15 * 1.0625, 6)
+  })
+  it('only counts conditional skills when the condition is on', () => {
+    const jewel = dataset('monster-hunter-world').items.find((i) => i.name === 'Tenderizer Jewel 2')!
+    const slots = { weapon: 'purgations-atrocity', 'deco-1': jewel.id }
+    expect(monsterHunterWorld.calculate(ctx(monsterHunterWorld, slots)).metrics.affinity).toBe(0)
+    expect(monsterHunterWorld.calculate(ctx(monsterHunterWorld, slots, { weak_point: true })).metrics.affinity).toBeCloseTo(0.1, 9)
+  })
+  it('rejects a decoration that no slot can hold', () => {
+    const d = dataset('monster-hunter-world').items.find((i) => i.kind === 'decoration' && i.stats.slot === 4)!
+    const issues = monsterHunterWorld.validate(ctx(monsterHunterWorld, { weapon: 'purgations-atrocity', 'deco-1': d.id }))
+    expect(issues.some((i) => i.level === 'error')).toBe(true)
+  })
+})
+
+describe('Monster Hunter Wilds', () => {
+  const find = (n: string) => dataset('monster-hunter-wilds').items.find((i) => i.name === n)!
+  it('applies weapon skills, affinity and sharpness', () => {
+    // Sieglinde: 210 raw, 15% affinity, best sharpness white (x1.32).
+    const r = monsterHunterWilds.calculate(ctx(monsterHunterWilds, { weapon: find('Sieglinde').id }))
+    expect(r.metrics.efr).toBeCloseTo(210 * 1.32 * (1 + 0.15 * 0.25), 6)
+  })
+  it('keeps weapon and armour decorations in their own slots', () => {
+    const armourDeco = dataset('monster-hunter-wilds').items.find((i) => i.kind === 'armor-decoration' && i.stats.slot === 1)!
+    const issues = monsterHunterWilds.validate(ctx(monsterHunterWilds, { weapon: find('Sieglinde').id, 'armor-deco-1': armourDeco.id }))
+    expect(issues.some((i) => i.level === 'error')).toBe(true)
+  })
+})
+
+describe('Warframe', () => {
+  const inputs = { target_faction: 'none' }
+  it('leaves an unmodded weapon at its listed values', () => {
+    const r = warframe.calculate(ctx(warframe, { weapon: 'soma-prime' }, inputs))
+    expect(r.metrics.hit_damage).toBeCloseTo(12, 4)
+    expect(r.metrics.burst_dps).toBeCloseTo(12 * (1 + 0.3 * 2) * 15, 2)
+    expect(r.metrics.sustained_dps).toBeCloseTo((12 * 1.6 * 200) / (200 / 15 + 3), 2)
+  })
+  it('stacks damage additively and elements multiplicatively', () => {
+    const r = warframe.calculate(ctx(warframe, { weapon: 'soma-prime', 'mod-1': 'serration', 'mod-2': 'split-chamber', 'mod-3': 'hellfire' }, inputs))
+    expect(r.metrics.hit_damage).toBeCloseTo(12 * 2.65 * 1.9, 3)
+    expect(r.metrics.multishot).toBeCloseTo(1.9, 6)
+  })
+  it('combines elements in mod order', () => {
+    const r = warframe.calculate(ctx(warframe, { weapon: 'soma-prime', 'mod-1': 'cryo-rounds', 'mod-2': 'infected-clip', 'mod-3': 'hellfire' }, inputs))
+    expect(r.steps.some((s) => /Viral/.test(s.label))).toBe(true)
+    expect(r.steps.some((s) => /Heat/.test(s.label))).toBe(true)
+  })
+  it('rejects duplicates, incompatible mods and mutually exclusive versions', () => {
+    const errors = (mods: Record<string, string>) => warframe.validate(ctx(warframe, { weapon: 'soma-prime', ...mods })).filter((i) => i.level === 'error').length
+    expect(errors({ 'mod-1': 'serration' })).toBe(0)
+    expect(errors({ 'mod-1': 'serration', 'mod-2': 'serration' })).toBeGreaterThan(0)
+    expect(errors({ 'mod-1': 'hornet-strike' })).toBeGreaterThan(0)
+    expect(errors({ 'mod-1': 'cryo-rounds', 'mod-2': 'primed-cryo-rounds' })).toBeGreaterThan(0)
+  })
+  it('computes effective health from armour', () => {
+    const r = warframe.calculate(ctx(warframe, { warframe: 'rhino-prime' }))
+    expect(r.metrics.ehp).toBeCloseTo(270 * (1 + 290 / 300) + 455, 6)
+  })
+})
+
+describe('Genshin Impact', () => {
+  it('follows the published damage formula step by step', () => {
+    const r = genshinImpact.calculate(ctx(genshinImpact, { character: 'hu-tao', weapon: 'staff-of-homa' }, {
+      talent: 'normal-1-hit-dmg', talent_level: 10, atk_pct: 0, flat_atk: 311, crit_rate: 0, crit_dmg: 0, em: 100, dmg_bonus: 46.6, reaction: 'amp15',
+      character_level: 90, enemy_level: 90, enemy_res: 10, res_shred: 0, def_reduction: 0,
+    }))
+    const atk = 106.43 + 608.07 + 311
+    const amp = 1.5 * (1 + (2.78 * 100) / 1500)
+    const nonCrit = atk * 0.8365 * 1.466 * 0.5 * 0.9 * amp
+    expect(r.metrics.non_crit).toBeCloseTo(nonCrit, 2)
+    // 5% base CRIT Rate; 50% base + 38.4% ascension + 66.15% weapon CRIT DMG.
+    expect(r.metrics.average).toBeCloseTo(nonCrit * (1 + 0.05 * 1.5455), 2)
+  })
+  it('handles negative and high resistance', () => {
+    const at = (enemy_res: number) => genshinImpact.calculate(ctx(genshinImpact, { character: 'hu-tao', weapon: 'staff-of-homa' }, { talent: 'normal-1-hit-dmg', enemy_res })).metrics.non_crit!
+    expect(at(-20) / at(0)).toBeCloseTo(1.1, 6)
+    expect(at(80) / at(0)).toBeCloseTo(1 / 4.2, 6)
+  })
+  it('rejects a weapon the character cannot hold', () => {
+    const bow = dataset('genshin-impact').items.find((i) => i.kind === 'weapon' && i.type === 'Bow')!
+    expect(genshinImpact.validate(ctx(genshinImpact, { character: 'hu-tao', weapon: bow.id })).some((i) => i.level === 'error')).toBe(true)
+  })
+})
+
+describe('Helldivers 2', () => {
+  it('computes fire-rate DPS and magazine damage', () => {
+    const r = helldivers2.calculate(ctx(helldivers2, { primary: 'ar-23c-liberator-concussive' }))
+    expect(r.metrics.primary_dps).toBeCloseTo((65 * 320) / 60, 6)
+    expect(r.metrics.primary_magazine).toBe(65 * 30)
+  })
+})
+
+describe('Destiny 2', () => {
+  const items = dataset('destiny-2').items
+  it('allows one exotic weapon and one exotic armour piece', () => {
+    const k = items.find((i) => i.kind === 'kinetic')!, e = items.find((i) => i.kind === 'energy')!
+    expect(destiny2.validate(ctx(destiny2, { kinetic: k.id })).filter((i) => i.level === 'error')).toEqual([])
+    expect(destiny2.validate(ctx(destiny2, { kinetic: k.id, energy: e.id })).some((i) => i.level === 'error')).toBe(true)
+  })
+  it('counts fragment stats and enforces fragment capacity', () => {
+    const f = items.find((i) => i.id === 'facet-of-defiance')!
+    const c = ctx(destiny2, { 'fragment-1': f.id }, { class: 'Warlock', subclass: 'Prismatic', stat_class: 100 })
+    expect(destiny2.calculate(c).metrics.stat_class).toBe(110)
+    expect(destiny2.validate(c).some((i) => /fragment/i.test(i.message))).toBe(true)
+  })
+  it('states that damage is unavailable instead of inventing it', () => {
+    expect(destiny2.metrics.some((m) => /dps|damage/i.test(m.id))).toBe(false)
+    expect(destiny2.limitations.join(' ')).toMatch(/damage/i)
+  })
+})

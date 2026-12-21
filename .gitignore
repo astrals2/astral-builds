@@ -1,0 +1,14 @@
+node_modules/
+.next/
+.data/
+.cache/
+coverage/
+test-results/
+playwright-report/
+.env
+.env.local
+*.tsbuildinfo
+next-env.d.ts
+.superpowers/
+.impeccable/review/
+.impeccable/mocks/
