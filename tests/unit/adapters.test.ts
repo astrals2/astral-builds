@@ -6,7 +6,7 @@ import { genshinImpact } from '@/games/genshin-impact'
 import { helldivers2 } from '@/games/helldivers-2'
 import { monsterHunterWilds } from '@/games/monster-hunter-wilds'
 import { monsterHunterWorld } from '@/games/monster-hunter-world'
-import { parseSkillText } from '@/games/shared/monster-hunter'
+import { parseSkillText, skillScope } from '@/games/shared/monster-hunter'
 import { warframe } from '@/games/warframe'
 import { ctx, dataset } from '../helpers'
 
@@ -50,6 +50,17 @@ describe('Monster Hunter shared rules', () => {
     expect(parseSkillText('Increases damage dealt by critical hits by 40%.')).toEqual({ critDamage: 40 })
     expect(parseSkillText('Fire attack +20% Bonus: +60')).toEqual({ elementPct: 20, element: 60 })
   })
+})
+
+describe('which skills count', () => {
+  it.each([
+    ['Attack Boost', 'Attack +21 Affinity +5%', 'always'], ['Critical Boost', 'Increases damage dealt by critical hits by 40%.', 'always'], ['Attack Boost', 'Attack +4% Bonus: +9', 'always'], ['Handicraft', 'Weapon sharpness +50', 'always'],
+    ['Critical Eye', 'Affinity +20%', 'always'], ['Fire Attack', 'Fire attack +20% Bonus: +60', 'always'],
+    ['Weakness Exploit', 'Attacks that hit weak points gain affinity +5%, with an extra 3% on wounds.', 'weak_point'],
+    ['Agitator', 'Attack +4 and affinity +3% while active.', 'conditional'], ['Foray', 'Attack +15 and affinity +20% against large monsters affected by poison or paralysis.', 'conditional'],
+    ['Critical Draw', 'Affinity +100%', 'specific'], ['Critical Draw', 'Draw attack affinity +100%', 'specific'], ['Airborne', 'Jumping attack power +10%', 'specific'], ['Rapid Morph', 'Speed +30% Morph attack power +20%', 'specific'],
+    ['Artillery', "Increases power of each attack by 50% and reduces Wyvern's Fire cooldown by 70%.", 'specific'],
+  ])('%s: "%s" is %s', (name, text, scope) => expect(skillScope(name, text)).toBe(scope))
 })
 
 describe('Monster Hunter: World', () => {
@@ -111,6 +122,21 @@ describe('Warframe', () => {
     expect(errors({ 'mod-1': 'hornet-strike' })).toBeGreaterThan(0)
     expect(errors({ 'mod-1': 'cryo-rounds', 'mod-2': 'primed-cryo-rounds' })).toBeGreaterThan(0)
   })
+  it('applies faction multipliers only against that faction', () => {
+    const dps = (target_faction: string) => warframe.calculate(ctx(warframe, { weapon: 'soma-prime', 'mod-1': 'primed-bane-of-grineer' }, { target_faction })).metrics.burst_dps!
+    expect(dps('Grineer') / dps('none')).toBeCloseTo(1.55, 6)
+    expect(dps('Corpus')).toBeCloseTo(dps('none'), 6)
+  })
+  it('keeps semi-automatic mods off automatic weapons, and variants apart', () => {
+    const errors = (weapon: string, mods: Record<string, string>) => warframe.validate(ctx(warframe, { weapon, ...mods })).filter((i) => i.level === 'error').length
+    expect(errors('soma-prime', { 'mod-1': 'semi-rifle-cannonade' })).toBeGreaterThan(0)
+    expect(errors('latron-prime', { 'mod-1': 'semi-rifle-cannonade' })).toBe(0)
+    expect(errors('nikana-prime', { 'mod-1': 'sacrificial-pressure', 'mod-2': 'pressure-point' })).toBeGreaterThan(0)
+  })
+  it('ignores fire-rate changes when a mod locks fire rate', () => {
+    const rate = (mods: Record<string, string>) => warframe.calculate(ctx(warframe, { weapon: 'latron-prime', ...mods })).metrics.fire_rate!
+    expect(rate({ 'mod-1': 'semi-rifle-cannonade', 'mod-2': 'speed-trigger' })).toBeCloseTo(rate({}), 9)
+  })
   it('computes effective health from armour', () => {
     const r = warframe.calculate(ctx(warframe, { warframe: 'rhino-prime' }))
     expect(r.metrics.ehp).toBeCloseTo(270 * (1 + 290 / 300) + 455, 6)
@@ -161,6 +187,9 @@ describe('Destiny 2', () => {
     const c = ctx(destiny2, { 'fragment-1': f.id }, { class: 'Warlock', subclass: 'Prismatic', stat_class: 100 })
     expect(destiny2.calculate(c).metrics.stat_class).toBe(110)
     expect(destiny2.validate(c).some((i) => /fragment/i.test(i.message))).toBe(true)
+  })
+  it('offers Prismatic aspects to every class', () => {
+    for (const c of ['Titan', 'Hunter', 'Warlock']) expect(items.filter((i) => i.kind === 'aspect' && i.data?.element === 'Prismatic' && i.data.cls === c).length, c).toBeGreaterThanOrEqual(2)
   })
   it('states that damage is unavailable instead of inventing it', () => {
     expect(destiny2.metrics.some((m) => /dps|damage/i.test(m.id))).toBe(false)

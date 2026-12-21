@@ -1,0 +1,801 @@
+[
+ {
+  "game": "warframe",
+  "slug": "soma-prime-sustained-damage",
+  "title": "Soma Prime: sustained damage",
+  "category": "critical",
+  "difficulty": 3,
+  "summary": "Mods chosen for damage over whole magazines, reload included.",
+  "config": {
+   "slots": {
+    "weapon": "soma-prime",
+    "mod-1": "heavy-caliber",
+    "mod-2": "primed-cryo-rounds",
+    "mod-3": "split-chamber",
+    "mod-4": "vital-sense",
+    "mod-5": "point-strike",
+    "mod-6": "serration",
+    "mod-7": "vile-acceleration",
+    "mod-8": "critical-delay",
+    "warframe": "rhino-prime"
+   },
+   "inputs": {
+    "conditional": false,
+    "target_faction": "none",
+    "duration": 30
+   }
+  },
+  "metrics": {
+   "burst_dps": 54732.18821228988,
+   "sustained_dps": 39589.285499286154,
+   "hit_damage": 131.97000219950002,
+   "multishot": 1.9,
+   "crit_chance": 1.3500000449999998,
+   "crit_mult": 6.6000000000000005,
+   "status_chance": 0.10000002000000001,
+   "procs": 4.845001292000065,
+   "fire_rate": 25.5000017,
+   "reload": 3,
+   "ehp": 986,
+   "drain": 97,
+   "drain_polarised": 51
+  },
+  "guide": "## When to use it\nLong fights where you empty several magazines.\n\n## When to avoid it\nHeavily armoured targets: enemy armour is not part of this calculation.\n\n## Adapting it\nSwap Primed and Galvanized mods for their basic versions while you farm them.",
+  "method": {
+   "objective": "sustained_dps",
+   "exhaustive": false,
+   "evaluations": 3042,
+   "steps": [
+    "All items in the dataset were candidates.",
+    "Items that did not change the result were removed."
+   ]
+  }
+ },
+ {
+  "game": "warframe",
+  "slug": "soma-prime-starter-mods",
+  "title": "Soma Prime: no Primed or Galvanized mods",
+  "category": "critical",
+  "difficulty": 1,
+  "summary": "The same search, limited to mods that are not Primed or Galvanized.",
+  "config": {
+   "slots": {
+    "weapon": "soma-prime",
+    "mod-1": "heavy-caliber",
+    "mod-2": "cryo-rounds",
+    "mod-3": "split-chamber",
+    "mod-4": "vital-sense",
+    "mod-5": "hellfire",
+    "mod-6": "serration",
+    "mod-7": "vile-acceleration",
+    "mod-8": "critical-delay",
+    "warframe": null
+   },
+   "inputs": {
+    "conditional": false,
+    "target_faction": "none",
+    "duration": 30
+   }
+  },
+  "metrics": {
+   "burst_dps": 40805.44725543953,
+   "sustained_dps": 29515.69367290369,
+   "hit_damage": 139.44000232400003,
+   "multishot": 1.9,
+   "crit_chance": 0.90000003,
+   "crit_mult": 6.6000000000000005,
+   "status_chance": 0.10000002000000001,
+   "procs": 4.845001292000065,
+   "fire_rate": 25.5000017,
+   "reload": 3,
+   "ehp": null,
+   "drain": 94,
+   "drain_polarised": 50
+  },
+  "guide": "## When to use it\nBefore you own expensive mods.\n\n## When to avoid it\nAssuming every mod here is quick to get: check where each one drops.\n\n## Adapting it\nReplace each mod with its Primed or Galvanized version as you get it.",
+  "method": {
+   "objective": "sustained_dps",
+   "exhaustive": false,
+   "evaluations": 3349,
+   "steps": [
+    "The search was limited to part of the item list; see the summary.",
+    "Items that did not change the result were removed."
+   ]
+  }
+ },
+ {
+  "game": "warframe",
+  "slug": "hek-burst-damage",
+  "title": "Hek: burst damage",
+  "category": "primary",
+  "difficulty": 2,
+  "summary": "Highest damage while the magazine lasts, without Primed or Galvanized mods.",
+  "config": {
+   "slots": {
+    "weapon": "hek",
+    "mod-1": "shotgun-barrage",
+    "mod-2": "scattered-justice",
+    "mod-3": "accelerated-blast",
+    "mod-4": "blaze",
+    "mod-5": "hells-chamber",
+    "mod-6": "breach-loader",
+    "mod-7": "vicious-spread",
+    "mod-8": "point-blank",
+    "warframe": null
+   },
+   "inputs": {
+    "conditional": false,
+    "target_faction": "none",
+    "duration": 30
+   }
+  },
+  "metrics": {
+   "burst_dps": 149866.59799244796,
+   "sustained_dps": 40413.46417309312,
+   "hit_damage": 855.52502176,
+   "multishot": 29.400000000000002,
+   "crit_chance": 0.1,
+   "crit_mult": 2,
+   "status_chance": 0.10714287,
+   "procs": 17.06250231000003,
+   "fire_rate": 5.41666675,
+   "reload": 2,
+   "ehp": null,
+   "drain": 78,
+   "drain_polarised": 43
+  },
+  "guide": "## When to use it\nShort, close fights.\n\n## When to avoid it\nLong fights: the small magazine makes sustained damage much lower.\n\n## Adapting it\nIf reloading hurts, optimise for sustained DPS instead.",
+  "method": {
+   "objective": "burst_dps",
+   "exhaustive": false,
+   "evaluations": 5679,
+   "steps": [
+    "The search was limited to part of the item list; see the summary.",
+    "Items that did not change the result were removed."
+   ]
+  }
+ },
+ {
+  "game": "warframe",
+  "slug": "nikana-prime-melee-damage",
+  "title": "Nikana Prime: melee damage",
+  "category": "melee",
+  "difficulty": 2,
+  "summary": "Melee mods ranked by calculated damage per second, without combo multipliers.",
+  "config": {
+   "slots": {
+    "weapon": "nikana-prime",
+    "mod-1": "pressure-point",
+    "mod-2": "buzz-kill",
+    "mod-3": "sacrificial-steel",
+    "mod-4": "organ-shatter",
+    "mod-5": "jagged-edge",
+    "mod-6": "quickening",
+    "mod-7": "gladiator-might",
+    "mod-8": "carnis-mandible",
+    "warframe": null
+   },
+   "inputs": {
+    "conditional": false,
+    "target_faction": "none",
+    "duration": 30
+   }
+  },
+  "metrics": {
+   "burst_dps": 24931.509183265505,
+   "sustained_dps": 24931.509183265505,
+   "hit_damage": 2999.7000036,
+   "multishot": 1,
+   "crit_chance": 0.8960000000000001,
+   "crit_mult": 6.00000025,
+   "status_chance": 0.447999952,
+   "procs": 0.6794666356799953,
+   "fire_rate": 1.5166667599999997,
+   "reload": null,
+   "ehp": null,
+   "drain": 84,
+   "drain_polarised": 45
+  },
+  "guide": "## When to use it\nGeneral melee use with light attacks.\n\n## When to avoid it\nHeavy-attack builds: combo and stance multipliers are not modelled.\n\n## Adapting it\nAdd stance and combo mods by hand once the damage mods are in.",
+  "method": {
+   "objective": "burst_dps",
+   "exhaustive": false,
+   "evaluations": 2936,
+   "steps": [
+    "The search was limited to part of the item list; see the summary.",
+    "Items that did not change the result were removed."
+   ]
+  }
+ },
+ {
+  "game": "elden-ring",
+  "slug": "uchigatana-blood-level-125",
+  "title": "Uchigatana, Blood: level 125",
+  "category": "bleed",
+  "difficulty": 2,
+  "summary": "Points placed for the most hemorrhage build-up while keeping at least 450 attack rating.",
+  "config": {
+   "slots": {
+    "weapon": "uchigatana"
+   },
+   "inputs": {
+    "class": "Samurai",
+    "vigor": 50,
+    "mind": 15,
+    "endurance": 25,
+    "str": 12,
+    "dex": 48,
+    "int": 9,
+    "fai": 8,
+    "arc": 37,
+    "upgrade": 25,
+    "affinity": "Blood",
+    "two_handing": false
+   }
+  },
+  "metrics": {
+   "ar_total": 450.65932629699324,
+   "ar_physical": 450.65932629699324,
+   "ar_magic": null,
+   "ar_fire": null,
+   "ar_lightning": null,
+   "ar_holy": null,
+   "spell_scaling": null,
+   "poison": null,
+   "scarlet_rot": null,
+   "bleed": 99.47829999999999,
+   "frost": null,
+   "sleep": null,
+   "madness": null,
+   "death_blight": null,
+   "level": 125
+  },
+  "guide": "## When to use it\nEnemies that can bleed.\n\n## When to avoid it\nEnemies immune to hemorrhage, where a Keen affinity does more.\n\n## Adapting it\nBelow level 125, take points out of vigor last.",
+  "method": {
+   "objective": "bleed",
+   "exhaustive": false,
+   "evaluations": 355,
+   "steps": [
+    "All items in the dataset were candidates.",
+    "Items that did not change the result were removed."
+   ]
+  }
+ },
+ {
+  "game": "elden-ring",
+  "slug": "moonveil-level-125",
+  "title": "Moonveil: level 125",
+  "category": "intelligence",
+  "difficulty": 2,
+  "summary": "Attribute split that gives Moonveil its highest attack rating at this level.",
+  "config": {
+   "slots": {
+    "weapon": "moonveil"
+   },
+   "inputs": {
+    "class": "Astrologer",
+    "vigor": 40,
+    "mind": 25,
+    "endurance": 20,
+    "str": 12,
+    "dex": 43,
+    "int": 50,
+    "fai": 7,
+    "arc": 9,
+    "upgrade": 10,
+    "affinity": "Standard",
+    "two_handing": false
+   }
+  },
+  "metrics": {
+   "ar_total": 675.4277800533547,
+   "ar_physical": 278.11618005335464,
+   "ar_magic": 397.31160000000006,
+   "ar_fire": null,
+   "ar_lightning": null,
+   "ar_holy": null,
+   "spell_scaling": null,
+   "poison": null,
+   "scarlet_rot": null,
+   "bleed": 50,
+   "frost": null,
+   "sleep": null,
+   "madness": null,
+   "death_blight": null,
+   "level": 127
+  },
+  "guide": "## When to use it\nMixed melee and sorcery play.\n\n## When to avoid it\nTargets that resist magic.\n\n## Adapting it\nIf you mainly cast, move Dexterity into Intelligence: spells scale with your staff, not with this number.",
+  "method": {
+   "objective": "ar_total",
+   "exhaustive": false,
+   "evaluations": 459,
+   "steps": [
+    "All items in the dataset were candidates.",
+    "Items that did not change the result were removed."
+   ]
+  }
+ },
+ {
+  "game": "elden-ring",
+  "slug": "greatsword-heavy-two-handed",
+  "title": "Greatsword, Heavy: two-handed",
+  "category": "strength",
+  "difficulty": 1,
+  "summary": "Two-handing multiplies Strength by 1.5, so points stop paying off sooner than on paper.",
+  "config": {
+   "slots": {
+    "weapon": "greatsword"
+   },
+   "inputs": {
+    "class": "Hero",
+    "vigor": 50,
+    "mind": 10,
+    "endurance": 35,
+    "str": 60,
+    "dex": 12,
+    "int": 7,
+    "fai": 8,
+    "arc": 11,
+    "upgrade": 25,
+    "affinity": "Heavy",
+    "two_handing": true
+   }
+  },
+  "metrics": {
+   "ar_total": 839.6199428571429,
+   "ar_physical": 839.6199428571429,
+   "ar_magic": null,
+   "ar_fire": null,
+   "ar_lightning": null,
+   "ar_holy": null,
+   "spell_scaling": null,
+   "poison": null,
+   "scarlet_rot": null,
+   "bleed": null,
+   "frost": null,
+   "sleep": null,
+   "madness": null,
+   "death_blight": null,
+   "level": 114
+  },
+  "guide": "## When to use it\nSlow, heavy hits with both hands.\n\n## When to avoid it\nOne-handed use with a shield: the split changes.\n\n## Adapting it\nTurn off two-handing in the simulator to see the one-handed split.",
+  "method": {
+   "objective": "ar_total",
+   "exhaustive": false,
+   "evaluations": 214,
+   "steps": [
+    "All items in the dataset were candidates.",
+    "Items that did not change the result were removed."
+   ]
+  }
+ },
+ {
+  "game": "monster-hunter-world",
+  "slug": "great-sword-weak-point",
+  "title": "Great Sword: weak-point raw",
+  "category": "great-sword",
+  "difficulty": 4,
+  "summary": "Master rank set searched for effective raw while hitting weak points.",
+  "config": {
+   "slots": {
+    "weapon": "anguish",
+    "head": "rex-roar-helm-alpha",
+    "chest": "rex-roar-mail-alpha",
+    "gloves": "dragonclaws-alpha",
+    "waist": "dragonbarbs-alpha",
+    "legs": "kulve-taroths-wrath-alpha-2",
+    "charm": "masters-charm-4",
+    "deco-1": "critical-evasion-jewel-4",
+    "deco-2": "attack-jewel-1",
+    "deco-3": null,
+    "deco-4": null,
+    "deco-5": null,
+    "deco-6": null,
+    "deco-7": null,
+    "deco-8": null,
+    "deco-9": null,
+    "deco-10": null,
+    "deco-11": null,
+    "deco-12": null
+   },
+   "inputs": {
+    "weak_point": true,
+    "wounded": false,
+    "conditional": false,
+    "motion_value": 218,
+    "hitzone_raw": 60,
+    "hitzone_element": 15,
+    "sharpness": "best"
+   }
+  },
+  "metrics": {
+   "efr": 430.716,
+   "element": 27.599999999999998,
+   "expected_hit": 567.516528,
+   "true_raw": 251,
+   "affinity": 0.75,
+   "defense": 332,
+   "res_fire": 8,
+   "res_water": -6,
+   "res_thunder": 3,
+   "res_ice": -2,
+   "res_dragon": -12,
+   "wasted": 0
+  },
+  "guide": "## When to use it\nMonsters whose weak point you can reach reliably.\n\n## When to avoid it\nFights where you mostly hit hard parts.\n\n## Adapting it\nSwap decorations you do not own: the optimizer accepts a list of what you have.",
+  "method": {
+   "objective": "efr",
+   "exhaustive": false,
+   "evaluations": 40252,
+   "steps": [
+    "The search was limited to part of the item list; see the summary.",
+    "Items that did not change the result were removed."
+   ]
+  }
+ },
+ {
+  "game": "monster-hunter-world",
+  "slug": "dual-blades-element",
+  "title": "Dual Blades: fire element",
+  "category": "dual-blades",
+  "difficulty": 3,
+  "summary": "Fire damage per hit for a weapon that lands many small hits.",
+  "config": {
+   "slots": {
+    "weapon": "taroth-daggers-rage",
+    "head": "anja-helm-alpha-2",
+    "chest": "lavasioth-mail-alpha-2",
+    "gloves": "anja-vambraces-alpha-2",
+    "waist": null,
+    "legs": null,
+    "charm": null,
+    "deco-1": null,
+    "deco-2": null,
+    "deco-3": null,
+    "deco-4": null,
+    "deco-5": null,
+    "deco-6": null,
+    "deco-7": null,
+    "deco-8": null,
+    "deco-9": null,
+    "deco-10": null,
+    "deco-11": null,
+    "deco-12": null
+   },
+   "inputs": {
+    "weak_point": false,
+    "wounded": false,
+    "conditional": false,
+    "motion_value": 100,
+    "hitzone_raw": 45,
+    "hitzone_element": 15,
+    "sharpness": "best"
+   }
+  },
+  "metrics": {
+   "efr": 252,
+   "element": 41.224999999999994,
+   "expected_hit": 119.58375000000001,
+   "true_raw": 210,
+   "affinity": 0,
+   "defense": 466,
+   "res_fire": 9,
+   "res_water": -9,
+   "res_thunder": -1,
+   "res_ice": -4,
+   "res_dragon": 2,
+   "wasted": 1
+  },
+  "guide": "## When to use it\nMonsters weak to fire.\n\n## When to avoid it\nMonsters that resist fire. Build one set per element.\n\n## Adapting it\nRepeat the search with a weapon of another element.",
+  "method": {
+   "objective": "element",
+   "exhaustive": false,
+   "evaluations": 15837,
+   "steps": [
+    "The search was limited to part of the item list; see the summary.",
+    "Items that did not change the result were removed."
+   ]
+  }
+ },
+ {
+  "game": "monster-hunter-wilds",
+  "slug": "great-sword-weak-point",
+  "title": "Great Sword: weak-point raw",
+  "category": "great-sword",
+  "difficulty": 4,
+  "summary": "High rank set searched for effective raw while hitting weak points.",
+  "config": {
+   "slots": {
+    "weapon": "impudent-cheda",
+    "head": "arkvulcan-helm-gamma",
+    "chest": null,
+    "gloves": "arkvulcan-vambraces-gamma",
+    "waist": null,
+    "legs": null,
+    "charm": null,
+    "weapon-deco-1": "attack-jewel-iii-3",
+    "weapon-deco-2": "attack-jewel-ii-2",
+    "weapon-deco-3": "critical-jewel-1",
+    "armor-deco-1": null,
+    "armor-deco-2": null,
+    "armor-deco-3": null,
+    "armor-deco-4": null,
+    "armor-deco-5": null,
+    "armor-deco-6": null,
+    "armor-deco-7": null,
+    "armor-deco-8": null,
+    "armor-deco-9": null,
+    "armor-deco-10": null
+   },
+   "inputs": {
+    "weak_point": true,
+    "wounded": false,
+    "conditional": false,
+    "motion_value": 160,
+    "hitzone_raw": 60,
+    "hitzone_element": 15,
+    "sharpness": "best"
+   }
+  },
+  "metrics": {
+   "efr": 346.393872,
+   "element": 0,
+   "expected_hit": 332.53811712000004,
+   "true_raw": 227.4,
+   "affinity": 0.55,
+   "defense": 176,
+   "res_fire": 4,
+   "res_water": 0,
+   "res_thunder": -2,
+   "res_ice": 0,
+   "res_dragon": -6,
+   "wasted": 0
+  },
+  "guide": "## When to use it\nMonsters whose weak point you can reach reliably.\n\n## When to avoid it\nFights where you mostly hit hard parts.\n\n## Adapting it\nTurn on wounds in the simulator to see how much more affinity you get.",
+  "method": {
+   "objective": "efr",
+   "exhaustive": false,
+   "evaluations": 33733,
+   "steps": [
+    "The search was limited to part of the item list; see the summary.",
+    "Items that did not change the result were removed."
+   ]
+  }
+ },
+ {
+  "game": "monster-hunter-wilds",
+  "slug": "bow-always-on-raw",
+  "title": "Bow: raw without conditions",
+  "category": "bow",
+  "difficulty": 2,
+  "summary": "Counts only skills that are always active, so the number does not depend on play.",
+  "config": {
+   "slots": {
+    "weapon": "griefbringer-urstox",
+    "head": null,
+    "chest": null,
+    "gloves": null,
+    "waist": null,
+    "legs": null,
+    "charm": null,
+    "weapon-deco-1": "attack-jewel-ii-2",
+    "weapon-deco-2": "attack-jewel-iii-3",
+    "weapon-deco-3": "expert-jewel-1",
+    "armor-deco-1": null,
+    "armor-deco-2": null,
+    "armor-deco-3": null,
+    "armor-deco-4": null,
+    "armor-deco-5": null,
+    "armor-deco-6": null,
+    "armor-deco-7": null,
+    "armor-deco-8": null,
+    "armor-deco-9": null,
+    "armor-deco-10": null
+   },
+   "inputs": {
+    "weak_point": false,
+    "wounded": false,
+    "conditional": false,
+    "motion_value": 100,
+    "hitzone_raw": 45,
+    "hitzone_element": 15,
+    "sharpness": "best"
+   }
+  },
+  "metrics": {
+   "efr": 261.6025,
+   "element": 0,
+   "expected_hit": 117.72112500000003,
+   "true_raw": 269,
+   "affinity": -0.11,
+   "defense": 0,
+   "res_fire": 0,
+   "res_water": 0,
+   "res_thunder": 0,
+   "res_ice": 0,
+   "res_dragon": 0,
+   "wasted": 0
+  },
+  "guide": "## When to use it\nLearning a weapon, or judging a set without best-case assumptions.\n\n## When to avoid it\nElemental bow play: this search ignores element.\n\n## Adapting it\nTurn on conditional skills to see the ceiling.",
+  "method": {
+   "objective": "efr",
+   "exhaustive": false,
+   "evaluations": 12731,
+   "steps": [
+    "The search was limited to part of the item list; see the summary.",
+    "Items that did not change the result were removed."
+   ]
+  }
+ },
+ {
+  "game": "genshin-impact",
+  "slug": "hu-tao-charged-attack",
+  "title": "Hu Tao: charged attack",
+  "category": "main-dps",
+  "difficulty": 3,
+  "summary": "Weapon and 2+2 sets compared on one charged attack with Vaporize.",
+  "config": {
+   "slots": {
+    "character": "hu-tao",
+    "weapon": "vortex-vanquisher",
+    "set-1": "berserker",
+    "set-2": "crimson-witch-of-flames"
+   },
+   "inputs": {
+    "talent": "normal-charged-attack-dmg",
+    "talent_level": 10,
+    "reaction": "amp15",
+    "flat_atk": 311,
+    "atk_pct": 0,
+    "flat_hp": 4780,
+    "hp_pct": 46.6,
+    "def_pct": 0,
+    "crit_rate": 60,
+    "crit_dmg": 110,
+    "em": 100,
+    "dmg_bonus": 46.6,
+    "character_level": 90,
+    "enemy_level": 90,
+    "enemy_res": 10,
+    "res_shred": 0,
+    "def_reduction": 0
+   }
+  },
+  "metrics": {
+   "average": 3772.7995689764575,
+   "non_crit": 1492.593828719006,
+   "crit": 4453.8999848975145,
+   "atk": 1380.0348999999999,
+   "crit_rate": 0.77,
+   "crit_dmg": 1.984,
+   "em": 100,
+   "hp": 27579.6718,
+   "def": 876.15
+  },
+  "guide": "## When to use it\nTeams that apply Hydro steadily.\n\n## When to avoid it\nReading this as a full rotation: her skill converts HP to ATK, and that is not modelled.\n\n## Adapting it\nFour-piece Crimson Witch is worth more than its two-piece bonus shown here. Add it under \"Other DMG bonus\".",
+  "method": {
+   "objective": "average",
+   "exhaustive": false,
+   "evaluations": 543,
+   "steps": [
+    "All items in the dataset were candidates.",
+    "Items that did not change the result were removed."
+   ]
+  }
+ },
+ {
+  "game": "genshin-impact",
+  "slug": "ganyu-frostflake-arrow",
+  "title": "Ganyu: Frostflake Arrow",
+  "category": "main-dps",
+  "difficulty": 2,
+  "summary": "Weapon and 2+2 sets compared on one fully charged arrow.",
+  "config": {
+   "slots": {
+    "character": "ganyu",
+    "weapon": "hunters-path",
+    "set-1": "blizzard-strayer",
+    "set-2": "a-day-carved-from-rising-winds"
+   },
+   "inputs": {
+    "talent": "normal-frostflake-arrow-dmg",
+    "talent_level": 10,
+    "reaction": "none",
+    "flat_atk": 311,
+    "atk_pct": 46.6,
+    "flat_hp": 4780,
+    "hp_pct": 0,
+    "def_pct": 0,
+    "crit_rate": 45,
+    "crit_dmg": 80,
+    "em": 0,
+    "dmg_bonus": 46.6,
+    "character_level": 90,
+    "enemy_level": 90,
+    "enemy_res": 10,
+    "res_shred": 0,
+    "def_reduction": 0
+   }
+  },
+  "metrics": {
+   "average": 7595.746298355052,
+   "non_crit": 2938.797876363264,
+   "crit": 7887.733500159001,
+   "atk": 1754.01528,
+   "crit_rate": 0.941,
+   "crit_dmg": 1.6840000000000002,
+   "em": 0,
+   "hp": 14576.7,
+   "def": 630.21
+  },
+  "guide": "## When to use it\nRanged play with time to aim.\n\n## When to avoid it\nMobile enemies that interrupt charging.\n\n## Adapting it\nFor Melt teams, set the reaction and raise Elemental Mastery.",
+  "method": {
+   "objective": "average",
+   "exhaustive": false,
+   "evaluations": 559,
+   "steps": [
+    "All items in the dataset were candidates.",
+    "Items that did not change the result were removed."
+   ]
+  }
+ },
+ {
+  "game": "destiny-2",
+  "slug": "warlock-prismatic-grenade-stat",
+  "title": "Warlock, Prismatic: grenade stat",
+  "category": "ability",
+  "difficulty": 2,
+  "summary": "Aspects and fragments that raise the Grenade stat the most. Stats only; no damage claim.",
+  "config": {
+   "slots": {
+    "kinetic": null,
+    "energy": null,
+    "power": null,
+    "helmet": null,
+    "gauntlets": null,
+    "chest": null,
+    "legs": null,
+    "class-item": null,
+    "super": null,
+    "aspect-1": "bleak-watcher-prismatic",
+    "aspect-2": null,
+    "fragment-1": "facet-of-courage",
+    "fragment-2": "facet-of-sacrifice",
+    "fragment-3": null,
+    "fragment-4": null,
+    "fragment-5": null
+   },
+   "inputs": {
+    "class": "Warlock",
+    "subclass": "Prismatic",
+    "stat_weapons": 70,
+    "stat_health": 70,
+    "stat_class": 70,
+    "stat_grenade": 70,
+    "stat_super": 70,
+    "stat_melee": 70
+   }
+  },
+  "metrics": {
+   "stat_weapons": 70,
+   "stat_health": 70,
+   "stat_class": 70,
+   "stat_grenade": 90,
+   "stat_super": 70,
+   "stat_melee": 70,
+   "stat_total": 440,
+   "fragment_slots": 2,
+   "fragments_used": 2
+  },
+  "guide": "## When to use it\nYou want the stat without changing armour.\n\n## When to avoid it\nJudging fragments by stats alone: read their effects first.\n\n## Adapting it\nReplace any fragment whose effect you need more than its stat.",
+  "method": {
+   "objective": "stat_grenade",
+   "exhaustive": false,
+   "evaluations": 2502,
+   "steps": [
+    "All items in the dataset were candidates.",
+    "Items that did not change the result were removed."
+   ]
+  }
+ }
+]

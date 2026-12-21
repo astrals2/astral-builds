@@ -1,0 +1,206 @@
+import { afterAll, beforeAll, describe, expect, it } from 'vitest'
+import type { Db } from '@/db/client'
+import { statements } from '@/db/migrate'
+import { authenticate, createSession, readSession, register, endSession, type SessionUser } from '@/modules/auth'
+import { deleteBuild, forkBuild, getBuild, listBuilds, restoreRevision, saveBuild } from '@/modules/builds'
+import { addComment, rateBuild, reportTarget, toggleFavorite, toggleFollow } from '@/modules/community'
+import { applyDataset } from '@/modules/ingestion'
+import { hideBuild, hideComment, listReports, resolveReport, setGameStatus, setRole, verifyBuild } from '@/modules/admin'
+import { search } from '@/modules/search'
+import { hitLimit } from '@/modules/rate-limit'
+import { catalog } from '@/games/catalog'
+import { smallDataset, testDb, WF } from '../db'
+
+let db: Db, ana: SessionUser, bruno: SessionUser, admin: SessionUser
+const draft = (over = {}) => ({ game: 'warframe', title: 'Soma crit rifle', summary: 'Test', guide: '', category: 'critical', difficulty: 2, visibility: 'published' as const,
+  config: { slots: { weapon: 'soma-prime', 'mod-1': 'serration' }, inputs: {} }, note: '', ...over })
+
+beforeAll(async () => {
+  db = await testDb()
+  const make = async (n: string) => (await register(db, { email: `${n}@example.test`, password: 'correct horse battery', handle: n, displayName: n }))
+  ana = await make('ana'); bruno = await make('bruno'); admin = await make('admin_user')
+  await db.system(`update users set role = 'admin' where id = $1`, [admin.id])
+  admin = { ...admin, role: 'admin' }
+})
+afterAll(() => db.close())
+
+describe('migrations', () => {
+  it('splits SQL without breaking dollar quotes, strings or comments', () => {
+    expect(statements(`select ';'; -- a; b\ndo $$ begin x; end $$; select 1 - 2`)).toEqual([`select ';'`, 'do $$ begin x; end $$', 'select 1 - 2'])
+  })
+})
+
+describe('catalogue', () => {
+  it('lists the 100 requested games with unique slugs', () => {
+    expect(catalog).toHaveLength(100)
+    expect(new Set(catalog.map((g) => g.slug)).size).toBe(100)
+  })
+})
+
+describe('auth', () => {
+  it('accepts the right password only', async () => {
+    expect((await authenticate(db, 'ANA@example.test ', 'correct horse battery'))?.id).toBe(ana.id)
+    expect(await authenticate(db, 'ana@example.test', 'wrong password!!')).toBeNull()
+    expect(await authenticate(db, 'nobody@example.test', 'correct horse battery')).toBeNull()
+  })
+  it('never stores the password or the session token in clear', async () => {
+    const token = await createSession(db, ana.id)
+    const [u] = await db.system<{ password_hash: string }>('select password_hash from users where id = $1', [ana.id])
+    expect(u!.password_hash).not.toContain('correct horse')
+    expect(await db.system('select 1 from sessions where token_hash = $1', [token])).toEqual([])
+    expect((await readSession(db, token))?.handle).toBe('ana')
+    await endSession(db, token)
+    expect(await readSession(db, token)).toBeNull()
+  })
+  it('ignores expired sessions and suspended accounts', async () => {
+    const token = await createSession(db, bruno.id)
+    await db.system(`update users set suspended = true where id = $1`, [bruno.id])
+    expect(await readSession(db, token)).toBeNull()
+    await db.system(`update users set suspended = false where id = $1`, [bruno.id])
+    await db.system(`update sessions set expires_at = now() - interval '1 second'`)
+    expect(await readSession(db, token)).toBeNull()
+  })
+  it('rejects weak passwords and duplicate accounts', async () => {
+    await expect(register(db, { email: 'x@example.test', password: 'short', handle: 'xxx', displayName: 'x' })).rejects.toThrow(/12/)
+    await expect(register(db, { email: 'ana@example.test', password: 'correct horse battery', handle: 'other', displayName: 'x' })).rejects.toThrow(/already/i)
+  })
+})
+
+describe('builds', () => {
+  it('recalculates metrics on the server and records the version', async () => {
+    const { slug } = await saveBuild(db, ana, { ...draft(), metrics: { burst_dps: 9e9 } } as never)
+    const b = (await getBuild(db, null, 'warframe', slug))!
+    expect(b.metrics.burst_dps).toBeCloseTo(12 * 2.65 * 1.6 * 15, 1)
+    expect(b.origin).toBe('community'); expect(b.freshness).toBe('current'); expect(b.versionLabel).toContain('warframe-items')
+  })
+  it('refuses to publish an invalid build but keeps it as a draft', async () => {
+    const bad = draft({ config: { slots: { weapon: 'soma-prime', 'mod-1': 'serration', 'mod-2': 'serration' }, inputs: {} } })
+    await expect(saveBuild(db, ana, bad)).rejects.toThrow(/twice/)
+    expect((await saveBuild(db, ana, { ...bad, visibility: 'draft' })).slug).toBeTruthy()
+  })
+  it('hides drafts from everyone else', async () => {
+    const { slug } = await saveBuild(db, ana, draft({ title: 'Secret draft', visibility: 'draft' }))
+    expect(await getBuild(db, null, 'warframe', slug)).toBeNull()
+    expect(await getBuild(db, bruno.id, 'warframe', slug)).toBeNull()
+    expect(await getBuild(db, ana.id, 'warframe', slug)).not.toBeNull()
+    expect((await listBuilds(db, null, { game: 'warframe' })).rows.some((b) => b.slug === slug)).toBe(false)
+  })
+  it('keeps history, restores it, and blocks other editors', async () => {
+    const { id, slug } = await saveBuild(db, ana, draft({ title: 'History test' }))
+    await saveBuild(db, ana, draft({ id, title: 'History test v2', config: { slots: { weapon: 'soma-prime' }, inputs: {} } }))
+    expect((await getBuild(db, ana.id, 'warframe', slug))!.revision).toBe(2)
+    await expect(saveBuild(db, bruno, draft({ id, title: 'Hijacked' }))).rejects.toThrow()
+    await restoreRevision(db, ana, id, 1)
+    const b = (await getBuild(db, ana.id, 'warframe', slug))!
+    expect([b.title, b.revision, b.config.slots['mod-1']]).toEqual(['History test', 3, 'serration'])
+    await expect(deleteBuild(db, bruno, id)).rejects.toThrow()
+  })
+  it('forks with attribution', async () => {
+    const { slug } = await saveBuild(db, ana, draft({ title: 'Fork me' }))
+    const f = await forkBuild(db, bruno, 'warframe', slug)
+    const b = (await getBuild(db, bruno.id, 'warframe', f.slug))!
+    expect(b.authorHandle).toBe('bruno'); expect(b.forkedFrom?.slug).toBe(slug); expect(b.visibility).toBe('draft')
+  })
+})
+
+describe('row level security', () => {
+  it('stops direct tampering even when application checks are bypassed', async () => {
+    const { id } = await saveBuild(db, ana, draft({ title: 'RLS target' }))
+    expect(await db.as(bruno.id, (q) => q(`update builds set title = 'pwned' where id = $1 returning id`, [id]))).toEqual([])
+    await expect(db.as(ana.id, (q) => q(`update builds set origin = 'verified' where id = $1`, [id]))).rejects.toThrow(/permission denied/)
+    await expect(db.as(ana.id, (q) => q('select * from users'))).rejects.toThrow(/permission denied/)
+    await expect(db.as(null, (q) => q('select * from sessions'))).rejects.toThrow(/permission denied/)
+    await expect(db.as(bruno.id, (q) => q('insert into comments (build_id, user_id, body) values ($1, $2, $3)', [id, ana.id, 'forged']))).rejects.toThrow(/row-level security/)
+    await expect(db.as(ana.id, (q) => q(`update profiles set reputation = 999 where user_id = $1`, [ana.id]))).rejects.toThrow(/permission denied/)
+  })
+})
+
+describe('community', () => {
+  it('rates once per user and never your own build', async () => {
+    const { id, slug } = await saveBuild(db, ana, draft({ title: 'Rate me' }))
+    await rateBuild(db, bruno, id, 5); await rateBuild(db, bruno, id, 3)
+    const b = (await getBuild(db, null, 'warframe', slug))!
+    expect([b.ratingCount, b.ratingAverage]).toEqual([1, 3])
+    await expect(rateBuild(db, ana, id, 5)).rejects.toThrow()
+  })
+  it('favourites, follows, comments and notifies', async () => {
+    const { id } = await saveBuild(db, ana, draft({ title: 'Social' }))
+    expect(await toggleFavorite(db, bruno, id)).toBe(true); expect(await toggleFavorite(db, bruno, id)).toBe(false)
+    expect(await toggleFollow(db, bruno, 'ana')).toBe(true)
+    await expect(toggleFollow(db, ana, 'ana')).rejects.toThrow()
+    await addComment(db, bruno, id, '<script>alert(1)</script> nice')
+    expect(await db.system('select 1 from notifications where user_id = $1 and kind = $2', [ana.id, 'comment'])).toHaveLength(1)
+  })
+})
+
+describe('moderation', () => {
+  it('requires a role, logs the action and changes visibility', async () => {
+    const { id, slug } = await saveBuild(db, ana, draft({ title: 'Moderate me' }))
+    await expect(hideBuild(db, bruno, id, 'no')).rejects.toThrow(/permission/i)
+    await expect(verifyBuild(db, bruno, id)).rejects.toThrow(/permission/i)
+    await verifyBuild(db, admin, id)
+    expect((await getBuild(db, null, 'warframe', slug))!.origin).toBe('verified')
+    // Editing a verified build removes the badge, because nobody has checked the new content.
+    await saveBuild(db, ana, draft({ id, title: 'Moderate me again' }))
+    expect((await getBuild(db, null, 'warframe', slug))!.origin).toBe('community')
+    await hideBuild(db, admin, id, 'spam')
+    expect(await getBuild(db, null, 'warframe', slug)).toBeNull()
+    await expect(saveBuild(db, ana, draft({ id }))).rejects.toThrow()
+    expect((await db.system('select action from audit_logs where target = $1', [id])).length).toBe(2)
+  })
+  it('handles reports and comments', async () => {
+    const { id } = await saveBuild(db, ana, draft({ title: 'Reported' }))
+    await reportTarget(db, null, { type: 'build', id, reason: 'incorrect', details: 'Wrong mod values' })
+    const open = await listReports(db, admin)
+    expect(open.some((r) => r.target_id === id)).toBe(true)
+    await resolveReport(db, admin, open[0]!.id, 'resolved', 'fixed')
+    const c = await addComment(db, bruno, id, 'bad words')
+    await hideComment(db, admin, c)
+    expect((await db.as(null, (q) => q('select 1 from comments where id = $1', [c])))).toEqual([])
+  })
+  it('lets only admins change roles, and never lets the last admin demote themselves', async () => {
+    await setRole(db, admin, 'bruno', 'moderator')
+    await expect(setRole(db, { ...bruno, role: 'moderator' }, 'ana', 'admin')).rejects.toThrow(/permission/i)
+    await expect(setRole(db, admin, 'admin_user', 'user')).rejects.toThrow(/last admin/i)
+    await setRole(db, admin, 'bruno', 'user')
+  })
+  it('refuses to mark a game available without data', async () => {
+    await expect(setGameStatus(db, admin, 'deepwoken', 'available', '')).rejects.toThrow(/data/i)
+  })
+})
+
+describe('patches', () => {
+  it('records changes and flags only builds whose numbers moved', async () => {
+    const hit = await saveBuild(db, ana, draft({ title: 'Uses Serration' })), miss = await saveBuild(db, ana, draft({ title: 'No Serration', config: { slots: { weapon: 'soma-prime' }, inputs: {} } }))
+    const next = smallDataset('warframe', WF)
+    next.version = 'nerf test'; next.items = next.items.map((i) => (i.id === 'serration' ? { ...i, effects: ['+100% Damage'] } : i))
+    const r = await applyDataset(db, next)
+    expect(r.changed).toBe(1)
+    expect((await getBuild(db, null, 'warframe', hit.slug))!.freshness).toBe('awaiting_review')
+    expect((await getBuild(db, null, 'warframe', miss.slug))!.freshness).toBe('current')
+    expect(await db.system('select 1 from notifications where user_id = $1 and kind = $2', [ana.id, 'patch'])).not.toHaveLength(0)
+    expect((await applyDataset(db, next)).status).toBe('unchanged')
+  })
+  it('marks builds outdated when an item is removed', async () => {
+    const b = await saveBuild(db, ana, draft({ title: 'Uses Point Strike', config: { slots: { weapon: 'soma-prime', 'mod-1': 'point-strike' }, inputs: {} } }))
+    await applyDataset(db, { ...smallDataset('warframe', WF.filter((i) => i !== 'point-strike')), version: 'removal test' })
+    expect((await getBuild(db, null, 'warframe', b.slug))!.freshness).toBe('outdated')
+  })
+})
+
+describe('search', () => {
+  it('tolerates typos and finds aliases', async () => {
+    expect((await search(db, 'serraton')).some((r) => r.type === 'item' && r.title === 'Serration')).toBe(true)
+    expect((await search(db, 'poe2')).some((r) => r.type === 'game' && r.title === 'Path of Exile 2')).toBe(true)
+    expect(await search(db, "'; drop table users; --")).toBeInstanceOf(Array)
+    expect(await search(db, ' ')).toEqual([])
+  })
+})
+
+describe('rate limiting', () => {
+  it('allows up to the limit in a window', async () => {
+    const r = []
+    for (let i = 0; i < 4; i++) r.push(await hitLimit(db, 'test:key', 3, 3600))
+    expect(r).toEqual([true, true, true, false])
+  })
+})

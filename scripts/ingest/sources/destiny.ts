@@ -37,7 +37,8 @@ export async function destiny2(): Promise<GameDataset> {
     const isSuper = type === 'Super Ability' || m?.[2] === 'Super'
     if (!m && !isSuper) continue
     const kind = isSuper ? 'super' : m![2]!.toLowerCase(), cls = CLASS.find((c) => plug.includes(c.toLowerCase())) ?? null
-    const element = m?.[1] ?? ['Prism', 'Solar', 'Arc', 'Void', 'Stasis', 'Strand'].find((e) => plug.includes(e.toLowerCase()))?.replace('Prism', 'Prismatic')
+    // Prismatic aspects keep their original type name; only the plug category gives them away.
+    const element = (/prism/.test(plug) ? 'Prismatic' : m?.[1]) ?? ['Prism', 'Solar', 'Arc', 'Void', 'Stasis', 'Strand'].find((e) => plug.includes(e.toLowerCase()))?.replace('Prism', 'Prismatic')
     const bonus = Object.fromEntries((d.investmentStats ?? []).map((s: Any) => [statName(s.statTypeHash), s.value]).filter(([n, v]: Any) => n && v && !/Cost|Capacity/.test(n)).map(([n, v]: Any) => [`stat_${slugify(n)}`, v]))
     const text = perkText(d.perks)
     if (kind !== 'super' && !text.length && !d.displayProperties.description) continue

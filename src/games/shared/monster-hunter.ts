@@ -2,7 +2,11 @@
 import type { CalcContext, CalcStep, GameAdapter, GameItem, Issue, SlotDef } from '@/core/types'
 
 export interface SkillEffect { attack?: number; attackPct?: number; affinity?: number; woundAffinity?: number; critDamage?: number; element?: number; elementPct?: number; defense?: number; sharpness?: number }
-const CONDITIONAL = /while active|\bwhen\b|\bafter\b|weak (point|spot)|temporar|as soon as|successive|during|on first hit|near /i
+/** Skills tied to one kind of attack, even where the game text does not say so. */
+const SPECIFIC_NAMES = new Set(['Critical Draw', 'Punishing Draw', 'Airborne', 'Rapid Morph', 'Artillery', 'Fortify'])
+const SPECIFIC_TEXT = /draw attack|jumping|morph attack|each attack|shelling/i
+/** Text made only of plain bonuses. If anything is left over, there is a condition we must respect. */
+const PLAIN = /(?:(?:fire|water|thunder|ice|dragon) )?attack \+\d+(?:\.\d+)?%?|affinity \+-?\d+%|bonus: \+\d+|defense \+\d+%?|weapon sharpness \+\d+|increases damage dealt by critical hits (?:by|to) \d+%|elemental resistance \+\d+|[.,\s]/gi
 const ELEMENTS = ['fire', 'water', 'thunder', 'ice', 'dragon'] as const
 const COLOURS = ['red', 'orange', 'yellow', 'green', 'blue', 'white', 'purple'] as const
 export type Colour = (typeof COLOURS)[number]
@@ -24,6 +28,14 @@ export function parseSkillText(text: string): SkillEffect {
   put('defense', n(/defense(?: by)? \+?(\d+)(?![\d.%])/i))
   put('sharpness', n(/sharpness \+(\d+)/i))
   return out
+}
+
+export type Scope = 'always' | 'weak_point' | 'conditional' | 'specific'
+/** When does a skill's bonus apply? Unclear text counts as conditional, never as permanent. */
+export function skillScope(name: string, text: string): Scope {
+  if (SPECIFIC_NAMES.has(name) || SPECIFIC_TEXT.test(text)) return 'specific'
+  if (text.replace(PLAIN, '') === '') return 'always'
+  return /weak (point|spot)/i.test(text) ? 'weak_point' : 'conditional'
 }
 
 interface Skill { name: string; level: number }
@@ -119,12 +131,12 @@ export function createMonsterHunter(rules: MhRules): GameAdapter {
       const sum: Required<SkillEffect> = { attack: 0, attackPct: 0, affinity: 0, woundAffinity: 0, critDamage: 25, element: 0, elementPct: 0, defense: 0, sharpness: 0 }
       const element = d<{ type: string; damage: number; kind?: string } | null>(weapon, 'element')
       for (const s of [...active, ...bonuses.map((b) => ({ ...b, level: 0 }))]) {
-        const needsWeakPoint = /weak (point|spot)/i.test(s.text)
-        const on = needsWeakPoint ? input.weak_point === true : !CONDITIONAL.test(s.text) || /critical hits (by|to)/i.test(s.text) || input.conditional === true
+        const scope = skillScope(s.name, s.text)
+        const on = scope === 'always' || (scope === 'weak_point' ? input.weak_point === true : scope === 'conditional' && input.conditional === true)
         const e = parseSkillText(s.text), kind = /\b(fire|water|thunder|ice|dragon) attack\b/i.exec(s.text)?.[1]?.toLowerCase()
         if (!Object.keys(e).length) continue
         const relevant = !kind || kind === element?.type
-        steps.push({ label: s.level ? `${s.name} ${s.level}` : s.name, value: on && relevant ? 1 : 0, detail: `${s.text}${on ? (relevant ? '' : ' — different element') : ' — condition off'}` })
+        steps.push({ label: s.level ? `${s.name} ${s.level}` : s.name, value: on && relevant ? 1 : 0, detail: `${s.text}${on ? (relevant ? '' : ' — different element') : scope === 'specific' ? ' — only for certain attacks' : ' — condition off'}` })
         if (!on || !relevant) continue
         for (const k of Object.keys(e) as (keyof SkillEffect)[]) {
           if (k === 'critDamage') sum.critDamage = Math.max(sum.critDamage, e.critDamage!)

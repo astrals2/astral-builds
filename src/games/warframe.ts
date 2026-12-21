@@ -3,12 +3,15 @@ import type { CalcContext, CalcStep, GameAdapter, GameItem, Issue } from '@/core
 const PHYSICAL = ['impact', 'puncture', 'slash'] as const
 const BASIC = ['heat', 'cold', 'electricity', 'toxin'] as const
 const COMBINE: Record<string, string> = { 'cold+heat': 'blast', 'electricity+heat': 'radiation', 'heat+toxin': 'gas', 'cold+electricity': 'magnetic', 'cold+toxin': 'viral', 'electricity+toxin': 'corrosive' }
-const FACTIONS = ['Grineer', 'Corpus', 'Infested', 'Corrupted']
+const FACTIONS = ['Grineer', 'Corpus', 'Infested', 'Orokin', 'Murmur']
+/** These need a semi-automatic trigger and fix the fire rate. The dataset omits both rules. */
+const semiOnly = (mod: GameItem) => /^Semi-/.test(mod.name)
 const MODS = Array.from({ length: 8 }, (_, i) => `mod-${i + 1}`)
 /** Versions that replace a mod under a different name. */
 const FAMILY: Record<string, string> = {
   'galvanized chamber': 'split chamber', 'galvanized diffusion': 'barrel diffusion', 'galvanized hell': "hell's chamber", 'galvanized aptitude': 'rifle aptitude',
-  'galvanized savvy': 'shotgun savvy', 'galvanized shot': 'sure shot', 'galvanized steel': 'true steel', 'sacrificial steel': 'true steel',
+  'galvanized savvy': 'shotgun savvy', 'galvanized shot': 'sure shot', 'galvanized steel': 'true steel', 'sacrificial steel': 'true steel', 'sacrificial pressure': 'pressure point',
+  'amalgam ripkas true steel': 'true steel', 'amalgam furax body count': 'body count', 'amalgam javlok magazine warp': 'magazine warp', 'amalgam argonak metal auger': 'metal auger', 'amalgam daikyu target acquired': 'target acquired',
 }
 const family = (name: string) => { const n = name.toLowerCase(); return FAMILY[n] ?? n.replace(/^(primed|umbral|sacrificial|amalgam|archon|spectral|flawed) /, '') }
 
@@ -27,11 +30,13 @@ export function parseMod(mod: GameItem) {
   let header = false
   for (const line of mod.effects) {
     if (/^on .+:$/i.test(line)) { header = true; continue }
+    const f = /^x(\d+(?:\.\d+)?) Damage to (\w+)$/i.exec(line)
+    if (f) { bonuses.push({ key: 'faction', type: f[2], value: Number(f[1]) - 1, conditional: header, bowDouble: false }); continue }
     const m = /^([+-]?\d+(?:\.\d+)?)% (.+)$/.exec(line)
     if (!m) { ignored.push(line); continue }
     const stacks = Number(/stacks up to (\d+)x/i.exec(line)?.[1] ?? 1)
     const bowDouble = /x2 for bows/i.test(m[2]!)
-    const rest = m[2]!.replace(/\(x2 for bows\)/i, '').replace(/ for [\d.]+s\.?.*$/i, '').replace(/ when aiming.*$/i, '').trim()
+    const rest = m[2]!.replace(/\(x2 for (bows|heavy attacks)\)/i, '').replace(/ for [\d.]+s\.?.*$/i, '').replace(/ when aiming.*$/i, '').trim()
     const key = KEYS.find(([re]) => re.test(rest))
     const conditional = header || / for [\d.]+s|when aiming/i.test(m[2]!)
     if (!key) { ignored.push(line); continue }
@@ -44,6 +49,7 @@ export function parseMod(mod: GameItem) {
 
 function fits(weapon: GameItem, mod: GameItem): boolean {
   const c = String(mod.data?.compat ?? '').toLowerCase(), t = String(weapon.type ?? '').toLowerCase(), name = weapon.name.toLowerCase()
+  if (semiOnly(mod) && weapon.data?.trigger !== 'Semi') return false
   if (c === name || name.replace(/ (prime|wraith|vandal)$/, '') === c || name.replace(/^(prisma|kuva|tenet|mk1-|rakta|sancti|secura|synoid|telos|vaykor|coda) ?/, '') === c) return true
   if (weapon.kind === 'melee') return c === 'melee'
   if (weapon.kind === 'secondary') return c.startsWith('pistol')
@@ -155,6 +161,7 @@ export const warframe: GameAdapter = {
       if (b.key === 'faction') { if (b.type === input.target_faction) faction += b.value; continue }
       total[b.key] = (total[b.key] ?? 0) + b.value * (b.bowDouble && weapon.type === 'Bow' ? 2 : 1)
     }
+    if (mods.some(semiOnly)) total.fire_rate = 0
     const g = (k: string) => 1 + (total[k] ?? 0), s = weapon.stats
     const types = damageTypes(weapon, mods, total.damage ?? 0, use)
     const hit = Object.values(types).reduce((n, v) => n + v, 0)

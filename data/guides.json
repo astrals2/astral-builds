@@ -1,0 +1,34 @@
+[
+ {
+  "game": "elden-ring",
+  "slug": "where-attribute-points-stop-paying",
+  "title": "Where attribute points stop paying off",
+  "stage": "fundamentals",
+  "summary": "The scaling curve most weapons use, read from the game regulation file.",
+  "body": "Weapon damage has a fixed base plus a part that grows with your attributes. The growing part follows a curve stored in the game files, and that curve is why the community talks about soft caps.\n\n## The curve\nMost physical weapons use curve 0. At each attribute value it unlocks this share of the weapon's scaling:\n\n- 10: 11.7% of the weapon's scaling, 1.5% per point over the last five points\n- 20: 27.8% of the weapon's scaling, 1.6% per point over the last five points\n- 40: 54.5% of the weapon's scaling, 1.3% per point over the last five points\n- 60: 75.0% of the weapon's scaling, 0.8% per point over the last five points\n- 80: 90.0% of the weapon's scaling, 0.7% per point over the last five points\n- 99: 95.4% of the weapon's scaling, 0.3% per point over the last five points\n\n## What to do with this\n- Meet the weapon's requirements first. An unmet requirement replaces scaling with a 40% penalty.\n- Upgrade the weapon early. Base attack rises with every level, and scaling multiplies that base.\n- After 60 in your main attribute, compare a second attribute or more vigor before adding points.\n- Two-handing multiplies Strength by 1.5, so 54 Strength already counts as 81.\n\n## Common mistakes\n- Comparing weapons at different upgrade levels.\n- Reading attack rating as damage. Defence, resistances and the attack you use decide the final number.\n- Assuming one curve fits all: elemental and status scaling can use other curves. The simulator uses the right one for each weapon."
+ },
+ {
+  "game": "warframe",
+  "slug": "which-mods-to-rank-first",
+  "title": "Which weapon mods to rank first",
+  "stage": "early",
+  "summary": "An upgrade order for a critical rifle, worked out step by step.",
+  "body": "Mods of the same kind add together; different kinds multiply. Your first damage mod is therefore huge, and a second one of the same kind is worth less than something new.\n\n## A worked order\nStarting from an unmodded Soma Prime at max-rank mods, adding whichever mod helps most at each step:\n\n- Heavy Caliber: +165.0% over the previous step, reaching 623 sustained DPS\n- Cryo Rounds: +90.0% over the previous step, reaching 1,183.7 sustained DPS\n- Split Chamber: +90.0% over the previous step, reaching 2,249.1 sustained DPS\n- Vital Sense: +67.5% over the previous step, reaching 3,767.2 sustained DPS\n- Critical Delay: +87.2% over the previous step, reaching 7,051.3 sustained DPS\n- Vile Acceleration: +71.1% over the previous step, reaching 12,065.4 sustained DPS\n- Serration: +66.0% over the previous step, reaching 20,028.5 sustained DPS\n- Hellfire: +47.4% over the previous step, reaching 29,515.7 sustained DPS\n\n## What to take from it\n- Get base damage and multishot first on almost any weapon.\n- Critical mods only pay off on weapons with a good base critical chance.\n- Element mods multiply the whole base damage, so they stay valuable late.\n\n## Requirements\nMax-rank mods cost Endo and Credits, and eight large mods need an Orokin Catalyst and polarised slots. Check the mod drain figure in the simulator before you invest.\n\n## Common mistakes\n- Stacking two mods that raise the same stat.\n- Ignoring reload: compare sustained DPS, not only burst."
+ },
+ {
+  "game": "monster-hunter-wilds",
+  "slug": "attack-or-affinity",
+  "title": "Attack or affinity: how to compare them",
+  "stage": "fundamentals",
+  "summary": "Turning attack, affinity and Critical Boost into one number.",
+  "body": "Attack skills add to raw. Affinity is a chance for a hit to deal 25% more. To compare them, turn both into effective raw.\n\n## The rule\n- Average gain from affinity is affinity × critical bonus.\n- At 50% affinity the average hit is ×1.125. At 100% it is ×1.25.\n- With Critical Boost 5 the bonus is 40%, so 100% affinity becomes ×1.40.\n\n## Break-even\nOn a weapon with 210 raw, attack +9 is worth 4.3%. At a 25% critical bonus you need 17.1% affinity to match it.\n\n## Order of investment\n- Sharpness first. White multiplies raw by 1.32 and blue by 1.2, a 10.0% difference.\n- Then affinity you always have, then affinity that needs a weak point.\n- Critical Boost last: it does nothing without affinity.\n\n## Common mistakes\n- Counting conditional skills as permanent. The simulator keeps them off until you turn them on.\n- Going over 100% affinity. The excess is lost."
+ },
+ {
+  "game": "genshin-impact",
+  "slug": "balancing-crit-rate-and-crit-dmg",
+  "title": "Balancing CRIT Rate and CRIT DMG",
+  "stage": "mid",
+  "summary": "Why 1:2 is the usual target, and when it is not.",
+  "body": "Average damage is multiplied by 1 + CRIT Rate × CRIT DMG. Artifact rolls give twice as much CRIT DMG as CRIT Rate, so the product peaks when CRIT DMG is about twice CRIT Rate.\n\n## Examples\n- 50% and 100%: ×1.50\n- 70% and 140%: ×1.98\n- 30% and 180%: ×1.54, although the same rolls could have given 60% and 120%: ×1.72\n\n## When to break the rule\n- Your character or set grants CRIT Rate in combat. Count it before you balance.\n- You are near 100% CRIT Rate. Anything above is lost.\n- You use Vaporize or Melt often: some Elemental Mastery can beat more CRIT.\n\n## Order of investment\n- Level the weapon and the talents you use before farming for perfect artifacts.\n- Get the right main stats before looking at substats."
+ }
+]
