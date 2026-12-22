@@ -912,6 +912,27 @@ describe('NetHack', () => {
   })
 })
 
+describe('Dungeon Crawl Stone Soup', () => {
+  it('reads the item tables and leaves out removed and oversized items', async () => {
+    const { crawlItems } = await import('../../scripts/ingest/sources/dungeon-crawl-stone-soup')
+    const items = crawlItems([
+      '{ WPN_CLUB, "club", 5, 3, 13,\n SK_MACES_FLAILS, SIZE_LITTLE, SIZE_LITTLE, MI_NONE,',
+      '#if TAG_MAJOR_VERSION == 34\n{ WPN_HAMMER, "hammer", 7, 3, 13,\n SK_MACES_FLAILS, SIZE_LITTLE, SIZE_LITTLE, MI_NONE,\n#endif',
+      '{ WPN_GIANT_CLUB, "giant club", 20, -6, 16,\n SK_MACES_FLAILS, SIZE_LARGE, NUM_SIZE_LEVELS, MI_NONE,',
+      '{ ARM_KITE_SHIELD, "kite shield", 8, -100, 70,\n SLOT_OFFHAND, SIZE_SMALL, SIZE_LARGE, true },',
+      '    DRAGON_ARMOUR(FIRE, "fire", 8, -110, 500,',
+    ].join('\n'))
+    expect(items.map((i) => i.id)).toEqual(['club', 'kite-shield', 'fire-dragon-scales'])
+    expect(items[1]!.stats).toEqual({ shield: 8, encumbrance: 10 })
+    expect(crawlItems('{ WPN_GREAT_MACE, "great mace", 17, -4, 17,\n SK_MACES_FLAILS, SIZE_MEDIUM, NUM_SIZE_LEVELS, MI_NONE,')[0]!.data!.twoHanded).toBe(true)
+    expect(items[2]!.stats).toEqual({ ac: 8, encumbrance: 11 })
+  })
+  it('does not give a shield to a two-handed weapon', () => {
+    const items = dataset('dungeon-crawl-stone-soup').items, two = items.find((i) => i.data?.twoHanded)!, shield = items.find((i) => i.kind === 'shield')!
+    expect(errors(run('dungeon-crawl-stone-soup', { weapon: two.id, shield: shield.id }))).not.toEqual([])
+  })
+})
+
 describe('Pokémon main series', () => {
   it('counts damage against every type, with the bonus for the same type', () => {
     const r = run('pokemon-red-blue-yellow', { pokemon: 'charizard', 'move-1': 'flamethrower' })
