@@ -42,6 +42,7 @@ import { battleForWesnoth } from './battle-for-wesnoth'
 import { heroesOfTheStorm } from './heroes-of-the-storm'
 import { cataclysmDda } from './cataclysm-dda'
 import { yuGiOhMasterDuel } from './yu-gi-oh-master-duel'
+import { yugiohDuelLinks } from './yugioh-duel-links'
 import { fireEmblemHeroes } from './fire-emblem-heroes'
 import { arknights } from './arknights'
 import { recipeBuilds } from './recipe'
@@ -105,6 +106,7 @@ export const GAMES: Record<string, GameBuilds> = {
   'heroes-of-the-storm': heroesOfTheStorm,
   'cataclysm-dda': cataclysmDda,
   'yu-gi-oh-master-duel': yuGiOhMasterDuel,
+  'yugioh-duel-links': yugiohDuelLinks,
   'fire-emblem-heroes': fireEmblemHeroes,
   arknights,
   'world-of-warcraft': worldOfWarcraft,

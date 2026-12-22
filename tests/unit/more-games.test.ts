@@ -577,6 +577,23 @@ describe('Yu-Gi-Oh! Master Duel', () => {
   })
 })
 
+describe('Yu-Gi-Oh! Duel Links', () => {
+  it('keeps only cards of Duel Links, with an Extra Deck every player can hold', async () => {
+    const { ygoItems } = await import('../../scripts/ingest/sources/yu-gi-oh-master-duel')
+    const card = (id: number, archetype: string, frameType = 'effect', formats = ['Duel Links']) => ({ id, name: `${archetype} ${id}`, archetype, frameType, desc: 'text', misc_info: [{ formats }] })
+    const group = (name: string, from: number, links: number) => [...Array.from({ length: 8 }, (_, i) => card(from + i, name)), ...Array.from({ length: links }, (_, i) => card(from + 20 + i, name, 'link'))]
+    const items = ygoItems([...group('Alpha', 0, 5), ...group('Beta', 100, 6), card(200, 'Alpha', 'effect', ['Master Duel'])], 'Duel Links', 5)
+    expect(items.filter((i) => i.kind === 'archetype').map((i) => i.id)).toEqual(['alpha'])
+    expect(items.filter((i) => i.kind === 'main')).toHaveLength(8)
+  })
+  it('keeps a core to its archetype', () => {
+    const data = dataset('yugioh-duel-links'), card = data.items.find((i) => i.kind === 'main')!
+    const own = (card.data!.classes as string[])[0]!, other = data.items.find((i) => i.kind === 'archetype' && i.id !== own)!
+    expect(errors(run('yugioh-duel-links', { class: own, 'main-1': card.id }))).toEqual([])
+    expect(errors(run('yugioh-duel-links', { class: other.id, 'main-1': card.id }))).toContain('main-1')
+  })
+})
+
 describe('Fire Emblem Heroes', () => {
   it('reads each form of a hero and takes the last skill listed in each slot', async () => {
     const { fehItems } = await import('../../scripts/ingest/sources/fire-emblem-heroes')
