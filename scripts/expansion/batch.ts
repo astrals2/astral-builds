@@ -5,11 +5,13 @@ type Entries = Record<string, { state: string; reason: string; attempts?: number
 
 const ORDER = ['Validating', 'Implementing', 'Source verified', 'Researching', 'Pending', 'Source found']
 const rank = (g: Queued) => ORDER.indexOf(g.state)
+// A source that needs permission cannot be acted on, so it comes after every other game.
+const waits = (g: Queued) => Number(g.state === 'Source found')
 
 export function nextBatch(queue: Queued[], current: Batch | null, size = 10): Batch {
   const open = current?.games.filter((s) => queue.some((g) => g.slug === s && g.state !== 'Blocked')) ?? []
   if (current && open.length) return { number: current.number, games: open }
-  const games = queue.filter((g) => rank(g) >= 0).sort((a, b) => (a.attempts ?? 0) - (b.attempts ?? 0) || rank(a) - rank(b)).slice(0, size)
+  const games = queue.filter((g) => rank(g) >= 0).sort((a, b) => waits(a) - waits(b) || (a.attempts ?? 0) - (b.attempts ?? 0) || rank(a) - rank(b)).slice(0, size)
   return { number: (current?.number ?? 0) + 1, games: games.map((g) => g.slug) }
 }
 
