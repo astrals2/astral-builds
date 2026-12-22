@@ -33,3 +33,9 @@ it('keeps Primed and Galvanized mods out of every slot of the build that promise
   const build = all.find((b) => b.slug === 'soma-prime-starter-mods')!, index = indexItems(dataset('warframe').items)
   expect(Object.values(build.config.slots).map((id) => index.get(id ?? '')?.name ?? '').filter((n) => /^Primed |^Galvanized /.test(n))).toEqual([])
 })
+
+it('builds whose title names a level are at that level', () => {
+  const named = (builds as unknown as { title: string; metrics: Record<string, number | null> }[]).flatMap((b) => { const m = /level (\d+)/.exec(b.title); return m ? [{ title: b.title, says: Number(m[1]), is: b.metrics.level }] : [] })
+  expect(named.length).toBeGreaterThan(400)
+  expect(named.filter((b) => b.says !== b.is)).toEqual([])
+})
