@@ -1,0 +1,17 @@
+{
+  "games": {
+    "nightingale": {
+      "state": "Researching",
+      "reason": "No usable table source found. nightingale.fandom.com returned HTTP 402 to WebFetch, so robots.txt and the licence could not be checked; the official patch-note sources (Steam) have no per-weapon numbers. No recipe written.",
+      "tried": ["web search for wiki and weapon tables", "WebFetch nightingale.fandom.com/wiki/Simple_Sword (402)", "web search for official patch notes with stats"],
+      "candidate_source": "https://nightingale.fandom.com/wiki/Simple_Sword (licence and robots unverified)"
+    },
+    "empyrion-galactic-survival": {
+      "state": "Researching",
+      "reason": "Candidate table found: Official Empyrion wiki, Category:Handheld_Weapons (empyrion.fandom.com). WebFetch of robots.txt returned HTTP 403 and of the category page HTTP 402, so robots.txt and licence could not be checked. get.ts and try.ts could not run because Bash was denied in this session, so no recipe was written or tested.",
+      "tried": ["web search for wiki weapon tables", "WebFetch empyrion.fandom.com/robots.txt (403)", "WebFetch Category:Handheld_Weapons (402)"],
+      "candidate_source": "https://empyrion.fandom.com/wiki/Category:Handheld_Weapons (licence and robots unverified)"
+    }
+  },
+  "note": "Bash was denied in this session, so get.ts, try.ts and npm scripts could not run. Fandom wikis answered 402 or 403 to the fetch tool. Neither game is delivered."
+}

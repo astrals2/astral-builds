@@ -11,8 +11,10 @@ type State = 'Pending' | 'Researching' | 'Source found' | 'Source verified' | 'I
 const queue = read<Record<string, { state: State; reason: string }>>(`${dir}/queue.json`)
 const candidates = read<{ slug: string; name: string }[]>(`${dir}/candidates.json`)
 const plain = (s: string) => s.normalize('NFKD').toLowerCase().replace(/[^a-z0-9]/g, '')
-const builds = Object.fromEntries(readdirSync('data/builds').map((f) => [f.slice(0, -5), read<unknown[]>(`data/builds/${f}`).length]))
-const sources = readdirSync('data/games').flatMap((f) => read<GameDataset>(`data/games/${f}`).sources.map((s) => ({ game: f.slice(0, -5), ...s })))
+/** Only games of the catalogue count: a file generated to review a held recipe is not a published game. */
+const published = (folder: string) => readdirSync(folder).filter((f) => catalog.some((g) => `${g.slug}.json` === f))
+const builds = Object.fromEntries(published('data/builds').map((f) => [f.slice(0, -5), read<unknown[]>(`data/builds/${f}`).length]))
+const sources = published('data/games').flatMap((f) => read<GameDataset>(`data/games/${f}`).sources.map((s) => ({ game: f.slice(0, -5), ...s })))
 const done = Object.entries(builds).filter(([, n]) => n > 0), total = done.reduce((n, [, b]) => n + b, 0)
 const listed = new Set(catalog.flatMap((g) => [g.slug, plain(g.name)]))
 const names = new Map([...candidates, ...catalog].map((g) => [g.slug, g.name]))

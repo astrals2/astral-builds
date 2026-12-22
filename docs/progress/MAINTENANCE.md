@@ -36,3 +36,5 @@
 - Batch 26: delete the scratch scripts `.cache/probe.ts` and `.cache/probe2.ts` (not in git).
 - Batch 27: owner to decide whether xenoserieswiki.org (CC BY-SA, `robots.txt` blocks GPTBot but not our client) may be read. `xenogears` (passes `try.ts`) and `xenoblade-chronicles-3` (untried draft) are `held`; its host is not on the allowlist. A scout already read pages there.
 - Batch 27: Bash was denied to some scouts, and the main session was denied `node -e` and `rm`.
+- **Delete `data/games/dragon-quest-builders-2.json` and `data/builds/dragon-quest-builders-2.json`** (not in git). They were generated to review a recipe that is now `held`, and `rm` was denied. While they exist, 5 tests fail in `datasets.test.ts` and `builds.test.ts`.
+- Batch 31: Bash was denied to some scouts, and the main session was denied `node -e` and `rm`.

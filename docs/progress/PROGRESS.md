@@ -1,11 +1,11 @@
 # Progress
 
-- Games with builds: 89
-- Builds: 15983
-- Games in the catalogue: 143
-- Waiting: 450
+- Games with builds: 90
+- Builds: 15987
+- Games in the catalogue: 144
+- Waiting: 449
 - Blocked: 9
-- Last commit: 038bd5c
+- Last commit: d091660
 
 ## Builds per game
 
@@ -81,6 +81,7 @@
 - shin-megami-tensei-v: 10
 - sorcery-contested-realm: 22
 - soul-hackers-2: 14
+- stardew-valley: 4
 - summoners-war-sky-arena: 1648
 - terraria: 12
 - the-binding-of-isaac-rebirth: 5

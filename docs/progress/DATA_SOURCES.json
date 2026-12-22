@@ -886,6 +886,17 @@
   "notes": "Data file of a community fusion tool, read from the raw repository file. The order of the five stats was checked against one demon (Ai-ho, level 16: 6 strength, 9 magic, 6 endurance, 8 agility, 8 luck) in the MIT-licensed Squiddleton/Megaten data. Not checked against the game. The file does not state the game version."
  },
  {
+  "game": "stardew-valley",
+  "id": "recipe",
+  "name": "stardew-valley-data by Christopher Pezza (chiefpansancolt/stardew-valley-data), data/weapons.json and data/footwear.json",
+  "url": "https://raw.githubusercontent.com/chiefpansancolt/stardew-valley-data/main/data/weapons.json",
+  "type": "public_dataset",
+  "licence": "MIT License, Copyright (c) 2026 Christopher Pezza, text at https://raw.githubusercontent.com/chiefpansancolt/stardew-valley-data/main/LICENSE (package.json of the same repository also says MIT). Stardew Valley and its game content belong to ConcernedApe; the repository's licence does not transfer the game's rights, so only item names and numbers are used here.",
+  "reliability": "medium",
+  "verifiedAt": "2026-12-22",
+  "notes": "Structured JSON written by the repository author from the game's data. Weapon damage is given as a minimum and a maximum. The files state no game version and the values were not checked against the game."
+ },
+ {
   "game": "summoners-war-sky-arena",
   "id": "swarfarm",
   "name": "SWARFARM bestiary",

@@ -1,4 +1,103 @@
 {
+ "stardew-valley": {
+  "state": "Completed",
+  "reason": "Recipe from chiefpansancolt/stardew-valley-data (MIT). 4 weapon and footwear builds."
+ },
+ "dont-starve": {
+  "state": "Researching",
+  "reason": "Fandom refused get.ts; GitHub data found has no licence or no numbers. See research/dont-starve.json.",
+  "attempts": 2
+ },
+ "dont-starve-together": {
+  "state": "Researching",
+  "reason": "Same sources as dont-starve. See research/dont-starve.json.",
+  "attempts": 2
+ },
+ "icarus": {
+  "state": "Researching",
+  "reason": "No licensed table found. See research/icarus.json.",
+  "attempts": 2
+ },
+ "once-human": {
+  "state": "Researching",
+  "reason": "Only unlicensed guide sites have numbers. See research/once-human.json.",
+  "attempts": 2
+ },
+ "core-keeper": {
+  "state": "Researching",
+  "reason": "corekeeper.atma.gg says community content is CC BY-NC-SA 4.0 (same open question as Wayfinder in batch 19: does it cover game numbers?). Damage is a range such as 308-376, which the recipe reader drops.",
+  "attempts": 2
+ },
+ "no-mans-sky": {
+  "state": "Researching",
+  "reason": "Leads not tried: zencq/Pi (LICENSE-DATA CC BY 4.0, per-item CSVs in Git LFS, about 50 MB each) and the npm package assistantapps-nomanssky-info (ISC, stat columns not checked).",
+  "attempts": 2
+ },
+ "kenshi": {
+  "state": "Researching",
+  "reason": "Fandom returned 402; no other licensed table found.",
+  "attempts": 2
+ },
+ "rimworld": {
+  "state": "Researching",
+  "reason": "rimworldwiki.com answered 403 to every page and blocks AI bots. No licensed dump found.",
+  "attempts": 2
+ },
+ "oxygen-not-included": {
+  "state": "Researching",
+  "reason": "wiki.gg off limits, Fandom refused, no licensed data with numbers on GitHub.",
+  "attempts": 2
+ },
+ "dragon-quest-builders-2": {
+  "state": "Researching",
+  "reason": "Recipe works (dragon-quest.org, CC BY-SA 3.0) but gives one build, the strongest weapon, so it is held.",
+  "attempts": 1
+ },
+ "dayz": {
+  "state": "Researching",
+  "reason": "Official economy files have no combat numbers; Fandom refused.",
+  "attempts": 2
+ },
+ "grounded": {
+  "state": "Researching",
+  "reason": "No open dataset; Fandom refused. See research/grounded.json.",
+  "attempts": 2
+ },
+ "raft": {
+  "state": "Researching",
+  "reason": "No open dataset; Fandom refused; bloxodes.com states no licence. See research/raft.json.",
+  "attempts": 2
+ },
+ "green-hell": {
+  "state": "Researching",
+  "reason": "Fandom refused; bloxodes.com states no licence; the GitHub code is decompiled and unlicensed.",
+  "attempts": 2
+ },
+ "the-isle": {
+  "state": "Researching",
+  "reason": "Held recipe: antroll.github.io says it is outdated, the spreadsheet behind its numbers has no stated licence and a build is only a species. Host not on the allowlist.",
+  "attempts": 2
+ },
+ "nightingale": {
+  "state": "Researching",
+  "reason": "Fandom refused; patch notes have no weapon numbers. See research/nightingale-empyrion-attempt.json.",
+  "attempts": 2
+ },
+ "empyrion-galactic-survival": {
+  "state": "Researching",
+  "reason": "Fandom refused. See research/nightingale-empyrion-attempt.json.",
+  "attempts": 2
+ },
+ "medieval-dynasty": {
+  "state": "Researching",
+  "reason": "pindrop.gg forbids bulk collection; Fandom refused. See research/medieval-dynasty.json.",
+  "attempts": 2
+ },
+ "stranded-deep": {
+  "state": "Researching",
+  "reason": "Fandom refused; no open dataset. See research/stranded-deep.json.",
+  "attempts": 2
+ },
  "shattered-pixel-dungeon": {
   "state": "Completed",
   "reason": "Official source code, GPL-3.0-or-later, tag v4.0.4. 13 builds by tier."

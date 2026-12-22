@@ -1,0 +1,15 @@
+{
+  "slug": "raft",
+  "name": "Raft",
+  "state": "Blocked",
+  "date": "2026-12-22",
+  "tried": [
+    "WebSearch for GitHub datasets or item JSON for Raft (Redbeet Interactive, Axolot Games): none found; results were for Last Oasis, ARC Raiders, Tarkov and Minecraft data.",
+    "Raft Wiki (raft.fandom.com): the robots.txt and terms could not be read (HTTP 403 and 402 to automated fetches). The host is not on the ingestion allowlist. Its damage values are shown on item pages; not used.",
+    "bloxodes.com/wiki/raft/weapons: weapon damage values are visible (Wooden Spear 5, Metal Spear 10, Machete 15, Titanium Sword 20, arrows 10 to 20), but the footer shows only '© 2026 Bloxodes' with no licence. Not reusable, so not used.",
+    "get.ts and try.ts could not be run: the Bash tool was denied in this session, so no recipe was written or tested."
+  ],
+  "reason": "No source with a licence that covers reuse of the numbers was found. The only usable-looking numbers are on a site with no licence, and the Fandom wiki refuses automated access. Needs a licensed dataset or the owner's decision on Fandom.",
+  "licence_pages": ["https://bloxodes.com/wiki/raft/weapons"],
+  "new_hosts": []
+}

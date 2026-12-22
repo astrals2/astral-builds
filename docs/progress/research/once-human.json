@@ -1,0 +1,16 @@
+{
+  "game": "Once Human",
+  "slug": "once-human",
+  "state": "Blocked",
+  "recipe": null,
+  "tried": [
+    {"source": "wikily.gg (item pages with stat blocks, e.g. Compound Bow)", "result": "stat blocks exist, but no licence or reuse terms shown on the page; terms link at /terms returned 404; not used"},
+    {"source": "game8.co Once Human weapon lists", "result": "commercial guide site; reuse terms not checked; search snippets show mostly navigation; not used"},
+    {"source": "theriagames.com, sportskeeda.com, dexerto.com, bluestacks.com, entrafun.pages.dev", "result": "third-party tier lists and guides; no licence; partial numbers only; not used"},
+    {"source": "oncehuman.fandom.com", "result": "not found in search; Fandom robots.txt refuses bots (403) as seen for another Fandom wiki"},
+    {"source": "oncehuman.game official site", "result": "news and patch notes only in search results; no stats table found"},
+    {"source": "GitHub datamine search for Once Human", "result": "no repository found; results were Genshin Impact data repos, unrelated"}
+  ],
+  "reason": "No source with a stated licence or terms covering reuse of its numbers. The wikis with numbers show no licence, and the fan wiki with the most complete stats has no visible terms.",
+  "next": "Needs a permissive-licence wiki or dataset with HTML tables, or an official source with a reuse statement."
+}

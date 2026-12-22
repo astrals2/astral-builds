@@ -1,0 +1,17 @@
+{
+  "games": ["dont-starve", "dont-starve-together"],
+  "verdict": "blocked",
+  "recipe": null,
+  "tried": [
+    {"source": "dontstarve.wiki.gg (Food/Table, Spoilage, Damage/DST)", "result": "Not used: wiki.gg is off limits for this project."},
+    {"source": "dont-starve.fandom.com/robots.txt", "result": "HTTP 403 when fetched; robots.txt could not be read, so access is not confirmed. Not downloaded."},
+    {"source": "fandom.com terms of use", "result": "HTTP 402 when fetched; terms could not be read."},
+    {"source": "github liolok/dst-scripts", "result": "Extracted Klei DST Lua code, no LICENSE file. Rejected: game copyright, no licence."},
+    {"source": "github dnalchemist/dont-starve-together", "result": "MIT, but only LICENSE and docker-compose.yml. No game data. Rejected."},
+    {"source": "github vietnd69/dst-api-webdocs (MIT) and its GitHub Pages docs", "result": "Documents Klei scripts; no data files. Page api-vanilla/prefabs/items returned 404. Rejected."},
+    {"source": "github gimme/item-meta", "result": "MIT client mod for tooltips, no data export. Rejected."},
+    {"source": "github search for DST/DS data repos", "result": "GitHub API search for 'dont starve data json' returned 0 results."}
+  ],
+  "blocker": "No licensed, machine-readable or robots-allowed HTML table of item numbers (damage, hunger, sanity, health, perishability) was found. The main community wiki is wiki.gg (off limits) and the fandom wiki blocks robots.txt access.",
+  "needs": "Owner decision: permission for a licensed Don't Starve wiki (for example Fandom, after its terms are read), or a CC0/MIT data export of the item tables."
+}

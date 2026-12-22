@@ -1,0 +1,6 @@
+{
+  "slug": "medieval-dynasty",
+  "state": "Blocked",
+  "reason": "No source with a usable licence and numbers was found. Tried: (1) Fandom wiki (medievaldynasty.fandom.com/wiki/Weapons): robots.txt answers 403, so get.ts refuses. (2) pindrop.gg/medieval-dynasty/items: has item stats (weapon_damage.json, armors.json) read from game files, but its Terms (section 27 and 5) forbid automated bulk collection and republishing of its data without written permission, and no open licence is stated. Not used. (3) ludo.guide Medieval Dynasty guides: prose, no numeric tables; terms not open. (4) Web search for a GitHub datamine or official wiki with a CC or MIT licence: none found.",
+  "next": "Needs an official or open-licensed table of weapon damage and armour values, or written permission from pindrop.gg or a wiki host whose robots.txt allows access."
+}

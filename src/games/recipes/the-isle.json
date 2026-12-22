@@ -1,0 +1,54 @@
+{
+  "slug": "the-isle",
+  "held": "The page says it is outdated, the licence of the spreadsheet behind its numbers is not stated, and a build would only be one species. Needs a current source with a clear licence.",
+  "name": "The Isle",
+  "section": "Survival and crafting",
+  "source": {
+    "name": "The Isle - Info by Antroll, Dinosaurs stats page",
+    "url": "https://antroll.github.io/the-isle-info/stats.html",
+    "licence": "MIT, as stated in the page footer ('© 2021 MIT License'), https://antroll.github.io/the-isle-info/stats.html. The page credits its numbers to a stats spreadsheet by TSND, which states no licence on the page. The Isle is the property of its developer, Isle Dev.",
+    "reliability": "low",
+    "notes": "Fan-compiled dinosaur table, read from the page HTML. The page says it is outdated (a 2021 version, with a newer site that has no stats table). Growth times are not used because their cell also holds hidden text. The 12 rows marked as the Progression mod (hidden on the page by default) are removed. Not checked against the game."
+  },
+  "stats": {
+    "damage": "Base damage",
+    "health": "Health",
+    "speed": "Speed (km/h)",
+    "ambush": "Ambush speed (km/h)",
+    "bleed": "Base bleed"
+  },
+  "tables": [
+    {
+      "kind": "dinosaur",
+      "label": "Dinosaurs",
+      "url": "https://antroll.github.io/the-isle-info/stats.html",
+      "format": "html",
+      "id": "Dinosaur Name",
+      "name": "Dinosaur Name",
+      "stats": {
+        "damage": "Base Damage",
+        "health": "Health",
+        "speed": "Speed (km/h)",
+        "ambush": "Ambush (km/h)",
+        "bleed": "Base Bleed"
+      },
+      "except": {
+        "Dinosaur Name": [
+          "Acrocanthosaurus", "Albertosaurus", "Ankylosaurus", "Austroraptor", "Baryonyx", "Camarasaurus",
+          "Herrerasaurus", "Puertasaurus", "Shantungosaurus", "Spinosaurus", "Stegosaurus", "Therizinosaurus"
+        ]
+      }
+    }
+  ],
+  "slots": [
+    { "id": "dinosaur", "label": "Dinosaur", "kind": "dinosaur", "required": true }
+  ],
+  "subject": "dinosaur",
+  "limitations": [
+    "A build is one dinosaur species. Only the listed numbers are compared: base damage, health, speed, ambush speed and base bleed. Mass, diet, alternate attack, sprint duration and growth time are not scored.",
+    "Growth time and sprint duration are not numbers in the source table, so they are left out.",
+    "Progression-mod species are removed. Their rows are hidden on the page by default, and the base game is assumed.",
+    "Stats are from an outdated fan table and are not checked against the current game version. Values may differ from what the game shows today.",
+    "Individual dinosaur builds are not ranked by how well players do with them; a higher number does not mean a better pick."
+  ]
+}

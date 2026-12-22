@@ -1,0 +1,6 @@
+{
+  "slug": "stranded-deep",
+  "state": "Blocked",
+  "reason": "No source with a usable licence and numbers was found. Tried: (1) Fandom wiki Tools page (strandeddeep.fandom.com/wiki/Tools), which has damage, durability and purpose columns: robots.txt answers 403, so get.ts refuses. (2) Archived Gamepedia wiki (strandeddeep.gamepedia.com): robots.txt answers 403. (3) ludo.guide Stranded Deep items page: no numeric table; footer gives Ludo Sweden terms only. (4) Web searches for a GitHub datamine or open-licensed CSV of Stranded Deep items: none found.",
+  "next": "Needs an open-licensed items table with damage and durability, or an official source whose robots.txt allows access."
+}

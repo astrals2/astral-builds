@@ -1,0 +1,16 @@
+{
+  "slug": "grounded",
+  "name": "Grounded",
+  "state": "Blocked",
+  "date": "2026-12-22",
+  "tried": [
+    "WebSearch for GitHub or open datasets with Grounded weapon damage: none found.",
+    "WebSearch for a Grounded wiki weapon table: only grounded.fandom.com pages (creature strengths, tools list) and Windows Central / GamesRadar guides, with no licence for their numbers.",
+    "Grounded 2 numeric ratings on guided.news: a different game, not used.",
+    "Fandom (grounded.fandom.com): robots.txt and terms could not be read (HTTP 403 and 402 to automated fetches). The host is not on the ingestion allowlist. Not used.",
+    "get.ts and try.ts could not be run: the Bash tool was denied in this session, so no recipe was written or tested."
+  ],
+  "reason": "No source with a licence that covers reuse of numbers was found. Fandom's licence is CC BY-SA in general, but automated access is refused, so it cannot be read here. Needs a licensed dataset (datamined tables with a clear licence) or the owner's decision on Fandom.",
+  "licence_pages": ["https://grounded.fandom.com/wiki/Creature_Strengths_and_Weaknesses"],
+  "new_hosts": []
+}

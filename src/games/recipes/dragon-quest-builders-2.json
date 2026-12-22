@@ -1,0 +1,32 @@
+{
+  "slug": "dragon-quest-builders-2",
+  "held": "One slot and one number give a single build, the strongest weapon. Needs armour or accessory values from a licensed source.",
+  "name": "Dragon Quest Builders 2",
+  "section": "Survival and crafting",
+  "source": {
+    "name": "Dragon Quest Wiki (dragon-quest.org), list of weapons in Dragon Quest Builders 2",
+    "url": "https://dragon-quest.org/wiki/List_of_weapons_in_Dragon_Quest_Builders_2",
+    "licence": "Text content is available under Creative Commons Attribution-ShareAlike License, as the footer of https://dragon-quest.org/wiki/List_of_weapons_in_Dragon_Quest_Builders_2 states (licence link CC BY-SA 3.0, http://creativecommons.org/licenses/by-sa/3.0/). Dragon Quest Builders 2 is the property of Square Enix. Robots.txt of dragon-quest.org disallows only Special pages for all agents.",
+    "reliability": "medium",
+    "notes": "Community wiki table, read from the page HTML. The Damage column is the weapon's attack value as the wiki gives it; the page states no game version or platform. Only the name, the damage and the crafting station are read. Starred versions (such as 3* Falcon Blade) are separate rows on the page and are kept as separate items."
+  },
+  "stats": { "damage": "Damage" },
+  "tables": [
+    {
+      "kind": "weapon", "label": "Weapons", "url": "https://dragon-quest.org/wiki/List_of_weapons_in_Dragon_Quest_Builders_2",
+      "format": "html", "id": "Name", "name": "Name",
+      "stats": { "damage": "Damage" },
+      "acquisition": "Created in:"
+    }
+  ],
+  "slots": [
+    { "id": "weapon", "label": "Weapon", "kind": "weapon", "required": true }
+  ],
+  "limitations": [
+    "Only the Damage value of each weapon is compared. Armour, shields, accessories, skills, tools and character stats are not in the source table and are not counted.",
+    "The page gives no game version and no platform, so the values are not checked against the game.",
+    "Each weapon is listed with the crafting station it is made at (the Created in column). The crafting station is not a choice made by the build; the build is one weapon.",
+    "Some weapon pages on the wiki are not yet written (red links), but the damage values are still listed on the table.",
+    "Weapon effects, such as status effects or extra damage against dragons, are not counted."
+  ]
+}

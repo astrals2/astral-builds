@@ -1,0 +1,17 @@
+{
+  "game": "ICARUS",
+  "slug": "icarus",
+  "state": "Blocked",
+  "recipe": null,
+  "tried": [
+    {"source": "icarus.fandom.com (Fandom wiki, weapon and category pages)", "result": "robots.txt answers 403 to the ingest script and WebFetch; refused, not fetched"},
+    {"source": "bloxodes.com/wiki/icarus/weapons", "result": "downloaded, but only prose guide text; no HTML tables; no licence statement (only a Terms of Service link, which returns 404 at /terms); not usable"},
+    {"source": "eip.gg ICARUS weapons guide (staging2.eip.gg)", "result": "search snippets only (spear damage ranges); no licence or terms seen; not fetched in full"},
+    {"source": "thelysdexicone.github.io/icarus (Icarus Companion, 'ripped game data')", "result": "no licence, no source repo, no JSON URL; GitHub licence API returns 404; unusable"},
+    {"source": "GitHub datamine search for ICARUS", "result": "no repository found"},
+    {"source": "supercraft.host firearms guide", "result": "hosting-company promotional page, no licence; not used"},
+    {"source": "playicarus.com official stats", "result": "no weapon stats table found in search"}
+  ],
+  "reason": "No source with a stated licence or terms that allows reuse and that has tabular numbers. Fandom refuses bots at robots.txt. Guides have prose only or no licence.",
+  "next": "Needs a permissive-licence wiki or dataset with HTML tables (for example a CC BY-SA wiki not blocking bots) or a datamine with a licence."
+}

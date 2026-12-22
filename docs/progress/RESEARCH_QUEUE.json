@@ -2306,61 +2306,71 @@
   "slug": "ftl-faster-than-light",
   "name": "FTL: Faster Than Light",
   "state": "Researching",
-  "reason": "No licensed, reachable weapon table. See research/ftl-faster-than-light.json."
+  "reason": "No licensed, reachable weapon table. See research/ftl-faster-than-light.json.",
+  "attempts": 1
  },
  {
   "slug": "into-the-breach",
   "name": "Into the Breach",
   "state": "Researching",
-  "reason": "Fandom refuses the crawler; no licensed data file. See research/into-the-breach.json."
+  "reason": "Fandom refuses the crawler; no licensed data file. See research/into-the-breach.json.",
+  "attempts": 1
  },
  {
   "slug": "griftlands",
   "name": "Griftlands",
   "state": "Researching",
-  "reason": "Fandom and the Klei forum export are refused; no licensed data file. See research/griftlands.json."
+  "reason": "Fandom and the Klei forum export are refused; no licensed data file. See research/griftlands.json.",
+  "attempts": 1
  },
  {
   "slug": "one-step-from-eden",
   "name": "One Step From Eden",
   "state": "Researching",
-  "reason": "Only store and trope pages found; Fandom refuses the crawler."
+  "reason": "Only store and trope pages found; Fandom refuses the crawler.",
+  "attempts": 1
  },
  {
   "slug": "peglin",
   "name": "Peglin",
   "state": "Researching",
-  "reason": "Fandom refuses; bloxodes and ludo.guide forbid reuse; GitHub tools have no licensed data file."
+  "reason": "Fandom refuses; bloxodes and ludo.guide forbid reuse; GitHub tools have no licensed data file.",
+  "attempts": 1
  },
  {
   "slug": "cult-of-the-lamb",
   "name": "Cult of the Lamb",
   "state": "Researching",
-  "reason": "Fandom refuses; guides have no reuse licence; the official site has no tables."
+  "reason": "Fandom refuses; guides have no reuse licence; the official site has no tables.",
+  "attempts": 1
  },
  {
   "slug": "caves-of-qud",
   "name": "Caves of Qud",
   "state": "Researching",
-  "reason": "The official wiki (CC BY-NC-SA 4.0) disallows Anthropic crawlers in robots.txt; do not allow the host. No licensed data file."
+  "reason": "The official wiki (CC BY-NC-SA 4.0) disallows Anthropic crawlers in robots.txt; do not allow the host. No licensed data file.",
+  "attempts": 1
  },
  {
   "slug": "dungeon-of-the-endless",
   "name": "Dungeon of the Endless",
   "state": "Researching",
-  "reason": "Fandom refuses; wikiwiki.jp terms do not allow reuse. See research/dungeon-of-the-endless.json."
+  "reason": "Fandom refuses; wikiwiki.jp terms do not allow reuse. See research/dungeon-of-the-endless.json.",
+  "attempts": 1
  },
  {
   "slug": "returnal",
   "name": "Returnal",
   "state": "Researching",
-  "reason": "Fandom refuses; GamePressure forbids copying; no data file found."
+  "reason": "Fandom refuses; GamePressure forbids copying; no data file found.",
+  "attempts": 1
  },
  {
   "slug": "minecraft",
   "name": "Minecraft",
   "state": "Researching",
-  "reason": "PrismarineJS minecraft-data (MIT) has only durability and food values: the recipe builds would be arbitrary, so it was rejected. Do not register src/games/recipes/minecraft.json (untracked; it could not be moved). Needs attack damage and armour values with a clear licence."
+  "reason": "PrismarineJS minecraft-data (MIT) has only durability and food values: the recipe builds would be arbitrary, so it was rejected. Do not register src/games/recipes/minecraft.json (untracked; it could not be moved). Needs attack damage and armour values with a clear licence.",
+  "attempts": 1
  },
  {
   "slug": "valheim",
@@ -2373,37 +2383,43 @@
   "slug": "the-forest",
   "name": "The Forest",
   "state": "Researching",
-  "reason": "PinDrop terms forbid reuse; Fandom refuses; no licensed data file."
+  "reason": "PinDrop terms forbid reuse; Fandom refuses; no licensed data file.",
+  "attempts": 1
  },
  {
   "slug": "sons-of-the-forest",
   "name": "Sons of the Forest",
   "state": "Researching",
-  "reason": "Fandom refuses; SOTFEdit (MIT) has no weapon damage or armour values."
+  "reason": "Fandom refuses; SOTFEdit (MIT) has no weapon damage or armour values.",
+  "attempts": 1
  },
  {
   "slug": "subnautica",
   "name": "Subnautica",
   "state": "Researching",
-  "reason": "No licensed source with stats. See research/subnautica-games.json."
+  "reason": "No licensed source with stats. See research/subnautica-games.json.",
+  "attempts": 1
  },
  {
   "slug": "subnautica-below-zero",
   "name": "Subnautica: Below Zero",
   "state": "Researching",
-  "reason": "No licensed source with stats. See research/subnautica-games.json."
+  "reason": "No licensed source with stats. See research/subnautica-games.json.",
+  "attempts": 1
  },
  {
   "slug": "the-long-dark",
   "name": "The Long Dark",
   "state": "Researching",
-  "reason": "Fandom refuses; no licensed data set. See research/the-long-dark.json."
+  "reason": "Fandom refuses; no licensed data set. See research/the-long-dark.json.",
+  "attempts": 1
  },
  {
   "slug": "ark-survival-evolved",
   "name": "ARK: Survival Evolved",
   "state": "Researching",
-  "reason": "ARKStatsExtractor (MIT) has only unnamed creature stat arrays and no equipment; wiki.gg is off limits."
+  "reason": "ARKStatsExtractor (MIT) has only unnamed creature stat arrays and no equipment; wiki.gg is off limits.",
+  "attempts": 1
  },
  {
   "slug": "ark-survival-ascended",
@@ -2415,7 +2431,8 @@
   "slug": "conan-exiles",
   "name": "Conan Exiles",
   "state": "Researching",
-  "reason": "No licensed item numbers. See research/conan-exiles.json."
+  "reason": "No licensed item numbers. See research/conan-exiles.json.",
+  "attempts": 1
  },
  {
   "slug": "enshrouded",
@@ -2432,14 +2449,16 @@
  {
   "slug": "dont-starve",
   "name": "Don't Starve",
-  "state": "Pending",
-  "reason": "No source checked yet."
+  "state": "Researching",
+  "reason": "Fandom refused get.ts; GitHub data found has no licence or no numbers. See research/dont-starve.json.",
+  "attempts": 2
  },
  {
   "slug": "dont-starve-together",
   "name": "Don't Starve Together",
-  "state": "Pending",
-  "reason": "No source checked yet."
+  "state": "Researching",
+  "reason": "Same sources as dont-starve. See research/dont-starve.json.",
+  "attempts": 2
  },
  {
   "slug": "rust",
@@ -2451,50 +2470,51 @@
  {
   "slug": "icarus",
   "name": "ICARUS",
-  "state": "Pending",
-  "reason": "No source checked yet."
+  "state": "Researching",
+  "reason": "No licensed table found. See research/icarus.json.",
+  "attempts": 2
  },
  {
   "slug": "once-human",
   "name": "Once Human",
-  "state": "Pending",
-  "reason": "No source checked yet."
+  "state": "Researching",
+  "reason": "Only unlicensed guide sites have numbers. See research/once-human.json.",
+  "attempts": 2
  },
  {
   "slug": "core-keeper",
   "name": "Core Keeper",
-  "state": "Pending",
-  "reason": "No source checked yet."
- },
- {
-  "slug": "stardew-valley",
-  "name": "Stardew Valley",
-  "state": "Pending",
-  "reason": "No source checked yet."
+  "state": "Researching",
+  "reason": "corekeeper.atma.gg says community content is CC BY-NC-SA 4.0 (same open question as Wayfinder in batch 19: does it cover game numbers?). Damage is a range such as 308-376, which the recipe reader drops.",
+  "attempts": 2
  },
  {
   "slug": "no-mans-sky",
   "name": "No Man's Sky",
-  "state": "Pending",
-  "reason": "No source checked yet."
+  "state": "Researching",
+  "reason": "Leads not tried: zencq/Pi (LICENSE-DATA CC BY 4.0, per-item CSVs in Git LFS, about 50 MB each) and the npm package assistantapps-nomanssky-info (ISC, stat columns not checked).",
+  "attempts": 2
  },
  {
   "slug": "kenshi",
   "name": "Kenshi",
-  "state": "Pending",
-  "reason": "No source checked yet."
+  "state": "Researching",
+  "reason": "Fandom returned 402; no other licensed table found.",
+  "attempts": 2
  },
  {
   "slug": "rimworld",
   "name": "RimWorld",
-  "state": "Pending",
-  "reason": "No source checked yet."
+  "state": "Researching",
+  "reason": "rimworldwiki.com answered 403 to every page and blocks AI bots. No licensed dump found.",
+  "attempts": 2
  },
  {
   "slug": "oxygen-not-included",
   "name": "Oxygen Not Included",
-  "state": "Pending",
-  "reason": "No source checked yet."
+  "state": "Researching",
+  "reason": "wiki.gg off limits, Fandom refused, no licensed data with numbers on GitHub.",
+  "attempts": 2
  },
  {
   "slug": "project-zomboid",
@@ -2506,62 +2526,72 @@
  {
   "slug": "dragon-quest-builders-2",
   "name": "Dragon Quest Builders 2",
-  "state": "Pending",
-  "reason": "No source checked yet."
+  "state": "Researching",
+  "reason": "Recipe works (dragon-quest.org, CC BY-SA 3.0) but gives one build, the strongest weapon, so it is held.",
+  "attempts": 1
  },
  {
   "slug": "dayz",
   "name": "DayZ",
-  "state": "Pending",
-  "reason": "No source checked yet."
+  "state": "Researching",
+  "reason": "Official economy files have no combat numbers; Fandom refused.",
+  "attempts": 2
  },
  {
   "slug": "grounded",
   "name": "Grounded",
-  "state": "Pending",
-  "reason": "No source checked yet."
+  "state": "Researching",
+  "reason": "No open dataset; Fandom refused. See research/grounded.json.",
+  "attempts": 2
  },
  {
   "slug": "raft",
   "name": "Raft",
-  "state": "Pending",
-  "reason": "No source checked yet."
+  "state": "Researching",
+  "reason": "No open dataset; Fandom refused; bloxodes.com states no licence. See research/raft.json.",
+  "attempts": 2
  },
  {
   "slug": "green-hell",
   "name": "Green Hell",
-  "state": "Pending",
-  "reason": "No source checked yet."
+  "state": "Researching",
+  "reason": "Fandom refused; bloxodes.com states no licence; the GitHub code is decompiled and unlicensed.",
+  "attempts": 2
  },
  {
   "slug": "the-isle",
   "name": "The Isle",
-  "state": "Pending",
-  "reason": "No source checked yet."
+  "state": "Researching",
+  "reason": "Held recipe: antroll.github.io says it is outdated, the spreadsheet behind its numbers has no stated licence and a build is only a species. Host not on the allowlist.",
+  "attempts": 2
  },
  {
   "slug": "nightingale",
   "name": "Nightingale",
-  "state": "Pending",
-  "reason": "No source checked yet."
+  "state": "Researching",
+  "reason": "Fandom refused; patch notes have no weapon numbers. See research/nightingale-empyrion-attempt.json.",
+  "attempts": 2
  },
  {
   "slug": "empyrion-galactic-survival",
   "name": "Empyrion: Galactic Survival",
-  "state": "Pending",
-  "reason": "No source checked yet."
+  "state": "Researching",
+  "reason": "Fandom refused. See research/nightingale-empyrion-attempt.json.",
+  "attempts": 2
  },
  {
   "slug": "medieval-dynasty",
   "name": "Medieval Dynasty",
-  "state": "Pending",
-  "reason": "No source checked yet."
+  "state": "Researching",
+  "reason": "pindrop.gg forbids bulk collection; Fandom refused. See research/medieval-dynasty.json.",
+  "attempts": 2
  },
  {
   "slug": "stranded-deep",
   "name": "Stranded Deep",
-  "state": "Pending",
-  "reason": "No source checked yet."
+  "state": "Researching",
+  "reason": "Fandom refused; no open dataset. See research/stranded-deep.json.",
+  "attempts": 2
  },
  {
   "slug": "astroneer",
