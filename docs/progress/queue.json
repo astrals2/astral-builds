@@ -1589,76 +1589,76 @@
  "digital-devil-saga": {
   "state": "Researching",
   "reason": "No data in megaten-fusion-tool or Squiddleton/Megaten; megatenwiki and StrategyWiki refuse AI agents. See research/digital-devil-saga.json.",
-  "attempts": 1
+  "attempts": 2
  },
  "chrono-trigger": {
   "state": "Researching",
   "reason": "No reusable source: robots.txt refusals or all rights reserved. See research/chrono-trigger-chrono-cross.json.",
-  "attempts": 1
+  "attempts": 2
  },
  "chrono-cross": {
   "state": "Researching",
   "reason": "No reusable source found. See research/chrono-trigger-chrono-cross.json.",
-  "attempts": 1
+  "attempts": 2
  },
  "xenoblade-chronicles": {
   "state": "Researching",
   "reason": "No weapon table with numbers found; Xeno Series Wiki blocks GPTBot. See research/xenoblade-chronicles.json.",
-  "attempts": 1
+  "attempts": 2
  },
  "xenoblade-chronicles-2": {
   "state": "Researching",
   "reason": "No full numeric table found; Xeno Series Wiki blocks GPTBot. See research/xenoblade-chronicles-2-3.json.",
-  "attempts": 1
+  "attempts": 2
  },
  "xenoblade-chronicles-3": {
   "state": "Researching",
   "reason": "Untried draft recipe is held: Xeno Series Wiki (CC BY-SA 4.0) blocks GPTBot. Needs permission or the owner's decision.",
-  "attempts": 1
+  "attempts": 2
  },
  "xenoblade-chronicles-x": {
   "state": "Researching",
   "reason": "No weapon or Skell list found. See research/xenoblade-chronicles-x.json.",
-  "attempts": 1
+  "attempts": 2
  },
  "tales-of-berseria": {
   "state": "Researching",
   "reason": "No licensed source; Fandom answers 403 to robots.txt.",
-  "attempts": 1
+  "attempts": 2
  },
  "tales-of-arise": {
   "state": "Researching",
   "reason": "No licensed source; Fandom answers 403 to robots.txt.",
-  "attempts": 1
+  "attempts": 2
  },
  "tales-of-vesperia": {
   "state": "Researching",
   "reason": "No licensed source. See research/tales-of-vesperia-zestiria.json.",
-  "attempts": 1
+  "attempts": 2
  },
  "tales-of-zestiria": {
   "state": "Researching",
   "reason": "No licensed source. See research/tales-of-vesperia-zestiria.json.",
-  "attempts": 1
+  "attempts": 2
  },
  "star-ocean-the-second-story-r": {
   "state": "Researching",
   "reason": "Sites found refuse access or reuse. See research/star-ocean-2r-eiyuden-notes.json.",
-  "attempts": 1
+  "attempts": 2
  },
  "eiyuden-chronicle-hundred-heroes": {
   "state": "Researching",
   "reason": "Only wiki.gg and sites that refuse access or reuse. See research/star-ocean-2r-eiyuden-notes.json.",
-  "attempts": 1
+  "attempts": 2
  },
  "lost-odyssey": {
   "state": "Researching",
   "reason": "Fandom refuses automated reading; no other table found.",
-  "attempts": 1
+  "attempts": 2
  },
  "xenogears": {
   "state": "Researching",
   "reason": "Recipe passes try.ts but is held: Xeno Series Wiki (CC BY-SA) blocks GPTBot. Needs permission or the owner's decision.",
-  "attempts": 1
+  "attempts": 2
  }
 }
