@@ -257,6 +257,18 @@
   "notes": "Item and champion values only. Ability scaling is not in this source."
  },
  {
+  "game": "lineage-ii",
+  "id": "l2solo",
+  "name": "L2Solo knowledge base",
+  "url": "https://github.com/pmbstyle/L2Solo",
+  "type": "community_reference",
+  "licence": "Apache-2.0 (repository, a fork of NodeL2). Lineage II © NCSOFT",
+  "reliability": "low",
+  "publishedAt": "2026-12-10",
+  "verifiedAt": "2026-12-22",
+  "notes": "A community server emulator with classic-era items, not the official game."
+ },
+ {
   "game": "lords-of-the-fallen-2023",
   "id": "lotfcalc",
   "name": "LOTFCalc",

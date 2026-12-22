@@ -1,14 +1,68 @@
 [
  {
+  "slug": "final-fantasy-xiv",
+  "name": "Final Fantasy XIV",
+  "state": "Blocked",
+  "reason": "Datamining repository has no licence."
+ },
+ {
+  "slug": "albion-online",
+  "name": "Albion Online",
+  "state": "Blocked",
+  "reason": "ao-bin-dumps has no licence."
+ },
+ {
+  "slug": "wuthering-waves",
+  "name": "Wuthering Waves",
+  "state": "Blocked",
+  "reason": "Data repositories found have no licence."
+ },
+ {
   "slug": "arknights",
   "name": "Arknights",
   "state": "Blocked",
   "reason": "The client data dump has no licence."
  },
  {
+  "slug": "fire-emblem-heroes",
+  "name": "Fire Emblem Heroes",
+  "state": "Blocked",
+  "reason": "No source with a compatible licence."
+ },
+ {
   "slug": "blue-archive",
   "name": "blue-archive",
   "state": "Blocked",
   "reason": "SchaleDB has no licence."
+ },
+ {
+  "slug": "heroes-of-the-storm",
+  "name": "heroes-of-the-storm",
+  "state": "Blocked",
+  "reason": "Parser is MIT; no permission found for the game data."
+ },
+ {
+  "slug": "valheim",
+  "name": "valheim",
+  "state": "Blocked",
+  "reason": "Repository found has no licence."
+ },
+ {
+  "slug": "rust",
+  "name": "rust",
+  "state": "Blocked",
+  "reason": "Repositories found have no licence."
+ },
+ {
+  "slug": "brotato",
+  "name": "brotato",
+  "state": "Blocked",
+  "reason": "Repository found has no licence."
+ },
+ {
+  "slug": "risk-of-rain-2",
+  "name": "risk-of-rain-2",
+  "state": "Blocked",
+  "reason": "Repository found has no licence."
  }
 ]

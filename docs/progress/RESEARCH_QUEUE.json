@@ -6,12 +6,6 @@
   "reason": "No source checked yet."
  },
  {
-  "slug": "final-fantasy-xiv",
-  "name": "Final Fantasy XIV",
-  "state": "Discovered",
-  "reason": "No source checked yet."
- },
- {
   "slug": "the-elder-scrolls-online",
   "name": "The Elder Scrolls Online",
   "state": "Discovered",
@@ -21,7 +15,7 @@
   "slug": "guild-wars-2",
   "name": "Guild Wars 2",
   "state": "Source Research",
-  "reason": "Official API; terms of use still to read."
+  "reason": "Official API: needs api.guildwars2.com on the allowlist and a reading of its terms."
  },
  {
   "slug": "black-desert-online",
@@ -32,12 +26,6 @@
  {
   "slug": "lost-ark",
   "name": "Lost Ark",
-  "state": "Discovered",
-  "reason": "No source checked yet."
- },
- {
-  "slug": "albion-online",
-  "name": "Albion Online",
   "state": "Discovered",
   "reason": "No source checked yet."
  },
@@ -75,7 +63,7 @@
   "slug": "eve-online",
   "name": "EVE Online",
   "state": "Source Research",
-  "reason": "Official SDE; licence still to read."
+  "reason": "Official SDE: terms not confirmed; fittings need the dogma rules."
  },
  {
   "slug": "blade-soul",
@@ -86,12 +74,6 @@
  {
   "slug": "aion",
   "name": "Aion",
-  "state": "Discovered",
-  "reason": "No source checked yet."
- },
- {
-  "slug": "lineage-ii",
-  "name": "Lineage II",
   "state": "Discovered",
   "reason": "No source checked yet."
  },
@@ -252,12 +234,6 @@
   "reason": "No source checked yet."
  },
  {
-  "slug": "wuthering-waves",
-  "name": "Wuthering Waves",
-  "state": "Discovered",
-  "reason": "No source checked yet."
- },
- {
   "slug": "honkai-impact-3rd",
   "name": "Honkai Impact 3rd",
   "state": "Discovered",
@@ -266,12 +242,6 @@
  {
   "slug": "punishing-gray-raven",
   "name": "Punishing: Gray Raven",
-  "state": "Discovered",
-  "reason": "No source checked yet."
- },
- {
-  "slug": "fire-emblem-heroes",
-  "name": "Fire Emblem Heroes",
   "state": "Discovered",
   "reason": "No source checked yet."
  },
@@ -363,6 +333,12 @@
   "slug": "dead-cells",
   "name": "dead-cells",
   "state": "Source Research",
-  "reason": "MIT repository last updated in 2023; weapon files not opened."
+  "reason": "MIT repository from 2023; weapon numbers not checked."
+ },
+ {
+  "slug": "project-zomboid",
+  "name": "project-zomboid",
+  "state": "Source Research",
+  "reason": "MIT file mixes game and third-party mod weapons."
  }
 ]

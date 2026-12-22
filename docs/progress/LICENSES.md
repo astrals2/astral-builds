@@ -26,6 +26,7 @@ Game names and game data belong to their publishers. A repository licence covers
 | honkai-star-rail | [Fribbels Honkai: Star Rail Optimizer](https://github.com/fribbels/hsr-optimizer) | MIT (code and files); game data © HoYoverse | 2026-12-22 |
 | last-epoch | [Last Epoch Planner](https://github.com/Musholic/LastEpochPlanner) | MIT (code and files); game data © Eleventh Hour Games | 2026-12-22 |
 | league-of-legends | [Riot Games Data Dragon](https://developer.riotgames.com/docs/lol#data-dragon) | Riot Games' Legal Jibber Jabber policy; game data © Riot Games | 2026-12-22 |
+| lineage-ii | [L2Solo knowledge base](https://github.com/pmbstyle/L2Solo) | Apache-2.0 (repository, a fork of NodeL2). Lineage II © NCSOFT | 2026-12-22 |
 | lords-of-the-fallen-2023 | [LOTFCalc](https://github.com/Slushie7/LOTFCalc) | MIT (code and files); game data © Hexworks / CI Games | 2026-12-22 |
 | mobile-legends-bang-bang | [MLBB-API](https://github.com/p3hndrx/MLBB-API) | MIT (code and files); game data © Moonton | 2026-12-22 |
 | monster-hunter-generations-ultimate | [MHGU Database](https://github.com/gatheringhallstudios/MHGenDatabase) | MIT (code and files); game data © Capcom | 2026-12-22 |

@@ -1,11 +1,11 @@
 # Progress
 
-- Games with builds: 41
-- Builds: 10056
+- Games with builds: 42
+- Builds: 10127
 - Games in the catalogue: 102
-- Waiting: 61
-- Blocked: 2
-- Last commit: 94976be
+- Waiting: 57
+- Blocked: 11
+- Last commit: d231b7c
 
 ## Builds per game
 
@@ -27,6 +27,7 @@
 - honkai-star-rail: 248
 - last-epoch: 399
 - league-of-legends: 346
+- lineage-ii: 71
 - lords-of-the-fallen-2023: 336
 - mobile-legends-bang-bang: 266
 - monster-hunter-generations-ultimate: 93
@@ -53,5 +54,14 @@
 
 ## Blocked
 
+- final-fantasy-xiv: Datamining repository has no licence.
+- albion-online: ao-bin-dumps has no licence.
+- wuthering-waves: Data repositories found have no licence.
 - arknights: The client data dump has no licence.
+- fire-emblem-heroes: No source with a compatible licence.
 - blue-archive: SchaleDB has no licence.
+- heroes-of-the-storm: Parser is MIT; no permission found for the game data.
+- valheim: Repository found has no licence.
+- rust: Repositories found have no licence.
+- brotato: Repository found has no licence.
+- risk-of-rain-2: Repository found has no licence.
