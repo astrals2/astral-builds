@@ -23,7 +23,7 @@ describe('pictures', () => {
   it('has nothing for a game without pictures or a path that is not a game', async () => {
     expect(await itemImages('ultima-online')).toEqual({})
     expect(await itemImages('../games/nethack')).toEqual({})
-    expect(gameArt('ultima-online')).toBeNull()
+    expect(gameArt('../games/nethack')).toBeNull()
   })
   it('arranges the equipment screen by kind of game', () => {
     expect([archetypeOf('warframe'), archetypeOf('league-of-legends'), archetypeOf('elden-ring'), archetypeOf('nothing')]).toEqual(['arsenal', 'champion', 'paperdoll', 'generic'])
