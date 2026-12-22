@@ -64,4 +64,5 @@ Game names and game data belong to their publishers. A repository licence covers
 | warframe | [WFCD warframe-items](https://github.com/WFCD/warframe-items) | MIT | 2026-12-22 |
 | warframe | [warframe-public-export-plus](https://github.com/calamity-inc/warframe-public-export-plus) | MIT | 2026-12-22 |
 | world-of-warcraft-classic | [WoWSims Classic](https://github.com/wowsims/classic) | MIT (code and files); game data © Blizzard Entertainment | 2026-12-22 |
+| yu-gi-oh-master-duel | [YGOPRODeck API](https://ygoprodeck.com/api-guide/) | Free to use (YGOPRODeck API guide). Card names and text © Konami | 2026-12-22 |
 | zenless-zone-zero | [Zenless Optimizer (frzyc)](https://github.com/frzyc/genshin-optimizer) | MIT (code and files); game data © HoYoverse | 2026-12-22 |

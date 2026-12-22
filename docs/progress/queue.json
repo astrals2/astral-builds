@@ -5,7 +5,7 @@
  },
  "eve-online": {
   "state": "Source verified",
-  "reason": "EVE SDE, non-commercial use."
+  "reason": "EVE SDE, non-commercial use. Needs developers.eveonline.com on the allowlist and a ship fitting model (slots, CPU, powergrid)."
  },
  "dead-cells": {
   "state": "Researching",
@@ -128,11 +128,11 @@
   "reason": "sp-tarkov/server, NCSA. templates/items.json is a Git LFS pointer and media.githubusercontent.com answers 404 (2026-12-22); try another copy of the item database. TarkovTracker/tarkovdata has items.en.json but no licence; ask its maintainers."
  },
  "yu-gi-oh-master-duel": {
-  "state": "Source verified",
-  "reason": "ygoprodeck API, free to use."
+  "state": "Completed",
+  "reason": "247 archetype cores from the YGOPRODeck API (free to use). The Master Duel forbidden list is not in the data."
  },
  "magic-the-gathering-arena": {
   "state": "Source verified",
-  "reason": "Scryfall API."
+  "reason": "Scryfall API (terms allow reuse). Needs api.scryfall.com on the allowlist and a way to group decks that the data itself supports; cards have no archetype field."
  }
 }

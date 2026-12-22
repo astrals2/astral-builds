@@ -1,3 +1,4 @@
+import { readFileSync } from 'node:fs'
 import { describe, expect, it } from 'vitest'
 import { evaluateContext } from '@/core/engine'
 import type { InputValue } from '@/core/types'
@@ -548,6 +549,29 @@ describe('Battle for Wesnoth', () => {
     expect(errors(w({ 'unit-1': 'spearman', 'unit-2': 'spearman', 'unit-3': 'spearman' }))).toContain('unit-3')
     expect(errors(w({ 'unit-1': 'spearman', 'unit-2': 'spearman' }, { gold: 20 }))).not.toEqual([])
     expect(errors(w({ 'unit-1': 'elvish-archer' }))).toEqual(['unit-1'])
+  })
+})
+
+describe('Yu-Gi-Oh! Master Duel', () => {
+  it('keeps only whole archetypes of Master Duel cards', async () => {
+    const { ygoItems } = await import('../../scripts/ingest/sources/yu-gi-oh-master-duel')
+    const card = (id: number, archetype: string, frameType = 'effect', formats = ['Master Duel']) => ({ id, name: `${archetype} ${id}`, archetype, frameType, desc: 'text', misc_info: [{ formats }] })
+    const small = Array.from({ length: 8 }, (_, i) => card(i, 'Alpha'))
+    const items = ygoItems([...small, card(20, 'Alpha', 'link'), card(21, 'Alpha', 'effect', ['TCG']), card(22, 'Beta'), card(23, 'Alpha', 'token')])
+    expect(items.filter((i) => i.kind === 'archetype').map((i) => i.id)).toEqual(['alpha'])
+    expect(items.filter((i) => i.kind === 'main')).toHaveLength(8)
+    expect(items.filter((i) => i.kind === 'extra').map((i) => i.data)).toEqual([{ classes: ['alpha'] }])
+  })
+  it('publishes one copy of each card', () => {
+    const builds = JSON.parse(readFileSync('data/builds/yu-gi-oh-master-duel.json', 'utf8')) as { config: { slots: Record<string, string | null> } }[]
+    for (const b of builds) { const ids = Object.entries(b.config.slots).flatMap(([slot, id]) => (slot !== 'class' && id ? [id] : [])); expect(new Set(ids).size).toBe(ids.length) }
+  })
+  it('counts card types and keeps a deck to its archetype', () => {
+    const data = dataset('yu-gi-oh-master-duel'), card = data.items.find((i) => i.kind === 'main')!
+    const own = (card.data!.classes as string[])[0]!, other = data.items.find((i) => i.kind === 'archetype' && i.id !== own)!
+    const m = run('yu-gi-oh-master-duel', { class: own, 'main-1': card.id }).result.metrics
+    expect(m.monsters! + m.spells! + m.traps!).toBe(1)
+    expect(errors(run('yu-gi-oh-master-duel', { class: other.id, 'main-1': card.id }))).toContain('main-1')
   })
 })
 

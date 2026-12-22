@@ -707,6 +707,17 @@
   "notes": "Items of rare quality or better, enchants, equipment rules of each class, and the default stat weights of each simulator."
  },
  {
+  "game": "yu-gi-oh-master-duel",
+  "id": "ygoprodeck",
+  "name": "YGOPRODeck API",
+  "url": "https://ygoprodeck.com/api-guide/",
+  "type": "community_reference",
+  "licence": "Free to use (YGOPRODeck API guide). Card names and text © Konami",
+  "reliability": "medium",
+  "verifiedAt": "2026-12-22",
+  "notes": "Cards marked as part of Master Duel. The Master Duel forbidden and limited list is not in this data."
+ },
+ {
   "game": "zenless-zone-zero",
   "id": "genshin-optimizer-zzz",
   "name": "Zenless Optimizer (frzyc)",

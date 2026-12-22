@@ -10,6 +10,7 @@ This project is free and non-commercial.
 | `battle-for-wesnoth` | wesnoth/wesnoth | GPL-2.0-or-later | Same as above, with `scripts/ingest/sources/battle-for-wesnoth.ts`. |
 | `heroes-of-the-storm` | heroespatchnotes/heroes-talents | MIT | Credit and link to the repository. |
 | `cataclysm-dda` | CleverRaven/Cataclysm-DDA | CC BY-SA 3.0 | Credit the Cataclysm: Dark Days Ahead contributors, link the repository and share adapted data under the same licence. Changed by us: fields selected and converted to JSON by `scripts/ingest/sources/cataclysm-dda.ts`. |
+| `yu-gi-oh-master-duel` | YGOPRODeck API | Free to use (API guide) | Credit and link to https://ygoprodeck.com. Card names and text © Konami; this project is not affiliated. No card images. |
 | `torchlight-ii` | Faust404/Torchlight-2-Database | GPL-3.0 | Same as above, with `scripts/ingest/sources/torchlight-ii.ts`. |
 | `terraria` | Official Terraria Wiki, through Terraria-Dataset | CC BY-NC-SA | Attribution to the wiki, non-commercial use, adapted data shared under the same licence. |
 | `palworld` | PalSphere | PalSphere Data License | Credit and link to https://palsphere.app, non-commercial use. |

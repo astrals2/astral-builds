@@ -100,6 +100,7 @@ export const catalog: CatalogGame[] = [
   g("Gacha and team RPGs", "summoners-war-sky-arena", "Summoners War: Sky Arena", ["summoners war"], "available", ""),
   g("Gacha and team RPGs", "fire-emblem-heroes", "Fire Emblem Heroes", ["feh"]),
   g("Strategy", "battle-for-wesnoth", "Battle for Wesnoth", ["wesnoth"], "available", ""),
+  g("Strategy", "yu-gi-oh-master-duel", "Yu-Gi-Oh! Master Duel", ["ygo","master duel"], "available", ""),
   g("Gacha and team RPGs", "raid-shadow-legends", "Raid: Shadow Legends", ["rsl"]),
   g("Competitive and MOBAs", "league-of-legends", "League of Legends", ["lol"], "available", ""),
   g("Competitive and MOBAs", "dota-2", "Dota 2", [], "available", ""),

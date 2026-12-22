@@ -41,6 +41,7 @@ import { lineage2 } from './lineage-ii'
 import { battleForWesnoth } from './battle-for-wesnoth'
 import { heroesOfTheStorm } from './heroes-of-the-storm'
 import { cataclysmDda } from './cataclysm-dda'
+import { yuGiOhMasterDuel } from './yu-gi-oh-master-duel'
 import { pokemonBuilds } from './pokemon'
 
 export type Quick = Pick<Spec, 'title' | 'category' | 'objective' | 'equip' | 'summary' | 'when'> & Partial<Pick<Spec, 'avoid' | 'adapt' | 'inputs' | 'slots' | 'pool' | 'allocate' | 'limits'>>
@@ -91,5 +92,6 @@ export const GAMES: Record<string, GameBuilds> = {
   'battle-for-wesnoth': battleForWesnoth,
   'heroes-of-the-storm': heroesOfTheStorm,
   'cataclysm-dda': cataclysmDda,
+  'yu-gi-oh-master-duel': yuGiOhMasterDuel,
   ...pokemonBuilds,
 }
