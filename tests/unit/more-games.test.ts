@@ -430,3 +430,25 @@ describe('Old School RuneScape', () => {
     expect(errors(os({ weapon: id('Abyssal whip') }, { attack: 60 }))).toEqual(['weapon'])
   })
 })
+
+describe('Last Epoch', () => {
+  const le = (slots: Record<string, string>, inputs = {}) => run('last-epoch', slots, inputs), one = (name: string) => dataset('last-epoch').items.find((i) => i.name === name)!
+  it('works out a spell from its base damage, critical strikes and cast time', () => {
+    const m = le({ skill: one('Fireball').id }).result.metrics
+    // 25 fire damage, 5% critical chance at 200%, cast every 0.6818 s. A Mage starts with 3 Intelligence, worth 4% each.
+    expect(m.hit).toBeCloseTo(25 * 1.12, 6); expect(m.dps).toBeCloseTo((25 * 1.12 * 1.05) / 0.6818182, 4)
+  })
+  it('applies a bonus only when every word of it describes the skill', () => {
+    const fire = one('Calamity')
+    const fireball = le({ skill: one('Fireball').id, head: fire.id }).result.metrics, rive = le({ skill: one('Rive').id, head: fire.id }).result.metrics
+    expect(fireball.increased! - le({ skill: one('Fireball').id }).result.metrics.increased!).toBeCloseTo(65, 6) // 50 fire on the item, 15 spell on its base
+    expect(rive.increased).toBe(le({ skill: one('Rive').id }).result.metrics.increased)
+  })
+  it('keeps minion bonuses to minion skills and asks for a bow for bow skills', () => {
+    const items = dataset('last-epoch').items, minion = items.find((i) => i.kind === 'relic' && (i.data!.mods as unknown[][]).some((m) => m[0] === 'inc' && (m[1] as string[]).join() === 'minion'))!
+    expect(le({ skill: one('Summon Wolf').id, relic: minion.id }).result.metrics.increased!).toBeGreaterThan(le({ skill: one('Summon Wolf').id }).result.metrics.increased!)
+    expect(le({ skill: one('Fireball').id, relic: minion.id }).result.metrics.increased! - le({ skill: one('Fireball').id }).result.metrics.increased!).toBeLessThan(200)
+    const sword = items.find((i) => i.kind === 'weapon' && i.type === 'One-Handed Sword')!
+    expect(errors(le({ skill: one('Detonating Arrow').id, weapon: sword.id }))).toEqual(['weapon'])
+  })
+})
