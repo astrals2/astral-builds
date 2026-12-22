@@ -20,6 +20,21 @@ Elden Ring starting classes came from [eldenring.fanapis.com](https://eldenring.
 
 **Needs a lawyer before commercial use:** whether the MIT licence of MHWorldData covers Capcom's text and numbers, what GPL-3.0 on Wilds data asks of a service that redistributes it, HoYoverse game text, and Bungie's terms.
 
+## Added with the catalogue expansion
+
+The full list, with licence and date of verification, is generated in `docs/progress/LICENSES.md`. Obligations are in `data/NOTICE.md`.
+
+| Game | Source | Licence | Note |
+|---|---|---|---|
+| Pokémon (generations 1 to 9) | smogon/pokemon-showdown | MIT | One set of values per generation |
+| Torchlight II | Faust404/Torchlight-2-Database | GPL-3.0 | Read from the game files |
+| Ragnarok Online | rathena/rathena | GPL-3.0 | Emulator, not the official game |
+| Lineage II | pmbstyle/L2Solo | Apache-2.0 | Emulator; upstream of the item tables not established |
+| Palworld | palsphere/palsphere-data | Non-commercial with credit | |
+| Terraria | Official wiki through Terraria-Dataset | CC BY-NC-SA | Collected January 2022: outdated |
+
+wiki.gg wikis publish useful tables under Creative Commons, but their robots.txt refuses AI agents. Nothing is collected from them.
+
 ## Considered and not used
 
 | Game | Reason |

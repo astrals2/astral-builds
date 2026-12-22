@@ -4,6 +4,12 @@
 
 First version.
 
+- 51 games with builds. Added: the nine mainline Pokémon generations, Torchlight II, Ragnarok Online, Lineage II, Palworld, Terraria and the games listed in `docs/progress/COMPLETED_GAMES.json`.
+- Build origins are named Data optimized, Community verified and Experimental.
+- Build sitemaps are split into files of 5,000 addresses.
+- `npm run update-data` fetches the sources, keeps a report and rebuilds only the games that changed.
+- Fixed: a game that gained data stayed "awaiting data" in a database seeded earlier.
+- Candidate queue of games and licence notices for the data (`data/NOTICE.md`).
 - Every published build is complete: no slot is empty if a legal item in the data could fill it, and each guide says why each item was chosen.
 - Elden Ring armour, talismans and ashes of war; Warframe mods, auras, stances, Exilus mods and arcanes; Genshin Impact artifact main stats, substat rolls and four-piece sets; Destiny 2 abilities and stat mods; Master Rank weapons in Monster Hunter: World.
 - Catalogue of 100 games with an honest status for each.
