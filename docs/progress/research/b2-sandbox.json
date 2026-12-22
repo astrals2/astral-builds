@@ -1,0 +1,96 @@
+{
+  "task": "Licensed sources for Rust and Project Zomboid build/loadout data (batch 2, sandbox pass)",
+  "date": "2026-12-22",
+  "method_note": "Bash was denied in this session, so scripts/expansion/get.ts was not run. Sources were checked with WebFetch and WebSearch only. No file was downloaded, so no item counts are verified from a full download.",
+  "verdict_summary": "No source found that is both licensed for the game data and usable. Rust: no licensed item dataset found. Project Zomboid: the only MIT-licensed candidate covers code only, and its dump is mod-only with no vanilla marker.",
+  "sources": [
+    {
+      "game": "Project Zomboid",
+      "name": "pzwiki.net",
+      "urls": ["https://pzwiki.net/robots.txt", "https://pzwiki.net/wiki/PZwiki:Copyrights", "https://pzwiki.net/wiki/Special:Version"],
+      "licence": "not found. The Copyrights page and Special:Version both returned HTTP 403 to the fetch tool. The search did not surface a licence statement for the site.",
+      "robots_txt": {
+        "read": true,
+        "general_rules": "Disallows /w/, /api/, /trap/, /wiki/Special: for all agents. Explicitly allows only /w/api.php?action=mobileview&, /w/load.php? and /api/rest_v1/?doc. Crawl-delay: 5.",
+        "named_bots": "GPTBot, ClaudeBot, CCBot, Google-Extended, Bytespider, PerplexityBot, Applebot-Extended and others are disallowed from all of /."
+      },
+      "api": "Blocked. The MediaWiki API lives under /w/api.php, which the general rules disallow.",
+      "verdict": "Not usable. robots.txt disallows the API and bans named AI and data bots. No licence was confirmed."
+    },
+    {
+      "game": "Project Zomboid",
+      "name": "pmelanson/zomboid-scripts",
+      "urls": [
+        "https://github.com/pmelanson/zomboid-scripts",
+        "https://raw.githubusercontent.com/pmelanson/zomboid-scripts/main/LICENSE",
+        "https://raw.githubusercontent.com/pmelanson/zomboid-scripts/main/output/dump.json",
+        "https://raw.githubusercontent.com/pmelanson/zomboid-scripts/main/output/scanned_mod_folders.txt",
+        "https://raw.githubusercontent.com/pmelanson/zomboid-scripts/main/scrape-scriptfiles.py"
+      ],
+      "licence": "MIT License, Copyright (c) 2022 Patrick Melanson. Covers the repo's code.",
+      "licence_scope": "The MIT licence covers the author's scripts. It does not cover the underlying game or mod scripts that the scraper reads. Those belong to The Indie Stone and to mod authors, and no licence for them was found.",
+      "what_the_scraper_reads": "Only Steam Workshop mod folders (path normalised to .../workshop/content/108600). It reads <mod>/mods/<name>/media/scripts/*.txt. It does not read the base game install (media/scripts), so vanilla items are not in its input.",
+      "outputs": ["output/dump.json", "output/Gun.csv", "output/Melee.csv", "output/Clothing.csv", "output/Bag.csv", "output/Attachment.csv", "output/mediawiki_tables.txt", "output/scanned_mod_folders.txt"],
+      "fields_dump_json": ["ChanceToSpawnDamaged", "ConditionAffectsCapacity", "ConditionMax", "DisplayCategory", "DisplayName", "FromMod", "Icon", "MaxCapacity", "MechanicsItem", "Type", "VehicleType", "WeaponType", "Weight", "WorldStaticModel"],
+      "vanilla_marker": "None. The only source marker is FromMod, which names the mod file (example value: \"TreadsWaterTankTrucks: RSCistern_VehicleParts.txt\"). The 'Base.' prefix only appears in item references, not as a vanilla flag. Vanilla items cannot be identified from this file. This contradicts the earlier note that the file mixes vanilla and mod weapons; the scraper does not read vanilla scripts. A vanilla item found in a mod file would still carry a mod FromMod value.",
+      "item_count": "Not verified. The dump is a single object keyed by item ID, about 4.4 million characters. The first 100,000 characters showed at least 112 keys. Full count not read.",
+      "scanned_mod_folders": "29 mod folder names, all mod names. Several begin with numbers that may be Workshop IDs. No vanilla folder is listed.",
+      "verdict": "Not usable as vanilla data. MIT covers the code only, the dump is mod-derived with no vanilla flag, and mod content licences are unknown. Do not treat the dump as licensed vanilla data."
+    },
+    {
+      "game": "Rust",
+      "name": "olijeffers0n/rustitems",
+      "urls": ["https://github.com/olijeffers0n/rustitems"],
+      "licence": "None named on the repo page.",
+      "data_source": "Scrapes RustLabs daily with a Python script (\"This is an automated Python script which scrapes RustLabs for all current items\"). The page does not mention game files or Facepunch.",
+      "fields": "Not read in full. The search reported a data/items.json file.",
+      "item_count": "Not verified.",
+      "verdict": "Not usable. No licence, and the data is scraped from a third-party site whose terms were not readable."
+    },
+    {
+      "game": "Rust",
+      "name": "abbmarand/rustitems (earlier pass, not reopened)",
+      "urls": ["https://github.com/abbmarand/rustitems"],
+      "licence": "Not confirmed from search results. The earlier pass recorded no licence for RustItems repos.",
+      "data_source": "Scrapes RustLabs for crafting and recycling data, and translations from the official Rust Crowdin page.",
+      "verdict": "Not usable. Same reasons as above; no licence confirmed."
+    },
+    {
+      "game": "Rust",
+      "name": "wiki.facepunch.com (Facepunch Wiki System, Rust section)",
+      "urls": ["https://wiki.facepunch.com/", "https://wiki.facepunch.com/rust/Items_Overview"],
+      "licence": "None stated on the home page read. No reuse or copyright statement was found.",
+      "fields": "Item pages show crafting, recycler and repair tables. Items Overview lists the fields of an item definition (Item ID, Shortname, Display Name, Stacksize).",
+      "verdict": "Not usable as licensed data. No licence statement exists to rely on. The fields are documented, but the item values were not extracted."
+    },
+    {
+      "game": "Rust",
+      "name": "rust.fandom.com (Rust Wiki)",
+      "urls": ["https://rust.fandom.com/robots.txt", "https://rust.fandom.com/wiki/Rust_Wiki:Copyrights", "https://www.fandom.com/terms-of-use", "https://www.fandom.com/terms"],
+      "licence": "Not read. Fandom's terms and copyright pages returned HTTP 402 and the robots.txt returned HTTP 403 to the fetch tool. Fandom community text is generally CC BY-SA 3.0 by default, but this was not confirmed for this wiki.",
+      "verdict": "Blocked for this pass. Not read, and the access refusals were not bypassed."
+    },
+    {
+      "game": "Rust",
+      "name": "rustlabs.com (redirects to wiki.rustclash.com)",
+      "urls": ["https://rustlabs.com/", "https://wiki.rustclash.com/"],
+      "licence": "Not read. rustlabs.com returns 301 to wiki.rustclash.com, which returned HTTP 403.",
+      "verdict": "Not usable. No licence readable."
+    },
+    {
+      "game": "Rust",
+      "name": "Facepunch/Rust-Docs (uMod thread reference)",
+      "urls": ["https://github.com/Facepunch/Rust-Docs"],
+      "licence": "Not read. The repo URL returned HTTP 404 (the name may be wrong or private).",
+      "verdict": "Not usable. Not found."
+    }
+  ],
+  "rejected_without_fetch": {
+    "wiki.gg": "Never fetched, per the standing rule."
+  },
+  "next_steps": [
+    "Rust: find a source that publishes an explicit licence for the item data itself, or ask the maintainer for written permission. Facepunch and RustLabs terms are the gating items.",
+    "Project Zomboid: treat vanilla item stats as unavailable until The Indie Stone grants a reuse licence. Mod data needs per-mod licence checks.",
+    "If Bash becomes available, run scripts/expansion/get.ts on the pmelanson dump only to measure its item count and FromMod values; this does not change the licence verdict."
+  ]
+}

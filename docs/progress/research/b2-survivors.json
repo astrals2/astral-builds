@@ -1,0 +1,100 @@
+{
+  "date": "2026-12-22",
+  "scope": "Brotato, Valheim: licensed sources for build suggestions",
+  "downloads": "none. scripts/expansion/get.ts could not run because Bash was denied in this session. Checks used WebFetch and WebSearch only, so no file was saved and no counts were confirmed from a downloaded copy.",
+  "result": "no usable licensed item or weapon data found for either game",
+  "sources": [
+    {
+      "game": "Brotato",
+      "source": "Brotato wiki (brotato.wiki.spellsandguns.com), Weapons page",
+      "verdict": "not permitted: footer licence conflicts with Terms of Use",
+      "urls": [
+        "https://brotato.wiki.spellsandguns.com/About",
+        "https://brotato.wiki.spellsandguns.com/Term_of_Use",
+        "https://brotato.wiki.spellsandguns.com/Weapons",
+        "https://brotato.wiki.spellsandguns.com/robots.txt"
+      ],
+      "licence": "About page footer links 'Copyright Policy' to CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/). Term_of_Use says the site is 'a copyrighted work belonging to SpellsandGuns and Users' and that 'no part of the Site may be reproduced, distributed, republished, or transmitted in any form or by any means'.",
+      "terms_on_automated_access": "Term_of_Use: users may not 'generate automated searches, requests, or queries to the Site', may not 'harvest, collect, gather or assemble information or data regarding other users', and may not 'create an undue burden on servers'. No API licence stated.",
+      "robots_txt": "HTTP 404 at /robots.txt (no robots rules found)",
+      "fields": ["Name", "Class", "Damage", "Attack Speed", "DPS", "Crit Damage/Chance", "Range", "Knockback", "Lifesteal", "Special Effects", "Base price", "Unlocked by"],
+      "tiers": "four values per weapon in one row, one per tier",
+      "item_count": "58 weapons visible (55 melee, 3 ranged); page is 174,687 characters and only the first 100,000 were read, so the total is unconfirmed",
+      "notes": "CC BY-SA in the footer would allow reuse, but the Terms of Use forbid reproduction and automated queries. The terms govern access, so the source is excluded. Asking the wiki for written permission is the only route."
+    },
+    {
+      "game": "Brotato",
+      "source": "otDan/Brotato-ItemExplorer and otDan/Brotato-WeaponExplorer",
+      "urls": [
+        "https://github.com/otDan/Brotato-ItemExplorer",
+        "https://github.com/otDan/Brotato-WeaponExplorer"
+      ],
+      "verdict": "licence ok but no data: MIT code with no visible item or weapon data files",
+      "licence": "MIT (as shown on the GitHub page, linking choosealicense.com)",
+      "fields": null,
+      "item_count": null,
+      "notes": "Top-level listing shows .publish, root/mods-unpacked/..., .gitignore, README.md only. No .json, .tres or .gd data files visible. Not a data source. The mods-unpacked folder was not opened."
+    },
+    {
+      "game": "Brotato",
+      "source": "GitHub data dump jounerpaint11/brotato-data-dump and other search hits",
+      "verdict": "not found: no licensed Brotato data repo surfaced in search",
+      "urls": ["https://www.github.com/otDan/Brotato-ItemExplorer"],
+      "licence": null,
+      "fields": null,
+      "item_count": null,
+      "notes": "Search gave wiki and store pages only (bloxodes.com, brotato-builds.com). Those sites were not checked for terms and are not licensed by the search results shown. Not used."
+    },
+    {
+      "game": "Valheim",
+      "source": "Valheim-Modding/Jotunn repo and docs (valheim-modding.github.io/Jotunn)",
+      "verdict": "licence ok for the code, but the docs are game-asset metadata, not item stats",
+      "urls": [
+        "https://github.com/Valheim-Modding/Jotunn/blob/dev/LICENSE",
+        "https://valheim-modding.github.io/Jotunn/data/prefabs/mesh-list.html"
+      ],
+      "licence": "MIT License, 'Copyright (c) 2021 JotunnLib Team' (read from the LICENSE file on dev)",
+      "fields": ["SoftReference Name", "Asset ID", "Internal Object Name"],
+      "item_count": "mesh-list.html has hundreds of rows visible; the total was not counted (page 225,272 characters, first 100,000 read)",
+      "notes": "The mesh list is auto-generated from Valheim 1.0.7 by JotunnDoc. It contains asset names and IDs for game meshes, not item stats, recipes or builds. The MIT grant covers the Jotunn team's work, not Iron Gate's game content, so the generated list is not treated as licensed game data. Not usable for builds."
+    },
+    {
+      "game": "Valheim",
+      "source": "kierisi/valheimr (R package, items and recipes scraped from Jotunn in 2022)",
+      "verdict": "not permitted: no licence found",
+      "urls": [
+        "https://rdrr.io/github/kierisi/valheimr/f/README.md",
+        "https://github.com/kierisi/valheimr"
+      ],
+      "licence": "none found on the rdrr.io README page. The GitHub repo URL returned HTTP 404 in this session, so the LICENSE file was not read.",
+      "fields": ["prefab", "token", "name", "type", "description (items_df)", "recipes_df fields not listed"],
+      "item_count": "items_df: 434 rows, 5 variables; recipes_df: 368 rows, 6 variables (both from rdrr.io docs, dated 22 May 2022 snapshot)",
+      "notes": "Data was scraped from Jotunn, and the data source is game content. Not usable without a licence from the repo owner or Iron Gate."
+    },
+    {
+      "game": "Valheim",
+      "source": "kitecato/WikiDump- and WikiDumpMods (Thunderstore)",
+      "verdict": "not permitted: no licence",
+      "urls": [
+        "https://thunderstore.io/c/valheim/p/kitecato/WikiDumpMods/",
+        "https://github.com/kitecato/WikiDump-"
+      ],
+      "licence": "none named on the Thunderstore page or the GitHub repo page; no LICENSE file in the repo listing",
+      "fields": "items.json per the Thunderstore description: stats per quality, recipes, drops, names and descriptions in several languages (not checked against the file)",
+      "item_count": null,
+      "notes": "The repo has a baseline folder that is said to embed unmodded Valheim 1.0.16. Its contents were not confirmed. The mod states nothing about reuse rights for exported data."
+    },
+    {
+      "game": "Valheim",
+      "source": "valheim.fandom.com (Fandom wiki)",
+      "verdict": "not permitted: Fandom terms appear to bar scraping; the primary terms page could not be read",
+      "urls": ["https://valheim.fandom.com/wiki/Valheim_Wiki", "https://www.fandom.com/terms"],
+      "licence": "unverified. Fandom wiki text is normally CC BY-SA, but the terms page returned HTTP 402 and the licence text was not read.",
+      "terms_on_automated_access": "Secondhand quote on wiki.archiveteam.org (Talk:Fandom): 'you may not (i) modify, publish, transmit, reproduce, scrape, create derivative...' except as permitted at the licensing page. Not read from the primary source.",
+      "item_count": null,
+      "notes": "Excluded until the primary Fandom terms are read and show a permitted route for automated access."
+    }
+  ],
+  "rejected_earlier": ["jounerpaint11/brotato-data-dump", "kirilloid/valheim", "ValheimJsonExporter"],
+  "not_checked": ["wiki.gg (off limits by policy)", "brotato-builds.com and bloxodes.com (terms not read)", "Nexus Mods Valheim DB Dumper (licence not stated in search results)"]
+}

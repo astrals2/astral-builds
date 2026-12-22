@@ -200,6 +200,17 @@
   "notes": "Heroes at level 60, fully awakened. Skill and artifact texts are only in Chinese, so they are not shown."
  },
  {
+  "game": "fire-emblem-heroes",
+  "id": "fireemblemwiki",
+  "name": "Fire Emblem Wiki",
+  "url": "https://fireemblemwiki.org/wiki/Category%3AHeroes_stat_pages",
+  "type": "community_reference",
+  "licence": "GNU Free Documentation License 1.3 (https://www.gnu.org/licenses/fdl-1.3.html). Fire Emblem © Nintendo / Intelligent Systems",
+  "reliability": "medium",
+  "verifiedAt": "2026-12-22",
+  "notes": "Level 1 stats and growth rates as the hero pages list them. Skill effects and level 40 stats are not included."
+ },
+ {
   "game": "genshin-impact",
   "id": "genshin-db",
   "name": "genshin-db",

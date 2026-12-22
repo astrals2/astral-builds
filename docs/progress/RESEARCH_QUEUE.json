@@ -9,7 +9,8 @@
   "slug": "final-fantasy-xiv",
   "name": "Final Fantasy XIV",
   "state": "Researching",
-  "reason": "No reuse grant for the data on XIVAPI, ffxiv-datamining or EXDSchema; their licences cover code."
+  "reason": "No reuse grant for the data on XIVAPI, ffxiv-datamining or EXDSchema; their licences cover code.",
+  "attempts": 1
  },
  {
   "slug": "the-elder-scrolls-online",
@@ -21,7 +22,8 @@
   "slug": "guild-wars-2",
   "name": "Guild Wars 2",
   "state": "Researching",
-  "reason": "Official API works without a key, but ArenaNet's current terms could not be read (empty page, 403). Needs a reading of them before import."
+  "reason": "Official API works without a key, but ArenaNet's current terms could not be read (empty page, 403). Needs a reading of them before import.",
+  "attempts": 1
  },
  {
   "slug": "black-desert-online",
@@ -39,7 +41,8 @@
   "slug": "albion-online",
   "name": "Albion Online",
   "state": "Researching",
-  "reason": "ao-bin-dumps and albiondata-bin-dumper have no licence. OpenAlbion/api claims MIT but its LICENSE file answers 404 and the data is from the wiki and game dumps."
+  "reason": "ao-bin-dumps and albiondata-bin-dumper have no licence. OpenAlbion/api claims MIT but its LICENSE file answers 404 and the data is from the wiki and game dumps.",
+  "attempts": 1
  },
  {
   "slug": "runescape-3",
@@ -75,7 +78,8 @@
   "slug": "eve-online",
   "name": "EVE Online",
   "state": "Source verified",
-  "reason": "EVE SDE, non-commercial use. Needs developers.eveonline.com on the allowlist and a ship fitting model (slots, CPU, powergrid)."
+  "reason": "EVE SDE, non-commercial use. Needs developers.eveonline.com on the allowlist and a ship fitting model (slots, CPU, powergrid).",
+  "attempts": 1
  },
  {
   "slug": "blade-soul",
@@ -249,7 +253,7 @@
   "slug": "wuthering-waves",
   "name": "Wuthering Waves",
   "state": "Researching",
-  "reason": "Data repositories found have no licence."
+  "reason": "Data repositories have no licence; Fandom answers 402/403; Moegirlpedia refuses unauthorised API calls."
  },
  {
   "slug": "honkai-impact-3rd",
@@ -266,14 +270,8 @@
  {
   "slug": "arknights",
   "name": "Arknights",
-  "state": "Researching",
-  "reason": "The client data dump has no licence."
- },
- {
-  "slug": "fire-emblem-heroes",
-  "name": "Fire Emblem Heroes",
-  "state": "Researching",
-  "reason": "No source with a compatible licence."
+  "state": "Source verified",
+  "reason": "PRTS wiki, CC BY-NC-SA 4.0, API allowed by robots.txt. Operator pages carry max stats, modules and English names; skill text is Chinese."
  },
  {
   "slug": "raid-shadow-legends",
@@ -1131,7 +1129,8 @@
   "slug": "escape-from-tarkov",
   "name": "Escape from Tarkov",
   "state": "Researching",
-  "reason": "sp-tarkov/server, NCSA. templates/items.json is a Git LFS pointer and media.githubusercontent.com answers 404 (2026-12-22); try another copy of the item database. TarkovTracker/tarkovdata has items.en.json but no licence; ask its maintainers."
+  "reason": "sp-tarkov/server, NCSA. templates/items.json is a Git LFS pointer and media.githubusercontent.com answers 404 (2026-12-22); try another copy of the item database. TarkovTracker/tarkovdata has items.en.json but no licence; ask its maintainers.",
+  "attempts": 1
  },
  {
   "slug": "minecraft-dungeons",
@@ -1221,7 +1220,7 @@
   "slug": "blue-archive",
   "name": "Blue Archive",
   "state": "Researching",
-  "reason": "SchaleDB has no licence."
+  "reason": "SchaleDB has no licence; arufars/api-blue-archive (MIT) covers code only; bluearchive.wiki robots.txt disallows the API."
  },
  {
   "slug": "uma-musume-pretty-derby",
@@ -2019,7 +2018,7 @@
   "slug": "dead-cells",
   "name": "Dead Cells",
   "state": "Researching",
-  "reason": "MIT repository from 2023; weapon numbers not checked."
+  "reason": "raeneau/DeadCells-DatabaseInfo (MIT, 2023) checked: it has internal ids and French names, not the official English names, and weapon files hold only hit data. Needs a source of the English names. Fandom answers 402/403 to automated reading."
  },
  {
   "slug": "rogue-legacy",
@@ -2097,7 +2096,8 @@
   "slug": "magic-the-gathering-arena",
   "name": "Magic: The Gathering Arena",
   "state": "Source verified",
-  "reason": "Scryfall API (terms allow reuse). Needs api.scryfall.com on the allowlist and a way to group decks that the data itself supports; cards have no archetype field."
+  "reason": "Scryfall API (terms allow reuse). Needs api.scryfall.com on the allowlist and a way to group decks that the data itself supports; cards have no archetype field.",
+  "attempts": 1
  },
  {
   "slug": "yugioh-duel-links",
@@ -2187,7 +2187,7 @@
   "slug": "risk-of-rain-2",
   "name": "Risk of Rain 2",
   "state": "Researching",
-  "reason": "Repository found has no licence."
+  "reason": "Repositories have no licence or copy wiki.gg; Fandom answers 403."
  },
  {
   "slug": "noita",
@@ -2199,7 +2199,7 @@
   "slug": "brotato",
   "name": "Brotato",
   "state": "Researching",
-  "reason": "Repository found has no licence."
+  "reason": "Repository found has no licence; the Brotato wiki terms forbid automated queries."
  },
  {
   "slug": "vampire-survivors",
@@ -2301,7 +2301,7 @@
   "slug": "valheim",
   "name": "Valheim",
   "state": "Researching",
-  "reason": "Repository found has no licence."
+  "reason": "Repositories have no licence or no item stats; Fandom terms could not be read."
  },
  {
   "slug": "the-forest",
@@ -2379,7 +2379,7 @@
   "slug": "rust",
   "name": "Rust",
   "state": "Researching",
-  "reason": "Repositories found have no licence."
+  "reason": "Repositories found have no licence; Fandom and RustLabs terms could not be read."
  },
  {
   "slug": "icarus",
@@ -2433,7 +2433,7 @@
   "slug": "project-zomboid",
   "name": "Project Zomboid",
   "state": "Researching",
-  "reason": "MIT file mixes game and third-party mod weapons."
+  "reason": "pmelanson/zomboid-scripts reads only Workshop mods, so the dump has no vanilla weapons. pzwiki.net refuses AI agents in robots.txt."
  },
  {
   "slug": "dragon-quest-builders-2",

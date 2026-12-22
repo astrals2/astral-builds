@@ -1,11 +1,11 @@
 # Progress
 
-- Games with builds: 55
-- Builds: 13149
+- Games with builds: 56
+- Builds: 14311
 - Games in the catalogue: 115
-- Waiting: 493
+- Waiting: 492
 - Blocked: 0
-- Last commit: 24a2152
+- Last commit: a084f70
 
 ## Builds per game
 
@@ -24,6 +24,7 @@
 - dota-2: 356
 - elden-ring: 429
 - epic-seven: 788
+- fire-emblem-heroes: 1162
 - genshin-impact: 126
 - helldivers-2: 156
 - heroes-of-the-storm: 79

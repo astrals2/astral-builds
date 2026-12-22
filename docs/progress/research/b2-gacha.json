@@ -1,0 +1,93 @@
+{
+  "task": "B2 licensed data for Wuthering Waves, Arknights, Fire Emblem Heroes",
+  "date": "2026-12-22",
+  "method_note": "Licence and terms text came from WebFetch summaries (a small model); re-check quotes against the raw page before relying on them. Two category API responses were downloaded with scripts/expansion/get.ts into .cache/research/ (prts-operators-category.json, feh-heroes-stat-pages.json). Item counts: PRTS category has no continue token (473 total, confirmed by API). FE Wiki category returned a continue token after 500 (total not counted).",
+  "sources": [
+    {
+      "game": "Arknights",
+      "name": "PRTS wiki (MediaWiki API)",
+      "url": "https://prts.wiki/api.php",
+      "data_url_examples": [
+        "https://prts.wiki/api.php?action=query&list=categorymembers&cmtitle=Category:%E5%B9%B2%E5%91%98&cmlimit=500&format=json",
+        "https://prts.wiki/api.php?action=query&prop=revisions&rvprop=content&rvslots=main&titles=%E9%98%BF%E7%B1%B3%E5%A8%85&format=json"
+      ],
+      "licence": "CC BY-NC-SA 4.0",
+      "licence_evidence": {
+        "siteinfo_rightsinfo_url": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+        "siteinfo_rightsinfo_text": "知识共享署名-非商业性使用-相同方式共享",
+        "footer": "除非另有声明，网站其他内容采用 知识共享署名-非商业性使用-相同方式共享 (CC BY-NC-SA 4.0), per summary of https://prts.wiki/w/首页"
+      },
+      "terms_on_automated_access": "No API/bot/scraping terms found on the pages checked. PRTS:Copyrights and PRTS:版权协议 returned 404. robots.txt (summary only): /w/, load.php and mobileview allowed for generic bots; Special:, User:, /images/ and /index.php disallowed. api.php not listed as disallowed in that summary. Verbatim robots.txt not obtained.",
+      "game_assets_warning": "Footer says game images, animations, audio and original text belong to Shanghai Hypergryph Network Technology Co., Ltd. and affiliates. Use text/stat data only; do not republish images.",
+      "fields_seen": [
+        "CharinfoV2 infobox: 干员名, 稀有度, 职业, 分支, 特性, 位置, 标签, 画师, 中文配音",
+        "属性 stats: 再部署, 部署费用, 阻挡数, 攻击速度, 精英0_1级_攻击, 精英0_1级_防御, 精英0_满级_生命上限, 精英2_满级_攻击",
+        "Skills 技能1-3 with upgrade tiers, 后勤技能, 天赋列表3, 潜能提升, 模组, 精英化材料, 技能升级材料"
+      ],
+      "example_values": ["职业=术师 (Caster)", "稀有度=4", "阻挡数=1"],
+      "item_count": {
+        "value": 473,
+        "basis": "categorymembers of Category:干员 with cmlimit=500; no continue token, so the category holds 473 pages. Not verified that every member is a playable operator.",
+        "checked": "2026-12-22"
+      },
+      "status": "usable, subject to the NC limit (non-commercial project fits)",
+      "limitations": "Chinese-language text; stats are wiki values, not game-file verified; Cargo API returned MWException, so structured Cargo queries were not available."
+    },
+    {
+      "game": "Fire Emblem Heroes",
+      "name": "Fire Emblem Wiki (MediaWiki API)",
+      "url": "https://www.fireemblemwiki.org/w/api.php",
+      "data_url_examples": [
+        "https://www.fireemblemwiki.org/w/api.php?action=query&list=categorymembers&cmtitle=Category:Heroes_stat_pages&cmlimit=500&format=json",
+        "https://www.fireemblemwiki.org/w/api.php?action=query&prop=revisions&rvprop=content&rvslots=main&titles=Alear/Heroes&format=json"
+      ],
+      "licence": "GNU Free Documentation License 1.3 (GFDL 1.3). Not on the approved list (GPL, CC BY, CC BY-SA, CC BY-NC-SA, MIT, published API terms). Needs the user's decision.",
+      "terms_quote_via_fetch_summary": {
+        "page": "https://www.fireemblemwiki.org/wiki/Fire_Emblem_Wiki:Copyrights",
+        "licence": "All original content on Fire Emblem Wiki is released under the terms of the GNU Free Documentation Licence 1.3.",
+        "reuse": "You may copy and redistribute any content on the wiki, as long as proper attribution is provided.",
+        "derivatives": "You may produce derivatives of our content, as long as they are released under the same license.",
+        "commercial": "You may use our content, or any derivatives, for commercial purposes.",
+        "copyright_note": "Official Fire Emblem aspects are copyright Nintendo and Intelligent Systems; the wiki relies on fair use for copyrighted material it includes."
+      },
+      "terms_on_automated_access": "Copyrights page does not address automated access or API use. robots.txt (summary only): User-agent * has nothing disallowed and Crawl-delay: 10; several named bots (e.g. AhrefsBot, SemrushBot, Bytespider, MJ12bot) are fully disallowed. Our bot must wait 10 s between requests.",
+      "fields_seen": [
+        "Template CharStats FEH, one per hero form: name, minrarity, wpntype, unittype, movetype, herotype, entry, version",
+        "Base stats HP, atk, spd, def, res and growth rates HP_gr, atk_gr, spd_gr, def_gr, res_gr",
+        "weapon1-4 (+ #auto, #cost, #unlock), special1-3 (+ #unlock, #auto, #cost), passa1-8, passb1-4, passc1-4 (+ unlock, cost)"
+      ],
+      "example_values": ["Alear: Dragon Child HP=17", "atk=12", "minrarity=5"],
+      "item_count": {
+        "value": "at least 500 (Category:Heroes_stat_pages; first 500 returned with a continue token). Total not yet counted.",
+        "checked": "2026-12-22"
+      },
+      "status": "usable only if the user accepts GFDL 1.3 as an allowed licence. Otherwise blocked.",
+      "limitations": "Stat pages are per hero and per form; growth rates and skill tables may need parsing. Wiki content may lag the current game version."
+    }
+  ],
+  "game_without_usable_source": [
+    {
+      "game": "Wuthering Waves",
+      "result": "No usable licensed source found.",
+      "checked": [
+        "wutheringwaves.fandom.com and feheroes.fandom.com: Fandom returned 402/403 to the fetch tool, so robots.txt and terms could not be read and the API was not used. Not circumvented.",
+        "zh.moegirl.org.cn (Moegirlpedia): licence CC BY-NC-SA 4.0 (siteinfo rightsinfo), but the API answered action-notallowed 'Unauthorized API call' for the 鸣潮角色 category. Not circumvented; excluded.",
+        "github.com/resonance-rest/api: no licence file, data source not stated, repo archived 2025-07-10. Rejected.",
+        "huggingface.co OOPPEENN/WutheringWaves_Dataset: licence field gpl-3.0 but the card forbids commercial use and the data is game voice audio, not build data. Rejected."
+      ]
+    }
+  ],
+  "rejected_or_excluded": [
+    {"source": "fireemblemwiki.org Category:Heroes (base category)", "reason": "0 members; the real data is in Heroes stat pages"},
+    {"source": "prts.wiki cargoquery table char_data", "reason": "MWException"},
+    {"source": "wiki.gg (any)", "reason": "Off limits per project rule; not fetched"}
+  ],
+  "open_questions_for_user": [
+    "Accept GFDL 1.3 for Fire Emblem Wiki content? It is free and allows commercial reuse, but it is not on the approved list.",
+    "Accept PRTS CC BY-NC-SA 4.0 text data with the Hypergryph asset warning? Requires attribution and share-alike."
+  ],
+  "next_steps": [
+    "Page through Category:Heroes_stat_pages with cmcontinue to get the total count.",
+    "Find a WuWa source whose licence is stated in an API or LICENSE file (no candidate yet)."
+  ]
+}

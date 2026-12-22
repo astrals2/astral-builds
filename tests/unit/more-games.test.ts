@@ -577,6 +577,30 @@ describe('Yu-Gi-Oh! Master Duel', () => {
   })
 })
 
+describe('Fire Emblem Heroes', () => {
+  it('reads each form of a hero and takes the last skill listed in each slot', async () => {
+    const { fehItems } = await import('../../scripts/ingest/sources/fire-emblem-heroes')
+    const form = (name: string, extra = '') => `===Stats===\n{{CharStats FEH\n|name=${name}\n|wpntype=Sword\n|unittype=Infantry\n|version=1.2\n|HP=17\n|atk=8\n|spd=6\n|def=7\n|res=4\n|HP_gr=55\n|atk_gr=60\n|spd_gr=55\n|def_gr=55\n|res_gr=30\n|-\n|weapon1=Iron Sword\n|weapon2=[[Ragnell]]\n|special1=Luna\n${extra}}}\n`
+    const items = fehItems([form('Ike: A', '|passa1=Heavy Blade 1\n|passa2=Heavy Blade 2\n') + form('Ike: B'), '{{CharStats FEH\n|name=Nobody\n}}'])
+    const heroes = items.filter((i) => i.kind === 'hero')
+    expect(heroes.map((h) => h.name)).toEqual(['Ike: A', 'Ike: B'])
+    expect(heroes[0]!.stats).toMatchObject({ hp: 17, atk: 8, atk_growth: 60 })
+    expect(items.filter((i) => i.kind === 'weapon').map((i) => [i.name, i.data!.classes])).toEqual([['Ragnell', ['ike-a', 'ike-b']]])
+    expect(items.filter((i) => i.kind === 'passive-a').map((i) => i.name)).toEqual(['Heavy Blade 2'])
+  })
+  it('gives every spelling of a movement type the same name', async () => {
+    const { fehItems } = await import('../../scripts/ingest/sources/fire-emblem-heroes')
+    const form = (name: string, move: string) => `{{CharStats FEH\n|name=${name}\n|unittype=${move}\n|HP=17\n|atk=8\n|spd=6\n|def=7\n|res=4\n|weapon1=Iron Sword\n}}`
+    expect(fehItems([['armor', 'Armored', 'infantry', ''].map((m, n) => form(`H${n}`, m)).join('\n')]).filter((i) => i.kind === 'hero').map((h) => h.type)).toEqual(['Armored', 'Armored', 'Infantry', undefined])
+  })
+  it('keeps a skill to the heroes that learn it', () => {
+    const data = dataset('fire-emblem-heroes'), weapon = data.items.find((i) => i.kind === 'weapon')!
+    const own = weapon.data!.classes as string[], other = data.items.find((i) => i.kind === 'hero' && !own.includes(i.id))!
+    expect(errors(run('fire-emblem-heroes', { class: own[0]!, weapon: weapon.id }))).toEqual([])
+    expect(errors(run('fire-emblem-heroes', { class: other.id, weapon: weapon.id }))).toContain('weapon')
+  })
+})
+
 describe('Cataclysm: Dark Days Ahead', () => {
   it('gives a weapon the styles that accept it, following copy-from', async () => {
     const { cddaItems } = await import('../../scripts/ingest/sources/cataclysm-dda')

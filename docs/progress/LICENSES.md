@@ -21,6 +21,7 @@ Game names and game data belong to their publishers. A repository licence covers
 | elden-ring | [ERDB](https://github.com/EldenRingDatabase/erdb) | MIT | 2026-12-22 |
 | elden-ring | [Tarnished's Arsenal](https://github.com/FueledByRedBull/tarnisheds-arsenal) | MIT | 2026-12-22 |
 | epic-seven | [Epic7 Calc Mobile](https://github.com/dandancow874/epic7-calc-mobile) | MIT (code and files); game data © Smilegate | 2026-12-22 |
+| fire-emblem-heroes | [Fire Emblem Wiki](https://fireemblemwiki.org/wiki/Category%3AHeroes_stat_pages) | GNU Free Documentation License 1.3 (https://www.gnu.org/licenses/fdl-1.3.html). Fire Emblem © Nintendo / Intelligent Systems | 2026-12-22 |
 | genshin-impact | [genshin-db](https://github.com/theBowja/genshin-db) | MIT (code); game text © HoYoverse | 2026-12-22 |
 | genshin-impact | [Genshin Optimizer](https://github.com/frzyc/genshin-optimizer) | MIT (code); game data © HoYoverse | 2026-12-22 |
 | helldivers-2 | [Helldivers Hub Loadout Data](https://github.com/damiascus/helldivers-hub-loadout-data) | MIT (code and files); game data © Arrowhead Game Studios / Sony Interactive Entertainment | 2026-12-22 |

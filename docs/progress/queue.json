@@ -11,19 +11,19 @@
  },
  "dead-cells": {
   "state": "Researching",
-  "reason": "MIT repository from 2023; weapon numbers not checked."
+  "reason": "raeneau/DeadCells-DatabaseInfo (MIT, 2023) checked: it has internal ids and French names, not the official English names, and weapon files hold only hit data. Needs a source of the English names. Fandom answers 402/403 to automated reading."
  },
  "arknights": {
-  "state": "Researching",
-  "reason": "The client data dump has no licence."
+  "state": "Source verified",
+  "reason": "PRTS wiki, CC BY-NC-SA 4.0, API allowed by robots.txt. Operator pages carry max stats, modules and English names; skill text is Chinese."
  },
  "blue-archive": {
   "state": "Researching",
-  "reason": "SchaleDB has no licence."
+  "reason": "SchaleDB has no licence; arufars/api-blue-archive (MIT) covers code only; bluearchive.wiki robots.txt disallows the API."
  },
  "project-zomboid": {
   "state": "Researching",
-  "reason": "MIT file mixes game and third-party mod weapons."
+  "reason": "pmelanson/zomboid-scripts reads only Workshop mods, so the dump has no vanilla weapons. pzwiki.net refuses AI agents in robots.txt."
  },
  "heroes-of-the-storm": {
   "state": "Completed",
@@ -41,27 +41,27 @@
  },
  "wuthering-waves": {
   "state": "Researching",
-  "reason": "Data repositories found have no licence."
+  "reason": "Data repositories have no licence; Fandom answers 402/403; Moegirlpedia refuses unauthorised API calls."
  },
  "fire-emblem-heroes": {
-  "state": "Researching",
-  "reason": "No source with a compatible licence."
+  "state": "Completed",
+  "reason": "1162 own-kit builds from Fire Emblem Wiki (GFDL 1.3). The owner should confirm that GFDL is acceptable before publishing."
  },
  "valheim": {
   "state": "Researching",
-  "reason": "Repository found has no licence."
+  "reason": "Repositories have no licence or no item stats; Fandom terms could not be read."
  },
  "rust": {
   "state": "Researching",
-  "reason": "Repositories found have no licence."
+  "reason": "Repositories found have no licence; Fandom and RustLabs terms could not be read."
  },
  "brotato": {
   "state": "Researching",
-  "reason": "Repository found has no licence."
+  "reason": "Repository found has no licence; the Brotato wiki terms forbid automated queries."
  },
  "risk-of-rain-2": {
   "state": "Researching",
-  "reason": "Repository found has no licence."
+  "reason": "Repositories have no licence or copy wiki.gg; Fandom answers 403."
  },
  "hades": {
   "state": "Source found",

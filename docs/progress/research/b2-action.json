@@ -1,0 +1,100 @@
+{
+  "task": "Licensed data for build/team suggestions: Blue Archive, Dead Cells, Risk of Rain 2",
+  "date": "2026-12-22",
+  "method_note": "The downloader scripts/expansion/get.ts was NOT run because Bash was denied in this session. Checks used WebFetch (GitHub REST API and raw.githubusercontent.com) and WebSearch. Repository licence fields come from the GitHub API, and the LICENSE text was read from raw.githubusercontent.com.",
+  "wiki_gg": "Not touched. deadcells.wiki.gg, riskofrain2.wiki.gg and bluearchive.wiki-style wiki.gg hosts were excluded. erct1/deadcells-wiki-skill (MIT, 2026) queries deadcells.wiki.gg and was excluded for that reason.",
+  "usable_candidates": [
+    {
+      "game": "Dead Cells",
+      "name": "raeneau/DeadCells-DatabaseInfo (stable weapon JSON)",
+      "repo_url": "https://github.com/raeneau/DeadCells-DatabaseInfo",
+      "data_urls": [
+        "https://raw.githubusercontent.com/raeneau/DeadCells-DatabaseInfo/master/src/database/stable/weapon/002---QuickSword.json",
+        "https://api.github.com/repos/raeneau/DeadCells-DatabaseInfo/contents/src/database/stable/weapon"
+      ],
+      "licence": "MIT (repo LICENSE, Copyright (c) 2020 Rachel Duchesneau; GitHub spdx_id MIT)",
+      "licence_scope_caveat": "The MIT text covers the repository's own files. The JSON is extracted from Dead Cells game files (README: unpack res.pak, expand the CDB). The game data belongs to Motion Twin, and the repo's MIT licence does not clearly grant rights to that content. Owner decision needed before use.",
+      "terms_quote": "MIT License ... Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation files ... to use, copy, modify, merge, publish, distribute ...",
+      "last_pushed": "2023-05-02T05:10:00Z",
+      "fields_seen": ["item", "allowCrouch", "isACancel", "airControlAlways", "cannotBeCanceledByWeapon", "strikeChain[].power", "strikeChain[].critMul", "strikeChain[].coolDown", "strikeChain[].charge", "strikeChain[].dynamicCharge", "strikeChain[].lockCtrlAfter", "strikeChain[].breachBonus", "strikeChain[].animSpd", "strikeChain[].hitFrame", "strikeChain[].area{width,height,offsetCaseX,offsetCaseY,shape}", "strikeChain[].props", "strikeChain[].canCrit"],
+      "item_count": {
+        "stable_weapon_numbered_files": 139,
+        "range": "000---StartSword.json to 138---Comb.json",
+        "meta_files": ["__PROPS__.json", "__STRUCTURE__.json"],
+        "total_files_in_folder": 141
+      },
+      "sample_verified": "002---QuickSword.json read in full: 6 strikeChain entries with power values such as 25, 34, 34, 34, 34, 54 and critMul 0.78.",
+      "verification_status": "Raw values read from one file. The 2023 snapshot may predate current game patches. The earlier 'unchecked weapon numbers' concern still stands and needs a patch-version cross-check before any number is shown to users. The 'beta' folder was not inspected.",
+      "status": "conditional: licence on the repo is MIT, but the data's underlying rights are unclear"
+    }
+  ],
+  "rejected_or_blocked": [
+    {
+      "game": "Blue Archive",
+      "source": "arufars/api-blue-archive",
+      "url": "https://github.com/arufars/api-blue-archive",
+      "licence": "MIT (repo LICENSE, spdx MIT, pushed 2026-05-04)",
+      "reason": "Licence covers code only. The data is not in the repo (it is served from a database via src/lib/dbConnect.ts). README: \"This information is sourced from the public, i do not claim to own it.\" The author disclaims the data, so the licence does not cover it. Repo tree has 29 files and no data files. Hosted api-blue-archive.vercel.app/api/characters/students returned 404 to this tool."
+    },
+    {
+      "game": "Blue Archive",
+      "source": "SchaleDB (lonqie/SchaleDB and derivatives)",
+      "reason": "Licence not stated. Confirmed in earlier pass. Not usable."
+    },
+    {
+      "game": "Blue Archive",
+      "source": "torikushiii/BlueArchiveAPI",
+      "url": "https://github.com/torikushiii/BlueArchiveAPI",
+      "licence": "AGPL-3.0 (code)",
+      "reason": "Repo root has no data directory and no JSON files (go.mod, internal/, docs/). Data source not established."
+    },
+    {
+      "game": "Blue Archive",
+      "source": "bluearchive.wiki (MediaWiki)",
+      "url": "https://bluearchive.wiki/robots.txt",
+      "reason": "robots.txt, User-agent *: Disallow: /w/ . The only API exception is Allow: /w/api.php?action=mobileview&. Programmatic access to the action API is refused. Wiki licence not checked."
+    },
+    {
+      "game": "Blue Archive",
+      "source": "gn6me/ba-student-database",
+      "reason": "Licence null on GitHub. Not usable."
+    },
+    {
+      "game": "Blue Archive",
+      "source": "buhuishuajidexiaobai/ba-data-export",
+      "reason": "MIT, but it is a read-only exporter of a player's own account data (personal data). Not game reference data. Not used."
+    },
+    {
+      "game": "Dead Cells",
+      "source": "deadcells.fandom.com",
+      "reason": "robots.txt and api.php both returned HTTP 403 or 402 to this tool. robots rules and Fandom terms could not be read, so no automated access was attempted. Owner must check manually."
+    },
+    {
+      "game": "Dead Cells",
+      "source": "ReBuilders101/CellPacker",
+      "url": "https://github.com/ReBuilders101/CellPacker",
+      "reason": "Modding utility, licence null (GitHub API), last pushed 2021-01-10. Not a data source."
+    },
+    {
+      "game": "Risk of Rain 2",
+      "source": "riskofrain2.fandom.com",
+      "reason": "robots.txt returned HTTP 403 to this tool. Licence and API not verified. Not accessed further."
+    },
+    {
+      "game": "Risk of Rain 2",
+      "source": "stefanuros/ror2-item-cheat-sheet",
+      "url": "https://github.com/stefanuros/ror2-item-cheat-sheet",
+      "reason": "Licence null (GitHub API), default branch develop. Not usable."
+    },
+    {
+      "game": "Risk of Rain 2",
+      "source": "genjiXYZ/risk-of-rain-2, sunrosa/r2data, Luke-Jodice/RiskofRain2-Database, IsmaelBena/ROR2-wiki-webscraper",
+      "reason": "genjiXYZ, sunrosa/r2data and Luke-Jodice have no licence. IsmaelBena is MIT but scrapes the wiki.gg Risk of Rain 2 wiki, which is off limits. Not usable."
+    }
+  ],
+  "gaps": [
+    "Blue Archive: no licensed source with student data found. Next step: check the bluearchive.wiki licence page manually and ask the owner whether robots.txt Disallow: /w/ allows any reading via /wiki/ pages.",
+    "Risk of Rain 2: no licensed source found. Next step: owner to check riskofrain2.fandom.com terms and robots.txt manually.",
+    "Dead Cells: the MIT repo raeneau/DeadCells-DatabaseInfo is the only candidate. Its licence scope and patch currency need an owner decision."
+  ]
+}
