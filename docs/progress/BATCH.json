@@ -1,15 +1,15 @@
 {
- "number": 12,
+ "number": 13,
  "games": [
-  "crowfall",
-  "shroud-of-the-avatar",
-  "mir4",
-  "night-crows",
-  "diablo",
-  "diablo-ii",
-  "diablo-immortal",
-  "torchlight-iii",
-  "the-elder-scrolls-iii-morrowind",
-  "the-elder-scrolls-iv-oblivion"
+  "the-elder-scrolls-v-skyrim",
+  "fallout-3",
+  "fallout-new-vegas",
+  "fallout-4",
+  "starfield",
+  "sekiro-shadows-die-twice",
+  "mortal-shell",
+  "black-myth-wukong",
+  "code-vein",
+  "the-surge"
  ]
 }
