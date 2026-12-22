@@ -5,10 +5,10 @@ const SLOTS = [['weapon', 'Weapon'], ['shield', 'Shield'], ['suit', 'Body armor'
 export const nethack = statGame({
   slug: 'nethack', adapterVersion: '1.0.0', sourceUrl: 'https://github.com/NetHack/NetHack/blob/NetHack-3.6.7_Released/src/objects.c',
   stats: [
-    { id: 'damage_small', label: 'Average base damage (small)', group: 'offense' },
-    { id: 'damage_large', label: 'Average base damage (large)', group: 'offense' },
-    { id: 'to_hit', label: 'Hit bonus', group: 'offense', digits: 0 },
-    { id: 'protection', label: 'Armor class bonus', group: 'defense', digits: 0 },
+    { id: 'damage_small', label: 'Average base damage (small)', group: 'offence' },
+    { id: 'damage_large', label: 'Average base damage (large)', group: 'offence' },
+    { id: 'to_hit', label: 'Hit bonus', group: 'offence', digits: 0 },
+    { id: 'protection', label: 'Armor class bonus', group: 'defence', digits: 0 },
     { id: 'cancellation', label: 'Magic cancellation', group: 'defence', digits: 0 },
     { id: 'weight', label: 'Weight', group: 'utility', digits: 0, lowerIsBetter: true },
   ],

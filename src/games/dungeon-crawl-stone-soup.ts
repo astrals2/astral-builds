@@ -5,11 +5,11 @@ const SLOTS = [['weapon', 'Weapon'], ['shield', 'Shield'], ['body', 'Body armor'
 export const dungeonCrawlStoneSoup = statGame({
   slug: 'dungeon-crawl-stone-soup', adapterVersion: '1.0.0', sourceUrl: 'https://github.com/crawl/crawl/blob/0.33.1/crawl-ref/source/item-prop.cc',
   stats: [
-    { id: 'damage', label: 'Base damage', group: 'offense', digits: 0 },
-    { id: 'accuracy', label: 'Accuracy', group: 'offense', digits: 0 },
-    { id: 'delay', label: 'Base attack delay', group: 'offense', digits: 0, lowerIsBetter: true },
-    { id: 'ac', label: 'Armor class', group: 'defense', digits: 0 },
-    { id: 'shield', label: 'Shield value', group: 'defense', digits: 0 },
+    { id: 'damage', label: 'Base damage', group: 'offence', digits: 0 },
+    { id: 'accuracy', label: 'Accuracy', group: 'offence', digits: 0 },
+    { id: 'delay', label: 'Base attack delay', group: 'offence', digits: 0, lowerIsBetter: true },
+    { id: 'ac', label: 'Armor class', group: 'defence', digits: 0 },
+    { id: 'shield', label: 'Shield value', group: 'defence', digits: 0 },
     { id: 'encumbrance', label: 'Encumbrance', group: 'utility', digits: 0, lowerIsBetter: true },
   ],
   slots: SLOTS.map(([id, label]) => ({ id, label, kinds: [id], group: label, required: false })),
