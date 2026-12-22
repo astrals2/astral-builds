@@ -1,23 +1,19 @@
-# Round 2 UI handoff
+# Round 3 UI handoff
 
-## Changes in review order
+## Delivered
 
-1. ConfigEditor groups real adapter slots into an equipment stage with the wide game banner behind it. Arsenal centres the weapon above a four-column mod rack, with measured drain and an occupied-slot track. Champion pairs a tall subjectArt portrait with runes and spells beside it and an item belt below. Paperdoll places two armour pairs and hand equipment around an original SVG silhouette, then shows trinkets below. Other group counts use flexible rows. Large portraits retry the same item's icon on failure. No game rules or formulas changed.
-2. Tool pages share a compact game, version, heading and navigation band. Breadcrumbs appear on keyboard focus. In local Chromium the equipment stage began at 172px at 1440px viewport width, and about 220px on phones.
-3. The selected objective and another available objective appear above the grouped stat rows. The table retains signed deltas, provenance and row semantics.
-4. Home and hub art now use gameArt(slug).banner.
-5. Available games with covers lead each section. Covers use a portrait frame. Games without art use compact text rows and broken covers collapse to a shallow emblem.
-6. Sweep and goal selects shrink within their labels. A 390px isolated select regression check went from 457px to 390px. Also fixed hidden strip labels escaping their horizontal scroller.
-7. Empty sockets show their slot and a small plus. The empty state remains in the accessible name.
-8. BuildTable still uses b.preview. Equipment occupies its own column and the detail page has a horizontally scrollable strip linking to the items above the existing explanations.
+- Replaced the previous theme with ink, graphite, lime, a custom angular mark, condensed display typography, stepped surfaces and solid controls. Updated DESIGN.md. Shared styles reach every route, including admin, settings, legal content, empty states and the existing error pages.
+- Rebuilt home around game selection. The cover rail filters as the player types and the form still submits to the catalogue. Featured equipment keeps effects and loss figures. Public build lists now use loadout cards. Your Builds retains real rows for managing drafts. Both consume b.preview.
+- Grouped game tabs by intent and added phone shortcuts. Workbench actions jump to results or equipment without overwriting #b=. Slot prompts, picker comparison, before and after values and signed changes use the existing evaluator. No formula, game rule or data changes.
+- Updated hub tools, detail and reference pages, item lists, comparison, optimizer, simulator, tiers, guides, search and authentication. New strings are in English, Brazilian Portuguese and Spanish.
+- Added progressive View Transitions, CSS entrances, card depth, inventory and slot feedback, skeletons and a decorative count to the final formatted objective. Reduced motion disables animations. Missing art falls back to the same item's icon or an emblem. Optional hero and banner fields are handled.
 
 ## Verification
 
-- npm run typecheck, npm run lint, git diff --check, 1,101 unit tests and production build passed.
-- npm run check reached Playwright using the process-only Windows user-info and tsx seeding workaround from round 1. Playwright reported 3 passed, 1 skipped and 21 failed. All 21 failure reports contained ERR_NETWORK_ACCESS_DENIED for external resources in the browser console fixture. No additional assertion failures were found. Stopped the lingering test server after the cases finished. No tests or configuration changed.
-- Local Chromium with remote assets blocked showed zero document overflow for Warframe, League and Elden Ring builders and Warframe simulator at 390, 834 and 1440px. Also verified the Warframe build strip stays inside the 390px viewport. Inspected the fallback layouts, including the hand row at the silhouette's hands.
+- npm run lint, npm run typecheck, 1,111 unit tests, the Next production build and git diff --check passed.
+- npm run check reached Playwright. Final result was 3 passed, 1 skipped and 21 failed. Every failed report contained ERR_NETWORK_ACCESS_DENIED from remote assets in the console fixture. No additional assertion failures remained. The first pass caught a missing tbody on Your Builds, which was restored and retested. The Windows sandbox required the same process-only Node user-info and tsx seed workaround as round 2. Stopped the lingering Playwright server after every test finished. No test or config edits.
+- Inspected local Chromium at desktop, tablet and phone widths. A 390px sweep of 18 pages including translations showed zero document overflow. Verified game filtering, tab navigation, keyboard selection, inline equip and removal deltas, results focus, image failures before hydration and zero active animations with reduced motion. Sample axe scans passed on home, builds and builder in both themes with theme set before loading.
 
-## Integration and limits
+## Integration limits
 
-- Recheck live art crops, subject portrait fallback and the browser suite where the image hosts are reachable. Real remote artwork could only be reviewed in the supplied before screenshots.
-- The Warframe adapter exposes drain metrics but no numeric capacity ceiling in the result. The segmented track explicitly counts occupied slots. Capacity limits and warnings stay in adapter validation. For a true used-versus-maximum capacity meter, expose both values and their assumptions through the adapter contract.
+Remote image hosts are blocked here. Recheck live crops, portrait fallbacks and the full browser suite on a connected machine. No dependencies were installed and no commits, pushes or deployments were made.

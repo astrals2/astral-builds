@@ -1,7 +1,7 @@
 import { gameArt, itemImages } from '@/assets'
 import { Art } from '@/components/art'
-import { GameCover, coverOrder } from '@/components/game-cover'
-import { ArrowRight } from '@phosphor-icons/react/dist/ssr'
+import { GameLauncher } from '@/components/game-launcher'
+import { coverOrder } from '@/components/game-cover'
 import Link from 'next/link'
 import { BuildTable } from '@/components/build-table'
 import { Cells, Delta, fmt, Freshness, JsonLd, Prov } from '@/components/ui'
@@ -24,22 +24,25 @@ export default async function Home({ params }: { params: Params }) {
   const images = build ? await itemImages(build.game) : {}
   return <div className="flex min-w-0 flex-col gap-10">
     <JsonLd data={{ '@context': 'https://schema.org', '@type': 'WebSite', name: 'Astral Builds', url: SITE_URL }} />
-    <section className="min-w-0">
-        <div className="banner showcase"><Art gameName={build?.gameName} eager src={build ? gameArt(build.game)?.banner : undefined} /><div className="showcase-copy">
-        <h1 className="text-[clamp(2rem,4vw,3.5rem)]">{t('Builds you can check')}</h1>
-        <p className="muted mt-3 max-w-[62ch] text-lg">{t('Every number shows its formula, its source and what it leaves out. Here is one build, opened up.')}</p>
-        <Link className="btn btn-main mt-5" href={t.href('/games?status=available')}>{t('Choose a game')}<ArrowRight aria-hidden /></Link></div></div>
-        {build && v && <article className="mt-6">
+    <GameLauncher backdrop={build ? gameArt(build.game)?.banner ?? gameArt(build.game)?.hero ?? gameArt(build.game)?.capsule : undefined}
+      games={ready.sort((a,b) => coverOrder(a) - coverOrder(b)).map(({ name, slug, status, items, builds }) => ({ name, slug, status, items, builds, capsule:gameArt(slug)?.capsule }))} />
+    {build && v && <section><h2 className="section-title">{t('Featured build')}</h2><article className="featured">
+          <div className="feature-intro">
+            <Art className="feature-art" src={gameArt(build.game)?.capsule} gameName={build.gameName} />
+            <div>
           <div className="flex flex-wrap items-center gap-x-3 gap-y-1"><h2><Link className="link" href={t.href(`/games/${build.game}/builds/${build.slug}`)}>{build.title}</Link></h2><Freshness t={t} f={build.freshness} /></div>
           <p className="mt-1 mb-3 tabular-nums"><strong>{fmt(t, v.result.metrics[v.metric.id], v.metric)}</strong> {t.any(v.metric.label)} <Prov t={t} p={v.metric.provenance} /> <span className="muted">{build.gameName}, {build.versionLabel}</span></p>
-          <div className="panel scroll-x"><table className="data"><thead><tr><th>{t('Item')}</th><th>{t('Effect')}</th><th className="w-1/4 max-sm:hidden">{t('Lost if you remove it')}</th><th className="num"><span className="sm:hidden">{t('Lost if you remove it')}</span><span className="max-sm:hidden">%</span></th></tr></thead><tbody>{v.worth.filter((c) => c.loss > 1e-9).map((c) => <tr key={c.slot}><th scope="row"><Art kind={v.index.get(c.itemId)?.kind ?? ''} src={images[c.itemId]} className="thumbnail float-left me-2" /><Link className="link" href={t.href(`/games/${build.game}/items/${c.itemId}`)}>{c.name}</Link></th><td className="muted">{v.index.get(c.itemId)?.effects.join(', ')}</td><td className="max-sm:hidden"><Cells value={c.loss} /></td><td className="num"><Delta t={t} v={-c.loss} /></td></tr>)}</tbody></table></div>
+          </div></div>
+          <ul className="feature-items">{v.worth.filter((c) => c.loss > 1e-9).map((c) =>
+            <li key={c.slot}><Link href={t.href(`/games/${build.game}/items/${c.itemId}`)}>
+              <Art kind={v.index.get(c.itemId)?.kind ?? ''} src={images[c.itemId]} className="feature-icon" />
+              <strong>{c.name}</strong></Link>
+              <span className="muted text-sm">{v.index.get(c.itemId)?.effects.join(', ')}</span>
+              <span className="feature-loss"><span>{t('Lost if you remove it')}</span><Delta t={t} v={-c.loss} /></span>
+              <Cells value={c.loss} />
+            </li>)}</ul>
           <div className="mt-4 flex flex-wrap gap-2"><Link className="btn btn-main" href={t.href(`/games/${build.game}/simulator?from=${build.slug}`)}>{t('Change it in the simulator')}</Link><Link className="btn" href={t.href(`/games/${build.game}/builds/${build.slug}`)}>{t('See the working')}</Link></div>
-        </article>}
-      </section>
-      <section><h2 className="mb-3">{t('Games with data')}</h2>
-        <ul className="rack">{ready.sort((a,b) => coverOrder(a) - coverOrder(b)).map((g) => <GameCover game={g} t={t} key={g.slug} />)}</ul>
-        <p className="mt-3"><Link className="link inline-flex items-center gap-1" href={t.href('/games')}>{t('All {n} games and what each one is waiting for', { n: games.length })}<ArrowRight size={15} aria-hidden /></Link></p>
-      </section>
-    <section><div className="mb-3 flex items-baseline justify-between gap-3"><h2>{t('Latest builds')}</h2><Link className="link" href={t.href('/builds')}>{t('See all builds')}</Link></div><BuildTable t={t} rows={recent.rows.slice(0, 8)} /></section>
+        </article></section>}
+    <section><div className="mb-3 flex items-baseline justify-between gap-3"><h2 className="section-title">{t('Latest builds')}</h2><Link className="link" href={t.href('/builds')}>{t('See all builds')}</Link></div><BuildTable t={t} rows={recent.rows.slice(0, 6)} /></section>
   </div>
 }

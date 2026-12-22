@@ -7,7 +7,7 @@ import { BuildActions } from '@/components/build-actions'
 import { Comments } from '@/components/comments'
 import { Issues } from '@/components/config-editor'
 import { MetricTable, Working } from '@/components/results'
-import { Cells, Crumbs, Delta, fmt, Freshness, JsonLd, Markdown, Note, Origin } from '@/components/ui'
+import { Cells, Crumbs, Delta, fmt, Freshness, JsonLd, Markdown, Note, Origin, Prov } from '@/components/ui'
 import { SITE_URL } from '@/lib/url'
 import { getBuild, listRevisions } from '@/modules/builds'
 import { buildView } from '@/server/build-view'
@@ -27,11 +27,14 @@ export default async function Build({ params }: P) {
   if (!b) { if (!g.versionId) notFound(); return <OwnDraft game={g.slug} slug={p.slug} /> }
   const images = await itemImages(b.game)
   const v = await buildView(b.game, b.config, b.method?.objective), revisions = await listRevisions(await getDb(), null, b.id), { adapter } = v, path = `/games/${g.slug}/builds/${b.slug}`, worth = new Map(v.worth.map((w) => [w.slot, w.loss])), value = v.result.metrics[v.metric.id]
-  return <article>
+  return <article className="build-detail">
     <Crumbs t={t} items={[[t('Games'), '/games'], [g.name, `/games/${g.slug}`], [t('Builds'), `/games/${g.slug}/builds`], [b.title]]} />
     <JsonLd data={{ '@context': 'https://schema.org', '@type': 'Article', headline: b.title, description: b.summary, url: SITE_URL + t.href(path), datePublished: b.createdAt, dateModified: b.updatedAt, inLanguage: 'en', author: b.authorName ? { '@type': 'Person', name: b.authorName, url: SITE_URL + t.href(`/creators/${b.authorHandle}`) } : { '@type': 'Organization', name: 'Astral Builds' }, about: { '@type': 'VideoGame', name: g.name } }} />
-    <h1>{b.title}</h1>{b.summary && <p className="mt-2 max-w-[70ch] text-lg">{b.summary}</p>}
+    <div className="build-lead"><div><h1>{b.title}</h1>{b.summary && <p className="mt-2 max-w-[70ch] text-lg">{b.summary}</p>}
     <div className="mt-3 mb-5 flex flex-wrap items-center gap-2"><Freshness t={t} f={b.freshness} /><Origin t={t} o={b.origin} /><span className="tag">{t.any(adapter.categories.find((c) => c.id === b.category)?.label ?? b.category)}</span>{b.difficulty && <span className="tag">{t('Difficulty {n} of 5', { n: b.difficulty })}</span>}<span className="muted text-sm">{b.authorHandle && <>{t('By')} <Link className="link" href={t.href(`/creators/${b.authorHandle}`)}>{b.authorName}</Link>, </>}{t('updated {date}', { date: t.date(b.updatedAt) })}, {b.versionLabel}</span></div>
+    </div>
+      <div className="build-score"><span>{t.any(v.metric.label)}</span><strong>{fmt(t, value, v.metric)}</strong><Prov t={t} p={v.metric.provenance} /></div>
+    </div>
     <BuildActions id={b.id} game={b.game} slug={b.slug} title={b.title} authorId={b.authorId} revisions={revisions.map((r) => ({ revision: r.revision, note: r.note, at: new Date(r.at).toISOString() }))} />
     <div className="mt-6 flex flex-col gap-3">{b.freshnessNote && <Note tone="warn">{b.freshnessNote}</Note>}{b.forkedFrom && <p className="muted">{t('Based on')} <Link className="link" href={t.href(`/games/${b.game}/builds/${b.forkedFrom.slug}`)}>{b.forkedFrom.title}</Link></p>}
       {b.method && <Note><strong>{t('How this was found.')}</strong> {t('A search checked {n} combinations for the highest {metric}.', { n: t.num(b.method.evaluations), metric: t.any(v.metric.label) })} {b.method.exhaustive ? t('Every combination was checked. This is the best one under these settings.') : t('This is the best result found, not a proven maximum.')} {b.method.steps.map((s) => t.any(s)).join(' ')} {t('It has not been play-tested.')}</Note>}</div>
@@ -45,7 +48,7 @@ export default async function Build({ params }: P) {
               <span>{t.any(slot.label)}</span><span className="sr-only">{item.name}</span>
             </Link> : null
           })}</div><p className="muted mt-1 mb-3 text-sm">{t('Percentages show how much {metric} changes. Losses overlap, so they do not add up to 100%.', { metric: t.any(v.metric.label) })}</p>
-          <ul className="panel divide-y">{adapter.slots.filter((s) => b.config.slots[s.id]).map((s) => { const id = b.config.slots[s.id]!, item = v.index.get(id), loss = worth.get(s.id), alt = v.swaps[s.id] ?? []; return <li key={s.id} className="flow-root px-4 py-3.5">
+          <ul className="equipment-notes">{adapter.slots.filter((s) => b.config.slots[s.id]).map((s) => { const id = b.config.slots[s.id]!, item = v.index.get(id), loss = worth.get(s.id), alt = v.swaps[s.id] ?? []; return <li key={s.id} className="flow-root px-4 py-3.5">
             <div className="flex flex-wrap items-baseline gap-x-3 wrap-anywhere"><span className="muted w-24 shrink-0 text-sm" style={{ fontStretch: '88%' }}>{t.any(s.label)}</span><h3 className="flex-1">{item ? <Link className="link" href={t.href(`/games/${b.game}/items/${id}`)}>{item.name}</Link> : <span className="text-bad">{id}: {t('No longer in the data')}</span>}</h3>{loss != null && loss > 1e-9 && <span className="flex items-center gap-2 text-sm tabular-nums"><span className="w-28"><Cells value={loss} /></span><span>{t('without it')} <Delta t={t} v={-loss} /></span></span>}</div>
             {item && <div className="mt-1 text-[0.93rem] sm:ps-27">{item.effects.length > 0 && <p className="muted">{item.effects.join(' · ')}</p>}{Object.keys(item.stats).length > 0 && <p className="muted">{Object.entries(item.stats).slice(0, 6).map(([k, x]) => `${t.any(adapter.statLabels[k] ?? k)} ${t.num(x, 2)}`).join(' · ')}</p>}{item.acquisition && <p className="mt-1"><span className="font-semibold">{t('Where to get it')}:</span> {item.acquisition}</p>}
               {alt.length > 0 && <p className="mt-1"><span className="font-semibold">{t('Alternatives')}:</span> {alt.map((x, i) => <span key={x.itemId}>{i > 0 && ', '}<Link className="link" href={t.href(`/games/${b.game}/items/${x.itemId}`)}>{x.name}</Link> <Delta t={t} v={x.change} better={x.change > 0 === v.metric.higherIsBetter} /></span>)}</p>}</div>}

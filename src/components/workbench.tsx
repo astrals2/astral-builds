@@ -21,8 +21,8 @@ interface Props { game: string; version: number; mode: 'builder' | 'simulator'; 
 
 export function LoadGame({ game, version, children }: { game: string; version: number; children: (d: GameData) => React.ReactNode }) {
   const t = useT(), { data, failed, retry } = useGameData(game, version)
-  if (failed) return <div className="panel p-5"><p className="font-semibold">{t('The game data did not load.')}</p><button type="button" className="btn mt-3" onClick={retry}>{t('Try again')}</button></div>
-  if (!data) return <div role="status" className="inventory"><span className="col-span-full muted">{t('Loading game data')}</span>{[0, 1, 2, 3, 4, 5].map((i) => <div key={i} className="h-40 motion-safe:animate-pulse rounded-md border bg-panel" />)}</div>
+  if (failed) return <div className="empty-state"><p className="font-semibold">{t('The game data did not load.')}</p><button type="button" className="btn mt-3" onClick={retry}>{t('Try again')}</button></div>
+  if (!data) return <div role="status" className="inventory"><span className="col-span-full muted">{t('Loading game data')}</span>{[0, 1, 2, 3, 4, 5].map((i) => <div key={i} className="skeleton" />)}</div>
   return children(data)
 }
 export const Workbench = (p: Props) => <LoadGame game={p.game} version={p.version}>{(data) => <Bench {...p} data={data} />}</LoadGame>
@@ -44,9 +44,13 @@ function Bench({ data, mode, saved, game }: Props & { data: GameData }) {
   useEffect(() => { window.history.replaceState(window.history.state, '', `#b=${encodeBuild(config)}`) }, [config])
   useEffect(() => { track('simulate', game) }, [game])
   return <div className="grid grid-cols-[minmax(0,1fr)] items-start gap-8 lg:grid-cols-[minmax(0,1.22fr)_minmax(0,1fr)]">
-    <ConfigEditor data={data} config={config} metric={metric} onChange={setConfig} />
+    <div id="equipment" tabIndex={-1} className="min-w-0"><ConfigEditor data={data} config={config} metric={metric} onChange={setConfig} /></div>
+    <div className="phone-actions">
+      <button className="btn" type="button" onClick={() => document.getElementById('equipment')?.focus()}>{t('Edit equipment')}</button>
+      <button className="btn btn-main" type="button" onClick={() => document.getElementById('numbers')?.focus()}>{t('View results')}{metric && <strong>{fmt(t, now.result.metrics[metric.id], metric)}</strong>}</button>
+    </div>
     <div className="flex min-w-0 flex-col gap-6 lg:sticky lg:top-4">
-      <section className="readout" aria-label={t('Results')}>
+      <section id="numbers" tabIndex={-1} className="readout" aria-label={t('Results')}>
         <div className="mb-2 flex flex-wrap items-center gap-2"><h2 className="me-auto">{t('Results')}</h2>
           <button type="button" className="btn btn-sm" aria-pressed={!!base} onClick={() => setBase(base ? null : config)}><PushPin size={15} aria-hidden />{base ? t('Stop comparing') : t('Compare from here')}</button>
           {base && <button type="button" className="btn btn-sm" onClick={() => setBase(config)}>{t('Use this as the start')}</button>}

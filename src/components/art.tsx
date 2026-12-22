@@ -4,6 +4,19 @@ import { GameController, Hexagon, Plus } from '@phosphor-icons/react'
 /** The adjacent title supplies the accessible name, even when the image fails. */
 export function Art({ src, fallback, kind, gameName, className = '', eager = false }: { src?: string; fallback?: string; kind?: string; gameName?: string; className?: string; eager?: boolean }) {
   const Glyph = kind === undefined ? GameController : kind ? Hexagon : Plus
+  function resolveImage(image: HTMLImageElement | null) {
+    if (!image?.complete) return
+    if (image.naturalWidth) {
+      delete image.dataset.failed
+      image.dataset.ready = 'true'
+      return
+    }
+    delete image.dataset.ready
+    if (fallback && image.src !== fallback && !image.dataset.retried) {
+      image.dataset.retried = 'true'
+      image.src = fallback
+    } else image.dataset.failed = 'true'
+  }
   return <span aria-hidden className={`art ${className}`}>
     {gameName ? <Emblem name={gameName} /> : <Glyph size="48%" weight="duotone" />}
     {kind && <span className="insignia">{kind.slice(0, 2).toUpperCase()}</span>}
@@ -11,14 +24,9 @@ export function Art({ src, fallback, kind, gameName, className = '', eager = fal
     {/* eslint-disable-next-line @next/next/no-img-element */}
     {src && <img key={src} width={kind === undefined ? 920 : 128} height={kind === undefined ? 430 : 128}
       alt="" loading={eager ? 'eager' : 'lazy'} src={src}
-      ref={(node) => { if (node?.naturalWidth) node.dataset.ready = 'true' }}
-      onLoad={(e) => { e.currentTarget.dataset.ready = 'true' }}
-      onError={(e) => { const image = e.currentTarget
-        delete image.dataset.ready
-        if (fallback && image.src !== fallback && !image.dataset.retried) {
-          image.dataset.retried = 'true'
-          image.src = fallback
-        } else image.dataset.failed = 'true' }} />}
+      ref={resolveImage}
+      onLoad={(e) => resolveImage(e.currentTarget)}
+      onError={(e) => resolveImage(e.currentTarget)} />}
   </span>
 }
 

@@ -52,11 +52,11 @@ export function Crumbs({ t, items }: { t: T; items: [string, string?][] }) {
 export const JsonLd = ({ data }: { data: object }) => <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(data).replace(/</g, '\\u003c') }} />
 
 export function Empty({ title, children, action }: { title: string; children?: ReactNode; action?: ReactNode }) {
-  return <div className="readout px-5 py-7"><p className="font-semibold">{title}</p>{children && <div className="muted mt-1 max-w-[65ch]">{children}</div>}{action && <div className="mt-4 flex flex-wrap gap-2">{action}</div>}</div>
+  return <div className="empty-state px-5 py-7"><p className="font-semibold">{title}</p>{children && <div className="muted mt-1 max-w-[65ch]">{children}</div>}{action && <div className="mt-4 flex flex-wrap gap-2">{action}</div>}</div>
 }
 export function Note({ children, tone = 'info' }: { children: ReactNode; tone?: 'info' | 'warn' }) {
   const Icon = tone === 'warn' ? Warning : Info
-  return <div className="flex gap-2.5 rounded-md border bg-panel px-3.5 py-2.5 text-[0.94rem]"><Icon size={19} weight="bold" aria-hidden className={`mt-0.5 shrink-0 ${tone === 'warn' ? 'text-warn' : 'muted'}`} /><div className="min-w-0 max-w-[80ch]">{children}</div></div>
+  return <div className="notice flex gap-2.5 bg-panel px-3.5 py-2.5 text-[0.94rem]"><Icon size={19} weight="bold" aria-hidden className={`mt-0.5 shrink-0 ${tone === 'warn' ? 'text-warn' : 'muted'}`} /><div className="min-w-0 max-w-[80ch]">{children}</div></div>
 }
 const Spans = ({ v }: { v: Inline[] }) => v.map((x, i) => x.type === 'link' ? <a key={i} className="link" href={x.href} rel="ugc nofollow noopener noreferrer" target="_blank">{x.text}</a> : x.type === 'bold' ? <strong key={i}>{x.text}</strong> : <span key={i}>{x.text}</span>)
 export function Markdown({ text, lang }: { text: string; lang?: string }) {
@@ -64,7 +64,7 @@ export function Markdown({ text, lang }: { text: string; lang?: string }) {
 }
 export function Pager({ t, page, pages, link }: { t: T; page: number; pages: number; link: (p: number) => string }) {
   if (pages <= 1) return null
-  return <nav aria-label={t('Pages')} className="mt-4 flex items-center gap-3">
+  return <nav aria-label={t('Pages')} className="pager mt-4 flex items-center gap-3">
     {page > 1 && <Link className="btn btn-sm" href={link(page - 1)} rel="prev">{t('Previous')}</Link>}<span className="muted text-sm">{t('Page {page} of {pages}', { page, pages })}</span>{page < pages && <Link className="btn btn-sm" href={link(page + 1)} rel="next">{t('Next')}</Link>}
   </nav>
 }
