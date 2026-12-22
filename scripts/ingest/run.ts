@@ -43,6 +43,7 @@ const SOURCES: Record<string, () => Promise<GameDataset>> = {
   'pokemon-unite': async () => (await import('./sources/pokemon-unite')).pokemonUnite(),
   'titan-quest': async () => (await import('./sources/titan-quest')).titanQuest(),
   'borderlands-2': async () => (await import('./sources/borderlands-2')).borderlands2(),
+  'torchlight-ii': async () => (await import('./sources/torchlight-ii')).torchlight2(),
   'destiny-2': async () => (await import('./sources/destiny')).destiny2(),
 }
 

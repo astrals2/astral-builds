@@ -520,3 +520,18 @@ describe('Borderlands 2', () => {
     expect(errors(bl2({ 'skill-1': 'commando-impact', 'skill-2': 'commando-ready' }, { level: 9 }))).not.toEqual([]); expect(errors(bl2({ 'skill-1': 'siren-ward' }))).toEqual(['skill-1'])
   })
 })
+
+describe('Torchlight II', () => {
+  const data = dataset('torchlight-ii'), named = (name: string) => data.items.find((i) => i.name === name)!.id
+  const tl = (slots: Record<string, string>, inputs = {}) => run('torchlight-ii', { class: 'berserker', ...slots }, inputs)
+  it('reads weapon damage per second from the damage range and the attack time', () => {
+    const r = tl({ weapon: named('Peasant Crossbow') })
+    expect(errors(r)).toEqual([])
+    expect(r.result.metrics.dps).toBeCloseTo((13 + 25) / 2 / 0.56, 1)
+  })
+  it('keeps a shield out of a two-handed build and follows the level', () => {
+    const shield = data.items.find((i) => i.kind === 'shield')!
+    expect(errors(tl({ weapon: named('Peasant Crossbow'), shield: shield.id }, { level: 100 }))).toEqual(['shield'])
+    expect(errors(tl({ weapon: named('Iron-Prod Crossbow') }, { level: 1 }))).toEqual(['weapon'])
+  })
+})
