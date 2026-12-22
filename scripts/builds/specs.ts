@@ -95,7 +95,10 @@ for (const cls of ['Titan', 'Hunter', 'Warlock']) for (const sub of ['Prismatic'
 for (const [game, g] of Object.entries(GAMES)) {
   if (wanted.length && !wanted.includes(game)) continue
   const d = load(game), slots = getAdapter(game)!.slots.map((x) => x.id)
+  const origin = g.origin ?? 'Found by search, not play-tested.'
+  // The database takes 300 characters: the description is cut, never the note on where the build comes from.
+  const fit = (s: string) => s.length + origin.length < 300 ? s : `${s.slice(0, 298 - origin.length).trimEnd()}…`
   for (const q of g.specs(d)) SPECS.push({
     avoid: 'Treating it as proven best: check what the calculation leaves out.', adapt: 'Open it in the builder and swap what you do not own.', slots: slots.filter((id) => !q.equip[id]),
-    ...q, game, summary: `${q.summary} ${g.origin ?? 'Found by search, not play-tested.'}`, slug: slugify(q.title), difficulty: null, bulk: true })
+    ...q, game, summary: `${fit(q.summary)} ${origin}`, slug: slugify(q.title), difficulty: null, bulk: true })
 }

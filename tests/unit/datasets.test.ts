@@ -1,4 +1,4 @@
-import { readdirSync } from 'node:fs'
+import { readdirSync, readFileSync } from 'node:fs'
 import { describe, expect, it } from 'vitest'
 import { datasetSchema } from '@/core/dataset-schema'
 import { evaluate, defaultConfig } from '@/core/engine'
@@ -40,6 +40,12 @@ describe.each(slugs)('%s dataset', (slug) => {
   it('describes every metric formula it references', () => {
     for (const m of adapter.metrics) if (m.formula) expect(adapter.formulas.some((f) => f.id === m.formula), m.id).toBe(true)
   })
+})
+
+it('keeps every build title and summary within what the database accepts', () => {
+  const bad = readdirSync('data/builds').flatMap((f) => (JSON.parse(readFileSync(`data/builds/${f}`, 'utf8')) as { title: string; summary: string }[])
+    .filter((b) => b.title.length < 3 || b.title.length > 100 || b.summary.length > 300).map((b) => `${f}: ${b.title}`))
+  expect(bad).toEqual([])
 })
 
 describe('known values', () => {
