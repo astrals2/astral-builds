@@ -1,0 +1,24 @@
+{
+  "games": ["persona-3", "persona-3-reload"],
+  "status": "Completed (recipes pass try.ts)",
+  "source": {
+    "repository": "https://github.com/aqiu384/megaten-fusion-tool",
+    "licence": "The Unlicense (GitHub licence field; LICENSE.md at https://github.com/aqiu384/megaten-fusion-tool/blob/master/LICENSE.md). Public domain dedication, so reuse of the data is allowed.",
+    "files": [
+      "https://raw.githubusercontent.com/aqiu384/megaten-fusion-tool/master/src/app/p3r/data/demon-data.json",
+      "https://raw.githubusercontent.com/aqiu384/megaten-fusion-tool/master/src/app/p3/data/van-demon-data.json"
+    ],
+    "stats_used": "stats array, five base stats: St, Ma, En, Ag, Lu (order from src/app/p3r/data/comp-config.json baseStats)",
+    "new_hosts": []
+  },
+  "limitations": [
+    "Base stats only. Skills, resistances, fusion and Social Link effects are not counted.",
+    "Game version and obtainability are not stated by the source.",
+    "Party size of three is an assumption, not a source value."
+  ],
+  "tried": [
+    "WebSearch for Persona 3 Reload fusion data and licences: found aqiu384/megaten-fusion-tool, no licence shown in search results.",
+    "raw LICENSE on master and main: 404. LICENSE.md on master: found (Unlicense). Repository API licence field: Unlicense.",
+    "Persona 3 FES, Portable and Reload: Episode Aigis files exist in the same repository but were not used."
+  ]
+}
