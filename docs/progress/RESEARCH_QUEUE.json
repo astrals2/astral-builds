@@ -840,130 +840,140 @@
   "name": "Final Fantasy XVI",
   "state": "Researching",
   "reason": "ff16tools (MIT) is extraction code only; guide sites state no reuse terms. See research/b15-a.json.",
-  "attempts": 1
+  "attempts": 2
  },
  {
   "slug": "dragons-dogma",
   "name": "Dragon's Dogma: Dark Arisen",
   "state": "Researching",
   "reason": "No licensed item table found; Fandom answered 402/403. See research/b15-a.json.",
-  "attempts": 1
+  "attempts": 2
  },
  {
   "slug": "dragons-dogma-2",
   "name": "Dragon's Dogma 2",
   "state": "Researching",
   "reason": "gibbed.dragonsdogma2 (zlib) is modding code with no item tables seen; guide sites state no licence. See research/b15-a.json.",
-  "attempts": 1
+  "attempts": 2
  },
  {
   "slug": "the-witcher-2",
   "name": "The Witcher 2: Assassins of Kings",
   "state": "Researching",
   "reason": "haggen/Witcher2 has no licence; guide data is third-party copyright. See research/b15-b.json.",
-  "attempts": 1
+  "attempts": 2
  },
  {
   "slug": "the-witcher-3",
   "name": "The Witcher 3: Wild Hunt",
   "state": "Researching",
   "reason": "vzx/witcher3armor has set numbers but no licence; MIT repositories found hold no data; witcher.fandom.com/robots.txt answered 403. See research/b15-b.json.",
-  "attempts": 1
+  "attempts": 2
  },
  {
   "slug": "cyberpunk-2077",
   "name": "Cyberpunk 2077",
   "state": "Researching",
   "reason": "No licensed weapon, cyberware or perk table found; cp2077-tweak-xl (MIT) data folders could not be read. See research/b15-c.json.",
-  "attempts": 1
+  "attempts": 2
  },
  {
   "slug": "mass-effect",
   "name": "Mass Effect",
   "state": "Researching",
   "reason": "No licensed numeric data found; Fandom answered 402. See research/b15-d.json.",
-  "attempts": 1
+  "attempts": 2
  },
  {
   "slug": "mass-effect-2",
   "name": "Mass Effect 2",
   "state": "Researching",
   "reason": "No licensed numeric data found; Fandom answered 402. See research/b15-d.json.",
-  "attempts": 1
+  "attempts": 2
  },
  {
   "slug": "mass-effect-3",
   "name": "Mass Effect 3",
   "state": "Researching",
   "reason": "No licensed numeric data found; Fandom answered 402. See research/b15-d.json.",
-  "attempts": 1
+  "attempts": 2
  },
  {
   "slug": "mass-effect-andromeda",
   "name": "Mass Effect: Andromeda",
   "state": "Researching",
   "reason": "No licensed numeric data found; Fandom answered 402. See research/b15-d.json.",
-  "attempts": 1
+  "attempts": 2
  },
  {
   "slug": "dragon-age-2",
   "name": "Dragon Age II",
-  "state": "Pending",
-  "reason": "No source checked yet."
+  "state": "Researching",
+  "reason": "No licensed numeric data found; guide and wiki pages state no licence. See research/b16-a.json.",
+  "attempts": 2
  },
  {
   "slug": "dragon-age-inquisition",
   "name": "Dragon Age: Inquisition",
-  "state": "Pending",
-  "reason": "No source checked yet."
+  "state": "Researching",
+  "reason": "csuhta/inquisition-perks is personal-use only; no other licensed table found. See research/b16-a.json.",
+  "attempts": 2
  },
  {
   "slug": "dragon-age-the-veilguard",
   "name": "Dragon Age: The Veilguard",
-  "state": "Pending",
-  "reason": "No source checked yet."
+  "state": "Researching",
+  "reason": "No licensed numeric data found; guide and wiki pages state no licence. See research/b16-a.json.",
+  "attempts": 2
  },
  {
   "slug": "dishonored",
   "name": "Dishonored",
-  "state": "Pending",
-  "reason": "No source checked yet."
+  "state": "Researching",
+  "reason": "chipolux/disrev has no licence and is extraction material; Fandom robots.txt answered 403. See research/b16-b.json.",
+  "attempts": 2
  },
  {
   "slug": "dishonored-2",
   "name": "Dishonored 2",
-  "state": "Pending",
-  "reason": "No source checked yet."
+  "state": "Researching",
+  "reason": "No licensed numeric data found. See research/b16-b.json.",
+  "attempts": 2
  },
  {
   "slug": "deus-ex-human-revolution",
   "name": "Deus Ex: Human Revolution",
-  "state": "Pending",
-  "reason": "No source checked yet."
+  "state": "Researching",
+  "reason": "rrika/dxhr is a game-file extractor with no licence shown; Fandom and StrategyWiki answered 403. See research/b16-c.json.",
+  "attempts": 2
  },
  {
   "slug": "deus-ex-mankind-divided",
   "name": "Deus Ex: Mankind Divided",
-  "state": "Pending",
-  "reason": "No source checked yet."
+  "state": "Researching",
+  "reason": "Only mods, fan wikis and store pages found; Fandom answered 403. See research/b16-c.json.",
+  "attempts": 2
  },
  {
   "slug": "kingdom-come-deliverance",
   "name": "Kingdom Come: Deliverance",
-  "state": "Pending",
-  "reason": "No source checked yet."
+  "state": "Researching",
+  "reason": "Scrivener07/Kingdom-Come (MIT) has tools and format docs, no stat tables. See research/b16-d.json.",
+  "attempts": 2
  },
  {
   "slug": "kingdom-come-deliverance-2",
   "name": "Kingdom Come: Deliverance II",
-  "state": "Pending",
-  "reason": "No source checked yet."
+  "state": "Researching",
+  "reason": "kcd2.org reserves rights and bans scraping; KCD2Tools is not an item dataset. See research/b16-d.json.",
+  "attempts": 2
  },
  {
   "slug": "the-outer-worlds",
   "name": "The Outer Worlds",
-  "state": "Pending",
-  "reason": "No source checked yet."
+  "state": "Researching",
+  "reason": "Only guide, wiki and unlicensed gist pages found. See research/b16-d.json.",
+  "attempts": 2
  },
  {
   "slug": "the-outer-worlds-2",

@@ -1,0 +1,63 @@
+{
+  "batch": "b16-a",
+  "date": "2026-12-22",
+  "method": "WebSearch and WebFetch only. Bash was denied in this session, so scripts/expansion/get.ts was not run and no files were downloaded to .cache/research. No recipe was written because no licensed numeric table was found.",
+  "games": {
+    "dragon-age-2": {
+      "state": "Researching",
+      "source": null,
+      "recipe_written": false,
+      "urls_checked": [
+        "https://www.camelotherald.com/article/official-item-database-download (item database download, last updated 2019-11-15 per search snippet; the snippet does not name a Dragon Age game and the page redirects to a different host, so it was not followed; it appears to be a Dark Age of Camelot resource, not verified; no licence stated in snippet)",
+        "https://dragonage.fandom.com/wiki/Codex:_Items_(Dragon_Age_II) (wiki, presumed CC BY-SA, not confirmed; not accessed because Fandom returned HTTP 402/403 to this client in an earlier batch)"
+      ],
+      "numbers_found": "None verified under an open licence.",
+      "blocker": "No openly licensed Dragon Age II item table with numbers was found. The only download candidate has no stated licence and does not name the game.",
+      "tried": [
+        "WebSearch: Dragon Age 2 item database open dataset CC BY-SA json csv"
+      ],
+      "next": "Look for a GitHub repository that ships DA2 item tables under an explicit licence (LICENSE file read). Do not scrape the Fandom wiki without owner approval."
+    },
+    "dragon-age-inquisition": {
+      "state": "Researching",
+      "source": null,
+      "recipe_written": false,
+      "urls_checked": [
+        "https://github.com/csuhta/inquisition-perks (readme.txt says: 'This guide may only be reproduced for personal, private use.' and 'All other sites require express, written permission.' Not an open licence. Rejected. Contains perk prose only, no item or ability tables)",
+        "https://www.nexusmods.com/dragonageinquisition/about/stats (not fetched; Nexus mod pages carry per-mod licences, not checked)",
+        "https://docs.google.com/spreadsheets/d/1vbHLvX4T-CUA3YlNS2VSyuxhowg5P66Z3y8ZpLHBNMM/pubhtml (multiplayer equipment spreadsheet; no licence stated in snippet; not used)"
+      ],
+      "numbers_found": "Perk effect prose only (csuhta/inquisition-perks). Rejected: personal-use-only licence.",
+      "blocker": "No openly licensed Inquisition item or ability table with numbers. The GitHub repo is restricted to personal use. The camelotherald download and the spreadsheet state no licence.",
+      "tried": [
+        "WebSearch: Dragon Age Inquisition items weapons stats dataset github json CSV license",
+        "WebFetch: csuhta/inquisition-perks licence and contents"
+      ],
+      "next": "Check the Nexus Inquisition stats page licence if a mod author states CC BY or CC0. Do not extract from game files."
+    },
+    "dragon-age-the-veilguard": {
+      "state": "Researching",
+      "source": null,
+      "recipe_written": false,
+      "urls_checked": [
+        "https://dragonageveilguard.wiki.fextralife.com/Stats (wiki, no licence stated; not used)",
+        "https://gamerguides.com/dragon-age-the-veilguard/database/weapons (database pages, no licence stated; not used)",
+        "https://deltiasgaming.com/?p=81773 (guide, no licence stated; not used)",
+        "https://docs.google.com/document/u/0/d/1wYV8un95JlyhPu0E-3BGwYVjRVihMjAnqRFDhBkkI0g/pub?pli=1 (breakdown document, source and licence unclear; not used)"
+      ],
+      "numbers_found": "Guide and wiki pages only. Rejected: no licence or reuse terms stated.",
+      "blocker": "No openly licensed Veilguard item or ability table with numbers. A GitHub search for a licensed Dragon Age data repo returned nothing relevant.",
+      "tried": [
+        "WebSearch: Dragon Age Veilguard item stats open data github license CC0 MIT",
+        "WebSearch: github dragon age data repository json abilities items Creative Commons OR MIT OR CC0"
+      ],
+      "next": "Look for a GitHub repo that names Veilguard in its title and has a LICENSE file. Do not scrape the guide sites without a licence."
+    }
+  },
+  "policy_notes": [
+    "No licence was found that covers game data for any of the three titles. Data extracted from commercial game files is not treated as licensed.",
+    "wiki.gg was not used.",
+    "Fandom returned HTTP 402 and 403 to this client in an earlier batch on its licence and robots pages. It was not accessed further.",
+    "A GitHub repo for Inquisition perks was checked and rejected because its readme restricts reuse to personal use."
+  ]
+}

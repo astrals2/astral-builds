@@ -1,0 +1,50 @@
+{
+  "batch": "b16-b",
+  "date": "2026-12-22",
+  "method": "WebSearch and WebFetch only. Bash was denied in this session, so scripts/expansion/get.ts was not run and no files were downloaded to .cache/research. No recipe was written because no licensed numeric table was found.",
+  "games": {
+    "dishonored": {
+      "state": "Researching",
+      "source": null,
+      "recipe_written": false,
+      "urls_checked": [
+        "https://github.com/chipolux/disrev (Dishonored 2 asset reverse-engineering; no licence stated in README or sidebar; contains asset-format notes and a type/extension CSV, not gameplay stats. Data is extracted from game files, so rejected.)",
+        "https://dishonored.fandom.com/wiki/Runes (Fandom; licence not verified. Search snippet only, page not fetched.)",
+        "https://dishonored.fandom.com/robots.txt (HTTP 403 to this client; not accessed further)"
+      ],
+      "numbers_found": "None under an open licence. Search snippets give rune counts (39 in the first game, per the Fandom wiki) but these come from a wiki with unverified reuse terms and were not used.",
+      "blocker": "No openly licensed Dishonored weapon, rune, power or bone-charm table with numbers. The only GitHub hit has no licence and is built on extracted game assets. Fandom robots.txt returned HTTP 403.",
+      "tried": [
+        "WebSearch: Dishonored weapons runes powers data github json csv license",
+        "WebSearch: Dishonored 2 powers runes stats dataset open license CC BY github",
+        "WebSearch: Dishonored game data CC0 OR CC BY OR MIT dataset weapons bonecharms runes JSON",
+        "WebFetch: chipolux/disrev licence and contents",
+        "WebFetch: dishonored.fandom.com/robots.txt"
+      ],
+      "next": "Search GitHub directly for Dishonored repos with an explicit LICENSE file (CC0, CC BY, MIT). Do not extract from game files. Fandom needs the owner's decision or a clear licence check before use."
+    },
+    "dishonored-2": {
+      "state": "Researching",
+      "source": null,
+      "recipe_written": false,
+      "urls_checked": [
+        "https://github.com/chipolux/disrev (same repo as above; no licence stated; asset-extraction tooling, rejected)",
+        "https://www.nexusmods.com/dishonored2/about/stats (search result only, not fetched; Nexus mod pages are user content with per-mod licences)",
+        "https://dishonored.fandom.com/wiki/Runes (Fandom; licence not verified; not fetched)"
+      ],
+      "numbers_found": "None under an open licence. Search snippets give rune costs (1 to 6 runes per ability) and a 47-rune total from fan guides, but these come from sites with no stated reuse licence and were not used.",
+      "blocker": "No openly licensed Dishonored 2 powers, runes or weapons table with numbers. The closest repository has no licence and extracts game assets.",
+      "tried": [
+        "WebSearch: Dishonored 2 powers runes stats dataset open license CC BY github",
+        "WebFetch: chipolux/disrev licence and contents"
+      ],
+      "next": "Search GitHub for Dishonored 2 repos with an explicit open licence. Do not extract from game files or scrape guide sites."
+    }
+  },
+  "policy_notes": [
+    "No licence was found that covers game data for either title. Data extracted from commercial game files is not treated as licensed.",
+    "wiki.gg was not used.",
+    "Fandom robots.txt returned HTTP 403 to this client. The Fandom wiki was not accessed further.",
+    "Bash was denied, so the get.ts download path was not used. No command was run to work around the denial."
+  ]
+}

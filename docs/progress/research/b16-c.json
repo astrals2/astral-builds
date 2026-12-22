@@ -1,0 +1,55 @@
+{
+  "batch": "b16-c",
+  "date": "2026-12-22",
+  "method": "WebSearch and WebFetch only. Bash was denied in this session, so scripts/expansion/get.ts was not run and no files were downloaded to .cache/research. No recipe was written because no licensed numeric table was found.",
+  "games": {
+    "deus-ex-human-revolution": {
+      "state": "Researching",
+      "source": null,
+      "recipe_written": false,
+      "urls_checked": [
+        "https://deusex.fandom.com (Fandom weapon and augmentation pages; licence not confirmed). robots.txt returned HTTP 403 to this client, so the pages were not read. Not forced, as in b15-a.",
+        "https://strategywiki.org/wiki/Deus_Ex:_Human_Revolution/Augmentations (licence and robots not confirmed). The page returned HTTP 403 to this client, so it was not read.",
+        "https://github.com/rrika/dxhr (description: Tools for processing data for Deus Ex: Human Revolution). No licence shown. Tools are extractors (drmexplore, bigfuse, cdcunit.py, cdcmesh.py, drm.py) that read the commercial game's files. Rejected: extraction from game files is not allowed, and no licence is shown.",
+        "https://github.com/rrika/cdcEngineDXHR (C++ decompilation; licence field null; needs a legal copy of the game). Rejected: game-file extraction, no licence.",
+        "https://www.nexusmods.com/deusexhumanrevolution/mods/9 (mod file info; no open data export or licence found in the snippet). Not used."
+      ],
+      "numbers_found": "None under an open licence. Per-item numbers appear only on fan wikis and guide sites without a stated reuse licence.",
+      "blocker": "No openly licensed DXHR weapon or augmentation table with numbers was found. The only data-like repository (rrika/dxhr) is a game-file extractor with no licence shown.",
+      "tried": [
+        "WebSearch: Deus Ex Human Revolution weapons augmentations data github json csv license",
+        "WebSearch: github Deus Ex Human Revolution augmentations json data extractor repository LICENSE",
+        "WebFetch: github.com/rrika/dxhr (licence and contents)",
+        "WebFetch: deusex.fandom.com/robots.txt (HTTP 403)",
+        "WebFetch: strategywiki.org augmentations page (HTTP 403)"
+      ],
+      "next": "Look for a repository of DXHR item tables that states an explicit licence (CC0, CC BY, MIT). Do not extract from game files. Ask the owner whether Fandom or StrategyWiki access is permitted before reading them."
+    },
+    "deus-ex-mankind-divided": {
+      "state": "Researching",
+      "source": null,
+      "recipe_written": false,
+      "urls_checked": [
+        "https://deusex.fandom.com/wiki/Deus_Ex:_Mankind_Divided (Fandom; licence not confirmed). The same host returned HTTP 403 on robots.txt, so the page was not read.",
+        "https://github.com/SeanPesce/DXMD-Translations (translation project; no augmentation or weapon numbers seen in the snippet). Not used.",
+        "https://www.nexusmods.com/deusexhumanrevolution/mods/47 (search result only; not read). Mod tools, not a licensed table.",
+        "https://tcrf.net/Deus_Ex:_Mankind_Divided (The Cutting Room Floor; licence not confirmed; reports unused-item data from a debugger). Not read."
+      ],
+      "numbers_found": "None under an open licence. Mod and fan-wiki descriptions only (tweaks mods, Java tool for the game's archive). Rejected: archive editing means extraction from game files; no licence stated.",
+      "blocker": "No openly licensed DXMD weapon or augmentation table with numbers was found. The search found only mods, fan wikis and store pages.",
+      "tried": [
+        "WebSearch: Deus Ex Mankind Divided augmentations weapons stats dataset github open license",
+        "WebSearch: Deus Ex Human Revolution Mankind Divided dataset CC0 OR CC BY weapons augmentations table kaggle OR zenodo OR wikidata",
+        "WebFetch: deusex.fandom.com/robots.txt (HTTP 403)"
+      ],
+      "next": "Look for a DXMD item table with an explicit licence. Do not extract from game archives. Ask the owner about Fandom access before any further reads."
+    }
+  },
+  "policy_notes": [
+    "No licence was found that covers numeric game data for either title. Data extracted from commercial game files is not treated as licensed.",
+    "wiki.gg was not used.",
+    "Fandom (deusex.fandom.com) returned HTTP 403 on robots.txt to this client. It was not accessed further.",
+    "StrategyWiki returned HTTP 403 to this client. It was not accessed further.",
+    "Bash was denied in this session, so get.ts could not run. Research used WebSearch and WebFetch only."
+  ]
+}

@@ -1,15 +1,15 @@
 {
- "number": 16,
+ "number": 17,
  "games": [
-  "dragon-age-2",
-  "dragon-age-inquisition",
-  "dragon-age-the-veilguard",
-  "dishonored",
-  "dishonored-2",
-  "deus-ex-human-revolution",
-  "deus-ex-mankind-divided",
-  "kingdom-come-deliverance",
-  "kingdom-come-deliverance-2",
-  "the-outer-worlds"
+  "the-outer-worlds-2",
+  "avowed",
+  "star-wars-jedi-fallen-order",
+  "star-wars-jedi-survivor",
+  "hogwarts-legacy",
+  "assassins-creed-origins",
+  "assassins-creed-odyssey",
+  "assassins-creed-valhalla",
+  "assassins-creed-shadows",
+  "god-of-war-2018"
  ]
 }

@@ -783,5 +783,55 @@
   "state": "Researching",
   "reason": "No licensed numeric data found; Fandom answered 402. See research/b15-d.json.",
   "attempts": 2
+ },
+ "dragon-age-2": {
+  "state": "Researching",
+  "reason": "No licensed numeric data found; guide and wiki pages state no licence. See research/b16-a.json.",
+  "attempts": 3
+ },
+ "dragon-age-inquisition": {
+  "state": "Researching",
+  "reason": "csuhta/inquisition-perks is personal-use only; no other licensed table found. See research/b16-a.json.",
+  "attempts": 3
+ },
+ "dragon-age-the-veilguard": {
+  "state": "Researching",
+  "reason": "No licensed numeric data found; guide and wiki pages state no licence. See research/b16-a.json.",
+  "attempts": 3
+ },
+ "dishonored": {
+  "state": "Researching",
+  "reason": "chipolux/disrev has no licence and is extraction material; Fandom robots.txt answered 403. See research/b16-b.json.",
+  "attempts": 3
+ },
+ "dishonored-2": {
+  "state": "Researching",
+  "reason": "No licensed numeric data found. See research/b16-b.json.",
+  "attempts": 3
+ },
+ "deus-ex-human-revolution": {
+  "state": "Researching",
+  "reason": "rrika/dxhr is a game-file extractor with no licence shown; Fandom and StrategyWiki answered 403. See research/b16-c.json.",
+  "attempts": 3
+ },
+ "deus-ex-mankind-divided": {
+  "state": "Researching",
+  "reason": "Only mods, fan wikis and store pages found; Fandom answered 403. See research/b16-c.json.",
+  "attempts": 3
+ },
+ "kingdom-come-deliverance": {
+  "state": "Researching",
+  "reason": "Scrivener07/Kingdom-Come (MIT) has tools and format docs, no stat tables. See research/b16-d.json.",
+  "attempts": 3
+ },
+ "kingdom-come-deliverance-2": {
+  "state": "Researching",
+  "reason": "kcd2.org reserves rights and bans scraping; KCD2Tools is not an item dataset. See research/b16-d.json.",
+  "attempts": 3
+ },
+ "the-outer-worlds": {
+  "state": "Researching",
+  "reason": "Only guide, wiki and unlicensed gist pages found. See research/b16-d.json.",
+  "attempts": 3
  }
 }

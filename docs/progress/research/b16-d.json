@@ -1,0 +1,73 @@
+{
+  "batch": "b16-d",
+  "date": "2026-12-22",
+  "method": "WebSearch and WebFetch only. Bash was denied in this session, so scripts/expansion/get.ts was not run and no files were downloaded to .cache/research. No recipe was written because no licensed numeric table was found.",
+  "games": {
+    "kingdom-come-deliverance": {
+      "state": "Researching",
+      "source": null,
+      "recipe_written": false,
+      "urls_checked": [
+        "https://github.com/Scrivener07/Kingdom-Come (MIT; tools and TBL format documentation for content creation. No weapon, armour or item stat tables seen in the README or file listing. Folders KCD, Scripts and Source were not expanded, so data files inside them were not ruled out.)",
+        "https://kingdom-come-deliverance.fandom.com/robots.txt (HTTP 403 to this client. Not accessed further; the Fandom wiki was not forced.)",
+        "https://kingdomcomedeliverance.wiki.gg (not accessed; wiki.gg is off limits)",
+        "https://www.nexusmods.com/kingdomcomedeliverance/mods/176 (mod docs; no open licence seen in search snippets)",
+        "https://kingdomcomecodex.github.io/lang/en.html (built from game language and image files; no licence shown; not used)"
+      ],
+      "numbers_found": "Weapon classes and armour slot counts only (fan wiki and guide snippets). Raw stat values sit in game XML tables, which can only be read from the commercial game files. Rejected under the policy.",
+      "blocker": "No openly licensed KCD item or weapon table with numbers. The one MIT repository ships tools, not data. Values would have to come from extracting game files, which is not allowed.",
+      "tried": [
+        "WebSearch: KCD weapons armor stats dataset github json csv license",
+        "WebSearch: github Kingdom Come Deliverance game data extracted tables license MIT OR CC0",
+        "WebFetch: Scrivener07/Kingdom-Come licence and contents",
+        "WebFetch: Fandom robots.txt (403)"
+      ],
+      "next": "Only revisit if a repo ships KCD item tables under an explicit licence (CC0, CC BY, CC BY-SA, MIT or GPL). Do not extract from game files. Ask the owner before any Fandom access."
+    },
+    "kingdom-come-deliverance-2": {
+      "state": "Researching",
+      "source": null,
+      "recipe_written": false,
+      "urls_checked": [
+        "https://github.com/tkhquang/KDC2Tools (gameplay mods; licence listed as 'other'; not an item dataset)",
+        "https://kcd2.org/en/term-of-service (fan site; copyright reserved for original content; no open licence; no redistribution permission; scraping prohibited)",
+        "https://www.nexusmods.com/kingdomcomedeliverance2/mods/1212 (mod file; no open licence stated)",
+        "https://kingdomcomedeliverance.wiki.gg (not accessed; wiki.gg is off limits)"
+      ],
+      "numbers_found": "Mod-published stat tables (Realish Weapons & Armor) and guide pages only. No licence covers reuse. Rejected.",
+      "blocker": "No open-licence KCD2 item table found. kcd2.org forbids scraping and reserves copyright. Mod tables have no open licence.",
+      "tried": [
+        "WebSearch: KCD2 items stats open data github license CC BY",
+        "WebSearch: KCD2 open source database github json items Creative Commons",
+        "WebFetch: kcd2.org terms of service"
+      ],
+      "next": "Check whether the owner can get permission from kcd2.org. Otherwise look for a GitHub repo with an explicit licence and a numeric table."
+    },
+    "the-outer-worlds": {
+      "state": "Researching",
+      "source": null,
+      "recipe_written": false,
+      "urls_checked": [
+        "https://gist.github.com/eddie-knight/357077b8a786851cb8b8bafb37e992d2 (Python script that writes CSV from entries; no licence shown; not confirmed as game data; not used)",
+        "https://gist.github.com/trittimo/f3541dd6cd87d82bd11e15d6edc79f36 (search snippet only; no licence or data confirmed; not used)",
+        "https://theouterworlds.wiki.fextralife.com (wiki; licence not open; not used)",
+        "https://www.nexusmods.com/theouterworlds/about/stats (mod stats page; no licence; not used)",
+        "https://www.gamesatlas.com/the-outer-worlds-weapons/ (weapons database web page; no open licence; not used)"
+      ],
+      "numbers_found": "Fan-site and guide pages only, with no open licence. Rejected.",
+      "blocker": "No GitHub repo or dataset with a confirmed licence and numeric weapon, armour or perk tables. The gist results show no licence and do not confirm game data.",
+      "tried": [
+        "WebSearch: Outer Worlds weapons armor perks stats dataset github json license",
+        "WebSearch: github outerworlds data json perks weapons repository MIT license",
+        "WebSearch: Outer Worlds dataset github CC BY-SA OR CC0 OR MIT weapons perks csv json"
+      ],
+      "next": "Look for a repo with an explicit licence that ships perk or weapon tables. Do not extract from game files."
+    }
+  },
+  "policy_notes": [
+    "No licence was found that covers game data for any of the three titles. Data extracted from commercial game files is not treated as licensed.",
+    "wiki.gg was not used.",
+    "Fandom robots.txt returned HTTP 403 to this client. The Fandom wiki was not accessed further.",
+    "kcd2.org terms reserve copyright on original content and do not permit scraping or redistribution."
+  ]
+}
