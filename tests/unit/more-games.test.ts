@@ -87,3 +87,22 @@ describe('Zenless Zone Zero', () => {
     expect(errors(zzz({ 'set-4': 'woodpecker-electro', 'set-2': 'woodpecker-electro' }))).toHaveLength(1)
   })
 })
+
+describe('Summoners War', () => {
+  it('adds rune percentages to base stats', () => {
+    const z = dataset('summoners-war-sky-arena').items.find((i) => i.id === 'zaiross')!.stats, m = run('summoners-war-sky-arena', { monster: 'zaiross', 'set-4': 'fatal', 'rune-2': 'rune-2-atk-pct' }).result.metrics
+    expect(z.base_atk).toBe(911); expect(m.atk).toBeCloseTo(911 * (1 + 0.35 + 0.63) + 160, 6)
+  })
+  it('only has monsters a player can own', () => expect(dataset('summoners-war-sky-arena').items.filter((i) => i.kind === 'monster').length).toBeGreaterThan(700))
+})
+describe('Epic Seven', () => {
+  it('adds gear, set and artifact to base stats', () => {
+    const items = dataset('epic-seven').items, h = items.find((i) => i.id === 'renoa')!, art = items.find((i) => i.kind === 'artifact' && i.data!.role === 'ranger')!
+    const m = run('epic-seven', { hero: 'renoa', artifact: art.id, 'set-4': 'attack-set', ring: 'ring-atk-pct' }).result.metrics
+    expect(m.atk).toBeCloseTo(h.stats.base_atk! * (1 + 0.45 + 0.65) + 525 + art.stats.atk!, 6)
+  })
+  it('refuses an artifact of another role', () => {
+    const wrong = dataset('epic-seven').items.find((i) => i.kind === 'artifact' && i.data!.role === 'mage')!
+    expect(errors(run('epic-seven', { hero: 'renoa', artifact: wrong.id }))).toEqual(['artifact'])
+  })
+})

@@ -6,6 +6,8 @@ import { dota2 } from './dota-2'
 import { mobileLegends } from './mobile-legends-bang-bang'
 import { honkaiStarRail } from './honkai-star-rail'
 import { zenlessZoneZero } from './zenless-zone-zero'
+import { summonersWar } from './summoners-war-sky-arena'
+import { epicSeven } from './epic-seven'
 
 export type Quick = Pick<Spec, 'title' | 'category' | 'objective' | 'equip' | 'summary' | 'when'> & Partial<Pick<Spec, 'avoid' | 'adapt' | 'inputs' | 'slots' | 'pool' | 'allocate' | 'limits'>>
 export interface GameBuilds {
@@ -21,4 +23,6 @@ export const GAMES: Record<string, GameBuilds> = {
   'mobile-legends-bang-bang': mobileLegends,
   'honkai-star-rail': honkaiStarRail,
   'zenless-zone-zero': zenlessZoneZero,
+  'summoners-war-sky-arena': summonersWar,
+  'epic-seven': epicSeven,
 }
