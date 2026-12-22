@@ -8,3 +8,4 @@
 - Owner to confirm before publishing: `diablo` comes from DevilutionX under the Sustainable Use License 1.0 (non-commercial, not an OSI licence, silent about the game's own content).
 - Ultima Online: shields, which need to know which weapons take both hands.
 - Delete `.cache/research/tfd-weapon.json` (not in git): Nexon's terms forbid keeping it, and the automatic session was not allowed to delete files.
+- Batch 15: Bash was denied to the scouts for at least part of their run, so most sources were checked by web search and page reads only, not with `scripts/expansion/get.ts`. Check the automatic session's permissions.
