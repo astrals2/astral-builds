@@ -68,6 +68,7 @@ const SOURCES: Record<string, () => Promise<GameDataset>> = {
   'mu-online': async () => (await import('./sources/mu-online')).muOnline(),
   'ultima-online': async () => (await import('./sources/ultima-online')).ultimaOnline(),
   diablo: async () => (await import('./sources/diablo')).diablo(),
+  'rainbow-six-siege': async () => (await import('./sources/rainbow-six-siege')).rainbowSixSiege(),
   ...pokemonSources,
   ...recipeSources,
   'destiny-2': async () => (await import('./sources/destiny')).destiny2(),

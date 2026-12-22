@@ -49,7 +49,8 @@ import { shatteredPixelDungeon } from './shattered-pixel-dungeon'
 import { dungeonCrawlStoneSoup } from './dungeon-crawl-stone-soup'
 import { fireEmblemHeroes } from './fire-emblem-heroes'
 import { arknights } from './arknights'
-import { recipeBuilds } from './recipe'
+import { recipeBuilds, recipeSpecs } from './recipe'
+import { siege } from '../../../src/games/rainbow-six-siege'
 import { pokemonBuilds } from './pokemon'
 import { worldOfWarcraft } from './world-of-warcraft'
 import { adventureQuestWorlds } from './adventurequest-worlds'
@@ -124,6 +125,7 @@ export const GAMES: Record<string, GameBuilds> = {
   'mu-online': muOnline,
   'ultima-online': ultimaOnline,
   diablo,
+  'rainbow-six-siege': { specs: (d) => recipeSpecs(siege, d.items) },
   ...pokemonBuilds,
   ...recipeBuilds,
 }
