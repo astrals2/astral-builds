@@ -1,0 +1,56 @@
+{
+  "batch": "b20-a",
+  "games": ["reverse-1999", "uma-musume-pretty-derby", "dragalia-lost"],
+  "date": "2026-12-22",
+  "method": "WebSearch for each game, then licence and README checks of candidate repositories via scripts/expansion/get.ts (raw.githubusercontent.com HEAD, main and master branches). robots.txt for raw.githubusercontent.com and api.github.com returned 404 in batch 19, so no restriction was read from them. api.github.com licence endpoints returned 403 (refused or rate-limited) and were not retried or worked around. wiki.gg not used. No recipe written for any game.",
+  "results": {
+    "reverse-1999": {
+      "state": "Researching",
+      "source": null,
+      "recipe_written": false,
+      "numbers_found": "None under an open licence.",
+      "reason": "No GitHub repository with Reverse: 1999 character or equipment tables was found. The only dataset hit, huggingface.co/datasets/DeliberatorArchiver/Reverse1999MediaData, has a README that is only front matter (viewer: false) and describes media, not numbers; no licence stated. Commercial title by Bluepoch: extracted data would fall under the publisher's copyright and terms, and none was found.",
+      "next": "Look for a licensed community table in a different form (for example a dataset card with an explicit licence), or ask the owner whether a non-wiki source with permission exists. Do not use wiki.gg."
+    },
+    "uma-musume-pretty-derby": {
+      "state": "Researching",
+      "source": null,
+      "recipe_written": false,
+      "numbers_found": "None under an open licence.",
+      "reason": "rockisch/umamusu-utils is MIT (LICENSE checked on master, 2025, rockisch), but it is a tool that reads the user's own master.mdb and ships no game data, so the MIT licence does not cover the game's numbers. noccu/umamusu-translate has no LICENSE file on HEAD or master (404) and its README says it modifies game files, against Cygames' terms; not used. Hachimi/UmaTL and Carotene patches are patching tools with no data licence. UmaDiffusion/ULTIMA is non-commercial and restricted to secondary-creation guidelines and is not a stat table. Cygames' data is not released openly.",
+      "next": "Owner to decide whether a tool-derived dump from the user's own installation may be used as a source. Otherwise leave as Researching."
+    },
+    "dragalia-lost": {
+      "state": "Rejected",
+      "source": null,
+      "recipe_written": false,
+      "numbers_found": "None under an open licence.",
+      "reason": "RaenonX-DL/dragalia-data-parse has no LICENSE file on HEAD or main (404) and its README says it parses the original game assets for a fan info site. Its data source, RaenonX-DL/dragalia-data-depot, is a dump of the game's own assets and was not downloaded (licence API returned 403). Game data dumped from Cygames and Nintendo assets with no licence cannot be used. The readthedocs page (dragalia-api-docs) documents the game's API but its sample responses are notices, not stat tables, and it has no licence stated.",
+      "next": "Service ended 2022-11-29. Owner may decide whether a documentation-only source with a stated licence is acceptable."
+    }
+  },
+  "urls_checked": [
+    "https://raw.githubusercontent.com/RaenonX-DL/dragalia-data-parse/HEAD/LICENSE (404)",
+    "https://raw.githubusercontent.com/RaenonX-DL/dragalia-data-parse/main/LICENSE (404)",
+    "https://raw.githubusercontent.com/RaenonX-DL/dragalia-data-parse/HEAD/README.md (read)",
+    "https://api.github.com/repos/RaenonX-DL/dragalia-data-parse/license (403)",
+    "https://api.github.com/repos/RaenonX-DL/dragalia-data-depot/license (403)",
+    "https://api.github.com/repos/RaenonX-DL/dragalia-data-depot (403)",
+    "https://raw.githubusercontent.com/noccu/umamusu-translate/HEAD/LICENSE (404)",
+    "https://raw.githubusercontent.com/noccu/umamusu-translate/master/LICENSE (404)",
+    "https://raw.githubusercontent.com/noccu/umamusu-translate/master/README.md (read)",
+    "https://api.github.com/repos/noccu/umamusu-translate/license (403)",
+    "https://raw.githubusercontent.com/rockisch/umamusu-utils/main/LICENSE (404)",
+    "https://raw.githubusercontent.com/rockisch/umamusu-utils/main/README.md (404)",
+    "https://raw.githubusercontent.com/rockisch/umamusu-utils/master/LICENSE (MIT, read)",
+    "https://raw.githubusercontent.com/rockisch/umamusu-utils/master/README.md (read)",
+    "https://huggingface.co/datasets/DeliberatorArchiver/Reverse1999MediaData/raw/main/README.md (front matter only)"
+  ],
+  "policy_notes": [
+    "No licensed JSON, CSV or YAML table with additive numbers was found for any of the three games, so no src/games/recipes file was written.",
+    "Tools licensed under MIT (umamusu-utils) were not treated as data licences: they ship no game data.",
+    "Game-asset dumps and patching tools without a data licence were not used.",
+    "Denied 403 responses from the GitHub API were not retried by other routes."
+  ],
+  "next": "Owner decision needed for Uma Musume (tool-derived dump from the user's own install) and for Dragalia Lost (no open source). Reverse: 1999 stays Researching: try another licensed source."
+}

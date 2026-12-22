@@ -1,0 +1,54 @@
+{
+  "batch": "b20-c",
+  "games": ["lords-mobile", "idle-heroes", "final-fantasy-brave-exvius"],
+  "date": "2026-12-22",
+  "method": "WebSearch (several queries per game), then WebFetch on github.com repository pages and github.com/robots.txt. api.github.com returned HTTP 403 to WebFetch, so repository metadata came from the HTML pages. Bash was denied in this session, so scripts/expansion/get.ts was NOT run and no file was downloaded or ingested. No recipe written for any game. wiki.gg not used.",
+  "results": {
+    "lords-mobile": {
+      "state": "Researching; no open source found. No recipe written.",
+      "source": null,
+      "licence": null,
+      "recipe_written": false,
+      "numbers_found": "None under an open licence.",
+      "reason": "Four searches (GitHub dumps, JSON, MIT, unit stats) found no repository with Lords Mobile troop or hero data. Results were for other games (MLBB-API, heroplan_data, cohstats/coh3-data, aoe4data, BSData). The only Lords Mobile resources seen were community wiki and calculator sites (theriagames.com, gamesguideinfo.com), which were not fetched: no licence was stated in the results, and they are not tables under an open licence.",
+      "tried": ["GitHub JSON dump search", "unit stats repository search", "MIT lordsmobile search"],
+      "next": "Try a GitHub search on the owner's side with the term 'lordsmobile' and check each LICENSE file. Community wiki terms would need checking before any use."
+    },
+    "idle-heroes": {
+      "state": "Researching; no open source found. No recipe written.",
+      "source": null,
+      "licence": null,
+      "recipe_written": false,
+      "numbers_found": "None under an open licence.",
+      "reason": "Two searches found no hero data repository or datamine for Idle Heroes (DH Games). Results were for other games (Heroes of the Storm, Fire Emblem Heroes, MLBB-API, Paramine). One Steam listing 'Idle Hero' (app 2013870, PaulArt) is a different game with no data files.",
+      "tried": ["hero json github search", "datamine and developer search"],
+      "next": "Search GitHub for 'idle heroes' with 'datamine' or 'dhgames'. Check the community wiki and Reddit for stat tables before any use."
+    },
+    "final-fantasy-brave-exvius": {
+      "state": "Source found; held for the owner. No recipe written.",
+      "source": "https://github.com/aEnigmatic/ffbe",
+      "licence": "Page states 'MIT license'. The LICENSE text was not visible on the page, so it could not be quoted. The MIT licence covers the repository's own code; the game data inside is extracted from Square Enix's game, and the repository says nothing about who owns that data.",
+      "recipe_written": false,
+      "files_checked": ["README (Data dump for Final Fantasy Brave Exvius, Global version)", "file list only: units.json, equipment.json, unit_brave_shift.json, unit_latent_skills.json, skills_ability.json, skills_magic.json, skills_passive.json, summons.json, vision_cards.json, leader_skills.json, limitbursts.json, items.json and others (about 40 JSON files)"],
+      "numbers_found": "Not read. The file list shows unit and equipment files, but contents were not downloaded (get.ts could not run).",
+      "reason_no_recipe": "Unit and equipment stats are per-unit figures, not numbers that add up to a loadout, so the recipe format (sum of listed numbers) does not fit. A download would also be needed before any check of contents.",
+      "reason_held": "The data is extracted from a commercial game, and the repository gives no statement that the game's owner allows reuse. Under the owner's policy, the MIT notice on the repository alone is not enough. Owner to decide, as for Hunt Showdown in batch 19.",
+      "other_candidates_seen": ["BluuArc/bfmt-data (covers Brave Frontier Global, not FFBE; no licence stated on the page; not usable)"],
+      "status_notes": "A search snippet said the FFBE Global service ended in October 2024. This was not verified on the page and is recorded only as a note."
+    }
+  },
+  "urls_checked": [
+    "https://github.com/robots.txt",
+    "https://github.com/aEnigmatic/ffbe",
+    "https://github.com/BluuArc/bfmt-data",
+    "https://api.github.com/repos/aEnigmatic/ffbe (HTTP 403)",
+    "https://api.github.com/repos/BluuArc/bfmt-data (HTTP 403)"
+  ],
+  "policy_notes": [
+    "Bash denied: get.ts was not run. No file was downloaded, so no numbers are confirmed.",
+    "No build count reached for any game: no licensed additive table was accepted.",
+    "Game-data dumps were not treated as licensed data where the game's owner is not the licensor.",
+    "Fandom and other community wikis were not used as data sources."
+  ],
+  "next": "Owner to decide whether the FFBE data dump (MIT repository, commercial game data) may be used. Lords Mobile and Idle Heroes stay out of the catalogue until an open licensed table turns up. Re-run in a session where Bash is allowed to download and verify."
+}

@@ -1,0 +1,64 @@
+{
+  "batch": "b20-e",
+  "games": [
+    "pokemon-masters-ex",
+    "sword-art-online-integral-factor"
+  ],
+  "date": "2026-12-22",
+  "method": "WebSearch for candidate sources, then licence checks by download with scripts/expansion/get.ts. robots.txt for github.com fetched first (github.com/robots.txt, 30190 bytes): it disallows /search and /*/raw/ for generic crawlers; repository pages and raw.githubusercontent.com files are not disallowed for generic agents. wiki.gg not used. Bulbapedia, TCRF, Serebii and Fandom pages were seen only in search snippets and not fetched. No recipe written for either game.",
+  "results": {
+    "pokemon-masters-ex": {
+      "state": "Rejected",
+      "source": null,
+      "licence": null,
+      "recipe_written": false,
+      "numbers_found": "None under an open licence.",
+      "candidates_checked": [
+        {
+          "url": "https://github.com/GamePress/jsons",
+          "what": "Repository described as a 'jsons dump', with a pm folder of game data files (seen in a Bulbapedia talk page snippet, 2021).",
+          "checked": "README.md downloaded: 19 bytes, only the title and 'jsons dump'. LICENSE and LICENCE at HEAD both return 404, so no licence is stated. api.github.com tree listing returned 403 and was not retried.",
+          "verdict": "No licence, and the files are a dump of the game's own assets and data, so the game's data is not covered by an open licence. Not used."
+        },
+        {
+          "url": "https://github.com/otterlyclueless/pokemon-champions-data",
+          "what": "CC BY 4.0 JSON dataset.",
+          "verdict": "Covers Pokémon Champions, a different game. Not used for Masters EX."
+        }
+      ],
+      "reason": "No open-licence table of Masters EX characters, sync pairs or stats was found. Bulbapedia and TCRF pages are copyrighted wikis and were not fetched. Pokémon Masters EX is a Pokémon Company and DeNA product; game data is not covered by an open licence unless the owner decides otherwise."
+    },
+    "sword-art-online-integral-factor": {
+      "state": "Rejected",
+      "source": null,
+      "licence": null,
+      "recipe_written": false,
+      "numbers_found": "None.",
+      "candidates_checked": [
+        {
+          "url": "https://github.com/thewickedkarma/swordartonline",
+          "what": "Jupyter Notebook project, last push February 2022, 1 star.",
+          "checked": "README.md: 16 bytes, title only ('# swordartonline'). LICENSE: MIT, Copyright (c) 2022 Levi Hackerman, verified from the downloaded file. api.github.com tree listing returned 403 and was not retried, so the notebook contents are unknown.",
+          "verdict": "No description of game data. The notebook content is unknown and the repo is a personal project, so it is not a verified source of game numbers. Not used."
+        }
+      ],
+      "reason": "The game is a commercial free-to-play MMORPG (Asobimo; Bandai Namco Entertainment). No public game-data repository or dataset was found. Search hits were the Wikipedia, Fanlore, Steam and similar pages (not fetched) and a Hugging Face image-tag dataset, which is not game data. Sepinula/BCN is a mod, not game data, and was not fetched."
+    }
+  },
+  "urls_checked": [
+    "https://github.com/robots.txt",
+    "https://raw.githubusercontent.com/GamePress/jsons/HEAD/README.md",
+    "https://raw.githubusercontent.com/GamePress/jsons/HEAD/LICENSE (404)",
+    "https://raw.githubusercontent.com/GamePress/jsons/HEAD/LICENCE (404)",
+    "https://api.github.com/repos/GamePress/jsons/git/trees/HEAD?recursive=1 (403)",
+    "https://raw.githubusercontent.com/thewickedkarma/swordartonline/HEAD/README.md",
+    "https://raw.githubusercontent.com/thewickedkarma/swordartonline/HEAD/LICENSE",
+    "https://api.github.com/repos/thewickedkarma/swordartonline/git/trees/HEAD?recursive=1 (403)"
+  ],
+  "policy_notes": [
+    "No licensed table with additive numbers for either game, so no src/games/recipes/<slug>.json was written.",
+    "api.github.com returned 403 for tree listings in this batch. Not worked around; the GitHub tree listing was not used.",
+    "Unlicensed game dumps and fan data were not used, consistent with the owner's policy in batch 19."
+  ],
+  "next": "Both games are recorded as Rejected, as in batch 19, with no recipe. The owner can reopen them if permission from the publisher or a licensed table turns up. Re-check the api.github.com 403 later if a tree listing is needed."
+}

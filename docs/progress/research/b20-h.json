@@ -1,0 +1,31 @@
+{
+  "batch": "b20-h",
+  "games": ["ensemble-stars", "dislyte"],
+  "date": "2026-12-22",
+  "method": "WebSearch only (five queries per game, English and game-name variants). No site was fetched and no download was run, because no candidate source with a stated licence was found. wiki.gg not used. No recipe written for any game.",
+  "results": {
+    "ensemble-stars": {
+      "state": "Researching; no licensed source found. No recipe written.",
+      "source": null,
+      "recipe_written": false,
+      "numbers_found": "None under an open licence.",
+      "reason": "No GitHub repository, API or dataset for Ensemble Stars units, idols or skills came up. Results were other games (iDOLM@STER, Arknights, Genshin, AoE4). meisekimiu/idolmaster-idols is JSON for iDOLM@STER, not Ensemble Stars, and it draws on the project-imas wiki, so it does not apply. Pocket Tactics and GamePur are guides with no downloadable data and no licence. A Google Sheet listing CN wiki contributors was seen but its contents and licence were not verified, and it was not fetched. No fandom wiki for Ensemble Stars was confirmed, so no robots.txt or terms were checked for one.",
+      "next": "Try an official or community data source with a stated licence (for example a fandom wiki with CC BY-SA, after its robots.txt and terms are checked). Otherwise keep as Researching."
+    },
+    "dislyte": {
+      "state": "Researching; no licensed source found. No recipe written.",
+      "source": null,
+      "recipe_written": false,
+      "numbers_found": "None under an open licence.",
+      "reason": "No GitHub repository, datamine, API or wiki data dump for Dislyte came up. Results were unrelated repositories (Deiki-Crap/DIS, Codeberg dist projects) and Heroes of the Storm tools. Roster and tier-list pages (Gameranx, Pro Game Guides, Level Winner, Destructoid, appmedia.jp) are guides with no stated licence, and a shapes.inc page is an AI chat site, not a data source. No official or fandom Dislyte wiki was confirmed. The game is mobile-only, so no public code is expected.",
+      "next": "Look for a fandom or community wiki with a stated licence, after its robots.txt and terms are checked. Otherwise keep as Researching."
+    }
+  },
+  "urls_checked": [],
+  "policy_notes": [
+    "No build count reached for either game: 10 to 30 builds per game need a licensed table, and none was found.",
+    "Guide pages and roster lists were not used as data because they carry no licence.",
+    "No site was fetched, so no robots.txt or terms were read in this batch."
+  ],
+  "next": "Both games stay in the queue as Researching. Owner may want to decide whether a CC BY-SA fandom wiki is acceptable for these two titles, if one is confirmed."
+}

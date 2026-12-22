@@ -1,0 +1,69 @@
+{
+  "batch": "b20-f",
+  "games": ["dragon-ball-dokkan-battle", "dragon-ball-legends"],
+  "date": "2026-12-22",
+  "method": "WebSearch for open-licence repositories, then licence files and READMEs downloaded with scripts/expansion/get.ts from raw.githubusercontent.com. robots.txt: raw.githubusercontent.com/robots.txt returned 404; api.github.com/robots.txt returned 403 (not used for data); dbz-dokkanbattle.fandom.com/robots.txt returned 403 (Fandom not fetched). Fandom terms checked via search snippets only. wiki.gg not used. No recipe written for either game.",
+  "results": {
+    "dragon-ball-dokkan-battle": {
+      "state": "Rejected for now; no licensed table found. No recipe written.",
+      "sources_checked": [
+        {
+          "source": "https://github.com/MNprojects/DokkanAPI",
+          "licence": "GNU AGPL-3.0 (LICENSE file downloaded and checked)",
+          "data": "LR and UR characters only, scraped from the Fandom Dokkan wiki (dbz-dokkanbattle.fandom.com). The README shows name, title, id, categories and links; no numeric stats are shown.",
+          "reason_not_used": "The data comes from Fandom, whose Terms of Use (as quoted in secondary sources, not read directly) restrict scraping. Wiki text is CC BY-SA, but that does not override the scraping restriction. The API also shows no additive numbers. Data file not downloaded: the data/ path is unknown and the README gives no file names."
+        },
+        {
+          "source": "https://github.com/iamxiggy/dokkan-battle-unit-data",
+          "licence": "None. No LICENSE file (404 on raw.githubusercontent.com).",
+          "data": "Unit JSON dump, Global data, around 2020 per the README. Transformation data missing.",
+          "reason_not_used": "No licence, so it stays out under the owner's policy. Also stale and incomplete by its own README."
+        }
+      ],
+      "numbers_found": "None under an open licence.",
+      "reason": "Official game data is owned by Bandai Namco and the Fandom wiki's terms restrict scraping. No licensed table with additive numbers was found.",
+      "next": "Owner to decide whether a Dokkan unit table may be taken from the Fandom wiki, or whether the owner or Bandai Namco can supply a licensed export."
+    },
+    "dragon-ball-legends": {
+      "state": "Source found; held for the owner. No recipe written.",
+      "sources_checked": [
+        {
+          "source": "https://github.com/RoseInjector/DB-LEGENDS-API",
+          "licence": "MIT for the code (LICENSE file checked). The chars.json data file has no licence of its own.",
+          "files_checked": ["chars.json (downloaded, about 2 MB, 514 entries with base_stats and max_stats)", "README.md"],
+          "numbers_found": "514 characters with base_stats (power, health, strike_atk, strike_def, blast_atk, blast_def) and max_stats, plus colour, rarity, tags and ability text.",
+          "reason_held": "The repository says the data is read from chars.json, and the numbers and ability text are Bandai Namco game content. The MIT licence covers the author's code, not the game's data. The same applies to the ZenkApi scraper, which pulls from the official site. Owner to decide, as for Hunt Showdown in b19."
+        },
+        {
+          "source": "https://github.com/Jupiee/zenkapi",
+          "licence": "MIT (LICENSE file checked). Data is scraped from the official site, per the README.",
+          "reason_held": "Same as above: the code is MIT, the scraped data is not clearly covered by that licence. Not downloaded beyond README and LICENSE."
+        }
+      ],
+      "recipe_written": false,
+      "reason_no_recipe": "The stats are per-character figures (base and max stats). A build's stat sum is not a loadout total, so a recipe would not describe a build. The data is also held for licence reasons.",
+      "other_candidates_seen": ["GodkuHacking/DragonBallLegends (decompiled game dump, no licence seen, not used)", "deepghs/game_characters on Hugging Face (Apache-2.0, but no Dragon Ball Legends entry seen in the README)"]
+    }
+  },
+  "urls_checked": [
+    "https://raw.githubusercontent.com/robots.txt",
+    "https://api.github.com/robots.txt",
+    "https://dbz-dokkanbattle.fandom.com/robots.txt",
+    "https://raw.githubusercontent.com/Jupiee/zenkapi/HEAD/LICENSE",
+    "https://raw.githubusercontent.com/Jupiee/zenkapi/HEAD/README.md",
+    "https://raw.githubusercontent.com/MNprojects/DokkanAPI/HEAD/LICENSE",
+    "https://raw.githubusercontent.com/MNprojects/DokkanAPI/HEAD/README.md",
+    "https://raw.githubusercontent.com/MNprojects/DokkanAPI/HEAD/data/characters.json (404)",
+    "https://raw.githubusercontent.com/iamxiggy/dokkan-battle-unit-data/HEAD/LICENSE (404)",
+    "https://raw.githubusercontent.com/iamxiggy/dokkan-battle-unit-data/HEAD/README.md",
+    "https://raw.githubusercontent.com/RoseInjector/DB-LEGENDS-API/HEAD/LICENSE",
+    "https://raw.githubusercontent.com/RoseInjector/DB-LEGENDS-API/HEAD/README.md",
+    "https://raw.githubusercontent.com/RoseInjector/DB-LEGENDS-API/HEAD/chars.json"
+  ],
+  "policy_notes": [
+    "Owner policy: GPL and CC BY-NC-SA data is acceptable with attribution; unlicensed data stays out. Code licences (MIT, AGPL) were not treated as licences for game data.",
+    "No recipe written for either game: no licensed table with additive numbers was found.",
+    "Scraping of Fandom was not done because of Fandom's terms (as quoted in secondary sources)."
+  ],
+  "next": "Owner to decide whether the Dragon Ball Legends chars.json (MIT repo, Bandai game data) may be used. Dokkan Battle stays out unless a licensed table or the owner's permission turns up."
+}

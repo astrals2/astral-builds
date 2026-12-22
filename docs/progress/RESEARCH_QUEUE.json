@@ -1169,49 +1169,49 @@
   "name": "Hunt: Showdown",
   "state": "Researching",
   "reason": "dearvoodoo/Hunt-Showdown-API (GPL-3.0) has per-weapon numbers only; they do not add up into a loadout. See research/b19-a.json.",
-  "attempts": 1
+  "attempts": 2
  },
  {
   "slug": "payday-2",
   "name": "PAYDAY 2",
   "state": "Researching",
   "reason": "Only mods, trainers and decompiled scripts; no licensed item table. See research/b19-a.json.",
-  "attempts": 1
+  "attempts": 2
  },
  {
   "slug": "payday-3",
   "name": "PAYDAY 3",
   "state": "Researching",
   "reason": "payday-weapon-bench has no licence; the rest are cheats and trainers. See research/b19-a.json.",
-  "attempts": 1
+  "attempts": 2
  },
  {
   "slug": "dead-by-daylight",
   "name": "Dead by Daylight",
   "state": "Researching",
   "reason": "Open repositories hold perk text only, with no numbers to compare. See research/b19-b.json.",
-  "attempts": 1
+  "attempts": 2
  },
  {
   "slug": "back-4-blood",
   "name": "Back 4 Blood",
   "state": "Researching",
   "reason": "b0wter/b4b (AGPL-3.0) keeps card numbers inside text, so a build needs a custom text parser; data dated 2021-12. See research/b19-b.json.",
-  "attempts": 1
+  "attempts": 2
  },
  {
   "slug": "killing-floor-2",
   "name": "Killing Floor 2",
   "state": "Researching",
   "reason": "Only eight base damage values and one perk, without a stated source. See research/b19-b.json.",
-  "attempts": 1
+  "attempts": 2
  },
  {
   "slug": "the-finals",
   "name": "THE FINALS",
   "state": "Researching",
   "reason": "thefinals.wiki (CC BY-SA 4.0) keeps numbers in HTML infoboxes and disallows api.php. See research/b19-c.json.",
-  "attempts": 1
+  "attempts": 2
  },
  {
   "slug": "escape-from-tarkov",
@@ -1225,97 +1225,98 @@
   "name": "Minecraft Dungeons",
   "state": "Researching",
   "reason": "No licensed table with item statistics. See research/b19-c.json.",
-  "attempts": 1
+  "attempts": 2
  },
  {
   "slug": "ghost-recon-breakpoint",
   "name": "Tom Clancy's Ghost Recon Breakpoint",
   "state": "Researching",
   "reason": "No open dataset; the Fandom wiki refused access. See research/b19-c.json.",
-  "attempts": 1
+  "attempts": 2
  },
  {
   "slug": "remnant-from-the-ashes",
   "name": "Remnant: From the Ashes",
   "state": "Researching",
   "reason": "The only table (CoffeeAndCode/remnant-checklist) takes its rows from Fextralife, which grants no reuse. See research/b19-d.json.",
-  "attempts": 1
+  "attempts": 2
  },
  {
   "slug": "remnant-2",
   "name": "Remnant 2",
   "state": "Researching",
   "reason": "Open item lists hold names and locations, no statistics. See research/b19-d.json.",
-  "attempts": 1
+  "attempts": 2
  },
  {
   "slug": "dauntless",
   "name": "Dauntless",
   "state": "Researching",
   "reason": "atomicptr/dauntless-builder (AGPL-3.0) has armour perk points and weapons. Not implemented: the servers closed in May 2025, and builds would need perk thresholds, which recipes cannot express. See research/b19-e.json.",
-  "attempts": 1
+  "attempts": 2
  },
  {
   "slug": "wayfinder",
   "name": "Wayfinder",
   "state": "Researching",
   "reason": "wayfinder.atma.gg states CC BY-NC-SA 4.0 for community content only, has HTML tables and refused one page reader. See research/b19-e.json.",
-  "attempts": 1
+  "attempts": 2
  },
  {
   "slug": "fate-grand-order",
   "name": "Fate/Grand Order",
   "state": "Researching",
   "reason": "Atlas Academy licenses its code (AGPL-3.0) and states no terms for the data. See research/b19-f.json.",
-  "attempts": 1
+  "attempts": 2
  },
  {
   "slug": "azur-lane",
   "name": "Azur Lane",
   "state": "Researching",
   "reason": "AzurAPI (MIT) takes its ship data from a repository with no licence. See research/b19-f.json.",
-  "attempts": 1
+  "attempts": 2
  },
  {
   "slug": "granblue-fantasy",
   "name": "Granblue Fantasy",
   "state": "Researching",
   "reason": "hoshimi/motocal (MIT) copies its numbers from gbf-wiki, whose terms were not checked; a grid ranked by raw attack would ignore weapon skills. See research/b19-g.json.",
-  "attempts": 1
+  "attempts": 2
  },
  {
   "slug": "brown-dust-2",
   "name": "Brown Dust 2",
   "state": "Researching",
   "reason": "tylim88/bd2-wiki (MIT) has character statistics, names no source and stopped in May 2024. No equipment table was checked. See research/b19-g.json.",
-  "attempts": 1
+  "attempts": 2
  },
  {
   "slug": "nikke-goddess-of-victory",
   "name": "NIKKE: Goddess of Victory",
   "state": "Researching",
   "reason": "No licensed statistics found. See research/b19-g.json.",
-  "attempts": 1
+  "attempts": 2
  },
  {
   "slug": "girls-frontline",
   "name": "Girls' Frontline",
   "state": "Researching",
   "reason": "iopwiki (CC BY-SA 3.0) has maximum doll statistics only as rendered HTML, not in wikitext; needs a custom importer and an equipment table. See research/b19-h.json.",
-  "attempts": 1
+  "attempts": 2
  },
  {
   "slug": "girls-frontline-2-exilium",
   "name": "Girls' Frontline 2: Exilium",
   "state": "Researching",
   "reason": "iopwiki has no base-statistic table; bonuses are free text. See research/b19-h.json.",
-  "attempts": 1
+  "attempts": 2
  },
  {
   "slug": "reverse-1999",
   "name": "Reverse: 1999",
-  "state": "Pending",
-  "reason": "No source checked yet."
+  "state": "Researching",
+  "reason": "No licensed data found. See research/b20-a.json.",
+  "attempts": 1
  },
  {
   "slug": "blue-archive",
@@ -1327,116 +1328,128 @@
  {
   "slug": "uma-musume-pretty-derby",
   "name": "Uma Musume: Pretty Derby",
-  "state": "Pending",
-  "reason": "No source checked yet."
+  "state": "Researching",
+  "reason": "Only tools that read the user's own game database; no licensed data. See research/b20-a.json.",
+  "attempts": 1
  },
  {
   "slug": "dragalia-lost",
   "name": "Dragalia Lost",
-  "state": "Pending",
-  "reason": "No source checked yet."
+  "state": "Researching",
+  "reason": "Only an unlicensed dump of the game's assets. See research/b20-a.json.",
+  "attempts": 1
  },
  {
   "slug": "puzzles-and-dragons",
   "name": "Puzzle & Dragons",
-  "state": "Pending",
-  "reason": "No source checked yet."
- },
- {
-  "slug": "summoners-war",
-  "name": "Summoners War",
-  "state": "Pending",
-  "reason": "No source checked yet."
+  "state": "Researching",
+  "reason": "yous/pad_monster_book is MIT for code only; data is from a fan site and dates from 2014. See research/b20-b.json.",
+  "attempts": 1
  },
  {
   "slug": "cookie-run-kingdom",
   "name": "Cookie Run: Kingdom",
-  "state": "Pending",
-  "reason": "No source checked yet."
+  "state": "Researching",
+  "reason": "cookierun.wiki (CC BY-SA 4.0) has base statistics as HTML; needs an importer and a topping table, or builds would be a character with no equipment. See research/b20-b.json.",
+  "attempts": 1
  },
  {
   "slug": "lords-mobile",
   "name": "Lords Mobile",
-  "state": "Pending",
-  "reason": "No source checked yet."
+  "state": "Researching",
+  "reason": "No licensed data found. See research/b20-c.json.",
+  "attempts": 1
  },
  {
   "slug": "idle-heroes",
   "name": "Idle Heroes",
-  "state": "Pending",
-  "reason": "No source checked yet."
+  "state": "Researching",
+  "reason": "No data found. See research/b20-c.json.",
+  "attempts": 1
  },
  {
   "slug": "final-fantasy-brave-exvius",
   "name": "Final Fantasy Brave Exvius",
-  "state": "Pending",
-  "reason": "No source checked yet."
+  "state": "Researching",
+  "reason": "aEnigmatic/ffbe is a datamine of the game; licence not confirmed, held for the owner. See research/b20-c.json.",
+  "attempts": 1
  },
  {
   "slug": "final-fantasy-record-keeper",
   "name": "Final Fantasy Record Keeper",
-  "state": "Pending",
-  "reason": "No source checked yet."
+  "state": "Researching",
+  "reason": "No licensed numeric table found. See research/b20-d.json.",
+  "attempts": 1
  },
  {
   "slug": "dissidia-final-fantasy-opera-omnia",
   "name": "Dissidia Final Fantasy Opera Omnia",
-  "state": "Pending",
-  "reason": "No source checked yet."
+  "state": "Researching",
+  "reason": "No licensed data found. See research/b20-d.json.",
+  "attempts": 1
  },
  {
   "slug": "mobius-final-fantasy",
   "name": "Mobius Final Fantasy",
-  "state": "Pending",
-  "reason": "No source checked yet."
+  "state": "Researching",
+  "reason": "No licensed data found. See research/b20-d.json.",
+  "attempts": 1
  },
  {
   "slug": "pokemon-masters-ex",
   "name": "Pokémon Masters EX",
-  "state": "Pending",
-  "reason": "No source checked yet."
+  "state": "Researching",
+  "reason": "The only dump found has no licence. See research/b20-e.json.",
+  "attempts": 1
  },
  {
   "slug": "sword-art-online-integral-factor",
   "name": "Sword Art Online: Integral Factor",
-  "state": "Pending",
-  "reason": "No source checked yet."
+  "state": "Researching",
+  "reason": "No public game data found. See research/b20-e.json.",
+  "attempts": 1
  },
  {
   "slug": "dragon-ball-dokkan-battle",
   "name": "Dragon Ball Z Dokkan Battle",
-  "state": "Pending",
-  "reason": "No source checked yet."
+  "state": "Researching",
+  "reason": "Only an unlicensed, stale table and a Fandom scraper with no statistics. See research/b20-f.json.",
+  "attempts": 1
  },
  {
   "slug": "dragon-ball-legends",
   "name": "Dragon Ball Legends",
-  "state": "Pending",
-  "reason": "No source checked yet."
+  "state": "Researching",
+  "reason": "RoseInjector/DB-LEGENDS-API (MIT code) has character statistics that belong to the publisher; held for the owner. See research/b20-f.json.",
+  "attempts": 1
  },
  {
   "slug": "one-piece-bounty-rush",
   "name": "One Piece Bounty Rush",
-  "state": "Pending",
-  "reason": "No source checked yet."
+  "state": "Researching",
+  "reason": "The only data repository has no licence. See research/b20-g.json.",
+  "attempts": 1
  },
  {
   "slug": "one-punch-man-the-strongest",
   "name": "One Punch Man: The Strongest",
-  "state": "Pending",
-  "reason": "No source checked yet."
+  "state": "Researching",
+  "reason": "No licensed data found. See research/b20-g.json.",
+  "attempts": 1
  },
  {
   "slug": "ensemble-stars",
   "name": "Ensemble Stars!",
-  "state": "Pending",
-  "reason": "No source checked yet."
+  "state": "Researching",
+  "reason": "No data found. See research/b20-h.json.",
+  "attempts": 1
  },
  {
   "slug": "dislyte",
   "name": "Dislyte",
-  "state": "Pending",
-  "reason": "No source checked yet."
+  "state": "Researching",
+  "reason": "No data found. See research/b20-h.json.",
+  "attempts": 1
  },
  {
   "slug": "heaven-burns-red",

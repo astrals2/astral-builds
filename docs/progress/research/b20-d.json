@@ -1,0 +1,51 @@
+{
+  "batch": "b20-d",
+  "games": ["final-fantasy-record-keeper", "dissidia-final-fantasy-opera-omnia", "mobius-final-fantasy"],
+  "date": "2026-12-22",
+  "method": "WebSearch (five queries across the three titles), robots.txt checked before any site request: raw.githubusercontent.com/robots.txt returned 404, github.com/robots.txt read via WebFetch (no rule against raw or repository root pages for generic clients beyond /*/raw/, /*/tree/, /*/blob-style archive paths, and /search). mobius.fandom.com/robots.txt and fandom.com/terms-of-use could not be read (403 and 402 from the fetch tool); Fandom is treated as not usable. api.github.com repo metadata returned 403 to the fetch tool, so the tree API was not used. Downloads with scripts/expansion/get.ts from raw.githubusercontent.com. wiki.gg not used. No recipe written for any game.",
+  "results": {
+    "final-fantasy-record-keeper": {
+      "state": "Researching; no licensed source found. No recipe written.",
+      "source": null,
+      "recipe_written": false,
+      "numbers_found": "None under an open licence.",
+      "reason": "No GitHub repository with Record Keeper weapon, armour or ability numbers under a licence was found. Leads checked or seen: cysidus/ffrk-acc (cleans a raw asset dump; no licence checked, not a data table), jonchang/recordpeeker (mitmproxy tool with a community items.csv of drop data, licence not checked, data is item names and drops rather than additive stats), dreamos82/ffrk_wiki_to_json (generates soul break JSON from wiki pages, which is derived from the Fandom wiki, not licensed), RoccoDev/recordkeeper (parser crate). The ffrktoolkit.com site was not found as a repository. Reddit threads show JSON was captured from game traffic and shared by PM, which is not a licensed table.",
+      "reason_held": "Game-extracted numbers are Square Enix's content; a repository licence only covers what its author can grant. Not accepted without the owner's decision, as for Hunt Showdown in b19-a.",
+      "next": "Try a repository search for the ffrktoolkit author or a licensed items.csv in jonchang/recordpeeker (check its LICENSE first). Fandom wiki (finalfantasy.fandom.com) is blocked to this client."
+    },
+    "dissidia-final-fantasy-opera-omnia": {
+      "state": "Researching; the closest repository is not game data. No recipe written.",
+      "source": "https://github.com/triptych/opera-omnia",
+      "licence": "CC0 1.0 Universal, verified from the LICENSE file downloaded with get.ts.",
+      "recipe_written": false,
+      "numbers_found": "None for the game.",
+      "reason": "The README describes a generic set of JSON word lists for games, stories and bots (adjectives, backstories, plot twists, armour and mount names). It is not a datamine of Dissidia Opera Omnia and has no unit or equipment statistics. Its name only matches the game. Not used.",
+      "other_candidates_seen": ["No datamine repository for Dissidia Opera Omnia was found in the results. The game ended service on 29 February 2024; 179 (JP) and 175 (Global) characters, eleven weapon classes and six crystal colours are stated by press and TV Tropes pages, but these are not numbers that add up and were not copied."],
+      "next": "Look for a named datamine for Opera Omnia (unit and equipment ids) and check its LICENSE. Fandom and TV Tropes pages are not usable for a table."
+    },
+    "mobius-final-fantasy": {
+      "state": "Researching; no licensed source found. No recipe written.",
+      "source": null,
+      "recipe_written": false,
+      "numbers_found": "None under an open licence.",
+      "reason": "The only tool found is FilippoLippi/MFF_DMGCALC, a damage calculator where users enter card stats. Its owner and licence could not be confirmed from the search results, and the search did not return its data files, so nothing was downloaded. The Brave Exvius repositories (DanUgore/ffbe_data, aEnigmatic/ffbe) are a different game. The mobius.fandom.com and wiki pages cannot be read by this client.",
+      "next": "Open the MFF_DMGCALC repository from its owner's GitHub profile and read its LICENSE and data folder with get.ts, if a repository URL is confirmed."
+    }
+  },
+  "urls_checked": [
+    "https://raw.githubusercontent.com/robots.txt",
+    "https://github.com/robots.txt",
+    "https://mobius.fandom.com/robots.txt",
+    "https://www.fandom.com/terms-of-use",
+    "https://api.github.com/repos/triptych/opera-omnia",
+    "https://raw.githubusercontent.com/triptych/opera-omnia/HEAD/LICENSE",
+    "https://raw.githubusercontent.com/triptych/opera-omnia/HEAD/README.md"
+  ],
+  "policy_notes": [
+    "No build count reached for any of the three games: 10 to 30 builds per game need a licensed table, and none was accepted.",
+    "A CC0 licence on a repository does not license the game data it may contain (Square Enix content). The Opera Omnia repository was rejected on content, not only on licence.",
+    "Fandom sites returned 403 and 402 to the fetch tool; no attempt was made to get around them.",
+    "Cheats, trainers and damage calculators with unclear licences were not used."
+  ],
+  "next": "Owner to decide whether game-extracted Square Enix data may be used under a repository licence. Otherwise the three games stay out of the catalogue until a licensed table turns up."
+}

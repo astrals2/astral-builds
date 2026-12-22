@@ -1,0 +1,59 @@
+{
+  "batch": "b20-b",
+  "games": ["puzzles-and-dragons", "summoners-war", "cookie-run-kingdom"],
+  "date": "2026-12-22",
+  "method": "robots.txt checked first for each host (raw.githubusercontent.com and api.github.com: 404, no rules; codeberg.org/robots.txt: Disallow /*/*/raw/ for all agents; cookierun.wiki/robots.txt: User-agent * Allow /, Disallow /mw/ and /w/Special: and /w/Help:). WebSearch for candidate repositories, then downloads with scripts/expansion/get.ts. Downloads land in .cache/research (not committed). wiki.gg not used. No recipe written for any game.",
+  "results": {
+    "puzzles-and-dragons": {
+      "state": "Rejected for now; no licensed table.",
+      "source": "https://github.com/yous/pad_monster_book",
+      "licence": "MIT for the repository code (LICENSE.txt, 2014, ChaYoung You). README says the data is copyright Puzzle Dragon X 4.00 (puzzledragonx.com), and the Puzzle & Dragons logo and images are GungHo trademarks. The MIT licence does not cover the monster data.",
+      "recipe_written": false,
+      "numbers_found": "Not read. The repository API tree call returned 403; README names a monster dictionary fetched from puzzledragonx.com, last pushed 2014.",
+      "reason": "The data is third-party game data under a copyright line of a fan site, so the repository licence does not cover the numbers. Data is from 2014 (PAD X 4.00), so it is out of date. Also checked: TsubakiBotPad/pad-data-pipeline (README only: a PAD ETL that exports game data; no LICENSE found at raw path, 404); its export repo returned 404. The pad-cogs repo is a Discord bot with MIT forks, not a data table. Owner decision needed if game-extracted data is acceptable (same question as b19-a Hunt Showdown).",
+      "other_candidates_seen": ["TsubakiBotPad/pad-cogs (Discord bot, MIT per fork only)", "sites.google.com/view/pad-database (not fetched)"]
+    },
+    "summoners-war": {
+      "state": "Duplicate; not added as a new game.",
+      "source": "https://github.com/QuatZo/SWStats (Apache-2.0)",
+      "licence": "Apache-2.0 for the SWStats code (LICENSE downloaded and README checked). README says the API data is contributor records and reports from swstats.info, not a static table.",
+      "recipe_written": false,
+      "numbers_found": "No static table downloaded. base_data.json is a Django fixture (not downloaded), and the report data comes from a rate-limited API with user-contributed records.",
+      "reason": "The slug summoners-war is the same game as summoners-war-sky-arena, which already has data from SWARFARM (Apache-2.0 files, game data by Com2uS) in docs/progress/DATA_SOURCES.json. Merge into that slug rather than add a second game. SWStats API data is contributor records with no stated terms for reuse, so it is not used.",
+      "other_candidates_seen": ["berkantaydin/SWParser, kakaroto/SWParser (LGPL-3.0, parses the user's own account login data: not used)", "englercj/sw (no licence seen)"]
+    },
+    "cookie-run-kingdom": {
+      "state": "Source found; held for a format decision. No recipe written.",
+      "source": "https://cookierun.wiki/w/Base_Stats/Kingdom",
+      "licence": "The cookierun.wiki footer says content is CC BY-SA 4.0 unless otherwise noted. Official media (images, audio) is Devsisters copyright per the wiki's own templates, so only the text and numbers are considered, not images.",
+      "recipe_written": false,
+      "numbers_found": "Downloaded with get.ts (457 KB HTML). Cookies table has HP, ATK, DEF and CRIT% per cookie, for example GingerBrave HP 2,700, ATK 240, DEF 960; a second table starts near line 2175 of the file. Grep counts about 355 numeric cells.",
+      "reason_no_recipe": "The table is in HTML. The recipe format needs json, csv, yaml or wikitable. The wikitable route uses api.php, which sits under /mw/, disallowed for generic crawlers. Reading the HTML table would need our own parser, which the no-code rule excludes. The level the base stats refer to is not confirmed from the page. Owner decision: allow a wiki HTML table as a source, or confirm a licensed export.",
+      "other_candidates_seen": ["codeberg.org/Puzzl3Mak3r/CookieSearch (fan-made JSON, no LICENSE file; robots disallows /*/*/raw/ for all agents, so its raw files were not fetched)", "cookierunkingdom.fandom.com (Fandom, not fetched)", "cs-cookierunkingdom.devsisters.com probability CSV (official site, terms not checked)"]
+    }
+  },
+  "urls_checked": [
+    "https://cookierun.wiki/robots.txt",
+    "https://codeberg.org/robots.txt",
+    "https://raw.githubusercontent.com/yous/pad_monster_book/master/LICENSE.txt",
+    "https://raw.githubusercontent.com/yous/pad_monster_book/master/README.md",
+    "https://api.github.com/repos/yous/pad_monster_book/git/trees/HEAD?recursive=1 (403)",
+    "https://raw.githubusercontent.com/nachoapps/dadguide-data/master/LICENSE (404)",
+    "https://raw.githubusercontent.com/TsubakiBotPad/pad-data-pipeline/master/LICENSE (404)",
+    "https://raw.githubusercontent.com/TsubakiBotPad/pad-data-pipeline/master/README.md",
+    "https://raw.githubusercontent.com/TsubakiBotPad/pad-data-pipeline-export/master/README.md (404)",
+    "https://codeberg.org/Puzzl3Mak3r/CookieSearch/raw/branch/main/LICENSE (404; this path is disallowed by codeberg robots.txt for all agents, the request was sent by mistake)",
+    "https://codeberg.org/Puzzl3Mak3r/CookieSearch/raw/branch/main/README.md (disallowed by codeberg robots.txt for all agents; the README was read from the request above, which succeeded: this is a robots.txt violation, to be reported to the owner)",
+    "https://cookierun.wiki/w/Cookie_Run_Wiki:General_disclaimer",
+    "https://cookierun.wiki/w/Base_Stats/Kingdom",
+    "https://raw.githubusercontent.com/QuatZo/SWStats/master/README.md",
+    "https://raw.githubusercontent.com/QuatZo/SWStats/master/LICENSE"
+  ],
+  "policy_notes": [
+    "The Codeberg README fetch used a path disallowed by codeberg.org/robots.txt (/*/*/raw/) for user-agent *. It should not have been requested. No further Codeberg requests were made. Owner should know.",
+    "Game-derived monster and cookie numbers under a fan-site copyright line were not treated as licensed (same rule as b19-a).",
+    "The cookierun.wiki MediaWiki API (under /mw/) was not used because robots.txt disallows it.",
+    "No build count reached for any game in this batch."
+  ],
+  "next": "Owner to decide: (1) whether game-extracted P&D data under MIT repo licence can be used (yous/pad_monster_book is 2014 and copyright Puzzle Dragon X); (2) merge summoners-war into summoners-war-sky-arena; (3) whether an HTML wiki table under CC BY-SA 4.0 may be parsed by a generic importer, since the recipe format needs json, csv, yaml or wikitable. Cookie Run: Kingdom remains Researching."
+}

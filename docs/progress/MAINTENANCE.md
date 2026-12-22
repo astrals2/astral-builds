@@ -17,3 +17,7 @@
 - Batch 19: the main session was denied a `for` loop of downloads (single commands ran).
 - Batch 19: girls-frontline could be read from iopwiki (CC BY-SA 3.0) with an importer for rendered tables.
 - Delete `.cache/research/dauntless-*.json` once Dauntless is decided (not in git).
+- Batch 20: a scout requested two files from codeberg.org (`Puzzl3Mak3r/CookieSearch`, LICENSE and README) under `/*/*/raw/`, which its `robots.txt` disallows for all agents. Nothing was used. Delete any copy in `.cache/research/` and do not fetch that path again.
+- Batch 20: Bash was denied to at least one scout (b20-c).
+- Batch 20: owner to decide whether game data published under a repository's code licence may be used (Dragon Ball Legends, Final Fantasy Brave Exvius, Puzzle & Dragons). Until then these are not imported.
+- Batch 20: `summoners-war` in the candidate list duplicates `summoners-war-sky-arena`.
