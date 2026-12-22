@@ -1084,22 +1084,22 @@
  "reverse-1999": {
   "state": "Researching",
   "reason": "No licensed data found. See research/b20-a.json.",
-  "attempts": 1
+  "attempts": 2
  },
  "uma-musume-pretty-derby": {
   "state": "Researching",
   "reason": "Only tools that read the user's own game database; no licensed data. See research/b20-a.json.",
-  "attempts": 1
+  "attempts": 2
  },
  "dragalia-lost": {
   "state": "Researching",
   "reason": "Only an unlicensed dump of the game's assets. See research/b20-a.json.",
-  "attempts": 1
+  "attempts": 2
  },
  "puzzles-and-dragons": {
   "state": "Researching",
   "reason": "yous/pad_monster_book is MIT for code only; data is from a fan site and dates from 2014. See research/b20-b.json.",
-  "attempts": 1
+  "attempts": 2
  },
  "summoners-war": {
   "state": "Blocked",
@@ -1109,76 +1109,76 @@
  "cookie-run-kingdom": {
   "state": "Researching",
   "reason": "cookierun.wiki (CC BY-SA 4.0) has base statistics as HTML; needs an importer and a topping table, or builds would be a character with no equipment. See research/b20-b.json.",
-  "attempts": 1
+  "attempts": 2
  },
  "lords-mobile": {
   "state": "Researching",
   "reason": "No licensed data found. See research/b20-c.json.",
-  "attempts": 1
+  "attempts": 2
  },
  "idle-heroes": {
   "state": "Researching",
   "reason": "No data found. See research/b20-c.json.",
-  "attempts": 1
+  "attempts": 2
  },
  "final-fantasy-brave-exvius": {
   "state": "Researching",
   "reason": "aEnigmatic/ffbe is a datamine of the game; licence not confirmed, held for the owner. See research/b20-c.json.",
-  "attempts": 1
+  "attempts": 2
  },
  "final-fantasy-record-keeper": {
   "state": "Researching",
   "reason": "No licensed numeric table found. See research/b20-d.json.",
-  "attempts": 1
+  "attempts": 2
  },
  "dissidia-final-fantasy-opera-omnia": {
   "state": "Researching",
   "reason": "No licensed data found. See research/b20-d.json.",
-  "attempts": 1
+  "attempts": 2
  },
  "mobius-final-fantasy": {
   "state": "Researching",
   "reason": "No licensed data found. See research/b20-d.json.",
-  "attempts": 1
+  "attempts": 2
  },
  "pokemon-masters-ex": {
   "state": "Researching",
   "reason": "The only dump found has no licence. See research/b20-e.json.",
-  "attempts": 1
+  "attempts": 2
  },
  "sword-art-online-integral-factor": {
   "state": "Researching",
   "reason": "No public game data found. See research/b20-e.json.",
-  "attempts": 1
+  "attempts": 2
  },
  "dragon-ball-dokkan-battle": {
   "state": "Researching",
   "reason": "Only an unlicensed, stale table and a Fandom scraper with no statistics. See research/b20-f.json.",
-  "attempts": 1
+  "attempts": 2
  },
  "dragon-ball-legends": {
   "state": "Researching",
   "reason": "RoseInjector/DB-LEGENDS-API (MIT code) has character statistics that belong to the publisher; held for the owner. See research/b20-f.json.",
-  "attempts": 1
+  "attempts": 2
  },
  "one-piece-bounty-rush": {
   "state": "Researching",
   "reason": "The only data repository has no licence. See research/b20-g.json.",
-  "attempts": 1
+  "attempts": 2
  },
  "one-punch-man-the-strongest": {
   "state": "Researching",
   "reason": "No licensed data found. See research/b20-g.json.",
-  "attempts": 1
+  "attempts": 2
  },
  "ensemble-stars": {
   "state": "Researching",
   "reason": "No data found. See research/b20-h.json.",
-  "attempts": 1
+  "attempts": 2
  },
  "dislyte": {
   "state": "Researching",
   "reason": "No data found. See research/b20-h.json.",
-  "attempts": 1
+  "attempts": 2
  }
 }
