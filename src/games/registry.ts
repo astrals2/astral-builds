@@ -47,6 +47,7 @@ import { yuGiOhMasterDuel } from './yu-gi-oh-master-duel'
 import { yugiohDuelLinks } from './yugioh-duel-links'
 import { sorceryContestedRealm } from './sorcery-contested-realm'
 import { nethack } from './nethack'
+import { shatteredPixelDungeon } from './shattered-pixel-dungeon'
 import { dungeonCrawlStoneSoup } from './dungeon-crawl-stone-soup'
 import { fireEmblemHeroes } from './fire-emblem-heroes'
 import { arknights } from './arknights'
@@ -64,7 +65,7 @@ import { diablo } from './diablo'
 
 /** The only place that lists adapters. Adding a game means adding a line here. */
 export const adapters: Record<string, GameAdapter> = Object.fromEntries(
-  [dungeonCrawlStoneSoup, nethack,eldenRing,monsterHunterWorld, monsterHunterWilds, warframe, genshinImpact, destiny2, helldivers2, leagueOfLegends, dota2, mobileLegends, honkaiStarRail, zenlessZoneZero, summonersWar, epicSeven, darkSouls3, lordsOfTheFallen, dofus, wakfu, monsterHunterRise, monsterHunterGenerationsUltimate, diablo2Resurrected, worldOfWarcraftClassic, pathOfExile, pathOfExile2, diablo3, diablo4, division2, darkSouls, darkSouls2, arcaneOdyssey, neverwinter, oldSchoolRunescape, lastEpoch, towerOfFantasy, pokemonUnite, titanQuest, borderlands2, torchlight2, ragnarokOnline, palworld, terraria, lineage2, battleForWesnoth, heroesOfTheStorm, cataclysmDda, yuGiOhMasterDuel, yugiohDuelLinks, sorceryContestedRealm, fireEmblemHeroes, arknights, worldOfWarcraft, adventureQuestWorlds, demonsSouls, punishingGrayRaven, muOnline, ultimaOnline, diablo, ...pokemonGames, ...recipes.map(recipeGame)].map((a) => [a.slug, a]),
+  [shatteredPixelDungeon, dungeonCrawlStoneSoup, nethack,eldenRing,monsterHunterWorld, monsterHunterWilds, warframe, genshinImpact, destiny2, helldivers2, leagueOfLegends, dota2, mobileLegends, honkaiStarRail, zenlessZoneZero, summonersWar, epicSeven, darkSouls3, lordsOfTheFallen, dofus, wakfu, monsterHunterRise, monsterHunterGenerationsUltimate, diablo2Resurrected, worldOfWarcraftClassic, pathOfExile, pathOfExile2, diablo3, diablo4, division2, darkSouls, darkSouls2, arcaneOdyssey, neverwinter, oldSchoolRunescape, lastEpoch, towerOfFantasy, pokemonUnite, titanQuest, borderlands2, torchlight2, ragnarokOnline, palworld, terraria, lineage2, battleForWesnoth, heroesOfTheStorm, cataclysmDda, yuGiOhMasterDuel, yugiohDuelLinks, sorceryContestedRealm, fireEmblemHeroes, arknights, worldOfWarcraft, adventureQuestWorlds, demonsSouls, punishingGrayRaven, muOnline, ultimaOnline, diablo, ...pokemonGames, ...recipes.map(recipeGame)].map((a) => [a.slug, a]),
 )
 export const getAdapter = (slug: string): GameAdapter | undefined => (Object.hasOwn(adapters, slug) ? adapters[slug] : undefined)
  

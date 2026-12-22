@@ -933,6 +933,20 @@ describe('Dungeon Crawl Stone Soup', () => {
   })
 })
 
+describe('Shattered Pixel Dungeon', () => {
+  it('reads level 0 damage from the weapon class, falling back to the parent class', async () => {
+    const { spdWeapon } = await import('../../scripts/ingest/sources/shattered-pixel-dungeon')
+    const parent = 'public int min(int lvl) {\n return  tier +  //base\n lvl;\n}\npublic int max(int lvl) {\n return  5*(tier+1) +\n lvl*(tier+1);\n}\n'
+    expect(spdWeapon('{\n tier = 1;\n DLY = 0.5f; //2x speed\n}\npublic int max(int lvl) {\n return Math.round(2.5f*(tier+1)) +\n lvl*Math.round(0.5f*(tier+1));\n}\n', parent))
+      .toEqual({ tier: 1, damage_min: 1, damage_max: 5, damage_turn: 6, accuracy: 1, delay: 0.5, reach: 1 })
+  })
+  it('adds the weapon and the armor', () => {
+    const items = dataset('shattered-pixel-dungeon').items, id = (name: string) => items.find((i) => i.name === name)!.id
+    const r = run('shattered-pixel-dungeon', { weapon: id('Greataxe'), armor: id('Plate armor') })
+    expect(r.result.metrics).toMatchObject({ damage_turn: 25, block_max: 10 })
+  })
+})
+
 describe('Pokémon main series', () => {
   it('counts damage against every type, with the bonus for the same type', () => {
     const r = run('pokemon-red-blue-yellow', { pokemon: 'charizard', 'move-1': 'flamethrower' })

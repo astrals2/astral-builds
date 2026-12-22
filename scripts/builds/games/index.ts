@@ -45,6 +45,7 @@ import { yuGiOhMasterDuel } from './yu-gi-oh-master-duel'
 import { yugiohDuelLinks } from './yugioh-duel-links'
 import { sorceryContestedRealm } from './sorcery-contested-realm'
 import { nethack } from './nethack'
+import { shatteredPixelDungeon } from './shattered-pixel-dungeon'
 import { dungeonCrawlStoneSoup } from './dungeon-crawl-stone-soup'
 import { fireEmblemHeroes } from './fire-emblem-heroes'
 import { arknights } from './arknights'
@@ -112,6 +113,7 @@ export const GAMES: Record<string, GameBuilds> = {
   'yugioh-duel-links': yugiohDuelLinks,
   'sorcery-contested-realm': sorceryContestedRealm,
   nethack,
+  'shattered-pixel-dungeon': shatteredPixelDungeon,
   'dungeon-crawl-stone-soup': dungeonCrawlStoneSoup,
   'fire-emblem-heroes': fireEmblemHeroes,
   arknights,

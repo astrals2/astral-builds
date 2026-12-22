@@ -108,6 +108,7 @@ export const catalog: CatalogGame[] = [
   g("Strategy", "yugioh-duel-links", "Yu-Gi-Oh! Duel Links", ["ygo","duel links"], "available", ""),
   g("Strategy", "sorcery-contested-realm", "Sorcery: Contested Realm", ["sorcery tcg"], "available", ""),
   g("Roguelikes and card games", "nethack", "NetHack", [], "available", ""),
+  g("Roguelikes and card games", "shattered-pixel-dungeon", "Shattered Pixel Dungeon", ["spd"], "available", ""),
   g("Roguelikes and card games", "dungeon-crawl-stone-soup", "Dungeon Crawl Stone Soup", ["dcss","crawl"], "available", ""),
   g("Gacha and team RPGs", "raid-shadow-legends", "Raid: Shadow Legends", ["rsl"]),
   g("Competitive and MOBAs", "league-of-legends", "League of Legends", ["lol"], "available", ""),
