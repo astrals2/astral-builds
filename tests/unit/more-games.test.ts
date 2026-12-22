@@ -594,6 +594,25 @@ describe('Yu-Gi-Oh! Duel Links', () => {
   })
 })
 
+describe('Sorcery: Contested Realm', () => {
+  const card = (name: string, subtypes: string[], element = 'air', type = 'Minion') => ({ id: name, name, slug: name, engine: { type, cost: 2, attack: 1, air: 0, earth: 0, fire: 0, water: 0, [element]: 2, subtypes, rules: 'text' } })
+  const many = (n: number, subtype: string, element?: string) => Array.from({ length: n }, (_, i) => card(`${subtype}-${element}-${i}`, [subtype], element))
+  it('groups a tribe, splits a large one by element and copies no card text', async () => {
+    const { sorceryItems } = await import('../../scripts/ingest/sources/sorcery-contested-realm')
+    const items = sorceryItems([...many(5, 'Demon'), ...many(20, 'Mortal', 'air'), ...many(6, 'Mortal', 'fire'), ...many(4, 'Troll'), card('a-site', ['Demon'], 'air', 'Site')])
+    expect(items.filter((i) => i.kind === 'tribe').map((i) => i.name)).toEqual(['Demon', 'Mortal (Air)', 'Mortal (Fire)'])
+    expect(items.filter((i) => i.kind === 'card')).toHaveLength(31)
+    expect(items.find((i) => i.id === 'demon')!.effects).toEqual(['Highest element threshold in this core: Air 2'])
+    expect(items.find((i) => i.kind === 'card')!.effects).toEqual([])
+  })
+  it('keeps a core to its tribe and adds up its cards', () => {
+    const data = dataset('sorcery-contested-realm'), one = data.items.find((i) => i.kind === 'card')!
+    const own = (one.data!.classes as string[])[0]!, other = data.items.find((i) => i.kind === 'tribe' && !(one.data!.classes as string[]).includes(i.id))!
+    expect(run('sorcery-contested-realm', { class: own, 'card-1': one.id }).result.metrics.cost).toBe(one.stats.cost)
+    expect(errors(run('sorcery-contested-realm', { class: other.id, 'card-1': one.id }))).toContain('card-1')
+  })
+})
+
 describe('Fire Emblem Heroes', () => {
   it('reads each form of a hero and takes the last skill listed in each slot', async () => {
     const { fehItems } = await import('../../scripts/ingest/sources/fire-emblem-heroes')
