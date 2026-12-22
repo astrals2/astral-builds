@@ -17,7 +17,7 @@ A calculated result is never more reliable than the weakest number it uses.
 
 ## How builds are made
 
-Builds marked “Computed by the platform” come from a search. It has one goal, such as damage over time, and a list of slots it may change. It tries every combination when there are few. Otherwise it improves one or two slots at a time until nothing helps. In that case we say “best found”, because a better combination may exist. We do not play-test these builds.
+Builds marked “Data optimized” come from a search. It has one goal, such as damage over time, and a list of slots it may change. It tries every combination when there are few. Otherwise it improves one or two slots at a time until nothing helps. In that case we say “best found”, because a better combination may exist. We do not play-test these builds.
 
 To explain each item, we remove it and measure what the build loses. Losses overlap, so they do not add up to 100%.
 

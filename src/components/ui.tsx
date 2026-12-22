@@ -19,7 +19,7 @@ export function Freshness({ t, f }: { t: T; f: string }) {
   const [label, Icon, color] = FRESH[f as keyof typeof FRESH] ?? FRESH.outdated
   return <span className="tag" style={{ color, borderColor: 'currentColor' }}><Icon weight="bold" aria-hidden />{t(label)}</span>
 }
-const ORIGIN = { platform: ['Computed by the platform', Info], verified: ['Verified by a moderator', SealCheck], community: ['Community build', Seal] } as const
+const ORIGIN = { platform: ['Data optimized', Info], verified: ['Community verified', SealCheck], community: ['Experimental', Seal] } as const
 export function Origin({ t, o }: { t: T; o: string }) {
   const [label, Icon] = ORIGIN[o as keyof typeof ORIGIN] ?? ORIGIN.community
   return <span className="tag"><Icon weight="bold" aria-hidden />{t(label)}</span>
