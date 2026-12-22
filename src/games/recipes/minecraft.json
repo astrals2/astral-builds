@@ -1,0 +1,42 @@
+{
+  "slug": "minecraft",
+  "held": "The source has only durability and food values, so the builds would be arbitrary. Needs attack damage and armour values with a clear licence.",
+  "name": "Minecraft",
+  "section": "Survival and crafting",
+  "source": {
+    "name": "PrismarineJS minecraft-data, the Java Edition item and food tables for version 26.1 (data/pc/26.1/items.json and data/pc/26.1/foods.json)",
+    "url": "https://github.com/PrismarineJS/minecraft-data",
+    "licence": "MIT, as stated in the README of https://github.com/PrismarineJS/minecraft-data (section 'License'). The GitHub API reports no detected LICENSE file (license null, via https://api.github.com/repos/PrismarineJS/minecraft-data), and the README adds that some data was extracted from wiki.vg and minecraft.gamepedia.com and that the licence might change if a source requires it. Minecraft is a trademark and copyright of Mojang Studios and Microsoft; only item names and numbers are used.",
+    "reliability": "medium",
+    "notes": "Machine-readable data extracted from the game, one entry per item, keyed by item name. Only the item names, the maximum durability and the food values are used. The file names the version (26.1) and the data is read from the raw files of the master branch."
+  },
+  "stats": {
+    "durability": "Durability",
+    "food_points": "Food points",
+    "saturation": "Saturation"
+  },
+  "tables": [
+    {
+      "kind": "gear", "label": "Items with durability", "url": "https://raw.githubusercontent.com/PrismarineJS/minecraft-data/master/data/pc/26.1/items.json",
+      "format": "json", "id": "name", "name": "displayName",
+      "stats": { "durability": "maxDurability" }
+    },
+    {
+      "kind": "food", "label": "Foods", "url": "https://raw.githubusercontent.com/PrismarineJS/minecraft-data/master/data/pc/26.1/foods.json",
+      "format": "json", "id": "name", "name": "displayName",
+      "stats": { "food_points": "foodPoints", "saturation": "saturation" }
+    }
+  ],
+  "slots": [
+    { "id": "gear", "label": "Tool, weapon or armour", "kind": "gear", "required": true },
+    { "id": "food", "label": "Food", "kind": "food", "required": true }
+  ],
+  "limitations": [
+    "The source has no attack damage, armour, armour toughness, mining speed or enchantment values for items, so those are not compared. Durability is the only number available for tools, weapons and armour.",
+    "Items without a maximum durability carry no numbers in the gear slot, so they are never chosen by a number. Blocks, materials and other non-gear items are in the gear list, but they have no durability and are not chosen.",
+    "Only the food points and saturation of each food are added. Eating effects, such as golden apple or chorus fruit effects, and the time to eat are not counted.",
+    "Only Java Edition version 26.1 is used. Bedrock Edition, earlier versions and mods are not included.",
+    "The builds are one piece of gear and one food, not character builds: Minecraft has no character classes, and enchantments, potion effects and mob drops are not counted.",
+    "The source does not state the licence of its data files as a LICENSE file, and its values are not checked against the game."
+  ]
+}
