@@ -244,3 +244,53 @@ describe('World of Warcraft Classic', () => {
     expect(errors(wow({ spec: 'spec-feral-druid', head: id("Field Marshal's Dragonhide Helmet") }, { faction: 'horde' }))).toEqual(['head'])
   })
 })
+
+describe('Path of Exile', () => {
+  const poe = (slots: Record<string, string>, inputs = {}, slug = 'path-of-exile') => run(slug, slots, inputs), d = (slug = 'path-of-exile') => dataset(slug).items
+  it('gives the damage of a spell at level 20 from its effectiveness', () => {
+    const s = d().find((i) => i.id === 'fireball')!, m = poe({ skill: s.id }).result.metrics, [a, b] = (s.data!.base as Record<string, number[]>).fire!
+    // Level 70: (3.885209 + 0.360246 x 69) x 2.921 x 1.0495^69, times 0.8 and 1.2.
+    const e = (3.885209 + 0.360246 * 69) * 2.9210000038147 * (1 + 0.049499999731779) ** 69
+    expect(a).toBeCloseTo(Math.round(e * 0.8), 0); expect(b).toBeCloseTo(Math.round(e * 1.2), 0)
+    expect(m.hit).toBeCloseTo((a! + b!) / 2, 6); expect(m.rate).toBeCloseTo(1 / 0.75, 6); expect(m.dps).toBeCloseTo(m.hit! * (1 + 0.05 * 0.5) / 0.75, 6)
+  })
+  it('multiplies supports and refuses those that do not apply', () => {
+    const one = poe({ skill: 'fireball' }).result.metrics, two = poe({ skill: 'fireball', 'support-1': 'support-controlled-destruction' }).result.metrics
+    expect(two.hit! / one.hit!).toBeGreaterThan(1.3); expect(two.crit_chance).toBeCloseTo(1, 6)
+    expect(errors(poe({ skill: 'fireball', 'support-1': 'support-melee-physical-damage' }))).toEqual(['support-1'])
+  })
+  it('needs a weapon the skill can use', () => {
+    const bow = d().find((i) => i.type === 'Bow')!, sword = d().find((i) => i.type === 'Two Handed Sword')!
+    expect(errors(poe({ skill: 'cyclone', weapon: bow.id }))).toEqual(['weapon'])
+    expect(poe({ skill: 'cyclone', weapon: sword.id }).result.metrics.dps).toBeGreaterThan(0)
+  })
+  it('works for the second game', () => {
+    const m = poe({ skill: 'fireball' }, {}, 'path-of-exile-2').result.metrics
+    expect(m.hit).toBeCloseTo((266 + 399) / 2, 6); expect(m.rate).toBeCloseTo(1 / 1.2, 6); expect(m.dps).toBeCloseTo(m.hit! * (1 + 0.07) / 1.2, 6)
+  })
+})
+
+describe('Diablo III', () => {
+  const d3 = (slots: Record<string, string>) => run('diablo-iii', { class: 'class-wizard', skill: 'wizard-hydra', ...slots }), items = () => dataset('diablo-iii').items, id = (n: string) => items().find((i) => i.name === n)!.id
+  it('multiplies the bonuses of texts that name the skill', () => {
+    const m = d3({ head: id('The Magistrate') }).result.metrics
+    expect(items().filter((i) => i.name === "Serpent's Sparker")).toHaveLength(1)
+    const s = d3({ 'main-hand': id("Serpent's Sparker") }).result.metrics
+    expect(s.matches).toBe(1); expect(s.multiplier).toBeCloseTo(3.75, 6); expect(m.matches).toBe(1)
+  })
+  it('wakes a set up with one piece less when an item says so', () => {
+    const set = items().filter((i) => i.data?.set === 'typhon'), slots = Object.fromEntries(set.slice(0, 5).map((i) => [i.kind, i.id]))
+    const five = d3(slots).result.metrics, ring = d3({ ...slots, 'cube-jewelry': id('Ring of Royal Grandeur') }).result.metrics
+    expect(five.set_bonuses).toBe(2); expect(ring.set_bonuses).toBe(3); expect(ring.multiplier! / five.multiplier!).toBeCloseTo(14, 6)
+  })
+  it('knows the class of a set from the skills it names, and gives primary skills their own bonuses', () => {
+    expect(errors(d3({ head: id("Trag'Oul's Guise") }))).toEqual(['head'])
+    const with_ = (skill: string) => run('diablo-iii', { class: 'class-wizard', skill, 'gem-1': id("Simplicity's Strength") }).result.metrics.multiplier
+    expect(with_('wizard-magic-missile')).toBeCloseTo(1.25, 6); expect(with_('wizard-hydra')).toBe(1)
+  })
+  it('keeps items of other classes out, and one power in one place', () => {
+    const bow = items().find((i) => i.type === 'Quiver')!
+    expect(errors(d3({ 'off-hand': bow.id }))).toEqual(['off-hand'])
+    expect(errors(d3({ 'main-hand': id("Serpent's Sparker"), 'cube-weapon': id("Serpent's Sparker") }))).toEqual(['cube-weapon'])
+  })
+})

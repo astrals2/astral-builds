@@ -16,6 +16,9 @@ import { monsterHunterRise } from './monster-hunter-rise'
 import { monsterHunterGenerationsUltimate } from './monster-hunter-generations-ultimate'
 import { diablo2Resurrected } from './diablo-ii-resurrected'
 import { worldOfWarcraftClassic } from './world-of-warcraft-classic'
+import { pathOfExile } from './path-of-exile'
+import { pathOfExile2 } from './path-of-exile-2'
+import { diablo3 } from './diablo-iii'
 
 export type Quick = Pick<Spec, 'title' | 'category' | 'objective' | 'equip' | 'summary' | 'when'> & Partial<Pick<Spec, 'avoid' | 'adapt' | 'inputs' | 'slots' | 'pool' | 'allocate' | 'limits'>>
 export interface GameBuilds {
@@ -41,4 +44,7 @@ export const GAMES: Record<string, GameBuilds> = {
   'monster-hunter-generations-ultimate': monsterHunterGenerationsUltimate,
   'diablo-ii-resurrected': diablo2Resurrected,
   'world-of-warcraft-classic': worldOfWarcraftClassic,
+  'path-of-exile': pathOfExile,
+  'path-of-exile-2': pathOfExile2,
+  'diablo-iii': diablo3,
 }

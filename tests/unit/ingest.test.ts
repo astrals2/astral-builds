@@ -1,6 +1,9 @@
 import { crc32, deflateRawSync } from 'node:zlib'
 import { describe, expect, it } from 'vitest'
 import { handicraftBars, trueRaw } from '../../scripts/ingest/sources/monster-hunter'
+import { damageBonus, mentions } from '../../scripts/ingest/theme'
+import { literals } from '../../scripts/ingest/js'
+import { lua } from '../../scripts/ingest/lua'
 import { parseCsv, unzip } from '../../scripts/ingest/util'
 
 describe('parseCsv', () => {
@@ -43,4 +46,37 @@ describe('unzip', () => {
     expect(() => unzip(archive('a.csv', Buffer.from('hello')), ['b.csv'])).toThrow(/b.csv/)
   })
   it('refuses something that is not an archive', () => expect(() => unzip(Buffer.from('nope'), [])).toThrow(/zip/))
+})
+
+describe('lua', () => {
+  it('reads tables with positions, names, calls and comments, and skips functions', () => {
+    const v = lua(`{ 1.5, -2, crit = 5, [3] = "a\\"b", ["x y"] = true, t = { mod("Damage", "MORE", nil, bit.bor(ModFlag.Spell, ModFlag.Hit)), }, -- note
+      f = function(a) if a then return "}" end end, last = [[
+two
+lines]] }`)
+    expect(v.pos).toEqual([1.5, -2]); expect(v.key.crit).toBe(5); expect(v.key['3']).toBe('a"b'); expect(v.key['x y']).toBe(true); expect(v.key.last).toBe('two\nlines'); expect(v.key.f).toBeNull()
+    expect(v.key.t).toEqual({ pos: [{ call: 'mod', args: ['Damage', 'MORE', null, { call: 'bit.bor', args: [{ ref: 'ModFlag.Spell' }, { ref: 'ModFlag.Hit' }] }] }], key: {} })
+  })
+})
+
+describe('js literals', () => {
+  it('reads data without running it', () => {
+    const src = `App.items = [{ id: "a", n: -2, on: true, f: function() { throw 1 }, "x-y": ["p" + "q", null] }]; App.add([{ id: 'b' }]); App.wizard.skills = { k: 1 }; boom()`
+    expect(literals(src)).toEqual([['App.items', [{ id: 'a', n: -2, on: true, f: null, 'x-y': ['pq', null] }]], ['App.add', [{ id: 'b' }]], ['App.wizard.skills', { k: 1 }]])
+  })
+})
+
+describe('damage texts', () => {
+  it('reads a damage bonus, and nothing from reductions or weapon damage', () => {
+    expect(damageBonus('Hydras deal 1300% increased damage for each Hydra head alive.')).toBe(1300)
+    expect(damageBonus('Increases the damage of Strafe by 250%.')).toBe(250)
+    expect(damageBonus('Your damage is increased by 40% while moving.')).toBe(40)
+    expect(damageBonus('Your damage reduction is increased by 0.85% for every 1% Life you are missing.')).toBe(0)
+    expect(damageBonus('Damage taken is reduced by 8% for each head.')).toBe(0)
+    expect(damageBonus('You expel a wave, dealing 4000% weapon damage.')).toBe(0)
+  })
+  it('finds the skills a text names, longest name first', () => {
+    const find = mentions([['a', 'Bone Spear'], ['b', 'Spear'], ['c', 'Hydra'], ['d', 'Bash']])
+    expect(find('Hydras and Bone Spear')).toEqual(['c', 'a']); expect(find('You bash things')).toEqual([])
+  })
 })
