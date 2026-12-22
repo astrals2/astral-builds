@@ -6,7 +6,11 @@ const agent = { 'user-agent': 'AstralBuilds-assets/1.0 (non-commercial fan site)
 const pause = (ms: number) => new Promise((r) => setTimeout(r, ms))
 
 /** `suffix` is how the wiki tells apart pages of one game in a series: "Zweihander (Dark Souls III)". */
-export const wiki = (api: string, suffix = '', delay = 400): Source => async (items) => {
+/** A page whose picture is the game's logo or key art says nothing about the item. */
+const NOT_THE_ITEM = /\/(wiki\.png|[^/]*(logo|key_art|_sounds)[^/]*)(\/|\?|$)/i
+
+/** `unique` drops a picture several items share: on some wikis that is the boss who drops them. */
+export const wiki = (api: string, suffix = '', delay = 400, unique = false): Source => async (items) => {
   const found = new Map<string, string>()
   const plain = (name: string) => name.replace(/\s*\(.*?\)\s*/g, ' ').replace(/[[\]{}|#<>]/g, '').trim()
   const ask = async (titles: Map<string, string>) => {
@@ -20,13 +24,18 @@ export const wiki = (api: string, suffix = '', delay = 400): Source => async (it
       const back = new Map<string, string[]>()
       for (const step of [...(query.normalized ?? []), ...(query.redirects ?? [])]) back.set(step.to, [...(back.get(step.to) ?? []), step.from])
       const origins = (t: string, depth = 0): string[] => [t, ...(depth < 3 ? (back.get(t) ?? []).flatMap((f) => origins(f, depth + 1)) : [])]
-      for (const p of query.pages ?? []) if (p.thumbnail) for (const t of origins(p.title)) { const k = titles.get(t); if (k && !found.has(k)) found.set(k, p.thumbnail.source) }
+      for (const p of query.pages ?? []) if (p.thumbnail) for (const t of origins(p.title)) { const k = titles.get(t); if (k && !found.has(k) && !NOT_THE_ITEM.test(p.thumbnail.source)) found.set(k, p.thumbnail.source) }
       await pause(delay)
     }
   }
   const names = [...new Map(items.map((i) => [key(i.name), plain(i.name)])).entries()].filter(([, t]) => t)
   if (suffix) await ask(new Map(names.map(([k, t]) => [`${t} (${suffix})`, k])))
   await ask(new Map(names.filter(([k]) => !found.has(k)).map(([k, t]) => [t, k])))
+  if (unique) {
+    const uses = new Map<string, number>()
+    for (const url of found.values()) uses.set(url, (uses.get(url) ?? 0) + 1)
+    for (const [k, url] of found) if (uses.get(url)! > 3) found.delete(k)
+  }
   return (i: Item) => found.get(key(i.name))
 }
 
@@ -44,7 +53,7 @@ export const WIKIS: Record<string, Source> = {
   'assassins-creed-odyssey': fandom('assassinscreed'), 'assassins-creed-valhalla': fandom('assassinscreed'),
   'monster-hunter-world': fandom('monsterhunter', 'MHW'), 'monster-hunter-rise': fandom('monsterhunter', 'MHRise'), 'monster-hunter-wilds': fandom('monsterhunter', 'MHWilds'), 'monster-hunter-generations-ultimate': fandom('monsterhunter', 'MHGU'),
   'tom-clancys-the-division-2': fandom('thedivision'), 'rainbow-six-siege': fandom('rainbowsix'), 'battlefield-6': fandom('battlefield'), 'borderlands-2': fandom('borderlands'),
-  terraria: fandom('terraria'), 'yugioh-duel-links': fandom('yugioh'), 'yu-gi-oh-master-duel': fandom('yugioh'), 'punishing-gray-raven': fandom('punishing-gray-raven'),
+  terraria: wiki('https://terraria.fandom.com/api.php', '', 400, true), 'yugioh-duel-links': fandom('yugioh'), 'yu-gi-oh-master-duel': fandom('yugioh'), 'punishing-gray-raven': fandom('punishing-gray-raven'),
   neverwinter: fandom('neverwinter'), 'tower-of-fantasy': fandom('toweroffantasy'), 'arcane-odyssey': fandom('roblox-arcane-odyssey'), 'ultima-online': fandom('uo'), 'mu-online': fandom('muonline'),
   wakfu: fandom('wakfu'), 'adventurequest-worlds': fandom('aqw'), nethack: fandom('nethack'), 'cataclysm-dda': wiki('https://cdda.fandom.com/w/api.php'), 'unicorn-overlord': fandom('unicornoverlord'),
   'shattered-pixel-dungeon': fandom('pixeldungeon'),
