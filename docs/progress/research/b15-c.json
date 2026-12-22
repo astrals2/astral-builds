@@ -1,0 +1,25 @@
+{
+  "batch": "b15-c",
+  "date": "2026-12-22",
+  "result": {
+    "cyberpunk-2077": {
+      "state": "Researching",
+      "reason": "No licensed, machine-readable table of weapon, cyberware or perk numbers found. Recipe not written. Bash was denied in this session, so scripts/expansion/get.ts was not run and nothing was downloaded or checked against file contents. Checks used WebSearch and WebFetch on repository pages only."
+    }
+  },
+  "sources_checked": [
+    "https://github.com/psiberx/cp2077-tweak-xl (MIT per page; data/ and config/ folders not readable: the tree URL returned 404; the README describes YAML/RED tweak files, but no numeric weapon, cyberware or perk table was confirmed)",
+    "https://github.com/Democles85/Cyberpunk-2077-Mods (no licence shown; README.md only; a curated mod list with no stat values)",
+    "https://github.com/AthosBenther/CP77-AWSC (no licence shown; a stat-multiplier mod; no numeric data files visible)",
+    "https://packagist.org/packages/mistralys/cyberpunk-mod-db (MIT; source https://github.com/Mistralys/cyberpunk-mod-db; clothing mods only, not weapons, cyberware or perks)",
+    "https://wiki.redmodding.org/cyberpunk-2077-modding/for-mod-creators-theory/tweaks/tweaks (TweakDB documentation; the file is not meant to be human-readable; no licence-checked dump found)",
+    "https://cyberpunk.fandom.com/wiki/Cyberpunk_2077_Weapons, .../Cyberpunk_2077_Cyberware, .../Cyberpunk_2077_Stats (Fandom wiki; CC BY-SA licence NOT confirmed: the Cyberpunk Wiki copyrights page returned HTTP 402, so the licence could not be read; not downloaded)",
+    "https://nukesdragons.com/cyberpunk-2077/db/cyberware, https://gamesatlas.com/cyberpunk-2077/weapons (databases seen in search results only; no licence found; not downloaded)"
+  ],
+  "notes": [
+    "No licensed machine-readable weapon, cyberware or perk table with numbers was found, so no recipe was written to src/games/recipes/cyberpunk-2077.json.",
+    "The Fandom wiki is the most likely licensed text source (CC BY-SA is the expected licence), but its licence page returned 402 and the page itself was not downloaded. Confirm the licence and run get.ts on the Weapons, Cyberware and Perks pages in a session that allows Bash before treating it as a source.",
+    "Game data belongs to CD Projekt Red. A repository licence does not automatically cover extracted assets, so any extracted table needs its own provenance check.",
+    "Next step: a GitHub search for a repo that publishes Cyberpunk 2077 TweakDB or datamine exports with an explicit licence file, and a check of the data/ and config/ folders of psiberx/cp2077-tweak-xl through a session that can download."
+  ]
+}

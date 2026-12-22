@@ -770,130 +770,140 @@
   "name": "The Surge 2",
   "state": "Researching",
   "reason": "No licensed item table found; the Fandom weapon table is HTML and its licence was not checked. See research/b14-a.json.",
-  "attempts": 1
+  "attempts": 2
  },
  {
   "slug": "salt-and-sanctuary",
   "name": "Salt and Sanctuary",
   "state": "Researching",
   "reason": "Only a GPL-3.0 Cheat Engine table found, no item data. See research/b14-a.json.",
-  "attempts": 1
+  "attempts": 2
  },
  {
   "slug": "hollow-knight",
   "name": "Hollow Knight",
   "state": "Researching",
   "reason": "zaechus/hk-charm-calc (MIT) has no data file; pindrop.gg states no licence and forbids bulk collection; hollowknight.wiki answered 403. See research/b14-a.json.",
-  "attempts": 1
+  "attempts": 2
  },
  {
   "slug": "nier-automata",
   "name": "NieR:Automata",
   "state": "Researching",
   "reason": "NAWA (GPL-3.0) licenses its code, not the game data in its folders. See research/b14-b.json.",
-  "attempts": 1
+  "attempts": 2
  },
  {
   "slug": "nier-replicant",
   "name": "NieR Replicant",
   "state": "Researching",
   "reason": "Replicant Gadget (MIT) covers code only and names no weapon data. See research/b14-b.json.",
-  "attempts": 1
+  "attempts": 2
  },
  {
   "slug": "kingdom-hearts-iii",
   "name": "Kingdom Hearts III",
   "state": "Researching",
   "reason": "No openly licensed or machine-readable keyblade table found. See research/b14-b.json.",
-  "attempts": 1
+  "attempts": 2
  },
  {
   "slug": "final-fantasy-vii",
   "name": "Final Fantasy VII",
   "state": "Researching",
   "reason": "ff7tk (LGPL-3.0) shows no stat data files; Drahsid/ffvii has no licence and reads the user's own disc. See research/b14-c.json.",
-  "attempts": 1
+  "attempts": 2
  },
  {
   "slug": "final-fantasy-vii-remake",
   "name": "Final Fantasy VII Remake",
   "state": "Researching",
   "reason": "ff7r-data-editor (MIT) ships no data; ff7-flat-wiki states no licence. See research/b14-c.json.",
-  "attempts": 1
+  "attempts": 2
  },
  {
   "slug": "final-fantasy-vii-rebirth",
   "name": "Final Fantasy VII Rebirth",
   "state": "Researching",
   "reason": "No licensed item table found. See research/b14-d.json.",
-  "attempts": 1
+  "attempts": 2
  },
  {
   "slug": "final-fantasy-xv",
   "name": "Final Fantasy XV",
   "state": "Researching",
   "reason": "No licensed dataset found; wiki and guide pages state no licence. See research/b14-d.json.",
-  "attempts": 1
+  "attempts": 2
  },
  {
   "slug": "final-fantasy-xvi",
   "name": "Final Fantasy XVI",
-  "state": "Pending",
-  "reason": "No source checked yet."
+  "state": "Researching",
+  "reason": "ff16tools (MIT) is extraction code only; guide sites state no reuse terms. See research/b15-a.json.",
+  "attempts": 1
  },
  {
   "slug": "dragons-dogma",
   "name": "Dragon's Dogma: Dark Arisen",
-  "state": "Pending",
-  "reason": "No source checked yet."
+  "state": "Researching",
+  "reason": "No licensed item table found; Fandom answered 402/403. See research/b15-a.json.",
+  "attempts": 1
  },
  {
   "slug": "dragons-dogma-2",
   "name": "Dragon's Dogma 2",
-  "state": "Pending",
-  "reason": "No source checked yet."
+  "state": "Researching",
+  "reason": "gibbed.dragonsdogma2 (zlib) is modding code with no item tables seen; guide sites state no licence. See research/b15-a.json.",
+  "attempts": 1
  },
  {
   "slug": "the-witcher-2",
   "name": "The Witcher 2: Assassins of Kings",
-  "state": "Pending",
-  "reason": "No source checked yet."
+  "state": "Researching",
+  "reason": "haggen/Witcher2 has no licence; guide data is third-party copyright. See research/b15-b.json.",
+  "attempts": 1
  },
  {
   "slug": "the-witcher-3",
   "name": "The Witcher 3: Wild Hunt",
-  "state": "Pending",
-  "reason": "No source checked yet."
+  "state": "Researching",
+  "reason": "vzx/witcher3armor has set numbers but no licence; MIT repositories found hold no data; witcher.fandom.com/robots.txt answered 403. See research/b15-b.json.",
+  "attempts": 1
  },
  {
   "slug": "cyberpunk-2077",
   "name": "Cyberpunk 2077",
-  "state": "Pending",
-  "reason": "No source checked yet."
+  "state": "Researching",
+  "reason": "No licensed weapon, cyberware or perk table found; cp2077-tweak-xl (MIT) data folders could not be read. See research/b15-c.json.",
+  "attempts": 1
  },
  {
   "slug": "mass-effect",
   "name": "Mass Effect",
-  "state": "Pending",
-  "reason": "No source checked yet."
+  "state": "Researching",
+  "reason": "No licensed numeric data found; Fandom answered 402. See research/b15-d.json.",
+  "attempts": 1
  },
  {
   "slug": "mass-effect-2",
   "name": "Mass Effect 2",
-  "state": "Pending",
-  "reason": "No source checked yet."
+  "state": "Researching",
+  "reason": "No licensed numeric data found; Fandom answered 402. See research/b15-d.json.",
+  "attempts": 1
  },
  {
   "slug": "mass-effect-3",
   "name": "Mass Effect 3",
-  "state": "Pending",
-  "reason": "No source checked yet."
+  "state": "Researching",
+  "reason": "No licensed numeric data found; Fandom answered 402. See research/b15-d.json.",
+  "attempts": 1
  },
  {
   "slug": "mass-effect-andromeda",
   "name": "Mass Effect: Andromeda",
-  "state": "Pending",
-  "reason": "No source checked yet."
+  "state": "Researching",
+  "reason": "No licensed numeric data found; Fandom answered 402. See research/b15-d.json.",
+  "attempts": 1
  },
  {
   "slug": "dragon-age-2",

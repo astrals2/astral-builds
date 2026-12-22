@@ -1,0 +1,79 @@
+{
+  "batch": "b15-d",
+  "date": "2026-12-22",
+  "games": ["mass-effect", "mass-effect-2", "mass-effect-3", "mass-effect-andromeda"],
+  "bash_access": "The Bash tool was denied in this session, so scripts/expansion/get.ts was not run. No file was downloaded and no number was confirmed from a file. Everything below comes from WebFetch and WebSearch results only.",
+  "outcome": "No usable licensed numeric table found for any of the four games. No recipe written.",
+  "sources": [
+    {
+      "url": "https://github.com/RouteBowyerSpeak/Mass-Effect-Database",
+      "games": ["mass-effect-2"],
+      "licence": "none stated",
+      "numbers": false,
+      "notes": "Repo has only README.md and .github/workflows. No data files. The README is promotional for a game cheat (download of a driver and HWID spoofer), so it was not downloaded or run. Rejected."
+    },
+    {
+      "url": "https://github.com/queryluke/masseffect-5e",
+      "games": ["mass-effect", "mass-effect-2", "mass-effect-3", "mass-effect-andromeda"],
+      "licence": "GPL-3.0 (code)",
+      "numbers": false,
+      "notes": "D&D 5e homebrew website (Nuxt.js). No numeric weapon, power or class tables in the repo. It reads game data from data.n7.world, whose licence is not stated. The code licence does not cover the data. Not usable as a data source."
+    },
+    {
+      "url": "https://github.com/queryluke/masseffect-5e-data",
+      "games": ["mass-effect", "mass-effect-2", "mass-effect-3", "mass-effect-andromeda"],
+      "licence": "none shown",
+      "numbers": "unverified",
+      "notes": "Described as all data for the Mass Effect 5e TTRPG. Folders: data (markdown), docs (compiled), templates, text/en, utility. Data files were not listed, so no numbers were seen. Without a licence this cannot be used. Owner decision needed if the author is asked for permission."
+    },
+    {
+      "url": "https://github.com/sparkcity/fvtt-me5e",
+      "games": ["mass-effect", "mass-effect-2", "mass-effect-3", "mass-effect-andromeda"],
+      "licence": "none listed",
+      "numbers": false,
+      "notes": "Foundry VTT module for a TTRPG. Packs folder has backgrounds, bestiary, classes, features, items, powers, rules, vehicles. Category names only; no numbers were visible. Compendium file format and licence unknown. The author says some names were changed for copyright reasons. Rejected."
+    },
+    {
+      "url": "https://github.com/ME3Tweaks/LegendaryExplorer",
+      "games": ["mass-effect-3"],
+      "licence": "GPL-3.0 (tool)",
+      "numbers": false,
+      "notes": "Editor toolset for ME trilogy and Legendary Edition. This is a tool, not a dataset. The weapon numbers come from BioWeapon.xml inside the game's own .bin files, which are EA's copyrighted content. Extracting them is not a licensed data source and was not done. Could be considered later as a tool only, with owner approval."
+    },
+    {
+      "url": "https://masseffect.fandom.com/wiki/Assault_Rifles",
+      "games": ["mass-effect"],
+      "licence": "CC BY-SA (expected for Fandom, not verified on the page)",
+      "numbers": "unverified",
+      "notes": "WebFetch returned HTTP 402 Payment Required. The page was not read, so no numbers were taken. Fandom is CC BY-SA and could be used with attribution, but the fetch was refused and was not retried through other routes."
+    }
+  ],
+  "per_game": {
+    "mass-effect": {
+      "state_suggestion": "Researching",
+      "tried": ["masseffect-5e (GPL code, no tables)", "masseffect-5e-data (no licence)", "fvtt-me5e (no numbers)", "Fandom Assault_Rifles (HTTP 402)", "web search for weapon stats json"],
+      "reason": "No licensed numeric table found. Fandom is the lead (CC BY-SA) but was refused with 402 and needs another route, such as the Fandom API, checked with the owner."
+    },
+    "mass-effect-2": {
+      "state_suggestion": "Researching",
+      "tried": ["RouteBowyerSpeak/Mass-Effect-Database (no licence, no data, suspicious README)", "masseffect-5e-data", "fvtt-me5e"],
+      "reason": "No licensed numeric source. The Nexus Mods stats pages and mod files are user content with their own terms, not licensed for reuse."
+    },
+    "mass-effect-3": {
+      "state_suggestion": "Researching",
+      "tried": ["web search for ME3 weapon stats json and GitHub licence", "LegendaryExplorer (GPL tool; data is extracted from the game)", "Fextralife (wiki, not licensed; wiki.gg rule does not apply but the licence is unknown)"],
+      "reason": "Only tooling is open source. The numbers would have to come from extracted game files, which is not a licensed data source."
+    },
+    "mass-effect-andromeda": {
+      "state_suggestion": "Researching",
+      "tried": ["web search for Andromeda CSV/JSON with MIT licence (none found)", "masseffect-5e (covers the whole franchise, no Andromeda tables)", "Nexus Andromeda power spreadsheets (user content, no licence)"],
+      "reason": "No licensed Andromeda data found. Prima guides and EA news are copyrighted pages, not licensed data."
+    }
+  },
+  "next_steps": [
+    "Ask the owner whether the Fandom ME wikis (masseffect.fandom.com, masseffectandromeda.fandom.com) may be read through their API or a dump; CC BY-SA would then cover it. Check their robots.txt first.",
+    "Ask the author of queryluke/masseffect-5e-data for a licence before any use.",
+    "Move the four Mass Effect games to the back of the queue, as they have no licensed source."
+  ],
+  "recipe": null
+}

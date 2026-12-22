@@ -733,5 +733,55 @@
   "state": "Researching",
   "reason": "No licensed dataset found; wiki and guide pages state no licence. See research/b14-d.json.",
   "attempts": 2
+ },
+ "final-fantasy-xvi": {
+  "state": "Researching",
+  "reason": "ff16tools (MIT) is extraction code only; guide sites state no reuse terms. See research/b15-a.json.",
+  "attempts": 2
+ },
+ "dragons-dogma": {
+  "state": "Researching",
+  "reason": "No licensed item table found; Fandom answered 402/403. See research/b15-a.json.",
+  "attempts": 2
+ },
+ "dragons-dogma-2": {
+  "state": "Researching",
+  "reason": "gibbed.dragonsdogma2 (zlib) is modding code with no item tables seen; guide sites state no licence. See research/b15-a.json.",
+  "attempts": 2
+ },
+ "the-witcher-2": {
+  "state": "Researching",
+  "reason": "haggen/Witcher2 has no licence; guide data is third-party copyright. See research/b15-b.json.",
+  "attempts": 2
+ },
+ "the-witcher-3": {
+  "state": "Researching",
+  "reason": "vzx/witcher3armor has set numbers but no licence; MIT repositories found hold no data; witcher.fandom.com/robots.txt answered 403. See research/b15-b.json.",
+  "attempts": 2
+ },
+ "cyberpunk-2077": {
+  "state": "Researching",
+  "reason": "No licensed weapon, cyberware or perk table found; cp2077-tweak-xl (MIT) data folders could not be read. See research/b15-c.json.",
+  "attempts": 2
+ },
+ "mass-effect": {
+  "state": "Researching",
+  "reason": "No licensed numeric data found; Fandom answered 402. See research/b15-d.json.",
+  "attempts": 2
+ },
+ "mass-effect-2": {
+  "state": "Researching",
+  "reason": "No licensed numeric data found; Fandom answered 402. See research/b15-d.json.",
+  "attempts": 2
+ },
+ "mass-effect-3": {
+  "state": "Researching",
+  "reason": "No licensed numeric data found; Fandom answered 402. See research/b15-d.json.",
+  "attempts": 2
+ },
+ "mass-effect-andromeda": {
+  "state": "Researching",
+  "reason": "No licensed numeric data found; Fandom answered 402. See research/b15-d.json.",
+  "attempts": 2
  }
 }

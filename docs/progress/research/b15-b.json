@@ -1,0 +1,92 @@
+{
+  "batch": "b15",
+  "group": "b",
+  "date": "2026-12-22",
+  "games": [
+    {
+      "slug": "the-witcher-2",
+      "name": "The Witcher 2: Assassins of Kings",
+      "state": "Blocked",
+      "reason": "No licensed, machine-readable table with numbers found. Game data is CD PROJEKT RED's copyright, so only a source with an explicit open licence on the data itself would count.",
+      "numbers_found_in_licensed_source": false,
+      "tried": [
+        {
+          "url": "https://github.com/haggen/Witcher2",
+          "result": "Rejected. GitHub API (fetched via get.ts) reports license: null. Description 'My Witcher 2 scripts and definitions', last push 2013-06-29, not archived. No licence means no permission to reuse."
+        },
+        {
+          "url": "https://www.nexusmods.com/witcher2/mods/89",
+          "result": "Not fetched. Mod file list names item XML (def_stats_item_swordsteel.xml, def_item_armor.xml). Nexus mod pages carry the author's terms, not an open licence; no redistributable licence found."
+        },
+        {
+          "url": "https://primagames.com/eguides/the-witcher-2-assassins-of-kings-eguide/data/items-compendium",
+          "result": "Not used. Commercial guide with item statistics, copyrighted, no licence."
+        },
+        {
+          "url": "https://api.github.com/search/repositories?q=witcher+2+data",
+          "result": "Searched. No repository with an MIT, CC0, CC BY or CC BY-SA licence holding Witcher 2 item or ability tables was found in the results."
+        },
+        {
+          "url": "WebSearch: witcher 2 items xml stats CC BY-SA",
+          "result": "No licensed dataset found. Only mod files and guides."
+        }
+      ],
+      "recipe_written": false
+    },
+    {
+      "slug": "the-witcher-3",
+      "name": "The Witcher 3: Wild Hunt",
+      "state": "Researching",
+      "reason": "No licensed, machine-readable table with item, set or ability numbers found yet. Candidates with an explicit licence hold no numbers, or the licence is missing. Next: a CC BY-SA source (Witcher Wiki on Fandom) needs a permitted way to read its robots.txt before any use.",
+      "numbers_found_in_licensed_source": false,
+      "tried": [
+        {
+          "url": "https://github.com/jsnidar/witcher3-info",
+          "result": "Rejected. MIT licence, but it is a single-page viewer (index.html, index.js, style.css, images). No item, set or ability tables in the tree."
+        },
+        {
+          "url": "https://github.com/bpratham2001/Witcher3",
+          "result": "Rejected. MIT licence, but the tree holds only LICENSE, README (52 bytes) and .gitignore. No data."
+        },
+        {
+          "url": "https://github.com/vzx/witcher3armor",
+          "result": "Rejected. GitHub API reports license: null. Holds data.json (47,627 bytes, armour sets with set bonuses) and index.html. Has numbers, but no licence, so it cannot be used. Owner's permission would be needed."
+        },
+        {
+          "url": "https://github.com/thetobysiu/witcher-3-data-pre-processing",
+          "result": "Rejected. license: null. Text-processing script, not item data."
+        },
+        {
+          "url": "https://github.com/L3X4RS/W3-Forge-Studio",
+          "result": "Rejected for data. GPL-3.0 modding tool. Tree has no .json, .csv, .yaml or .xml data files."
+        },
+        {
+          "url": "https://github.com/WolvenKit/WolvenKit-7 (and forks)",
+          "result": "Not used for data. GPL-3.0 modding tool. The licence covers the tool, not CD PROJEKT RED's game files it reads."
+        },
+        {
+          "url": "https://witcher.fandom.com/robots.txt",
+          "result": "Blocked. get.ts received HTTP 403 for robots.txt, so the robots.txt rules could not be read and no pages were fetched. Not worked around. Fandom wiki is CC BY-SA, so it is the preferred next source if the robots.txt can be read by a permitted client."
+        },
+        {
+          "url": "https://camelotherald.com/node/1498",
+          "result": "Not used. Item Database (updated 2019-11-15) as a zip of JSON with stats, delve and source info. The page states no licence."
+        },
+        {
+          "url": "https://api.github.com/search/repositories?q=witcher+3+data",
+          "result": "Searched. No MIT, CC0, CC BY or CC BY-SA repository holding item, armour set or skill tables."
+        },
+        {
+          "url": "https://api.github.com/search/repositories?q=witcher+3+json+in:name,description",
+          "result": "Searched. No matching data repository."
+        }
+      ],
+      "recipe_written": false
+    }
+  ],
+  "limitations": [
+    "Game data is copyright CD PROJEKT RED. A repository licence (MIT, GPL) covers only the code or the files its author made, so each data file needs its own check.",
+    "GitHub search covers repositories only. Other licensed dumps may exist on Zenodo, Kaggle or data portals; not searched in this batch.",
+    "No numbers were recorded, so no build is derived and no recipe file is written. Unknown values remain null in any future data."
+  ]
+}

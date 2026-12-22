@@ -1,0 +1,64 @@
+{
+  "batch": "b15-a",
+  "date": "2026-12-22",
+  "method": "WebSearch and WebFetch only. Bash was denied in this session, so scripts/expansion/get.ts was not run and no files were downloaded to .cache/research. No recipe was written because no licensed numeric table was found.",
+  "games": {
+    "final-fantasy-xvi": {
+      "state": "Researching",
+      "source": null,
+      "recipe_written": false,
+      "urls_checked": [
+        "https://github.com/nenkai/ff16tools (MIT; extraction tooling only, ships no weapon, item or stat tables; users must extract from their own copy of the game)",
+        "https://github.com/xivdev/EXDSchema (FFXIV, not FFXVI)",
+        "https://github.com/cmboling/final-fantasy-xvi-fossafied-notice (no licence; attribution-file automation only)"
+      ],
+      "numbers_found": "Guide sites only (samurai-gamers.com, game8, jegged.com) with per-item stats. Rejected: no licence or reuse terms stated.",
+      "blocker": "No openly licensed FFXVI item or weapon table with numbers. Game data must be extracted from the commercial game, which is not a licence to redistribute it.",
+      "tried": [
+        "WebSearch: FFXVI weapons accessories stats dataset github json license",
+        "WebSearch: FFXVI open data github weapons json MIT/CC0/CC BY",
+        "WebFetch: nenkai/ff16tools licence and contents"
+      ],
+      "next": "Look for a community table that states an explicit licence (CC0, CC BY, MIT). Do not extract from game files."
+    },
+    "dragons-dogma": {
+      "state": "Researching",
+      "source": null,
+      "recipe_written": false,
+      "urls_checked": [
+        "https://dragonsdogma.fandom.com (Fandom, CC BY-SA expected but not confirmed): Special:Licensing returned HTTP 402 and robots.txt returned HTTP 403 to this client. Not accessed further; access was not forced.",
+        "https://www.nexusmods.com/dragonsdogma/mods/80 (item list mod; no licence stated in search snippet)",
+        "https://www.nexusmods.com/dragonsdogma/articles/28 (not checked in depth)"
+      ],
+      "numbers_found": "None verified under an open licence.",
+      "blocker": "Fandom wiki blocked for this client (HTTP 402/403 on licence and robots pages). The only open-looking dataset candidate is a Nexus Mods save-file item list with no licence stated.",
+      "tried": [
+        "WebSearch: Dragon's Dogma 2012 item data csv github open dataset (no open CSV found)"
+      ],
+      "next": "Check whether the Nexus item list states a licence or redistribution permission. Ask the owner whether Fandom access is permitted, or use a Fandom API route only if the owner approves."
+    },
+    "dragons-dogma-2": {
+      "state": "Researching",
+      "source": null,
+      "recipe_written": false,
+      "urls_checked": [
+        "https://github.com/gibbed/gibbed.dragonsdogma2 (zlib licence; tools and code for RE Engine modding). The top-level listing has configs/ and projects/ only; no JSON, CSV or YAML item tables were visible. configs/ has a current.txt and two subfolders, none confirmed as data. Not a data source.",
+        "https://www.nexusmods.com/dragonsdogma2/mods/73 (HTTP 403, not read)",
+        "https://dragonsdogma2.kiranico.com/en/data/weapons (weapon stats in plain text, no licence or download stated; not used)",
+        "https://dragonsdogma2.wiki.fextralife.com/items (wiki, licence not open; not used)"
+      ],
+      "numbers_found": "Fan-site pages only (Kiranico, Game8, Samurai Gamers, gameleap). Rejected: no licence for reuse.",
+      "blocker": "No openly licensed DD2 item or armour table with numbers. The zlib-licensed repository covers code, not data.",
+      "tried": [
+        "WebSearch: Dragon's Dogma 2 item stats data github json csv license",
+        "WebFetch: gibbed/gibbed.dragonsdogma2 root, projects/ and configs/"
+      ],
+      "next": "Look for a GitHub repository that ships DD2 item tables under an explicit licence. Do not scrape Kiranico or Fextralife without a licence."
+    }
+  },
+  "policy_notes": [
+    "No licence was found that covers game data for any of the three titles. Data extracted from commercial game files is not treated as licensed.",
+    "wiki.gg was not used.",
+    "Fandom returned HTTP 402 and 403 to this client on its licence and robots pages. It was not accessed further."
+  ]
+}
