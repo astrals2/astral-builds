@@ -35,3 +35,4 @@ export const adapters: Record<string, GameAdapter> = Object.fromEntries(
   [eldenRing, monsterHunterWorld, monsterHunterWilds, warframe, genshinImpact, destiny2, helldivers2, leagueOfLegends, dota2, mobileLegends, honkaiStarRail, zenlessZoneZero, summonersWar, epicSeven, darkSouls3, lordsOfTheFallen, dofus, wakfu, monsterHunterRise, monsterHunterGenerationsUltimate, diablo2Resurrected, worldOfWarcraftClassic, pathOfExile, pathOfExile2, diablo3, diablo4, division2, darkSouls, darkSouls2, arcaneOdyssey].map((a) => [a.slug, a]),
 )
 export const getAdapter = (slug: string): GameAdapter | undefined => (Object.hasOwn(adapters, slug) ? adapters[slug] : undefined)
+ 

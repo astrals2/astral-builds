@@ -81,7 +81,7 @@ test('languages have their own addresses', async ({ page, request }) => {
 })
 test('games without data say so and stay out of the index', async ({ page, request }) => {
   await page.goto('/games/deepwoken'); await expect(page.getByText('There is no data for this game yet')).toBeVisible(); await expect(page.locator('meta[name=robots]')).toHaveAttribute('content', /noindex/)
-  const xml = await (await request.get('/sitemaps/games.xml')).text(); expect(xml).toContain('/games/warframe'); expect(xml).not.toContain('deepwoken'); expect(xml).not.toContain('helldivers')
+  const xml = await (await request.get('/sitemaps/games.xml')).text(); expect(xml).toContain('/games/warframe'); expect(xml).not.toContain('deepwoken'); expect(xml).toContain('helldivers-2')
   const index = await (await request.get('/sitemap.xml')).text(); for (const [, url] of index.matchAll(/<loc>[^<]*(\/sitemaps\/[^<]+)<\/loc>/g)) expect((await request.get(url!)).status(), url).toBe(200)
 })
 test('unknown pages answer 404', async ({ page }) => {

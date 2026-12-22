@@ -59,7 +59,7 @@ export const catalog: CatalogGame[] = [
   g("Looter shooters, co-op and hunting", "destiny-2", "Destiny 2", ["d2"], "available", ""),
   g("Looter shooters, co-op and hunting", "destiny", "Destiny", ["d1"]),
   g("Looter shooters, co-op and hunting", "warframe", "Warframe", ["wf"], "available", ""),
-  g("Looter shooters, co-op and hunting", "helldivers-2", "Helldivers 2", ["hd2"], "in_development", "Preview only. The one openly licensed dataset stopped changing on 2025-02-07, and the main wiki forbids commercial reuse and automated access."),
+  g("Looter shooters, co-op and hunting", "helldivers-2", "Helldivers 2", ["hd2"], "available", ""),
   g("Looter shooters, co-op and hunting", "helldivers", "Helldivers", []),
   g("Looter shooters, co-op and hunting", "the-first-descendant", "The First Descendant", ["tfd"]),
   g("Looter shooters, co-op and hunting", "tom-clancys-the-division", "Tom Clancy's The Division", []),

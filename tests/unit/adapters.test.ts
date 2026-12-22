@@ -353,8 +353,8 @@ describe('Genshin Impact', () => {
 describe('Helldivers 2', () => {
   it('computes fire-rate DPS and magazine damage', () => {
     const r = helldivers2.calculate(ctx(helldivers2, { primary: 'ar-23c-liberator-concussive' }))
-    expect(r.metrics.primary_dps).toBeCloseTo((65 * 320) / 60, 6)
-    expect(r.metrics.primary_magazine).toBe(65 * 30)
+    expect(r.metrics.primary_dps).toBeCloseTo((75 * 400) / 60, 6)
+    expect(r.metrics.primary_magazine).toBe(75 * 60)
   })
 })
 

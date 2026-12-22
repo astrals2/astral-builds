@@ -359,3 +359,21 @@ describe('Arcane Odyssey', () => {
   it('refuses the same accessory twice', () => { expect(errors(ao({ 'accessory-1': 'vatrachos-cape', 'accessory-2': 'vatrachos-cape' }))).toEqual(['accessory-2']) })
   it('reads the Arcsphere of the chosen magic', () => { expect(ao({ 'accessory-1': 'arcsphere-fire' }).result.metrics.power).toBe(14); expect(errors(ao({ 'accessory-1': 'arcsphere-glass' }))).toEqual(['accessory-1']) })
 })
+
+describe('Helldivers 2', () => {
+  const hd = (slots: Record<string, string>, inputs = {}) => run('helldivers-2', slots, inputs)
+  it('works out damage per second and per magazine from the sheet', () => {
+    const m = hd({ primary: 'ar-23-liberator' }).result.metrics
+    expect(m.primary_dps).toBeCloseTo((90 * 640) / 60, 6); expect(m.primary_magazine).toBe(90 * 45)
+    expect(hd({ primary: 'arc-12-blitzer' }).result.metrics.primary_magazine).toBeNull(); expect(hd({ primary: 'las-5-scythe' }).result.metrics.primary_dps).toBeNull()
+  })
+  it('counts items that mention the focus and tools against heavy armour', () => {
+    const m = hd({ primary: 'ar-2-coyote', grenade: 'g-10-incendiary', 'stratagem-1': 'eagle-napalm-airstrike', 'stratagem-2': 'spear' }, { focus: 'fire' }).result.metrics
+    expect(m.focus_matches).toBe(3); expect(m.anti_tank).toBe(1)
+    expect(hd({ 'stratagem-1': 'grenade-launcher' }).result.metrics.anti_tank).toBe(0)
+  })
+  it('refuses the same stratagem twice and warns about two backpacks', () => {
+    expect(errors(hd({ 'stratagem-1': 'spear', 'stratagem-2': 'spear' }))).toEqual(['stratagem-2'])
+    expect(hd({ 'stratagem-1': 'jump-pack', 'stratagem-2': 'supply-pack' }).issues.map((i) => i.level)).toEqual(['warning'])
+  })
+})
