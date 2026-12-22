@@ -1,0 +1,20 @@
+{
+  "slug": "prey-2017",
+  "name": "Prey (2017)",
+  "state": "Blocked for a recipe",
+  "date": "2026-12-22",
+  "candidate_source": {
+    "name": "Shere-Khan510/prey-save-editor, abilities.json and items.json",
+    "url": "https://github.com/Shere-Khan510/prey-save-editor",
+    "licence": "MIT, Copyright (c) 2026 Shere-Khan510, file LICENSE at https://github.com/Shere-Khan510/prey-save-editor/blob/main/LICENSE",
+    "raw_files": ["https://raw.githubusercontent.com/Shere-Khan510/prey-save-editor/main/abilities.json", "https://raw.githubusercontent.com/Shere-Khan510/prey-save-editor/main/items.json"]
+  },
+  "tried": [
+    "Fandom wiki (prey.fandom.com): robots.txt answers 403 to the ingest client. Not bypassed.",
+    "GitHub search: Shere-Khan510/prey-save-editor is the only MIT repository with extracted game data. Chairloader (GPL-3.0) is a framework, not a data table.",
+    "items.json: item names, categories and mass only. No weapon damage or other combat numbers.",
+    "abilities.json: 35 of about 96 neuromod abilities carry numbers, but as arrays of [internal stat name, value] pairs, e.g. electrostaticAbsorption 0.05. Recipe fields are flat dotted paths, so this cannot be read without code. Each ability also has a neuromod cost, and the budget limit is a game rule the recipe cannot express."
+  ],
+  "reason": "The only licensed table with numbers stores them as stat-name pairs and has no weapon data. Needs a custom importer and a budget rule, which is beyond a recipe. The MIT licence covers the editor's code; the game data it was extracted from belongs to Arkane and Bethesda, which the owner must accept.",
+  "next": "Owner decision: approve a small importer for abilities.json (pair arrays, cost budget) or find a flat table of weapons with damage."
+}

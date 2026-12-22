@@ -1,0 +1,11 @@
+{
+  "slug": "call-of-duty-warzone",
+  "state": "Blocked",
+  "reason": "No source whose licence covers the weapon numbers was found.",
+  "tried": [
+    "Web search for a GitHub or JSON dataset of Warzone weapon stats: none found; only articles and community tables (Datawrapper, xfire, tracker.gg, codmunity.gg) without a licence.",
+    "callofduty.fandom.com: robots.txt returned HTTP 403 to the fetch tool, and the host is not on the ingestion allowlist; Fandom terms page returned 402. Not used.",
+    "codmunity.gg/database/weapons: page states no licence, terms or data-use rule for its weapon table (columns: Weapon Name, Source Game, Category, WZ Meta Status, Pick Rate); its /terms URL returned 404. Not used."
+  ],
+  "new_hosts_needed": []
+}

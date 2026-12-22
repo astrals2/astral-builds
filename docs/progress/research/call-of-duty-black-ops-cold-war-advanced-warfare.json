@@ -1,0 +1,25 @@
+{
+  "date": "2026-12-22",
+  "games": [
+    {
+      "slug": "call-of-duty-black-ops-cold-war",
+      "state": "Blocked",
+      "reason": "No source with a licence covering the numbers and an allowed robots.txt was found.",
+      "tried": [
+        "Community weapon stat sheet (XclusiveAce Google Sheet): no licence shown, host not on the allowlist.",
+        "Call of Duty Fandom wiki (callofduty.fandom.com): robots.txt returned 403 and the page returned 402 to the fetcher, so robots.txt could not be confirmed. Not used.",
+        "The Cutting Room Floor and IMFDB: robots.txt disallows ClaudeBot and AI agents. Not used.",
+        "ate47 Cold War repos (game data dumps) and a Gist by Manokii: the game data is Activision's and the repos have no licence covering it."
+      ]
+    },
+    {
+      "slug": "call-of-duty-advanced-warfare",
+      "state": "Blocked",
+      "reason": "No source with a licence covering the numbers and an allowed robots.txt was found.",
+      "tried": [
+        "Guide sites (Gamer Guides, Gamer Revolution, Prima, MP1st): copyrighted text, no licence for reuse of the figures; Gamer Guides uses a 1-15 rating scale, not raw numbers.",
+        "Call of Duty Fandom wiki and IMFDB: same blocks as above. Open-data search found no CC0, MIT or CC BY dataset."
+      ]
+    }
+  ]
+}

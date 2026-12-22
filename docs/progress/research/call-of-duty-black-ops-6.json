@@ -1,0 +1,11 @@
+{
+  "slug": "call-of-duty-black-ops-6",
+  "state": "Blocked",
+  "reason": "No source whose licence covers the weapon numbers was found.",
+  "tried": [
+    "Web search for a GitHub or MIT-licensed BO6 weapon dataset: none found; results were news (MP1st datamine list, Insider Gaming, Dexerto) and official launch blogs, which have no numeric table or licence.",
+    "callofduty.fandom.com: robots.txt returned HTTP 403 to the fetch tool, and the host is not on the ingestion allowlist. Not used.",
+    "codmunity.gg/database/weapons: no licence or terms on the page; its weapon table covers Black Ops 7 and other titles, not BO6 specifically. Not used."
+  ],
+  "new_hosts_needed": []
+}

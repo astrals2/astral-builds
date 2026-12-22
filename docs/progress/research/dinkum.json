@@ -1,0 +1,12 @@
+{
+  "slug": "dinkum",
+  "state": "Blocked",
+  "reason": "No usable licensed source with numbers found.",
+  "tried": [
+    "dinkum.fandom.com Basic_Hammer page: HTTP 402 Payment Required to the research client; robots.txt also returned HTTP 403. Not read.",
+    "dinkumgame.com official site: DNS lookup failed, so no official stats or terms page was reached.",
+    "Searches for a Dinkum datamine or JSON dump on GitHub: none found.",
+    "Weapon numbers found in gamersdecide.com and itemlevel.net guides (from search snippets only): not used, these sites give no licence and their numbers are unverified."
+  ],
+  "next": "Needs a licensed dump of Dinkum item stats, an official data page, or access to the Fandom wiki that the server permits."
+}

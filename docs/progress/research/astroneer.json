@@ -1,0 +1,13 @@
+{
+  "slug": "astroneer",
+  "state": "Blocked",
+  "reason": "No usable licensed source with numbers found.",
+  "tried": [
+    "astroneer.wiki.gg Tools and Item pages: wiki.gg, off limits by policy.",
+    "astroneer.fandom.com Items page: HTTP 402 Payment Required to the research client, so it was not read.",
+    "astroneer.space: official site has no item stats table, no data download and no reuse licence (links to the press kit and systemera.net/legal, not checked for reuse terms).",
+    "GitHub and modding searches: no ASTRONEER datamine or JSON/CSV dump with an explicit licence found (AstroTechies modding docs describe UAssetAPI routines, not data).",
+    "Other sites (wikily.gg, naguide.com, gamersdecide) are not licensed for reuse or are for other games."
+  ],
+  "next": "Needs a permissive dump of item stats (for example a GitHub repo with MIT or CC0 licence) or written permission from the Fandom wiki."
+}

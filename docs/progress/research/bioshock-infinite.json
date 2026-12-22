@@ -1,0 +1,15 @@
+{
+  "slug": "bioshock-infinite",
+  "name": "BioShock Infinite",
+  "state": "Blocked",
+  "date": "2026-12-22",
+  "tried": [
+    "Fandom wiki (bioshock.fandom.com): robots.txt answers 403 to the ingest client, so the robots check refuses. Not bypassed.",
+    "Giant Bomb wiki: robots.txt refuses /robots.txt. Not used.",
+    "gamepressure.com weapon and gear guides: human-written tables with copyright, no reuse licence. Not used.",
+    "GitHub search for extracted weapon, vigor or gear data: no repository with data files and a clear licence found.",
+    "Alaixs/BioshockInfiniteAP (MIT): Archipelago randomizer. Lists apworld and mod code only; no combat numbers found in its file list."
+  ],
+  "reason": "No source with combat numbers and a licence that covers reuse. Fandom and Giant Bomb block the check; guide sites are copyrighted.",
+  "next": "Find a BioShock Infinite data dump under a licence (CC BY-SA or MIT) with weapon and vigor numbers, or owner approval for Fandom's robots.txt."
+}

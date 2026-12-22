@@ -2052,5 +2052,105 @@
   "state": "Researching",
   "reason": "Fandom robots.txt answers 403; no card dataset found on GitHub or the official site.",
   "attempts": 2
+ },
+ "astroneer": {
+  "state": "Researching",
+  "reason": "Only wiki.gg has item numbers; Fandom refuses the client. See research/astroneer.json.",
+  "attempts": 1
+ },
+ "scum": {
+  "state": "Researching",
+  "reason": "Fandom robots.txt answers 403; bloxodes.com has no damage; biligame pages are nearly empty; no licensed damage table found.",
+  "attempts": 1
+ },
+ "dinkum": {
+  "state": "Researching",
+  "reason": "Fandom refuses the client; guide sites have no licence. See research/dinkum.json.",
+  "attempts": 1
+ },
+ "overwatch-2": {
+  "state": "Researching",
+  "reason": "overfast-api is MIT code over data scraped from Blizzard pages; Fandom refuses; Wikipedia has no hero numbers.",
+  "attempts": 1
+ },
+ "valorant": {
+  "state": "Researching",
+  "reason": "valorant-api.com states no licence; Liquipedia robots.txt blocks ClaudeBot; Fandom refuses.",
+  "attempts": 1
+ },
+ "apex-legends": {
+  "state": "Researching",
+  "reason": "Fandom refuses; Liquipedia robots.txt blocks ClaudeBot; wiki.gg off limits; lsl2978228732/apex-weapon-data has no licence.",
+  "attempts": 1
+ },
+ "fortnite": {
+  "state": "Researching",
+  "reason": "Fandom refuses; fortnite.gg terms unreadable (403); the only MIT dataset found is from 2018 and states no data source.",
+  "attempts": 1
+ },
+ "call-of-duty-warzone": {
+  "state": "Researching",
+  "reason": "Fandom refuses; codmunity.gg states no licence. See research/call-of-duty-warzone.json.",
+  "attempts": 1
+ },
+ "call-of-duty-black-ops-6": {
+  "state": "Researching",
+  "reason": "No licensed numeric table found. See research/call-of-duty-black-ops-6.json.",
+  "attempts": 1
+ },
+ "call-of-duty-modern-warfare-iii": {
+  "state": "Researching",
+  "reason": "Gfinity reserves all rights; press guides have no reuse licence; ate47/mwiii-source has no licence; Fandom refuses.",
+  "attempts": 1
+ },
+ "call-of-duty-modern-warfare-2019": {
+  "state": "Researching",
+  "reason": "Syampuuh/CoDMW19 has no licence; press guides are copyrighted; Fandom refuses.",
+  "attempts": 1
+ },
+ "call-of-duty-black-ops-cold-war": {
+  "state": "Researching",
+  "reason": "No licensed table found; Fandom refuses. See research/call-of-duty-black-ops-cold-war-advanced-warfare.json.",
+  "attempts": 1
+ },
+ "call-of-duty-advanced-warfare": {
+  "state": "Researching",
+  "reason": "No licensed table found; Fandom refuses. See research/call-of-duty-black-ops-cold-war-advanced-warfare.json.",
+  "attempts": 1
+ },
+ "call-of-duty-mobile": {
+  "state": "Researching",
+  "reason": "The only CSV found states no licence; tzurbaev/codarmory.com (MIT) covers MW2, not Mobile; Fandom refuses.",
+  "attempts": 1
+ },
+ "team-fortress-2": {
+  "state": "Researching",
+  "reason": "wiki.teamfortress.com grants personal use only; wiki.tf2classified.com states no licence. Damage is a range, which the recipe reader drops.",
+  "attempts": 1
+ },
+ "titanfall-2": {
+  "state": "Researching",
+  "reason": "Fandom refuses; wiki.gg off limits; no licensed repository found.",
+  "attempts": 1
+ },
+ "bioshock": {
+  "state": "Researching",
+  "reason": "Fandom refuses; StrategyWiki robots.txt blocks ClaudeBot; other sites have no open licence.",
+  "attempts": 1
+ },
+ "bioshock-2": {
+  "state": "Researching",
+  "reason": "Same sources as bioshock.",
+  "attempts": 1
+ },
+ "bioshock-infinite": {
+  "state": "Researching",
+  "reason": "Fandom and Giant Bomb refuse; no dataset with combat numbers. See research/bioshock-infinite.json.",
+  "attempts": 1
+ },
+ "prey-2017": {
+  "state": "Researching",
+  "reason": "Shere-Khan510/prey-save-editor (MIT) values only 35 neuromods as stat-name pairs and has no weapon numbers. See research/prey-2017.json.",
+  "attempts": 1
  }
 }

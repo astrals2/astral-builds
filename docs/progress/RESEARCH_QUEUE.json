@@ -2596,122 +2596,122 @@
  {
   "slug": "astroneer",
   "name": "ASTRONEER",
-  "state": "Pending",
-  "reason": "No source checked yet."
+  "state": "Researching",
+  "reason": "Only wiki.gg has item numbers; Fandom refuses the client. See research/astroneer.json."
  },
  {
   "slug": "scum",
   "name": "SCUM",
-  "state": "Pending",
-  "reason": "No source checked yet."
+  "state": "Researching",
+  "reason": "Fandom robots.txt answers 403; bloxodes.com has no damage; biligame pages are nearly empty; no licensed damage table found."
  },
  {
   "slug": "dinkum",
   "name": "Dinkum",
-  "state": "Pending",
-  "reason": "No source checked yet."
+  "state": "Researching",
+  "reason": "Fandom refuses the client; guide sites have no licence. See research/dinkum.json."
  },
  {
   "slug": "overwatch-2",
   "name": "Overwatch 2",
-  "state": "Pending",
-  "reason": "No source checked yet."
+  "state": "Researching",
+  "reason": "overfast-api is MIT code over data scraped from Blizzard pages; Fandom refuses; Wikipedia has no hero numbers."
  },
  {
   "slug": "valorant",
   "name": "VALORANT",
-  "state": "Pending",
-  "reason": "No source checked yet."
+  "state": "Researching",
+  "reason": "valorant-api.com states no licence; Liquipedia robots.txt blocks ClaudeBot; Fandom refuses."
  },
  {
   "slug": "apex-legends",
   "name": "Apex Legends",
-  "state": "Pending",
-  "reason": "No source checked yet."
+  "state": "Researching",
+  "reason": "Fandom refuses; Liquipedia robots.txt blocks ClaudeBot; wiki.gg off limits; lsl2978228732/apex-weapon-data has no licence."
  },
  {
   "slug": "fortnite",
   "name": "Fortnite",
-  "state": "Pending",
-  "reason": "No source checked yet."
+  "state": "Researching",
+  "reason": "Fandom refuses; fortnite.gg terms unreadable (403); the only MIT dataset found is from 2018 and states no data source."
  },
  {
   "slug": "call-of-duty-warzone",
   "name": "Call of Duty: Warzone",
-  "state": "Pending",
-  "reason": "No source checked yet."
+  "state": "Researching",
+  "reason": "Fandom refuses; codmunity.gg states no licence. See research/call-of-duty-warzone.json."
  },
  {
   "slug": "call-of-duty-black-ops-6",
   "name": "Call of Duty: Black Ops 6",
-  "state": "Pending",
-  "reason": "No source checked yet."
+  "state": "Researching",
+  "reason": "No licensed numeric table found. See research/call-of-duty-black-ops-6.json."
  },
  {
   "slug": "call-of-duty-modern-warfare-iii",
   "name": "Call of Duty: Modern Warfare III",
-  "state": "Pending",
-  "reason": "No source checked yet."
+  "state": "Researching",
+  "reason": "Gfinity reserves all rights; press guides have no reuse licence; ate47/mwiii-source has no licence; Fandom refuses."
  },
  {
   "slug": "call-of-duty-modern-warfare-2019",
   "name": "Call of Duty: Modern Warfare (2019)",
-  "state": "Pending",
-  "reason": "No source checked yet."
+  "state": "Researching",
+  "reason": "Syampuuh/CoDMW19 has no licence; press guides are copyrighted; Fandom refuses."
  },
  {
   "slug": "call-of-duty-black-ops-cold-war",
   "name": "Call of Duty: Black Ops Cold War",
-  "state": "Pending",
-  "reason": "No source checked yet."
+  "state": "Researching",
+  "reason": "No licensed table found; Fandom refuses. See research/call-of-duty-black-ops-cold-war-advanced-warfare.json."
  },
  {
   "slug": "call-of-duty-advanced-warfare",
   "name": "Call of Duty: Advanced Warfare",
-  "state": "Pending",
-  "reason": "No source checked yet."
+  "state": "Researching",
+  "reason": "No licensed table found; Fandom refuses. See research/call-of-duty-black-ops-cold-war-advanced-warfare.json."
  },
  {
   "slug": "call-of-duty-mobile",
   "name": "Call of Duty: Mobile",
-  "state": "Pending",
-  "reason": "No source checked yet."
+  "state": "Researching",
+  "reason": "The only CSV found states no licence; tzurbaev/codarmory.com (MIT) covers MW2, not Mobile; Fandom refuses."
  },
  {
   "slug": "team-fortress-2",
   "name": "Team Fortress 2",
-  "state": "Pending",
-  "reason": "No source checked yet."
+  "state": "Researching",
+  "reason": "wiki.teamfortress.com grants personal use only; wiki.tf2classified.com states no licence. Damage is a range, which the recipe reader drops."
  },
  {
   "slug": "titanfall-2",
   "name": "Titanfall 2",
-  "state": "Pending",
-  "reason": "No source checked yet."
+  "state": "Researching",
+  "reason": "Fandom refuses; wiki.gg off limits; no licensed repository found."
  },
  {
   "slug": "bioshock",
   "name": "BioShock",
-  "state": "Pending",
-  "reason": "No source checked yet."
+  "state": "Researching",
+  "reason": "Fandom refuses; StrategyWiki robots.txt blocks ClaudeBot; other sites have no open licence."
  },
  {
   "slug": "bioshock-2",
   "name": "BioShock 2",
-  "state": "Pending",
-  "reason": "No source checked yet."
+  "state": "Researching",
+  "reason": "Same sources as bioshock."
  },
  {
   "slug": "bioshock-infinite",
   "name": "BioShock Infinite",
-  "state": "Pending",
-  "reason": "No source checked yet."
+  "state": "Researching",
+  "reason": "Fandom and Giant Bomb refuse; no dataset with combat numbers. See research/bioshock-infinite.json."
  },
  {
   "slug": "prey-2017",
   "name": "Prey (2017)",
-  "state": "Pending",
-  "reason": "No source checked yet."
+  "state": "Researching",
+  "reason": "Shere-Khan510/prey-save-editor (MIT) values only 35 neuromods as stat-name pairs and has no weapon numbers. See research/prey-2017.json."
  },
  {
   "slug": "deathloop",
