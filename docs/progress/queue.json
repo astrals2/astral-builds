@@ -1140,11 +1140,13 @@
  },
  "xcom-enemy-unknown": {
   "state": "Researching",
-  "reason": "Web tables tried too: ufopaedia, Fandom and writeups.org refuse through robots.txt. See research/b23-a.json and b23b-1.json."
+  "reason": "Web tables tried too: ufopaedia, Fandom and writeups.org refuse through robots.txt. See research/b23-a.json and b23b-1.json.",
+  "attempts": 1
  },
  "xcom-2": {
   "state": "Researching",
-  "reason": "ufopaedia has the tables but its robots.txt refuses; no data repository with a licence. See research/b23b-1.json."
+  "reason": "ufopaedia has the tables but its robots.txt refuses; no data repository with a licence. See research/b23b-1.json.",
+  "attempts": 1
  },
  "jagged-alliance-3": {
   "state": "Blocked",
@@ -1153,59 +1155,73 @@
  },
  "shadowrun-returns": {
   "state": "Researching",
-  "reason": "Fandom and Gamepedia refuse robots.txt (403); the manual and fan weapon page grant no reuse. See research/b23b-2.json."
+  "reason": "Fandom and Gamepedia refuse robots.txt (403); the manual and fan weapon page grant no reuse. See research/b23b-2.json.",
+  "attempts": 1
  },
  "valkyria-chronicles": {
   "state": "Researching",
-  "reason": "Fandom refuses (403) and Sega Retro's robots.txt refuses; no licensed repository. See research/b23b-2.json."
+  "reason": "Fandom refuses (403) and Sega Retro's robots.txt refuses; no licensed repository. See research/b23b-2.json.",
+  "attempts": 1
  },
  "valkyria-chronicles-4": {
   "state": "Researching",
-  "reason": "Fandom refuses (403); gameplay sites have partial charts with no reuse licence. See research/b23b-2.json."
+  "reason": "Fandom refuses (403); gameplay sites have partial charts with no reuse licence. See research/b23b-2.json.",
+  "attempts": 1
  },
  "triangle-strategy": {
   "state": "Researching",
-  "reason": "Fandom refuses (403); guide sites reserve copyright or refuse scraping. See research/b23b-3.json."
+  "reason": "Fandom refuses (403); guide sites reserve copyright or refuse scraping. See research/b23b-3.json.",
+  "attempts": 1
  },
  "tactics-ogre-reborn": {
   "state": "Researching",
-  "reason": "Fandom answered 402; no open wiki for the Reborn version found. See research/b23b-3.json."
+  "reason": "Fandom answered 402; no open wiki for the Reborn version found. See research/b23b-3.json.",
+  "attempts": 1
  },
  "final-fantasy-tactics": {
   "state": "Researching",
-  "reason": "Only unlicensed sites or GPL code; StrategyWiki refuses. Owner decision. See research/b23-d.json and b23b-4.json."
+  "reason": "Only unlicensed sites or GPL code; StrategyWiki refuses. Owner decision. See research/b23-d.json and b23b-4.json.",
+  "attempts": 1
  },
  "final-fantasy-tactics-the-war-of-the-lions": {
   "state": "Researching",
-  "reason": "Only unlicensed sites or GPL code; StrategyWiki refuses. Owner decision. See research/b23-d.json and b23b-4.json."
+  "reason": "Only unlicensed sites or GPL code; StrategyWiki refuses. Owner decision. See research/b23-d.json and b23b-4.json.",
+  "attempts": 1
  },
  "final-fantasy-x": {
   "state": "Researching",
-  "reason": "StrategyWiki refuses through robots.txt; Wikibooks has no table; Data Crystal refused. See research/b23b-5.json."
+  "reason": "StrategyWiki refuses through robots.txt; Wikibooks has no table; Data Crystal refused. See research/b23b-5.json.",
+  "attempts": 1
  },
  "final-fantasy-xii": {
   "state": "Researching",
-  "reason": "StrategyWiki refuses through robots.txt; Wikibooks has no table. See research/b23b-5.json."
+  "reason": "StrategyWiki refuses through robots.txt; Wikibooks has no table. See research/b23b-5.json.",
+  "attempts": 1
  },
  "final-fantasy-xiii": {
   "state": "Researching",
-  "reason": "Wikibooks has no table and no open dataset was found. See research/b23b-5.json."
+  "reason": "Wikibooks has no table and no open dataset was found. See research/b23b-5.json.",
+  "attempts": 1
  },
  "disgaea-1": {
   "state": "Researching",
-  "reason": "StrategyWiki refuses AI agents, Fandom answers 403; no open table elsewhere. See research/b23b-6.json."
+  "reason": "StrategyWiki refuses AI agents, Fandom answers 403; no open table elsewhere. See research/b23b-6.json.",
+  "attempts": 1
  },
  "disgaea-2": {
   "state": "Researching",
-  "reason": "StrategyWiki refuses AI agents, Fandom answers 403; no open table elsewhere. See research/b23b-6.json."
+  "reason": "StrategyWiki refuses AI agents, Fandom answers 403; no open table elsewhere. See research/b23b-6.json.",
+  "attempts": 1
  },
  "disgaea-5": {
   "state": "Researching",
-  "reason": "Guide sites and StrategyWiki refuse through robots.txt; Fandom answered 402. See research/b23b-7.json."
+  "reason": "Guide sites and StrategyWiki refuse through robots.txt; Fandom answered 402. See research/b23b-7.json.",
+  "attempts": 1
  },
  "disgaea-6": {
   "state": "Researching",
-  "reason": "No item table under a data licence; Fandom answered 402. See research/b23b-7.json."
+  "reason": "No item table under a data licence; Fandom answered 402. See research/b23b-7.json.",
+  "attempts": 1
  },
  "unicorn-overlord": {
   "state": "Completed",
@@ -1213,10 +1229,12 @@
  },
  "octopath-traveler": {
   "state": "Researching",
-  "reason": "meowdb and StrategyWiki block ClaudeBot, altema answered 403, Fandom refuses. Owner decision. See research/b23b-8.json."
+  "reason": "meowdb and StrategyWiki block ClaudeBot, altema answered 403, Fandom refuses. Owner decision. See research/b23b-8.json.",
+  "attempts": 1
  },
  "octopath-traveler-2": {
   "state": "Researching",
-  "reason": "Only guide sites without a reuse licence; other wikis refuse. See research/b23b-8.json."
+  "reason": "Only guide sites without a reuse licence; other wikis refuse. See research/b23b-8.json.",
+  "attempts": 1
  }
 }
