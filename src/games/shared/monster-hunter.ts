@@ -97,6 +97,7 @@ export function createMonsterHunter(rules: MhRules): GameAdapter {
       { id: 'affinity', label: 'Affinity', format: 'percent', group: 'offence', higherIsBetter: true, provenance: 'calculated', objective: true, digits: 0 },
       { id: 'defense', label: 'Defence (max upgrade)', format: 'number', group: 'defence', higherIsBetter: true, provenance: 'calculated', objective: true, digits: 0 },
       ...ELEMENTS.map((e) => ({ id: `res_${e}`, label: `${e[0]!.toUpperCase()}${e.slice(1)} resistance`, format: 'number' as const, group: 'defence' as const, higherIsBetter: true, provenance: 'calculated' as const, digits: 0 })),
+      { id: 'skill_levels', label: 'Active skill levels', format: 'number', group: 'utility', higherIsBetter: true, provenance: 'calculated', objective: true, digits: 0 },
       { id: 'wasted', label: 'Skill levels over the cap', format: 'number', group: 'cost', higherIsBetter: false, provenance: 'calculated', digits: 0 },
     ],
     formulas: [
@@ -150,6 +151,7 @@ export function createMonsterHunter(rules: MhRules): GameAdapter {
         for (const e of ELEMENTS) metrics[`res_${e}`] = gear.reduce((n, i) => n + (i.stats[`res_${e}`] ?? 0), 0)
       }
       metrics.wasted = active.reduce((n, s) => n + s.wasted, 0)
+      metrics.skill_levels = active.reduce((n, s) => n + s.level, 0)
       if (!weapon) return { metrics, steps }
       const bars = d<Record<Colour, number>[] | null>(weapon, 'sharpness')
       const bar = bars?.[Math.min(bars.length - 1, Math.floor(sum.sharpness / 10))]

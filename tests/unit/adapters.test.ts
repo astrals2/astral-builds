@@ -98,6 +98,18 @@ describe('Monster Hunter: World', () => {
   })
 })
 
+describe('Monster Hunter gear', () => {
+  it.each([[monsterHunterWorld, 'deco-', ['weapon', 'head', 'chest', 'gloves', 'waist', 'legs']], [monsterHunterWilds, 'armor-deco-', ['head', 'chest', 'gloves', 'waist', 'legs']]] as const)('%s has a place for every decoration its gear can hold', (a, prefix, gear) => {
+    const items = dataset(a.slug).items, most = gear.reduce((n, kind) => n + Math.max(...items.filter((i) => i.kind === kind).map((i) => (i.data?.slots as number[]).length)), 0)
+    expect(a.slots.filter((s) => s.id.startsWith(prefix)).length).toBeGreaterThanOrEqual(most)
+  })
+  it('counts skill levels up to each maximum, and not above it', () => {
+    const jewel = dataset('monster-hunter-world').items.find((i) => i.kind === 'decoration' && i.name === 'Attack Jewel 1')!, charm = { ...jewel, kind: 'charm', data: { skills: [{ name: 'Attack Boost', level: 9 }] } }
+    const c = ctx(monsterHunterWorld, { weapon: 'purgations-atrocity' })
+    expect(monsterHunterWorld.calculate({ ...c, equipped: { ...c.equipped, charm } }).metrics).toMatchObject({ skill_levels: 7, wasted: 2 })
+  })
+})
+
 describe('Monster Hunter Wilds', () => {
   const find = (n: string) => dataset('monster-hunter-wilds').items.find((i) => i.name === n)!
   it('applies weapon skills, affinity and sharpness', () => {
