@@ -1,0 +1,67 @@
+{
+  "task": "Licensed reusable data for build pages: Titan Quest II, Undecember",
+  "date": "2026-12-22",
+  "notes": "Bash was denied (don't-ask mode), so scripts/expansion/get.ts was not run and no data was downloaded or confirmed. Findings come from WebSearch and WebFetch only. Fandom (undecember.fandom.com) returned 402 for the wiki page, 403 for robots.txt, and 402 for fandom.com/terms, so none of its licence or robots text was read. wiki.gg was not used.",
+  "games": {
+    "titan_quest_ii": {
+      "status": "no_licensed_source_found",
+      "searched": "Search for open datasets, GitHub datamines, JSON exports and fan data projects for Titan Quest II. None were found in the results.",
+      "candidate_sources_seen": [
+        {
+          "name": "Fextralife Titan Quest 2 wiki (titanquest2.wiki.fextralife.com)",
+          "url": "https://titanquest2.wiki.fextralife.com/Builds",
+          "licence_for_data": null,
+          "status": "rejected",
+          "reason": "Commercial wiki with no stated reuse licence found in the results. Terms not read."
+        },
+        {
+          "name": "Game8 Titan Quest 2 (game8.co/games/Titan-Quest-2)",
+          "url": "https://game8.co/games/Titan-Quest-2",
+          "licence_for_data": null,
+          "status": "rejected",
+          "reason": "Commercial guide site with tier lists. No data licence or export found."
+        },
+        {
+          "name": "Deltias Gaming skills by Mastery article",
+          "url": "https://deltiasgaming.com/?p=317229",
+          "licence_for_data": null,
+          "status": "rejected",
+          "reason": "Ordinary article. No reuse terms in the results."
+        },
+        {
+          "name": "THQ Nordic Video Policy",
+          "url": "https://thqnordic.com/legal/video-policy",
+          "licence_for_data": null,
+          "status": "not_applicable",
+          "reason": "Covers videos made with THQ Nordic content only, and says nothing about game data files."
+        }
+      ],
+      "build_fields_possible": "None confirmed. Mastery and skill names come only from press and guide sites, which are not licensed for reuse.",
+      "recommendation": "Do not ingest. Ask the user to decide whether to hand-enter a small set of builds from the developer's own announcements, with citations, or to drop this game from the batch."
+    },
+    "undecember": {
+      "status": "no_licensed_source_found",
+      "searched": "Search for GitHub datamines, JSON data, and wiki licence terms for Undecember. No Undecember-specific data repository was found.",
+      "candidate_sources_seen": [
+        {
+          "name": "Undecember Fandom wiki (undecember.fandom.com)",
+          "url": "https://undecember.fandom.com/wiki/Undecember_Wiki",
+          "licence_for_data": "CC BY-SA 3.0 is the Fandom default according to the Fandom licensing page snippet (https://www.fandom.com/Licensing). The per-wiki licence line could not be read, and a wiki may use a different licence.",
+          "status": "blocked_by_access",
+          "reason": "Wiki page returned 402, robots.txt returned 403, and Fandom terms returned 402. Robots rules and scraping terms are therefore unverified. No API or export path may be used until they are read."
+        },
+        {
+          "name": "Nexon general UGC and IP guidance",
+          "url": "https://m.nexon.com/terms/1037",
+          "licence_for_data": null,
+          "status": "not_applicable",
+          "reason": "General Nexon IP guide. It is not confirmed to cover Undecember, and it allows only non-commercial use of UGC without granting any data licence."
+        }
+      ],
+      "build_fields_possible": "None confirmed.",
+      "recommendation": "Do not ingest until the Fandom licence line and robots/terms are read from a reachable copy of the wiki, and Nexon or the Undecember publisher confirms that data reuse is allowed. Otherwise drop the game from this batch."
+    }
+  },
+  "alternatives": {},
+  "recommendation_summary": "Neither game has a source with a licence covering game data for reuse on a free, non-commercial build site. Titan Quest II has only press and commercial guide sites. Undecember has a Fandom wiki whose licence line and robots/terms could not be read because of 402 and 403 responses. The wiki.gg rule was followed. Ask the user whether to hand-enter a small set of sourced builds, to wait for permission from the publisher, or to drop both games from the batch."
+}

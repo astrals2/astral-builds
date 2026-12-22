@@ -1,0 +1,79 @@
+{
+  "task": "Licensed reusable data for build pages: Wolcen: Lords of Mayhem, Bloodborne",
+  "date": "2026-12-22",
+  "notes": "Bash was denied (don't-ask mode), so scripts/expansion/get.ts was not run and nothing was downloaded. Findings come from WebSearch and WebFetch only. No numbers were confirmed. wiki.gg was not fetched or searched. Fandom robots.txt, Fandom terms pages and the Bloodborne-specific repo checks returned 402, 403 or 404, so those points are unverified.",
+  "games": {
+    "wolcen_lords_of_mayhem": {
+      "status": "no_licence",
+      "sources": [
+        {
+          "name": "Wolcen General Terms of Use and EULA",
+          "url": "https://wolcengame.com/?p=1427",
+          "licence_for_data": null,
+          "terms_found": "The Company holds all IP rights in the game. Art. 13.2(b) forbids making any copy of all or part of the game's components, exporting the game, reverse engineering, decompiling and commercial use. Art. 13.1 forbids using the names as trademarks. No clause covers fan or third-party data reuse, and no open licence is granted.",
+          "verdict": "Extracting or redistributing game data files breaks Art. 13.2(b). Not usable."
+        },
+        {
+          "name": "Fextralife Wolcen wiki (wolcen.wiki.fextralife.com)",
+          "url": "https://wolcen.wiki.fextralife.com/",
+          "licence_for_data": null,
+          "note": "Commercial wiki with skills, equipment, sets and player-submitted builds. Its terms were not read and scraping is likely restricted. Not used."
+        },
+        {
+          "name": "Save files (SteamDB note: %USERPROFILE%/Saved Games/wolcen/savegames *.json)",
+          "url": "https://steamdb.info/app/424370/ufs",
+          "licence_for_data": null,
+          "note": "Local player files, not a published dataset. Using them needs player consent and is out of scope."
+        }
+      ],
+      "build_fields_possible": null,
+      "recommendation": "Do not ingest. Builds only from user-entered data, or the owner grants a licence. Unknown is a valid value (null)."
+    },
+    "bloodborne": {
+      "status": "no_clear_data_licence",
+      "sources": [
+        {
+          "name": "Bloodborne Fandom wiki (bloodborne.fandom.com)",
+          "url": "https://bloodborne.fandom.com/wiki/File:Tank.png",
+          "licence_for_data": "CC BY-SA 3.0 for text, per Fandom licensing (secondary source). Media is excluded from that grant.",
+          "terms_found": "Secondary sources quote Fandom ToU as barring robots, spiders and scrapers. Live ToU, robots.txt and fandom.com/terms-of-use returned 402 or 403 and were not read.",
+          "verdict": "Text licence is CC BY-SA, but automated collection is barred by ToU as quoted. Not usable for scripted ingestion until ToU are read directly. Manual, attributed use only if the owner accepts it."
+        },
+        {
+          "name": "Paramdex (github.com/soulsmods/Paramdex)",
+          "url": "https://github.com/soulsmods/Paramdex",
+          "licence_for_data": null,
+          "terms_found": "No licence line and no LICENSE file on the root page. Covers BB folder with Defs (XML paramdefs), Names and Tdfs only. No JSON and no weapon or armour values were seen.",
+          "verdict": "Not usable: no licence, and it holds schema, not build values."
+        },
+        {
+          "name": "Bloodborne datamine Google Sheet (IDs for weapons, armour, items, characters)",
+          "url": "https://docs.google.com/spreadsheets/d/1uty5UD7fdiLSAPn7mG648SZu9iL5xonZodJF9X8HIuY/edit",
+          "licence_for_data": null,
+          "note": "Holds IDs dumped from game files. No licence stated. Derived from copyrighted game files. Not used."
+        },
+        {
+          "name": "BBDBG (github.com/stagvant/BBDBG)",
+          "url": "https://github.com/stagvant/BBDBG",
+          "licence_for_data": null,
+          "note": "GPLv3 tool per search snippet (code, not data). Repo page returned 404 on fetch, so the GPL claim is unverified. No data seen."
+        },
+        {
+          "name": "Fextralife Bloodborne wiki (bloodborne.wiki.fextralife.com)",
+          "url": "https://bloodborne.wiki.fextralife.com/Bloodborne",
+          "licence_for_data": null,
+          "note": "Commercial wiki. Terms not read. Scraping likely restricted. Not used."
+        }
+      ],
+      "build_fields_possible": null,
+      "recommendation": "Do not ingest scripted data. Only manual, attributed CC BY-SA text (if the owner accepts Fandom ToU risk) and user-entered builds. Values for weapons and armour stay null until a licensed source is found."
+    }
+  },
+  "alternatives": {
+    "community_projects_not_checked": [
+      "ERDB (MIT, Elden Ring only, not in scope)",
+      "Paramdex successors, if a licensed Bloodborne data layer appears"
+    ]
+  },
+  "recommendation_summary": "Neither game has a licensed data source that allows reuse on a free non-commercial site. Wolcen's EULA forbids copying or exporting game components. Bloodborne text on Fandom is CC BY-SA, but the Fandom ToU bar scraping as quoted, and the datamine sheet and Paramdex have no licence. Ask the owner to decide: accept manual attributed Fandom text, or limit the build pages to user-entered data (the 10-30 build target cannot be met from licensed sources)."
+}

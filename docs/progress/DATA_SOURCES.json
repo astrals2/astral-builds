@@ -1,5 +1,16 @@
 [
  {
+  "game": "adventurequest-worlds",
+  "id": "aqwwiki",
+  "name": "AQW Wiki (Wikidot)",
+  "url": "https://aqwwiki.wikidot.com/classes",
+  "type": "community_reference",
+  "licence": "CC BY-SA 3.0. AdventureQuest Worlds © Artix Entertainment",
+  "reliability": "medium",
+  "verifiedAt": "2026-12-22",
+  "notes": "Class pages linked from the first page of the class list whose description names an enhancement."
+ },
+ {
   "game": "arcane-odyssey",
   "id": "arcane-optimizer",
   "name": "Arcane Odyssey Armor Optimizer",

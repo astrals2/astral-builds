@@ -1,0 +1,120 @@
+{
+  "task": "Licensed reusable data for 10-30 verifiable builds each: Mabinogi, Grim Dawn, Torchlight Infinite",
+  "date": "2026-12-22",
+  "notes": "Bash was denied (don't-ask mode), so scripts/expansion/get.ts was not run and no data was downloaded or confirmed. Findings come from WebFetch and WebSearch only. wiki.gg was not fetched. Pages that returned 403 or 404 are marked as such. Quotes are from fetch summaries, not verified verbatim.",
+  "games": {
+    "mabinogi": {
+      "status": "no_usable_licence",
+      "sources": [
+        {
+          "name": "Nexon Open API (openapi.nexon.com)",
+          "url": "https://openapi.nexon.com/guide",
+          "terms_url": "https://openapi.nexon.com/support/terms/",
+          "mabinogi_endpoint_page": "https://openapi.nexon.com/game/mabinogi/",
+          "endpoints_seen": [
+            "/game/mabinogi/?id=32 (NPC shop lookup)",
+            "/game/mabinogi/?id=33 (auction house lookup)",
+            "/game/mabinogi/?id=34 (Giant Cry horn history lookup)",
+            "/game/mabinogi/?id=59 (dungeon reward lookup)"
+          ],
+          "build_fields_possible": "none. The endpoints cover shops, auction, horn and dungeon rewards, not skills, stats or item builds.",
+          "licence_for_data": null,
+          "terms_summary": "Section 8.1 limits use to Applications that benefit the Nexon player community. Section 8.3 says data is for personal use and may not be transferred to third parties. Section 8.2 bars transferring derived data. Section 8.7 sets a 30-day TTL. Section 8.13 bars commercial use, paid or not. Section 8.4 requires naming Nexon as source. Section 8.15 bars scraping outside the API. The Mabinogi page also says data must be refreshed at least every 30 days.",
+          "blocker": "Personal-use and no-derived-data clauses conflict with publishing a public build database. The 30-day TTL also conflicts with keeping a static catalogue."
+        },
+        {
+          "name": "Mabinogi World Wiki (wiki.mabinogiworld.com)",
+          "url": "https://wiki.mabinogiworld.com/view/Mabinogi_World_Wiki:Copyright",
+          "licence_claimed": "CC BY-NC-SA 3.0 (per search snippet; the page itself returned 403)",
+          "robots_txt": "https://wiki.mabinogiworld.com/robots.txt",
+          "robots_result": "User-agent ClaudeBot, GPTBot, anthropic-ai and Claude-Web are all Disallow: /. The wildcard rule allows all, with Content-Signal ai-train=no.",
+          "forum_note": "A wiki forum thread says Nexon asked the wiki to stop using client-extracted information, and that data mining is a ToS violation.",
+          "status": "excluded_by_robots",
+          "blocker": "Our agent is blocked from the wiki by robots.txt, and the wiki disallows AI training use."
+        }
+      ]
+    },
+    "grim_dawn": {
+      "status": "no_clear_data_licence",
+      "sources": [
+        {
+          "name": "Crate forum: file-format reference permission thread",
+          "url": "https://forums.crateentertainment.com/t/permission-to-publish-an-unofficial-open-grim-dawn-file-format-reference/156556",
+          "licence_for_data": null,
+          "note": "A reply by user Rhis on 2026-07-27 says publishing the file-format reference is fine, with no attribution or scope conditions. It is unclear whether Rhis is Crate staff. The reply concerns format documentation, not a data licence, and does not cover record data."
+        },
+        {
+          "name": "solael/GrimDawn (GitHub)",
+          "url": "https://github.com/solael/GrimDawn",
+          "licence_for_data": null,
+          "note": "No licence shown, no description. Archived read-only since 2023-10-24. Only a localization README is visible. Not usable."
+        },
+        {
+          "name": "GD Items JSON/Spreadsheet (Crate forum resource by Ceno)",
+          "url": "https://forums.crateentertainment.com/t/resource-gd-items-json-spreadsheet/137462",
+          "data_urls": [
+            "https://www.mediafire.com/file/9xbecbp1i1zqhmt/gd_items.json/file",
+            "https://www.mediafire.com/file/5ynbt49qpghlhy0/gd_items.xlsx/file"
+          ],
+          "licence_for_data": null,
+          "note": "No licence or permission stated. Covers accessories, weapons and armour only. Item count not stated. Fields not described in text. Hosted on MediaFire, which is not a licence grant."
+        },
+        {
+          "name": "gd-cli, gddb, gdlc (Crate forum tools)",
+          "url": "https://forums.crateentertainment.com/t/tool-gd-cli-agent-first-grim-dawn-game-data-queries/158355",
+          "licence_for_data": null,
+          "note": "Tools that read a locally installed game (ARC, ARZ, localization). Tool code licence not confirmed. A tool licence would not cover the extracted Crate assets. Users would generate data from their own copies."
+        },
+        {
+          "name": "Grim Dawn Modding Guide and official modding tools",
+          "url": "https://www.grimdawn.com/downloads/Grim Dawn Modding Guide.pdf",
+          "licence_for_data": null,
+          "note": "Free tools for owners. Covers tool use, not redistribution of extracted data."
+        },
+        {
+          "name": "Grim Dawn community wiki (Gamepedia / fandom / wikiwand mirrors)",
+          "licence_for_data": null,
+          "status": "excluded",
+          "note": "The Gamepedia-hosted wiki is not fetched (wiki.gg is off limits, and a wiki-hosted copy would need the same check). Fandom mirror not checked. A Japanese fan wiki says its proper nouns and images belong to Crate, which is not a licence grant."
+        }
+      ],
+      "blocker": "No Crate licence or fan-content policy for game data was found. Crate has not confirmed that data reuse is permitted. The file-format reply is about documentation only."
+    },
+    "torchlight_infinite": {
+      "status": "blocked_by_terms",
+      "sources": [
+        {
+          "name": "XD Inc. end user licence agreement",
+          "url": "http://muffin.xdg.com/en/services/",
+          "licence_for_data": null,
+          "terms_summary": "Section 3.4(2) prohibits copy, reproduce, modify, distribute, transmit, publish, including over the internet. Section 3.4(1) prohibits reverse engineering or decompiling any Game. Section 1.2 includes game data as part of a Game. Section 3.3 requires separate XD consent for commercial use. Section 8.2 bars automated scraping of XD Services. Section 3.5 reserves all other rights to XD and its licensors.",
+          "note": "Applicability to Torchlight Infinite specifically was not confirmed. Its fan content policy was not found."
+        },
+        {
+          "name": "TLI Builder (github.com/Tyrayla/TLIBuilder, about.tlibuilder.com)",
+          "url": "https://github.com/Tyrayla/TLIBuilder",
+          "code_licence": "MIT",
+          "data_licence_file": "https://github.com/Tyrayla/TLIBuilder/blob/main/DATA-LICENSE.md",
+          "data_origin": "Mostly TLIDB, a community database, described as used with permission. Also game data. The project claims no ownership of the underlying game facts.",
+          "licence_for_data": null,
+          "terms_summary": "The DATA-LICENSE asks users not to scrape, redistribute, rehost or embed the compiled data files (data/, web-data/, engine-data.zip, data shipped with releases). It says raw facts are not restricted, only wholesale lifting of the compiled dataset. The only attribution is credit to the TLIDB team.",
+          "blocker": "The compiled dataset cannot be re-hosted or embedded. TLIDB's permission is described but its own licence was not found. Taking raw facts would still need TLIDB's terms."
+        },
+        {
+          "name": "TLIDB (community Torchlight Infinite database)",
+          "licence_for_data": null,
+          "status": "not_verified",
+          "note": "No project page or licence found in search. vhpg.com copy returned 404."
+        }
+      ],
+      "blocker": "The game publisher's EULA prohibits copying, distributing and reverse engineering game data. The main community dataset restricts rehosting, and its upstream licence was not found."
+    }
+  },
+  "alternatives": {
+    "nexon_open_api_for_visitors": {
+      "url": "https://openapi.nexon.com/support/terms/",
+      "note": "A per-visitor lookup with the visitor's own API key is a possible design. The terms still bar transferring data, derived data, and commercial use, and they require personal use. This needs the owner's decision and does not fit a public build database. It also does not provide Mabinogi build data."
+    }
+  },
+  "recommendation_summary": "None of the three games has a clearly licensed data source that permits reuse on a free non-commercial build site. Mabinogi: Nexon's API terms bar derived-data transfer and public redistribution, the endpoints lack build data, and the wiki disallows our agent in robots.txt. Grim Dawn: no Crate data licence; the only supportive signal is a format-documentation reply of unclear authority. Torchlight Infinite: the publisher's EULA bars copying and reverse engineering, and the community dataset bars rehosting. Ask the owner to decide between (a) writing to Crate, Nexon and XD for explicit permission, (b) limiting these games to user-entered builds, or (c) skipping them."
+}

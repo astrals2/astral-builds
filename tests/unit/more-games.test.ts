@@ -648,6 +648,28 @@ describe('World of Warcraft', () => {
   })
 })
 
+describe('AdventureQuest Worlds', () => {
+  const skill = (n: string, rank: number) => `<p><strong><span style="text-decoration: underline;">${n}</span></strong><br />\n<strong>Rank Needed:</strong> ${rank}<br />\n<strong>Description:</strong> Deals &quot;damage&quot;.</p>\n`
+  const page = (title: string, description: string) => `<title>${title} - AQW</title><div id="page-content"><p><strong>Description:</strong> ${description}<br />\n<strong>Skills:</strong></p>${skill('Auto Attack', 0)}${skill('Abolish', 1)}</div>`
+  it('reads the skills and the recommended enhancement, and skips pages without one', async () => {
+    const { aqwItems } = await import('../../scripts/ingest/sources/adventurequest-worlds')
+    const items = aqwItems([
+      { html: page('Paladin (Class)', 'Recommended enhancement: Hybrid. Good.'), url: 'u1' },
+      { html: page('Silver Paladin', 'Recommended enhancement: Luck.'), url: 'u2' },
+      { html: page('Plain (Class)', 'No advice.'), url: 'u3' },
+    ])
+    // The second page has the same skills as the first: it would be the same build.
+    expect(items.map((i) => [i.kind, i.name])).toEqual([['class', 'Paladin'], ['enhancement', 'Hybrid']])
+    expect(items[0]).toMatchObject({ type: 'Hybrid', data: { gear: { enhancement: 'enhancement-hybrid' } }, sourceUrl: 'u1' })
+    expect(items[0]!.effects[1]).toBe('Abolish (rank 1): Deals "damage".')
+  })
+  it('publishes each class with the enhancement the wiki recommends', () => {
+    const data = dataset('adventurequest-worlds'), builds = JSON.parse(readFileSync('data/builds/adventurequest-worlds.json', 'utf8')) as { config: { slots: Record<string, string> } }[]
+    expect(builds.length).toBeGreaterThanOrEqual(10)
+    for (const b of builds) expect(b.config.slots.enhancement).toBe((data.items.find((i) => i.id === b.config.slots.class)!.data!.gear as Record<string, string>).enhancement)
+  })
+})
+
 describe('Cataclysm: Dark Days Ahead', () => {
   it('gives a weapon the styles that accept it, following copy-from', async () => {
     const { cddaItems } = await import('../../scripts/ingest/sources/cataclysm-dda')

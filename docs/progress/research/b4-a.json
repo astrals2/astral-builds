@@ -1,0 +1,113 @@
+{
+  "task": "Licensed reusable data for build pages: Aion, The Lord of the Rings Online, AdventureQuest Worlds",
+  "date": "2026-12-22",
+  "notes": "Bash was denied (don't-ask mode), so scripts/expansion/get.ts was not run and no files were downloaded. Findings come from WebSearch and WebFetch only. No game numbers were downloaded or confirmed. Several pages returned 403, 402 or a bot-verification wall (lotro-wiki.com, Fandom, Artix support, Standing Stone help centre, artix.com/terms 404), so those rows are marked unverified. wiki.gg was not used.",
+  "games": {
+    "aion": {
+      "status": "no_clear_data_licence",
+      "terms_checked": [
+        {
+          "url": "https://www.aiononline.com/en-us/legal",
+          "result": "301 redirect to https://aiononline.plaync.com/ (redirect not followed; legal page not read)"
+        },
+        {
+          "url": "https://aiononline.plaync.com/",
+          "result": "Fetched text contained only 'REFORGED - NC' with no links to terms, user agreement or fan-content rules"
+        },
+        {
+          "url": "https://www.gamemeca.com/view.php?gid=232669",
+          "result": "Korean article on 2009 Aion service terms and operation policy. Covers real-money trading, account trading, and company right to modify character and item data. No clause on fan content or third-party use of game data found."
+        }
+      ],
+      "secondhand_terms": "NCSoft Steam EULA (search snippet) points to aiononline.com legal page for Aion-specific terms. NCSoft notice on tosdr (search snippet, unverified) says no ownership of 'Our Content' is transferred to the user.",
+      "data_candidates": [
+        {
+          "name": "Metabot AION 2 database (AION 2, not original Aion)",
+          "url": "https://metabot.gg/en/aion-2/methodology",
+          "licence_for_data": null,
+          "note": "Says it reads data tables from the AION 2 global client build 0.0.4387.0 and lists 6,672 items and 280 class skills. No licence or terms found. Also covers a different game."
+        }
+      ],
+      "build_fields_possible": "none cleared",
+      "recommendation": "Do not ingest. No licence or permission for reuse of Aion data was found. Ask the owner whether to contact NCSoft/PLAYNC for written permission or limit Aion pages to user-entered data."
+    },
+    "the-lord-of-the-rings-online": {
+      "status": "no_clear_data_licence (rights holder restricted)",
+      "terms_checked": [
+        {
+          "url": "https://lotro-wiki.com/wiki/Lotro-Wiki.com:General_disclaimer",
+          "result": "Bot-verification wall, no licence text read. Wiki licence unverified."
+        },
+        {
+          "url": "https://lotro-wiki.com/robots.txt",
+          "result": "Read as a summary only (verbatim text refused by tool). Sitemap line present. Default group disallows index.php, api, w, Special, Talk, User, Template, Module, edit, history, raw and search paths, with Crawl-delay 10. Article paths not listed as disallowed. Internet Archive bots allowed only action=raw. AI crawlers and SEO scrapers listed, most disallowed by the default group. A permission check is still needed before any fetch."
+        },
+        {
+          "url": "https://help.standingstonegames.com/hc/en-us/articles/115002544087-LOTRO-Naming-Policy",
+          "result": "403, not read"
+        }
+      ],
+      "secondhand_terms": "Lotro-wiki disclaimer (search snippet): Middle-earth names and places are trademarks of The Saul Zaentz Company under licence. Standing Stone Games trademarks noted on a fan wiki. A 2022 blog reports formal rights-holder action against the fan project Echoes of Angmar (secondhand, unverified).",
+      "data_candidates": [
+        {
+          "name": "Official LOTRO data site data.lotro.com",
+          "url": "https://data.lotro.com",
+          "status": "Not available. Wiki note (search snippet) says it was discontinued in July 2013."
+        },
+        {
+          "name": "Community extraction of full world data (Massively OP post)",
+          "url": "https://massivelyop.com/?p=604465",
+          "licence_for_data": null,
+          "note": "Describes a fan's world-data extraction for a Middle-earth map. Publication and licence not stated."
+        }
+      ],
+      "build_fields_possible": "none cleared",
+      "recommendation": "Do not ingest. Game content and names are rights-holder material, and no Standing Stone Games or Middle-earth Enterprises permission for data reuse was found. Ask the owner whether to seek written permission."
+    },
+    "adventurequest-worlds": {
+      "status": "no_clear_data_licence",
+      "terms_checked": [
+        {
+          "url": "https://www.artix.com/community/brand-and-assets-usage",
+          "result": "Fan content (screenshots, fan art, stories) allowed. Commercial use of Artix name and assets prohibited. 'Assets' defined as code, software, graphics, textures, sound and audio, which does not include data. Uncovered uses: 'please do not do so without getting permission first'. Guidelines apply in addition to the Artix Terms and Conditions."
+        },
+        {
+          "url": "https://www.artix.com/terms",
+          "result": "404, Terms and Conditions not read"
+        },
+        {
+          "url": "https://support.artix.com/hc/en-us/articles/115001251051-Rules-Policies",
+          "result": "403, not read"
+        },
+        {
+          "url": "https://support.artix.com/hc/en-us/articles/115000797191-AQWorlds-Wikis-and-Fan-Pages",
+          "result": "403, not read"
+        }
+      ],
+      "wiki_candidates": [
+        {
+          "name": "AdventureQuest Worlds Fandom wiki",
+          "url": "https://adventurequestworlds.fandom.com/",
+          "robots_url": "https://adventurequestworlds.fandom.com/robots.txt",
+          "result": "robots.txt returned 403. Main page returned 402. Licence not read on the site."
+        },
+        {
+          "name": "Fandom licensing (general)",
+          "url": "https://www.fandom.com/Licensing",
+          "result": "Search snippet: wiki text defaults to CC BY-SA 3.0 unless the wiki says otherwise. Images and video are not covered. Covers the text editors wrote, not the publisher's game numbers. Per-wiki licence still unverified."
+        }
+      ],
+      "build_fields_possible": "none cleared",
+      "recommendation": "Do not ingest. Artix's guidelines do not cover game data and ask for permission first. A Fandom CC BY-SA text licence would not cover publisher data copied into the wiki. Ask the owner whether to seek written permission from Artix or limit pages to user-entered data."
+    }
+  },
+  "alternatives": {
+    "fandom_wiki_text": {
+      "url": "https://www.fandom.com/Licensing",
+      "licence_for_text": "CC BY-SA 3.0 (default, per Fandom licensing page via search snippet)",
+      "data_licence": null,
+      "note": "Only the text editors wrote is covered. Publisher-derived numbers and images are not. Each wiki's footer and robots.txt must be checked with a working fetch before use."
+    }
+  },
+  "recommendation_summary": "None of aion, the-lord-of-the-rings-online or adventurequest-worlds has a clearly licensed structured data source that covers reuse of game data on a free non-commercial site. Publisher terms found are silent on data reuse (Artix, NCSoft) or restrict it (LOTRO rights holders). Wiki text licences (Fandom CC BY-SA) do not cover publisher data. Next steps need the owner's decision: seek written permission from each publisher, limit these pages to user-entered builds, or re-check the wiki licences with a fetch that can read robots.txt and footers."
+}

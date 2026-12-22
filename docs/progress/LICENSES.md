@@ -4,6 +4,7 @@ Game names and game data belong to their publishers. A repository licence covers
 
 | Game | Source | Licence | Verified |
 |---|---|---|---|
+| adventurequest-worlds | [AQW Wiki (Wikidot)](https://aqwwiki.wikidot.com/classes) | CC BY-SA 3.0. AdventureQuest Worlds © Artix Entertainment | 2026-12-22 |
 | arcane-odyssey | [Arcane Odyssey Armor Optimizer](https://github.com/gorewood/arcane-optimizer) | MIT (code and files); game data © Vetex | 2026-12-22 |
 | arknights | [PRTS wiki](https://prts.wiki) | CC BY-NC-SA 4.0 (https://creativecommons.org/licenses/by-nc-sa/4.0/). Arknights © Hypergryph | 2026-12-22 |
 | battle-for-wesnoth | [Battle for Wesnoth repository](https://github.com/wesnoth/wesnoth) | GPL-2.0-or-later (repository) | 2026-12-22 |

@@ -29,7 +29,7 @@ export const catalog: CatalogGame[] = [
   g("MMORPGs and MMOs", "aion", "Aion", []),
   g("MMORPGs and MMOs", "lineage-ii", "Lineage II", ["l2"], "available", ""),
   g("MMORPGs and MMOs", "the-lord-of-the-rings-online", "The Lord of the Rings Online", ["lotro"]),
-  g("MMORPGs and MMOs", "adventurequest-worlds", "AdventureQuest Worlds", ["aqw"]),
+  g("MMORPGs and MMOs", "adventurequest-worlds", "AdventureQuest Worlds", ["aqw"], "available", ""),
   g("MMORPGs and MMOs", "mabinogi", "Mabinogi", []),
   g("Gacha and character RPGs", "pokemon-red-blue-yellow", "Pokémon Red, Blue and Yellow", [], "available", ""),
   g("Gacha and character RPGs", "pokemon-gold-silver-crystal", "Pokémon Gold, Silver and Crystal", [], "available", ""),
