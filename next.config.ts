@@ -3,7 +3,7 @@ import type { NextConfig } from 'next'
 const dev = process.env.NODE_ENV === 'development'
 // Pages are cached, so a per-request nonce is not possible. Inline scripts are Next's own bootstrap and the theme switch.
 const csp = [
-  `default-src 'self'`, `script-src 'self' 'unsafe-inline'${dev ? " 'unsafe-eval'" : ''}`, `style-src 'self' 'unsafe-inline'`, `img-src 'self' data: https://ddragon.leagueoflegends.com https://cdn.cloudflare.steamstatic.com https://shared.akamai.steamstatic.com https://cdn.warframestat.us https://enka.network`, `font-src 'self'`,
+  `default-src 'self'`, `script-src 'self' 'unsafe-inline'${dev ? " 'unsafe-eval'" : ''}`, `style-src 'self' 'unsafe-inline'`, `img-src 'self' data: https://ddragon.leagueoflegends.com https://cdn.cloudflare.steamstatic.com https://shared.akamai.steamstatic.com https://raw.githubusercontent.com/wfcd/warframe-items/master/data/img/ https://enka.network`, `font-src 'self'`,
   `connect-src 'self'${dev ? ' ws:' : ''}`, `worker-src 'self' blob:`, `object-src 'none'`, `base-uri 'none'`, `form-action 'self'`, `frame-ancestors 'none'`,
 ].join('; ')
 

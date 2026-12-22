@@ -14,7 +14,9 @@ describe('pictures', () => {
     const allowed = /img-src ([^;]+)/.exec(csp)![1]!.split(' ')
     expect(Object.keys(images).length).toBeGreaterThan(0)
     expect(Object.keys(images).filter((id) => !ids.has(id))).toEqual([])
-    expect([...new Set(Object.values(images).map((u) => new URL(u).origin))].filter((o) => !allowed.includes(o))).toEqual([])
+    // A source ending in / is a path; any other is an origin.
+    const passes = (u: string) => allowed.some((a) => (a.endsWith('/') ? u.startsWith(a) : new URL(u).origin === a))
+    expect(Object.values(images).filter((u) => !passes(u)).slice(0, 3)).toEqual([])
     expect(allowed).toContain(new URL(gameArt('warframe')!.capsule).origin)
   })
   it('has nothing for a game without pictures or a path that is not a game', async () => {

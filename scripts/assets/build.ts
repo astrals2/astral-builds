@@ -33,7 +33,8 @@ async function dota(): Promise<Lookup> {
 
 async function warframe(): Promise<Lookup> {
   const all: Any[] = (await Promise.all(['Primary', 'Secondary', 'Melee', 'Mods', 'Warframes', 'Arcanes'].map((f) => json(`https://raw.githubusercontent.com/WFCD/warframe-items/master/data/json/${f}.json`)))).flat()
-  const url = (x: Any) => `https://cdn.warframestat.us/img/${x.imageName}`
+  // cdn.warframestat.us only redirects here, and a content policy judges the address after a redirect.
+  const url = (x: Any) => `https://raw.githubusercontent.com/wfcd/warframe-items/master/data/img/${x.imageName}`
   const pick = (keep: (c: string) => boolean) => table(all.filter((x) => x.imageName && keep(x.category)).reverse().map((x) => [x.name, url(x)]))
   const mods = pick((c) => c === 'Mods'), arcanes = pick((c) => c === 'Arcanes'), gear = pick((c) => c !== 'Mods' && c !== 'Arcanes')
   return (i) => (/mod$|^aura$|^stance$|exilus/.test(i.kind) ? mods : /arcane/.test(i.kind) ? arcanes : gear).get(key(i.name))
@@ -59,7 +60,7 @@ for (const [slug, source] of Object.entries(SOURCES)) {
   const missing = items.filter((i) => !found.some(([id]) => id === i.id))
   // A sample, to catch a moved folder without asking the server for every file.
   const sample = found.filter((_, n) => n % Math.ceil(found.length / 12) === 0)
-  const broken = (await Promise.all(sample.map(async ([, u]) => ((await fetch(u, { method: 'HEAD' })).ok ? null : u)))).filter(Boolean)
+  const broken = (await Promise.all(sample.map(async ([, u]) => ((await fetch(u, { method: 'HEAD', redirect: 'manual' })).status === 200 ? null : u)))).filter(Boolean)
   console.log(`${slug}: ${found.length}/${items.length} pictures; ${broken.length}/${sample.length} sampled broken ${broken.slice(0, 3).join(' ')}`)
   console.log('  no picture:', Object.entries(Object.groupBy(missing, (i) => i.kind)).map(([k, v]) => `${k} ${v!.length}`).join(', '))
 }
