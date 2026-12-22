@@ -136,7 +136,7 @@ const PLANS: Record<string, Plan> = {
     ],
     steps: ['The Warframe, its mods and its aura were chosen by effective health, except an aura that raises the damage of the weapon.'],
   },
-  'monster-hunter-world': monsterHunter, 'monster-hunter-wilds': monsterHunter,
+  'monster-hunter-world': monsterHunter, 'monster-hunter-rise': monsterHunter, 'monster-hunter-wilds': monsterHunter,
   'genshin-impact': {
     search: artifacts, stages: () => [], inputs: { rolls_fixed: 2, set_conditions: 'self' },
     // The main stats in the data are those of 5-star pieces.

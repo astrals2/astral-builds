@@ -70,7 +70,7 @@ export const catalog: CatalogGame[] = [
   g("Looter shooters, co-op and hunting", "tiny-tinas-wonderlands", "Tiny Tina's Wonderlands", []),
   g("Looter shooters, co-op and hunting", "outriders", "Outriders", []),
   g("Looter shooters, co-op and hunting", "monster-hunter-world", "Monster Hunter: World", ["mhw","iceborne","mhwi"], "available", ""),
-  g("Looter shooters, co-op and hunting", "monster-hunter-rise", "Monster Hunter Rise", ["mhr","sunbreak"]),
+  g("Looter shooters, co-op and hunting", "monster-hunter-rise", "Monster Hunter Rise", ["mhr","sunbreak"], "available", ""),
   g("Looter shooters, co-op and hunting", "monster-hunter-wilds", "Monster Hunter Wilds", ["mhwilds"], "available", ""),
   g("Looter shooters, co-op and hunting", "monster-hunter-generations-ultimate", "Monster Hunter Generations Ultimate", ["mhgu"]),
   g("Looter shooters, co-op and hunting", "deep-rock-galactic", "Deep Rock Galactic", ["drg"]),

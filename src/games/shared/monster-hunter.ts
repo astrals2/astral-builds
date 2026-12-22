@@ -46,16 +46,22 @@ export interface MhRules {
   /** Which gear supplies slots for a group of decorations. */
   decoGroups: { prefix: string; from: string[] }[]
   sharpnessRaw: Record<Colour, number>; sharpnessElement: Record<Colour, number>
+  /** False where charms are random and cannot be listed. */
+  charm?: false
+  /** How many times larger the game shows element than it counts. */
+  elementShown?: number
+  defenceLabel?: string
   sets(item: GameItem): string[]; kinds: Record<string, string>; source: string; limitations: string[]
 }
 const ARMOUR = ['head', 'chest', 'gloves', 'waist', 'legs']
 const d = <T,>(item: GameItem | undefined, key: string): T | undefined => item?.data?.[key] as T | undefined
 
 export function createMonsterHunter(rules: MhRules): GameAdapter {
+  const shown = rules.elementShown ?? 10
   const slots: SlotDef[] = [
     { id: 'weapon', label: 'Weapon', kinds: ['weapon'], group: 'Weapon', required: true },
     ...ARMOUR.map((id) => ({ id, label: { head: 'Head', chest: 'Chest', gloves: 'Arms', waist: 'Waist', legs: 'Legs' }[id]!, kinds: [id], group: 'Armour' })),
-    { id: 'charm', label: 'Charm', kinds: ['charm'], group: 'Armour' }, ...rules.decoSlots,
+    ...(rules.charm === false ? [] : [{ id: 'charm', label: 'Charm', kinds: ['charm'], group: 'Armour' }]), ...rules.decoSlots,
   ]
   function skillsOf(ctx: CalcContext) {
     const aux = ctx.aux as { skills: Record<string, AuxSkill>; sets: Record<string, AuxSet[]> }
@@ -95,7 +101,7 @@ export function createMonsterHunter(rules: MhRules): GameAdapter {
       { id: 'expected_hit', label: 'Expected hit', format: 'number', group: 'offence', higherIsBetter: true, provenance: 'estimated', objective: true, formula: 'hit' },
       { id: 'true_raw', label: 'Raw after skills', format: 'number', group: 'offence', higherIsBetter: true, provenance: 'community', formula: 'efr' },
       { id: 'affinity', label: 'Affinity', format: 'percent', group: 'offence', higherIsBetter: true, provenance: 'calculated', objective: true, digits: 0 },
-      { id: 'defense', label: 'Defence (max upgrade)', format: 'number', group: 'defence', higherIsBetter: true, provenance: 'calculated', objective: true, digits: 0 },
+      { id: 'defense', label: rules.defenceLabel ?? 'Defence (max upgrade)', format: 'number', group: 'defence', higherIsBetter: true, provenance: 'calculated', objective: true, digits: 0 },
       ...ELEMENTS.map((e) => ({ id: `res_${e}`, label: `${e[0]!.toUpperCase()}${e.slice(1)} resistance`, format: 'number' as const, group: 'defence' as const, higherIsBetter: true, provenance: 'calculated' as const, digits: 0 })),
       { id: 'skill_levels', label: 'Active skill levels', format: 'number', group: 'utility', higherIsBetter: true, provenance: 'calculated', objective: true, digits: 0 },
       { id: 'wasted', label: 'Skill levels over the cap', format: 'number', group: 'cost', higherIsBetter: false, provenance: 'calculated', digits: 0 },
@@ -103,7 +109,7 @@ export function createMonsterHunter(rules: MhRules): GameAdapter {
     formulas: [
       { id: 'efr', name: 'Effective raw', expression: 'EFR = (Raw × (1 + Attack%) + Attack) × Sharpness × (1 + Affinity × CritBonus)', provenance: 'community', sourceUrl: rules.source,
         variables: [{ symbol: 'Raw', meaning: 'True raw, without the display multiplier' }, { symbol: 'Sharpness', meaning: 'Raw multiplier of the sharpness colour' }, { symbol: 'Affinity', meaning: 'Critical chance, from −100% to 100%' }, { symbol: 'CritBonus', meaning: '25%, or the Critical Boost value. Negative affinity always costs 25%' }] },
-      { id: 'element', name: 'Effective element', expression: 'Element = (Displayed ÷ 10 × (1 + Element%) + Bonus ÷ 10) × ElementSharpness', provenance: 'community', sourceUrl: rules.source, variables: [{ symbol: 'Displayed', meaning: 'Element value shown in game' }, { symbol: 'ElementSharpness', meaning: 'Element multiplier of the sharpness colour' }] },
+      { id: 'element', name: 'Effective element', expression: `Element = (Displayed${shown === 1 ? '' : ` ÷ ${shown}`} × (1 + Element%) + Bonus${shown === 1 ? '' : ` ÷ ${shown}`}) × ElementSharpness`, provenance: 'community', sourceUrl: rules.source, variables: [{ symbol: 'Displayed', meaning: 'Element value shown in game' }, { symbol: 'ElementSharpness', meaning: 'Element multiplier of the sharpness colour' }] },
       { id: 'hit', name: 'Expected hit', expression: 'Hit = EFR × MV ÷ 100 × RawHitzone ÷ 100 + Element × ElementHitzone ÷ 100', provenance: 'estimated', sourceUrl: rules.source, variables: [{ symbol: 'MV', meaning: 'Motion value you entered' }, { symbol: 'Hitzone', meaning: 'How much damage the part lets through' }], notes: 'Rounding and quest defence are not applied.' },
     ],
     categories: [...['great-sword', 'long-sword', 'sword-and-shield', 'dual-blades', 'hammer', 'hunting-horn', 'lance', 'gunlance', 'switch-axe', 'charge-blade', 'insect-glaive', 'light-bowgun', 'heavy-bowgun', 'bow'].map((id) => ({ id, label: id.replace(/-/g, ' ').replace(/\b\w/g, (c) => c.toUpperCase()) })), { id: 'raw', label: 'Raw' }, { id: 'elemental', label: 'Elemental' }, { id: 'defensive', label: 'Defensive' }],
@@ -166,7 +172,7 @@ export function createMonsterHunter(rules: MhRules): GameAdapter {
       const affinity = Math.max(-1, Math.min(1, ((weapon.stats.affinity ?? 0) + sum.affinity) / 100))
       const crit = 1 + affinity * (affinity < 0 ? 0.25 : sum.critDamage / 100)
       // Hidden element needs a skill this does not model.
-      const el = element && !element.hidden && element.kind !== 'status' && (ELEMENTS as readonly string[]).includes(element.type) ? (element.damage / 10) * (1 + sum.elementPct / 100) + sum.element / 10 : 0
+      const el = element && !element.hidden && element.kind !== 'status' && (ELEMENTS as readonly string[]).includes(element.type) ? (element.damage / shown) * (1 + sum.elementPct / 100) + sum.element / shown : 0
       metrics.true_raw = raw; metrics.affinity = affinity; metrics.efr = raw * sharpRaw * crit; metrics.element = el * sharpEl
       metrics.expected_hit = (metrics.efr * Number(input.motion_value) * Number(input.hitzone_raw)) / 10_000 + (metrics.element * Number(input.hitzone_element)) / 100
       steps.push({ label: 'Raw after skills', value: raw }, { label: colour ? `Sharpness (${colour})` : 'No sharpness (ranged)', value: sharpRaw, format: 'multiplier' }, { label: 'Critical factor', value: crit, format: 'multiplier' }, { label: 'Effective raw', value: metrics.efr })

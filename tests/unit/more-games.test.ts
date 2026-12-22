@@ -175,3 +175,12 @@ describe('Wakfu', () => {
     expect(errors(run('wakfu', { weapon: items().find((i) => i.kind === 'weapon-two-handed')!.id, offhand: items().find((i) => i.kind === 'offhand')!.id }))).toContain('offhand')
   })
 })
+
+describe('Monster Hunter Rise', () => {
+  it('uses attack and element as the game shows them', () => {
+    const w = dataset('monster-hunter-rise').items.find((i) => i.name === "Duke's Claymore")!, m = run('monster-hunter-rise', { weapon: w.id }).result.metrics
+    // 320 raw on purple sharpness, no affinity; 39 dragon element.
+    expect(m.efr).toBeCloseTo(320 * 1.39, 6); expect(m.element).toBeCloseTo(39 * 1.25, 6)
+  })
+  it('has no charm slot, because talismans are random', () => expect(getAdapter('monster-hunter-rise')!.slots.some((s) => s.id === 'charm')).toBe(false))
+})

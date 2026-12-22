@@ -22,6 +22,7 @@ const SOURCES: Record<string, () => Promise<GameDataset>> = {
   'lords-of-the-fallen-2023': async () => (await import('./sources/lords-of-the-fallen-2023')).lordsOfTheFallen(),
   'dofus': async () => (await import('./sources/dofus')).dofus(),
   'wakfu': async () => (await import('./sources/wakfu')).wakfu(),
+  'monster-hunter-rise': async () => (await import('./sources/monster-hunter-rise')).monsterHunterRise(),
   'destiny-2': async () => (await import('./sources/destiny')).destiny2(),
 }
 
