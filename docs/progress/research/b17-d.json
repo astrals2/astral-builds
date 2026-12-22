@@ -1,0 +1,41 @@
+{
+  "batch": "b17-d",
+  "date": "2026-12-22",
+  "method": "WebSearch and WebFetch only, no table downloaded (no get.ts download was needed because no candidate table had a licence that covers reuse). No recipe was written.",
+  "games": {
+    "hogwarts-legacy": {
+      "state": "Researching",
+      "source": null,
+      "recipe_written": false,
+      "urls_checked": [
+        "https://eip.gg/terms (Terms of Use: personal, non-commercial viewing only; copying and mirroring prohibited; no data licence)",
+        "https://eip.gg/hogwarts-legacy/db/ (gear, spells, talents database; website only, no export or licence found)",
+        "https://samurai-gamers.com/terms-of-use/ (copying of any information prohibited without consent; no data licence)",
+        "https://github.com/ivopauly/hogwarts-api (MIT; but data is Wizarding World lore: books, movies, characters, spells, potions, creatures. No Hogwarts Legacy gear, talents or stats listed)",
+        "https://github.com/Markismus/hogwarts-legacy-dutch-text (GPL-3.0; JSON holds English-to-Dutch text strings only, no numeric game data)",
+        "https://www.nexusmods.com/hogwartslegacy/about/stats (mod-site stats page surfaced in search; licence not read, not fetched)",
+        "https://hogwartslegacy.wiki.fextralife.com/Stats (wiki-style site surfaced in search; terms not read, not fetched)"
+      ],
+      "numbers_found": "None under a licence that covers reuse.",
+      "blocker": "No licensed, machine-readable table of Hogwarts Legacy gear, talents or traits was found. The only MIT-licensed repository found (hogwarts-api) has no game numbers. The community databases (eip.gg, samurai-gamers) forbid copying. The GPL-3.0 Dutch text project holds translated strings, not stats.",
+      "tried": [
+        "WebSearch: Hogwarts Legacy game data github json dataset gear talents",
+        "WebSearch: Hogwarts Legacy datamined json github repository license MIT",
+        "WebSearch: github hogwarts legacy talents json data repository extracted game data",
+        "WebSearch: Hogwarts Legacy weapons armour stats csv github open data license",
+        "WebFetch: eip.gg/terms",
+        "WebFetch: samurai-gamers.com/terms-of-use",
+        "WebFetch: github.com/ivopauly/hogwarts-api",
+        "WebFetch: github.com/Markismus/hogwarts-legacy-dutch-text"
+      ],
+      "next": "Look for a GitHub datamine repository with an explicit open licence (MIT, CC0, CC BY) that holds talents or gear numbers. Check the LICENSE file before any download. Do not extract from game files, and do not use the eip.gg or samurai-gamers pages, whose terms forbid copying."
+    }
+  },
+  "policy_notes": [
+    "No licence was found that covers numeric gear, talent or trait data for Hogwarts Legacy.",
+    "wiki.gg was not used.",
+    "eip.gg and Samurai Gamers terms forbid copying or mirroring, so their pages were not scraped.",
+    "The MIT licence of hogwarts-api covers only its own Wizarding World lore data, which is not build data for this game.",
+    "The GPL-3.0 Dutch text repository was not used: it holds translated strings, and no numbers."
+  ]
+}

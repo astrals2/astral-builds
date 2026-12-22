@@ -1,0 +1,41 @@
+{
+  "batch": "b17-e",
+  "date": "2026-12-22",
+  "method": "WebSearch and WebFetch to find candidates; scripts/expansion/get.ts to download (raw files in .cache/research, not committed). No code written.",
+  "games": {
+    "assassins-creed-origins": {
+      "state": "Partial: numbers found under CC BY-SA, no recipe written",
+      "source": {
+        "name": "Assassin's Creed Wiki (accesstheanimus host), CST weapons data page",
+        "url": "https://assassinscreedwiki.accesstheanimus.com/wiki/Assassin%27s_Creed_Wiki:CST/Weapons",
+        "licence": "CC BY-SA (page footer: 'Content is available under Creative Commons Attribution-ShareAlike unless otherwise noted'; read via WebFetch summary, confirm before publishing)",
+        "robots": "robots.txt returns HTTP 404, so no crawl rules were stated",
+        "download": ".cache/research/aco-cst-weapons2.json (479,936 bytes, MediaWiki api.php action=parse, prop=wikitext)"
+      },
+      "numbers_found": "Origins weapon tables: name, rarity, quality (e.g. Amun's Blade 116, Amun's Might 122), damage (e.g. Amun's Blade 523, Blades of Thoth 527), attribute badges as text, availability as text. Verified by reading the downloaded wikitext. Skill tree (accesstheanimus 'Skill Tree (Assassin's Creed: Origins)', 60 skills): skill point cost per skill (0 to 3) and prerequisites, verified in the downloaded wikitext.",
+      "recipe_written": false,
+      "blocker": "The recipe loader reads JSON, CSV or YAML tables with flat fields. This source is MediaWiki wikitext inside a JSON wrapper, with stats in templated sections (AC:CST/Weapons transclusion). Turning it into a table needs a parse step, which is code, so none was written. The skill tree has no numeric stat that builds add up (only point costs), so it does not fit the recipe model well. Attribute badges are text and would not be counted.",
+      "next": "Ask the owner for an ingest step that parses the wikitext of 'Assassin's Creed Wiki:CST/Weapons' into a JSON table, or accept a CSV export. Confirm the CC BY-SA licence on the wiki's copyright page first. Armour and jewellery tables on the same data page were not checked.",
+      "urls_checked": [
+        "https://assassinscreedwiki.accesstheanimus.com/wiki/Skill_Tree_(Assassin%27s_Creed:_Origins) (wiki, CC BY-SA per footer; used)",
+        "https://assassinscreedwiki.accesstheanimus.com/wiki/Warrior_bow (wiki; transcludes the CST weapons data page)",
+        "https://assassinscreedwiki.accesstheanimus.com/robots.txt (HTTP 404)",
+        "https://api.github.com/search/repositories?q=assassins+creed+origins (GitHub search; 30 repos, none a licensed data table; GPL-3.0 and MIT entries are mods or trainers, and the Blacksmith tool (license NOASSERTION) targets Odyssey and extracts game assets, so it was rejected)"
+      ],
+      "tried": [
+        "WebSearch: Assassin's Creed Origins weapons armor stats dataset github json license",
+        "WebSearch: Assassin's Creed Origins open data CSV items abilities CC BY-SA OR MIT OR CC0",
+        "WebSearch: github Assassin's Creed Origins data repository items LICENSE",
+        "WebSearch: Assassin's Creed Origins Bayek skills talent tree data csv github open source",
+        "GitHub API repository search (two queries)",
+        "Wiki api.php search (zero hits, search index appears disabled)"
+      ]
+    }
+  },
+  "policy_notes": [
+    "Numbers come from a CC BY-SA wiki; attribution to the Assassin's Creed Wiki is required if used.",
+    "Fandom was not used (earlier batches saw HTTP 402/403). wiki.gg was not used.",
+    "No data was taken from game files. Game-file tools were not used.",
+    "GitHub repos found were mods, trainers, cracks or a Odyssey-only asset extractor, and none is a licensed data table."
+  ]
+}

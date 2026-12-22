@@ -1,17 +1,19 @@
 # Progress
 
-- Games with builds: 64
-- Builds: 15566
-- Games in the catalogue: 118
-- Waiting: 482
+- Games with builds: 66
+- Builds: 15584
+- Games in the catalogue: 120
+- Waiting: 480
 - Blocked: 2
-- Last commit: 7ef0980
+- Last commit: a7c54b4
 
 ## Builds per game
 
 - adventurequest-worlds: 58
 - arcane-odyssey: 200
 - arknights: 959
+- assassins-creed-odyssey: 13
+- assassins-creed-valhalla: 5
 - battle-for-wesnoth: 28
 - borderlands-2: 136
 - cataclysm-dda: 31

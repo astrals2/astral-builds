@@ -910,130 +910,126 @@
   "name": "Dragon Age II",
   "state": "Researching",
   "reason": "No licensed numeric data found; guide and wiki pages state no licence. See research/b16-a.json.",
-  "attempts": 2
+  "attempts": 3
  },
  {
   "slug": "dragon-age-inquisition",
   "name": "Dragon Age: Inquisition",
   "state": "Researching",
   "reason": "csuhta/inquisition-perks is personal-use only; no other licensed table found. See research/b16-a.json.",
-  "attempts": 2
+  "attempts": 3
  },
  {
   "slug": "dragon-age-the-veilguard",
   "name": "Dragon Age: The Veilguard",
   "state": "Researching",
   "reason": "No licensed numeric data found; guide and wiki pages state no licence. See research/b16-a.json.",
-  "attempts": 2
+  "attempts": 3
  },
  {
   "slug": "dishonored",
   "name": "Dishonored",
   "state": "Researching",
   "reason": "chipolux/disrev has no licence and is extraction material; Fandom robots.txt answered 403. See research/b16-b.json.",
-  "attempts": 2
+  "attempts": 3
  },
  {
   "slug": "dishonored-2",
   "name": "Dishonored 2",
   "state": "Researching",
   "reason": "No licensed numeric data found. See research/b16-b.json.",
-  "attempts": 2
+  "attempts": 3
  },
  {
   "slug": "deus-ex-human-revolution",
   "name": "Deus Ex: Human Revolution",
   "state": "Researching",
   "reason": "rrika/dxhr is a game-file extractor with no licence shown; Fandom and StrategyWiki answered 403. See research/b16-c.json.",
-  "attempts": 2
+  "attempts": 3
  },
  {
   "slug": "deus-ex-mankind-divided",
   "name": "Deus Ex: Mankind Divided",
   "state": "Researching",
   "reason": "Only mods, fan wikis and store pages found; Fandom answered 403. See research/b16-c.json.",
-  "attempts": 2
+  "attempts": 3
  },
  {
   "slug": "kingdom-come-deliverance",
   "name": "Kingdom Come: Deliverance",
   "state": "Researching",
   "reason": "Scrivener07/Kingdom-Come (MIT) has tools and format docs, no stat tables. See research/b16-d.json.",
-  "attempts": 2
+  "attempts": 3
  },
  {
   "slug": "kingdom-come-deliverance-2",
   "name": "Kingdom Come: Deliverance II",
   "state": "Researching",
   "reason": "kcd2.org reserves rights and bans scraping; KCD2Tools is not an item dataset. See research/b16-d.json.",
-  "attempts": 2
+  "attempts": 3
  },
  {
   "slug": "the-outer-worlds",
   "name": "The Outer Worlds",
   "state": "Researching",
   "reason": "Only guide, wiki and unlicensed gist pages found. See research/b16-d.json.",
-  "attempts": 2
+  "attempts": 3
  },
  {
   "slug": "the-outer-worlds-2",
   "name": "The Outer Worlds 2",
-  "state": "Pending",
-  "reason": "No source checked yet."
+  "state": "Researching",
+  "reason": "No licensed data table found. See research/b17-a.json.",
+  "attempts": 1
  },
  {
   "slug": "avowed",
   "name": "Avowed",
-  "state": "Pending",
-  "reason": "No source checked yet."
+  "state": "Researching",
+  "reason": "Only mods, cheats, unlicensed repositories and guide pages found. See research/b17-b.json.",
+  "attempts": 1
  },
  {
   "slug": "star-wars-jedi-fallen-order",
   "name": "Star Wars Jedi: Fallen Order",
-  "state": "Pending",
-  "reason": "No source checked yet."
+  "state": "Researching",
+  "reason": "No licensed numeric table found. See research/b17-c.json.",
+  "attempts": 1
  },
  {
   "slug": "star-wars-jedi-survivor",
   "name": "Star Wars Jedi: Survivor",
-  "state": "Pending",
-  "reason": "No source checked yet."
+  "state": "Researching",
+  "reason": "No licensed numeric table found. See research/b17-c.json.",
+  "attempts": 1
  },
  {
   "slug": "hogwarts-legacy",
   "name": "Hogwarts Legacy",
-  "state": "Pending",
-  "reason": "No source checked yet."
+  "state": "Researching",
+  "reason": "Sites with gear data forbid copying; open repositories hold no numbers. See research/b17-d.json.",
+  "attempts": 1
  },
  {
   "slug": "assassins-creed-origins",
   "name": "Assassin's Creed Origins",
-  "state": "Pending",
-  "reason": "No source checked yet."
- },
- {
-  "slug": "assassins-creed-odyssey",
-  "name": "Assassin's Creed Odyssey",
-  "state": "Pending",
-  "reason": "No source checked yet."
- },
- {
-  "slug": "assassins-creed-valhalla",
-  "name": "Assassin's Creed Valhalla",
-  "state": "Pending",
-  "reason": "No source checked yet."
+  "state": "Researching",
+  "reason": "The CC BY-SA weapon tables read for Odyssey and Valhalla also cover Origins, but its attributes are tiers without numbers, so only damage could be compared and builds would repeat. Armor and jewellery not checked. See research/b17-e.json.",
+  "attempts": 1
  },
  {
   "slug": "assassins-creed-shadows",
   "name": "Assassin's Creed Shadows",
-  "state": "Pending",
-  "reason": "No source checked yet."
+  "state": "Source found",
+  "reason": "The same weapon tables have Shadows (damage and perk percentages). They do not say which character uses which weapon, needed to avoid impossible builds; katana is used by both Naoe and Yasuke. The next step is a character table from a licensed page. See research/b17-g.json.",
+  "attempts": 1
  },
  {
   "slug": "god-of-war-2018",
   "name": "God of War (2018)",
-  "state": "Pending",
-  "reason": "No source checked yet."
+  "state": "Researching",
+  "reason": "No licensed armor or enchantment numbers found; the Fandom wiki was not read. See research/b17-h.json.",
+  "attempts": 1
  },
  {
   "slug": "god-of-war-ragnarok",

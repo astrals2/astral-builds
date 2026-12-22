@@ -34,6 +34,28 @@
   "notes": "Chinese server values: highest elite stage at maximum level with full trust. Potential and skill descriptions are not included."
  },
  {
+  "game": "assassins-creed-odyssey",
+  "id": "recipe",
+  "name": "Assassin's Creed Wiki, weapon tables",
+  "url": "https://assassinscreedwiki.accesstheanimus.com/wiki/Assassin%27s_Creed_Wiki:CST/Weapons",
+  "type": "public_dataset",
+  "licence": "CC BY-SA 4.0 (page footer; the wiki's copyright page also names GFDL 1.2 or later). Assassin's Creed © Ubisoft",
+  "reliability": "medium",
+  "verifiedAt": "2026-12-22",
+  "notes": "Tables written by wiki editors, with damage at level 99 and each weapon's default engravings. Not checked against the game."
+ },
+ {
+  "game": "assassins-creed-valhalla",
+  "id": "recipe",
+  "name": "Assassin's Creed Wiki, weapon tables",
+  "url": "https://assassinscreedwiki.accesstheanimus.com/wiki/Assassin%27s_Creed_Wiki:CST/Weapons",
+  "type": "public_dataset",
+  "licence": "CC BY-SA 4.0 (page footer; the wiki's copyright page also names GFDL 1.2 or later). Assassin's Creed © Ubisoft",
+  "reliability": "medium",
+  "verifiedAt": "2026-12-22",
+  "notes": "Tables written by wiki editors. They do not state the upgrade level of the values. Not checked against the game."
+ },
+ {
   "game": "battle-for-wesnoth",
   "id": "wesnoth",
   "name": "Battle for Wesnoth repository",

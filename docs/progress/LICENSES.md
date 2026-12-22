@@ -7,6 +7,8 @@ Game names and game data belong to their publishers. A repository licence covers
 | adventurequest-worlds | [AQW Wiki (Wikidot)](https://aqwwiki.wikidot.com/classes) | CC BY-SA 3.0. AdventureQuest Worlds © Artix Entertainment | 2026-12-22 |
 | arcane-odyssey | [Arcane Odyssey Armor Optimizer](https://github.com/gorewood/arcane-optimizer) | MIT (code and files); game data © Vetex | 2026-12-22 |
 | arknights | [PRTS wiki](https://prts.wiki) | CC BY-NC-SA 4.0 (https://creativecommons.org/licenses/by-nc-sa/4.0/). Arknights © Hypergryph | 2026-12-22 |
+| assassins-creed-odyssey | [Assassin's Creed Wiki, weapon tables](https://assassinscreedwiki.accesstheanimus.com/wiki/Assassin%27s_Creed_Wiki:CST/Weapons) | CC BY-SA 4.0 (page footer; the wiki's copyright page also names GFDL 1.2 or later). Assassin's Creed © Ubisoft | 2026-12-22 |
+| assassins-creed-valhalla | [Assassin's Creed Wiki, weapon tables](https://assassinscreedwiki.accesstheanimus.com/wiki/Assassin%27s_Creed_Wiki:CST/Weapons) | CC BY-SA 4.0 (page footer; the wiki's copyright page also names GFDL 1.2 or later). Assassin's Creed © Ubisoft | 2026-12-22 |
 | battle-for-wesnoth | [Battle for Wesnoth repository](https://github.com/wesnoth/wesnoth) | GPL-2.0-or-later (repository) | 2026-12-22 |
 | borderlands-2 | [bl2skills.com by Joshua Seigler](https://github.com/seigler/bl2skills.com) | MIT (code and files); game data © Gearbox Software | 2026-12-22 |
 | cataclysm-dda | [Cataclysm: Dark Days Ahead repository](https://github.com/CleverRaven/Cataclysm-DDA) | CC BY-SA 3.0 (repository) | 2026-12-22 |

@@ -1,0 +1,63 @@
+{
+  "batch": "b17-g",
+  "date": "2026-12-22",
+  "method": "WebSearch and WebFetch, then scripts/expansion/get.ts for one page. No wiki.gg source was used. No recipe was written because the only numeric source is an HTML page, not a JSON, CSV or YAML table.",
+  "games": {
+    "assassins-creed-valhalla": {
+      "state": "Researching",
+      "source": null,
+      "recipe_written": false,
+      "urls_checked": [
+        "https://www.github.com/project-valhalla/data (rejected: assets for a different game, Valhalla FPS project; licence CC BY-SA 4.0 with per-asset caveats; no Assassin's Creed data)",
+        "https://github.com/davis24/video-game-text-dataset (not fetched; game text dataset with an Assassin's Creed folder, no licence seen in snippet, and no numeric item tables per snippet)",
+        "https://assassinscreedwiki.accesstheanimus.com/wiki/Assassin%27s_Creed:_Valhalla_downloadable_content (CC BY-SA footer; bulleted name lists only, no numeric item or skill table; not used)",
+        "https://assassinscreedwiki.accesstheanimus.com/wiki/Skill_Tree_(Assassin%27s_Creed:_Shadows) (Shadows, not Valhalla; see the Shadows entry)"
+      ],
+      "numbers_found": "None verified for Valhalla under an open licence.",
+      "blocker": "No openly licensed Valhalla item, weapon or skill table with numbers was found. Search results for GitHub and Kaggle returned only guides, news and wikis. Game8, Fextralife, GamesRadar, Gamer Guides and similar guide sites state no reuse licence and were not used.",
+      "tried": [
+        "WebSearch: Assassin's Creed Valhalla items weapons dataset github json CSV license",
+        "WebSearch: github assassins creed valhalla data repository LICENSE MIT OR CC0 OR CC-BY json weapons skills",
+        "WebSearch: Assassin's Creed Valhalla skill tree data json open source repository ability list license",
+        "WebFetch: project-valhalla/data licence and contents"
+      ],
+      "next": "Search GitHub topic pages for 'ac-valhalla' or 'assassins-creed-valhalla' and read each LICENSE file. Do not extract from game files."
+    },
+    "assassins-creed-shadows": {
+      "state": "Partial",
+      "source": {
+        "name": "Assassin's Creed Wiki (accesstheanimus mirror), Skill Tree (Assassin's Creed: Shadows)",
+        "url": "https://assassinscreedwiki.accesstheanimus.com/wiki/Skill_Tree_(Assassin%27s_Creed:_Shadows)",
+        "licence": "CC BY-SA 4.0 (footer: 'Content is available under Creative Commons Attribution-ShareAlike unless otherwise noted.')",
+        "reliability": "low",
+        "notes": "Community-edited wiki table. Values are not checked against the game. Some values are '?' in the wiki and are recorded as null. Attribution required under CC BY-SA. Downloaded with scripts/expansion/get.ts to .cache/research/b17-g-acs-skill-tree (152,892 bytes)."
+      },
+      "recipe_written": false,
+      "urls_checked": [
+        "https://assassinscreedwiki.accesstheanimus.com/wiki/Skill_Tree_(Assassin%27s_Creed:_Shadows) (downloaded; HTML table with Knowledge level and numeric effects)",
+        "https://assassinscreedwiki.accesstheanimus.com/wiki/User:Lady_Kyashira/Shadows_Weapons_and_Gear (CC BY-SA footer; table has Name, Type, Description only, no numbers; not used)",
+        "https://assassinscreedwiki.accesstheanimus.com/robots.txt (HTTP 404, so no robots rules were served)"
+      ],
+      "numbers_found": {
+        "Melee Expert": { "effect": "Increase damage with Melee Weapons by (2/?/9)%", "values": [2, null, 9], "knowledge_level": 1 },
+        "Multi-Target Expert": { "effect": "Increase damage when hitting multiple enemies by (5/10/?)%", "values": [5, 10, null], "knowledge_level": 3 },
+        "Momentum Building": { "effect": "Increase damage with consecutive hits by 2%", "values": [2], "knowledge_level": 4 },
+        "Critical Thinker": { "effect": "Increase Critical Chance by (1/?/?)%", "values": [1, null, null], "knowledge_level": 5 }
+      },
+      "blocker": "Only one page has numbers and it is HTML, not a table file, so no recipe is written. Most values are not given in the wiki and the page covers only part of the skill set. The Shadows gear pages from search results (Vulkk, PCGamesN, PCGamer, Ubisoft news) state no licence, so they were not used.",
+      "tried": [
+        "WebSearch: Assassin's Creed Shadows gear stats open data github CSV license CC BY",
+        "WebSearch: Assassin's Creed Shadows dataset kaggle OR github csv skills weapons armor stats",
+        "WebFetch: skill tree page (numeric table read)",
+        "WebFetch: Shadows Weapons and Gear user page (no numbers)"
+      ],
+      "next": "Look for other pages on the same mirror with full numeric skill and gear tables, and check each page's licence footer. Consider a JSON or CSV export if the wiki offers one. Do not use wiki.gg."
+    }
+  },
+  "policy_notes": [
+    "CC BY-SA 4.0 is within the owner's accepted licences when attribution is given. The Shadows skill numbers are recorded with that attribution and provenance 'community wiki, unverified'.",
+    "wiki.gg was not used.",
+    "The robots.txt for accesstheanimus returned 404. This is recorded, not treated as explicit permission. Pages were fetched one at a time.",
+    "Game data extracted from game files is not treated as licensed."
+  ]
+}

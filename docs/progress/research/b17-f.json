@@ -1,0 +1,31 @@
+{
+  "batch": "b17-f",
+  "date": "2026-12-22",
+  "method": "WebSearch, WebFetch and gh search were tried. Bash was denied in this session (don't-ask mode), so scripts/expansion/get.ts was not run and nothing was downloaded to .cache/research. No recipe was written because no licensed numeric table was found.",
+  "games": {
+    "assassins-creed-odyssey": {
+      "state": "Researching",
+      "source": null,
+      "recipe_written": false,
+      "urls_checked": [
+        "https://store.steampowered.com/app/379050 (store page; describes gear and abilities in prose only; no data or licence)",
+        "https://github.com/hugsun/Blacksmith (MIT licence, verified by WebFetch. It is a tool that views and extracts .forge files and converts models, textures and sounds from the user's own installed game. It ships no Odyssey item or ability tables, so it is not a data source.)",
+        "https://www.nexusmods.com/assassinscreedodyssey/mods/222 (mod page; user content with no open data licence seen in search snippets)",
+        "https://primagames.com/eguides/assassins-creed-osyssey-eguide/reference/engravings (guide; copyrighted, no reuse licence)",
+        "https://assassinscreedwiki.accesstheanimus.com/wiki/Odyssey (fan wiki; no open data licence seen; not fetched)",
+        "https://assassinscreed.fandom.com (fan wiki; not fetched, no licence)",
+        "https://github.com/ddoapps/data and https://github.com/lvlvllvlvllvlvl/RePoE (JSON data repos for other games; no Odyssey data)"
+      ],
+      "numbers_found": "None usable. Gear, engraving and ability numbers appear only in guides, wikis and mod pages, none under a licence that covers reuse. Values would have to come from the commercial game files, which is not allowed.",
+      "blocker": "No openly licensed Assassin's Creed Odyssey item, gear or ability table with numbers was found. The only MIT-licensed hit (Blacksmith) is an asset extractor that ships no data. Odyssey's values are Ubisoft's copyright.",
+      "tried": [
+        "WebSearch: Assassin's Creed Odyssey dataset CSV license open data gear abilities",
+        "WebSearch: github Assassin's Creed Odyssey json data skills legendary items MIT license",
+        "WebSearch: Assassin's Creed Odyssey data mined game files extractor github repository json",
+        "gh search repos \"assassins creed odyssey\" (Bash denied; not retried, not worked around)",
+        "WebFetch: hugsun/Blacksmith licence and contents"
+      ],
+      "next": "Revisit only if a repo ships Odyssey item tables under an explicit licence (CC0, CC BY, CC BY-SA, MIT or GPL). Do not extract from game files. Re-run the GitHub repository search once Bash is allowed, and check each candidate's LICENSE file before any download."
+    }
+  }
+}

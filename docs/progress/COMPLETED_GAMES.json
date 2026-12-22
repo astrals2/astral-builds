@@ -15,6 +15,16 @@
   "builds": 959
  },
  {
+  "slug": "assassins-creed-odyssey",
+  "state": "Completed",
+  "builds": 13
+ },
+ {
+  "slug": "assassins-creed-valhalla",
+  "state": "Completed",
+  "builds": 5
+ },
+ {
   "slug": "battle-for-wesnoth",
   "state": "Completed",
   "builds": 28

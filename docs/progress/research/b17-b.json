@@ -1,0 +1,39 @@
+{
+  "batch": "b17-b",
+  "date": "2026-12-22",
+  "method": "WebSearch, WebFetch and GitHub REST API reads (api.github.com search and repo metadata). No file was downloaded with scripts/expansion/get.ts because no candidate had a licence that covers game data. No recipe was written because no licensed numeric table was found.",
+  "games": {
+    "avowed": {
+      "state": "Researching",
+      "source": null,
+      "recipe_written": false,
+      "urls_checked": [
+        "https://api.github.com/search/repositories?q=avowed+in:name,description (18 of 54 results read; almost all are trainers, cheats, crack or crash-fix guides, or UEVR/VR mods. None is a data repository. Two repositories carry an MIT or Apache-2.0 licence on a trainer or hack page, which does not cover game data and was not used.)",
+        "https://api.github.com/repos/zhangmofei11/avowed-wiki (named 'avowed-wiki'; licence null, no description; not used: no licence to reuse the content)",
+        "https://avowed.wiki.fextralife.com/ (search result only, not fetched; wiki with no stated reuse licence)",
+        "https://game8.co/games/Avowed (search result only, not fetched; copyright notice of Obsidian Entertainment, no reuse licence)",
+        "https://www.guides4gamers.com/avowed/poi/armor (search result only, not fetched; guide site, no reuse licence)",
+        "https://eternity.obsidian.net/game-data-formats/structures (search result only; documents the Eternity engine formats, not Avowed items or abilities)",
+        "https://molochdagod.github.io/ObjectStore/docs (search result only; describes Grudge Warlords data, not Avowed; licence not stated)"
+      ],
+      "numbers_found": "None under an open licence. Search snippets mention per-weapon stats and armour damage reduction on fan and guide sites (Game8, Guides4Gamers, Fextralife). These carry no reuse licence and were not used.",
+      "blocker": "No openly licensed Avowed weapon, armour or ability table with numbers was found. The only Avowed-named repository with content (zhangmofei11/avowed-wiki) has no licence. The GitHub hits are trainers, cheats and cracks, which are not data sources and carry a malware risk, so they were not opened or run.",
+      "tried": [
+        "WebSearch: Avowed game data github json weapons armor abilities license",
+        "WebSearch: Avowed weapons armor stats dataset csv github MIT OR CC0 OR CC BY",
+        "WebFetch: GitHub API repository search for 'avowed' in name or description",
+        "WebFetch: GitHub API metadata for zhangmofei11/avowed-wiki",
+        "WebSearch: github Avowed Obsidian save editor OR data extractor OR datamine repository license",
+        "WebSearch: Avowed items json dataset weapons armor abilities open source repo"
+      ],
+      "next": "Only revisit if a repository with an explicit LICENSE file (CC0, CC BY, MIT, Apache-2.0) and original, non-extracted data appears. Check the GitHub API licence field for any new candidate. Do not extract from game files, and do not use fan wikis or guide sites without the owner's decision or the site's written permission."
+    }
+  },
+  "policy_notes": [
+    "No licence was found that covers Avowed game data.",
+    "wiki.gg was not used.",
+    "Trainers, cracks and cheat repositories were not downloaded or executed.",
+    "Game data extracted from the commercial game (Obsidian Entertainment and Xbox Game Studios) is not treated as licensed.",
+    "The GitHub API licence field for zhangmofei11/avowed-wiki is null, so its content is not reusable."
+  ]
+}

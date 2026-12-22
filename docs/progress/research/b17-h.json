@@ -1,0 +1,22 @@
+{
+  "slug": "god-of-war-2018",
+  "state": "Researching",
+  "source": null,
+  "recipe_written": false,
+  "date": "2026-12-22",
+  "tried": [
+    "WebSearch: God of War 2018 armor talismans enchantments stats dataset json github (no dataset; guide sites only)",
+    "WebSearch: God of War (2018) open data github repository items CSV license (no repo; no licence found)",
+    "WebSearch (github.com only): god of war 2018 kratos game data extraction repository items stats",
+    "WebSearch (github/gitlab only): God of War PS4 datamine json armor enchantment talisman data",
+    "WebSearch (extended): God of War 2018 armor stats csv or json on kaggle or github with licence (no dataset)",
+    "WebSearch (github/kaggle/gitlab): God of War 2018 Hacksilver armor level stats table json (only a PS4 cheat-offset list, no stats)",
+    "WebFetch github.com/kainotoa/GOWTool: MIT licence, but a tool that extracts assets; no armour, talisman, enchantment or stat tables in the repo. Rejected as a data source.",
+    "WebFetch github.com/MuathAlkathiri/akwaan/pull/449: merged into a staging branch; no licence stated; data cites Fandom wiki and guide sites; no numeric armour, talisman or enchantment values. Rejected.",
+    "GitHub JDsnyke/PS4-Cheat-List (CUSA07410 .cht): memory offsets for cheat tools, no stat tables. Rejected.",
+    "Guide sites (PowerPyx armour sets and talismans, Game8, Prima eGuides, SegmentNext, GameSpot): HTML pages with no open licence. Not collected from. Rejected.",
+    "Fandom God of War wiki (CC BY-SA per its footer, but scraping stats was not verified; not collected). wiki.gg was not used."
+  ],
+  "blocker": "No openly licensed structured data with numeric armour, talisman or enchantment stats was found for God of War (2018). The only MIT-licensed repository (GOWTool) is an asset extractor with no data tables. Game assets are owned by Sony Interactive Entertainment.",
+  "next": "Ask the owner whether a manually compiled, attributed table from a CC BY-SA wiki (Fandom) is acceptable under the non-commercial policy, or whether the owner can run GOWTool locally on a legally owned copy and commit only derived numbers, with the owner's review. Otherwise leave armour and enchantments as null with a reason."
+}

@@ -1,0 +1,50 @@
+{
+  "batch": "b17-c",
+  "date": "2026-12-22",
+  "method": "WebSearch and WebFetch-free search only, plus one get.ts robots.txt request (Bash allowed). No table was downloaded. No recipe was written because no licensed numeric table was found.",
+  "games": {
+    "star-wars-jedi-fallen-order": {
+      "state": "Researching",
+      "source": null,
+      "recipe_written": false,
+      "urls_checked": [
+        "https://starwarsjedifallenorder.fandom.com/wiki/Main_Page (fan wiki surfaced in search; licence not read, not fetched)",
+        "https://tvtropes.org/pmwiki/pmwiki.php/VideoGame/JediFallenOrder (trope wiki; no numeric data; not fetched)"
+      ],
+      "numbers_found": "None under an open licence.",
+      "blocker": "No openly licensed Fallen Order skill, stance or perk table was found. Searches returned only news, guide sites and fan wikis, none with a stated reuse licence.",
+      "tried": [
+        "WebSearch: Jedi Fallen Order Survivor github json data skills stances dataset license",
+        "WebSearch: github Jedi Survivor datamine OR Fallen Order json table stats repository license MIT OR CC0",
+        "WebSearch: Jedi Survivor open data CSV skill tree stances numbers Creative Commons"
+      ],
+      "next": "Look for a datamine repository with an explicit licence (MIT, CC0, CC BY). Do not extract from game files. Ask the owner whether a Fandom source may be read, since Fandom robots.txt returned 403."
+    },
+    "star-wars-jedi-survivor": {
+      "state": "Researching",
+      "source": null,
+      "recipe_written": false,
+      "urls_checked": [
+        "https://starwars.fandom.com/robots.txt (get.ts returned HTTP 403; the wiki page was not read, and the refusal was not worked around)",
+        "https://game8.co/games/Star-Wars-Jedi-Survivor/search (Game8 states it refuses reuse of its data without permission; not read)",
+        "https://opencritic.com/game/14199/star-wars-jedi-survivor/export (export page asks for credit; no open licence shown; not read)",
+        "https://huggingface.co/datasets/Triaxis/Awakening/blob/main/abilities.jsonl (JSONL of skills, but for a different game, not Jedi; not downloaded)"
+      ],
+      "numbers_found": "Stance usage shares from EA/Respawn's June 2023 player statistics (Single 31%, Dual Wield 29%, Double Bladed 25%, Blaster 8%, Cross Guard 7%), reported by press. These are not a licensed dataset and are not used in any recipe.",
+      "blocker": "No openly licensed skill, stance or perk table with numbers was found. Guide sites reserve rights (Game8), and the community dataset found is for another game.",
+      "tried": [
+        "WebSearch: Jedi Survivor github json data skills stances dataset license",
+        "WebSearch: github Jedi Survivor datamine OR Fallen Order json table stats repository license MIT OR CC0",
+        "WebSearch: Jedi Survivor open data CSV skill tree stances numbers Creative Commons",
+        "get.ts: https://starwars.fandom.com/robots.txt (HTTP 403)"
+      ],
+      "next": "Look for a datamine repository or dataset card with an explicit open licence. Do not extract from game files. Ask the owner about Fandom access before any further reads."
+    }
+  },
+  "policy_notes": [
+    "No licence was found that covers numeric skill, stance or perk data for either title.",
+    "wiki.gg was not used.",
+    "Fandom (starwars.fandom.com and starwarsjedifallenorder.fandom.com) was not read further after its robots.txt returned HTTP 403 to this client.",
+    "Game8 and OpenCritic terms do not grant reuse. They were not fetched."
+  ]
+}

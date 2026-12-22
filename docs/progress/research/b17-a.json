@@ -1,0 +1,32 @@
+{
+  "batch": "b17-a",
+  "game": "the-outer-worlds-2",
+  "date": "2026-12-22",
+  "method": "WebSearch, WebFetch and one get.ts request. No licensed numeric table was found, so no download was kept and no recipe was written.",
+  "state": "Researching",
+  "source": null,
+  "recipe_written": false,
+  "urls_checked": [
+    "https://theouterworlds2.wiki.fextralife.com/Weapons (wiki, no licence stated; not used)",
+    "https://www.nexusmods.com/theouterworlds2/about/stats (statistics page of mod counts, no item data, no licence; not used)",
+    "https://github.com/Vatroslav/outer-worlds-2-inventory (inventory companion; no licence shown; no data file in the repo root; reads the user's own install at run time; README says weapon stats are not shown; rejected)",
+    "https://github.com/FlegoSVK/The-Outer-Worlds-2_TEXT_TOOL_Flego (extracts game localisation text only, not numbers; no licence seen in search snippet; not used)",
+    "https://theouterworlds.fandom.com/robots.txt (HTTP 403 to this client; not accessed further, consistent with the earlier Fandom 402/403 responses)"
+  ],
+  "numbers_found": "None under an open licence.",
+  "blocker": "No openly licensed The Outer Worlds 2 item, weapon, armour or perk table with numbers was found. The GitHub candidates have no licence or contain no data tables. Community guides and wikis state no reuse terms, and Fandom refuses this client. Game-file extraction is not treated as licensed data.",
+  "tried": [
+    "WebSearch: The Outer Worlds 2 weapons armor perks data github json csv license",
+    "WebSearch: The Outer Worlds 2 open dataset item stats CC BY-SA OR CC0 OR MIT",
+    "WebSearch (github.com only): github outer worlds 2 data repository json weapons LICENSE",
+    "WebSearch: Outer Worlds 2 datamine items csv export (results were unrelated mining software)",
+    "WebSearch (github.com only): theouterworlds2 github repository data extraction unpacked tables",
+    "WebFetch: Vatroslav/outer-worlds-2-inventory licence and contents"
+  ],
+  "policy_notes": [
+    "wiki.gg was not used.",
+    "Fandom returned HTTP 403 to this client and was not accessed further.",
+    "Data pulled from the game's own files is not treated as licensed for reuse."
+  ],
+  "next": "Look for a repository that names The Outer Worlds 2 in its title, has a LICENSE file (CC0, MIT, or CC BY-SA), and ships a table of items with numbers. Ask the owner whether a permitted Fandom or other wiki may be used."
+}
