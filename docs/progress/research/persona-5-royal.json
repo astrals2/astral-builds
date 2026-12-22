@@ -1,0 +1,25 @@
+{
+  "slug": "persona-5-royal",
+  "state": "Blocked",
+  "reason": "No source with a licence covering the data and a recipe-compatible format. Same sources as persona-5; Royal data is in PersonaDataRoyal.ts and Data5Royal.ts (TypeScript, not JSON) in chinhodado/persona5_calculator (Apache-2.0, README does not state a data licence).",
+  "tried": [
+    {
+      "source": "https://github.com/chinhodado/persona5_calculator (Apache-2.0)",
+      "result": "PersonaDataRoyal.ts is a TypeScript object literal with an unlabelled stats array of five numbers. Not a recipe format."
+    },
+    {
+      "source": "https://github.com/Squiddleton/Megaten (MIT)",
+      "result": "Atlus retains all rights to the Megami Tensei series; data comes from the wiki and the games. Licence does not clearly cover the data."
+    },
+    {
+      "source": "https://megatenwiki.com",
+      "result": "robots.txt refuses fetching. Not used."
+    },
+    {
+      "source": "https://samurai-gamers.com/persona-5/persona-compendium/",
+      "result": "Tables present but no licence or reuse statement. Not used."
+    }
+  ],
+  "new_hosts": [],
+  "next": "Needs a page with a licence covering reuse and labelled stat columns for Royal."
+}
