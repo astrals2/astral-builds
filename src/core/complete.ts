@@ -20,6 +20,8 @@ export interface FillOptions {
   /** Reason for slots where no number separates the options. The first legal item by name is taken. */
   last: string
   maxEvaluations?: number
+  /** Limits the build already meets. Filling may never break them. */
+  limits?: OptimizeOptions['limits']
 }
 export interface FillResult { config: BuildConfig; reasons: Record<string, string> }
 
@@ -33,7 +35,8 @@ export function completeBuild(adapter: GameAdapter, start: BuildConfig, items: G
   const put = (c: BuildConfig, slot: string, id: string | null): BuildConfig => ({ ...c, slots: { ...c.slots, [slot]: id } })
   const look = (c: BuildConfig, metric: string, sign: number) => {
     const { issues, result } = evaluateContext(adapter, contextFrom(c, index, aux)), v = result.metrics[metric]
-    return { legal: !issues.some((i) => i.level === 'error'), value: v == null ? -Infinity : sign * v }
+    const within = (options.limits ?? []).every((l) => (result.metrics[l.metric] ?? 0) >= (l.min ?? -Infinity) - 1e-9 && (result.metrics[l.metric] ?? 0) <= (l.max ?? Infinity) + 1e-9)
+    return { legal: within && !issues.some((i) => i.level === 'error'), value: v == null ? -Infinity : sign * v }
   }
   const harmless = (c: BuildConfig, floor: number) => { const r = look(c, kept.id, order); return r.legal && r.value >= floor - 1e-9 }
   const candidates = (c: BuildConfig, slotId: string) => {
@@ -49,7 +52,7 @@ export function completeBuild(adapter: GameAdapter, start: BuildConfig, items: G
     const floor = look(config, kept.id, order).value, pool = new Set<string>()
     for (const slot of free) for (const i of candidates(config, slot)) if (!pool.has(i.id) && harmless(put(config, slot, i.id), floor)) pool.add(i.id)
     const assumed = { ...config, inputs: { ...config.inputs, ...stage.inputs } }, sign = adapter.metrics.find((m) => m.id === stage.objective)?.higherIsBetter === false ? -1 : 1
-    const limits = [...(stage.limits ?? []), ...(stage.inputs ? [] : [{ metric: kept.id, [order > 0 ? 'min' : 'max']: order * floor }])]
+    const limits = [...(stage.limits ?? []), ...(options.limits ?? []), ...(stage.inputs ? [] : [{ metric: kept.id, [order > 0 ? 'min' : 'max']: order * floor }])]
     const found = optimize(adapter, assumed, items, aux, { objective: stage.objective, slots: free, pool: [...pool], limits, maxEvaluations: options.maxEvaluations })
     if (!found.feasible) continue
     let next = found.config

@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest'
 import { contextFrom, evaluateContext, indexItems } from '@/core/engine'
 import { adapters } from '@/games/registry'
+import { SPECS } from '../../scripts/builds/specs'
 import { dataset, publishedBuilds } from '../helpers'
 
 const all = publishedBuilds()
@@ -13,6 +14,14 @@ describe.each(games)('%s published builds', (game) => {
       expect(Object.values(b.config.slots).some(Boolean), b.slug).toBe(true)
       expect(evaluateContext(adapter, contextFrom(b.config, index, d.aux)).issues.filter((i) => i.level === 'error'), b.slug).toEqual([])
     }
+  })
+  it('keep every limit they promise', () => {
+    const broken: string[] = []
+    for (const s of SPECS.filter((s) => s.game === game && s.limits)) {
+      const b = mine.find((b) => b.slug === s.slug), m = b && evaluateContext(adapter, contextFrom(b.config, index, d.aux)).result.metrics
+      if (m) for (const l of s.limits!) if ((m[l.metric] ?? 0) < (l.min ?? -Infinity) - 1e-9 || (m[l.metric] ?? 0) > (l.max ?? Infinity) + 1e-9) broken.push(`${s.slug}: ${l.metric} ${m[l.metric]}`)
+    }
+    expect(broken).toEqual([])
   })
   it('leave no slot empty that a legal item could fill', () => {
     const gaps: string[] = []

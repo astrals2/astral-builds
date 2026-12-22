@@ -208,32 +208,35 @@ export function derive(s: Spec): Derived {
     start.slots.weapon = fits.sort((a, b) => (b.stats.raw ?? b.stats.base_atk ?? 0) - (a.stats.raw ?? a.stats.base_atk ?? 0))[0]!.id
   }
   const everySlot = adapter.slots.map((x) => x.id), reasons: Record<string, string> = {}
-  const fill = (c: BuildConfig, stages: FillStage[], slots: string[]) => {
-    const r = completeBuild(adapter, c, items, d.aux, { keep: s.objective, slots, stages, last: FREE, maxEvaluations: 40_000 })
+  const kept = (m: Record<string, number | null>) => (s.limits ?? []).every((l) => (m[l.metric] ?? 0) >= (l.min ?? -Infinity) - 1e-9 && (m[l.metric] ?? 0) <= (l.max ?? Infinity) + 1e-9)
+  const fill = (c: BuildConfig, stages: FillStage[], slots: string[], limits?: Spec['limits']) => {
+    const r = completeBuild(adapter, c, items, d.aux, { keep: s.objective, slots, stages, limits, last: FREE, maxEvaluations: 40_000 })
     Object.assign(reasons, r.reasons)
     return r.config
   }
   if (plan.first) start = fill(start, plan.first(w), [])
   const found = plan.search?.(w, start) ?? optimize(adapter, start, items, d.aux, { objective: s.objective, slots: s.slots ?? [], allocate: s.allocate, limits: s.limits, maxEvaluations: 80_000 })
   let config = found.config
-  const scoreOf = (c: BuildConfig) => { const e = evaluate(adapter, c, d.items, d.aux); return { error: e.issues.find((i) => i.level === 'error'), value: e.result.metrics[s.objective] ?? null } }
+  const scoreOf = (c: BuildConfig) => { const e = evaluate(adapter, c, d.items, d.aux); return { error: e.issues.find((i) => i.level === 'error'), kept: kept(e.result.metrics), value: e.result.metrics[s.objective] ?? null } }
   const main = scoreOf(config)
   if (s.bulk && (main.error || !main.value)) return { skipped: key, log: '' }
   if (main.error || main.value == null) throw new Error(`${key}: ${main.error?.message ?? 'no score'}`)
   // Drop anything that adds nothing, so its slot can be filled for a reason that can be stated.
   if (s.slots) for (const c of contributions(adapter, config, index, d.aux, s.objective)) if (c.loss <= 1e-9 && s.slots.includes(c.slot)) {
     const next = { ...config, slots: { ...config.slots, [c.slot]: null } }, e = scoreOf(next)
-    if (!e.error && Math.abs((e.value ?? 0) - main.value) < 1e-9) config = next
+    if (!e.error && e.kept && Math.abs((e.value ?? 0) - main.value) < 1e-9) config = next
   }
   if (plan.worthwhile?.(config) === false) return { skipped: key, log: '' }
   for (const slot of s.slots ?? []) if (config.slots[slot]) reasons[slot] = `Raises the goal of this build: ${metric.label}`
   if (plan.polish) { const p = plan.polish(w, config); config = p.config; Object.assign(reasons, p.reasons) }
-  config = fill(config, plan.stages(w), [])
+  config = fill(config, plan.stages(w), [], s.limits)
   if (plan.together) { const p = plan.together(w, config); config = p.config; Object.assign(reasons, p.reasons) }
-  config = fill(config, [], everySlot)
+  config = fill(config, [], everySlot, s.limits)
   if (plan.finish) config = plan.finish(w, config)
   const { issues, result } = evaluate(adapter, config, d.items, d.aux), error = issues.find((i) => i.level === 'error'), score = result.metrics[s.objective]!
   if (error || score < main.value - 1e-6) throw new Error(`${key}: ${error?.message ?? `the goal fell from ${main.value} to ${score}`}`)
+
+  if (!kept(result.metrics)) throw new Error(`${key}: a limit of this build is broken`)
 
   const why = new Map<string, string[]>()
   for (const slot of adapter.slots) { const r = config.slots[slot.id] && reasons[slot.id]; if (r) why.set(r, [...(why.get(r) ?? []), slot.label]) }

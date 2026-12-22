@@ -24,6 +24,7 @@ const SOURCES: Record<string, () => Promise<GameDataset>> = {
   'wakfu': async () => (await import('./sources/wakfu')).wakfu(),
   'monster-hunter-rise': async () => (await import('./sources/monster-hunter-rise')).monsterHunterRise(),
   'monster-hunter-generations-ultimate': async () => (await import('./sources/monster-hunter-generations-ultimate')).monsterHunterGenerationsUltimate(),
+  'diablo-ii-resurrected': async () => (await import('./sources/diablo-ii-resurrected')).diablo2Resurrected(),
   'destiny-2': async () => (await import('./sources/destiny')).destiny2(),
 }
 

@@ -33,7 +33,7 @@ export const catalog: CatalogGame[] = [
   g("MMORPGs and MMOs", "mabinogi", "Mabinogi", []),
   g("Action RPGs and Soulslikes", "path-of-exile", "Path of Exile", ["poe","poe1"]),
   g("Action RPGs and Soulslikes", "path-of-exile-2", "Path of Exile 2", ["poe2","poe 2"], "awaiting_data", "Datamined exports exist, but their licence for commercial reuse is unclear."),
-  g("Action RPGs and Soulslikes", "diablo-ii-resurrected", "Diablo II: Resurrected", ["d2r"]),
+  g("Action RPGs and Soulslikes", "diablo-ii-resurrected", "Diablo II: Resurrected", ["d2r"], "available", ""),
   g("Action RPGs and Soulslikes", "diablo-iii", "Diablo III", ["d3"]),
   g("Action RPGs and Soulslikes", "diablo-iv", "Diablo IV", ["d4","diablo 4"]),
   g("Action RPGs and Soulslikes", "last-epoch", "Last Epoch", ["le"]),

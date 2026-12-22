@@ -201,3 +201,27 @@ describe('Monster Hunter Generations Ultimate', () => {
     expect(errors(mh({ weapon: blade.id, head: helm.id }))).toEqual(['head'])
   })
 })
+
+describe('Diablo II: Resurrected', () => {
+  const d2 = (slots: Record<string, string>, inputs = {}) => run('diablo-ii-resurrected', { class: 'class-sorceress', ...slots }, inputs), items = () => dataset('diablo-ii-resurrected').items
+  it('counts skills to all, to the class and to the tree, but not to another class', () => {
+    expect(d2({ helm: 'harlequin-crest' }).result.metrics.tree_skills).toBe(2)
+    expect(d2({ class: 'class-druid', helm: 'jalals-mane' }, { tree: '16' }).result.metrics.tree_skills).toBe(4)
+    expect(d2({ class: 'class-druid', helm: 'jalals-mane' }, { tree: '17' }).result.metrics.tree_skills).toBe(2)
+    expect(errors(d2({ helm: 'jalals-mane' }))).toEqual(['helm'])
+  })
+  it('adds the runes of a runeword to it', () => {
+    // Enigma: +2 skills, 45% faster run; Jah in armour gives 5% life, Ber 8% damage reduction.
+    const e = items().find((i) => i.name === 'Enigma')!.stats
+    expect(e.all_skills).toBe(2); expect(e.frw).toBe(45); expect(e.life_pct).toBe(5); expect(e.dr_pct).toBe(8)
+  })
+  it('gives set bonuses only with enough pieces', () => {
+    const t = items().filter((i) => i.name.startsWith("Tal Rasha's")), bySlot = Object.fromEntries(t.map((i) => [{ body: 'armor' }[i.kind] ?? i.kind, i.id]))
+    expect(t).toHaveLength(5)
+    expect(d2({ helm: bySlot.helm!, belt: bySlot.belt!, armor: bySlot.armor! }).result.metrics.mf! - d2({ helm: bySlot.helm!, belt: bySlot.belt! }).result.metrics.mf!).toBeGreaterThanOrEqual(65)
+  })
+  it('allows no shield beside a two-handed weapon', () => {
+    const two = items().find((i) => i.kind === 'weapon' && i.data!.two && !i.data!.classes)!, shield = items().find((i) => i.kind === 'shield' && !i.data!.classes)!
+    expect(errors(d2({ weapon: two.id, shield: shield.id }))).toContain('shield')
+  })
+})
