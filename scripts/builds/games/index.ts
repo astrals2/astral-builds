@@ -26,6 +26,7 @@ import { darkSouls2 } from './dark-souls-ii'
 import { arcaneOdyssey } from './arcane-odyssey'
 import { helldivers2 } from './helldivers-2'
 import { neverwinter } from './neverwinter'
+import { oldSchoolRunescape } from './old-school-runescape'
 
 export type Quick = Pick<Spec, 'title' | 'category' | 'objective' | 'equip' | 'summary' | 'when'> & Partial<Pick<Spec, 'avoid' | 'adapt' | 'inputs' | 'slots' | 'pool' | 'allocate' | 'limits'>>
 export interface GameBuilds {
@@ -61,4 +62,5 @@ export const GAMES: Record<string, GameBuilds> = {
   'arcane-odyssey': arcaneOdyssey,
   'helldivers-2': helldivers2,
   'neverwinter': neverwinter,
+  'old-school-runescape': oldSchoolRunescape,
 }

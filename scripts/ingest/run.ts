@@ -35,6 +35,7 @@ const SOURCES: Record<string, () => Promise<GameDataset>> = {
   'arcane-odyssey': async () => (await import('./sources/arcane-odyssey')).arcaneOdyssey(),
   'helldivers-2': async () => (await import('./sources/helldivers-2')).helldivers2(),
   'neverwinter': async () => (await import('./sources/neverwinter')).neverwinter(),
+  'old-school-runescape': async () => (await import('./sources/old-school-runescape')).oldSchoolRunescape(),
   'destiny-2': async () => (await import('./sources/destiny')).destiny2(),
 }
 

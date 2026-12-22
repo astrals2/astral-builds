@@ -402,3 +402,31 @@ describe('Neverwinter', () => {
     expect(errors(nw({ class: 'arcanist', mainhand: 'm26-duergar-mercenary-s-steel-pactblade' }))).toEqual(['mainhand'])
   })
 })
+
+describe('Old School RuneScape', () => {
+  const os = (slots: Record<string, string>, inputs = {}) => run('old-school-runescape', slots, inputs), id = (name: string) => dataset('old-school-runescape').items.find((i) => i.name === name)!.id
+  it('works out maximum hit and damage per second for a whip', () => {
+    const m = os({ weapon: id('Abyssal whip') }, { target_defence: 100, target_bonus: 50 }).result.metrics
+    // Effective strength 99 + 3 + 8 = 110, strength bonus 82. 4 ticks of 0.6 s.
+    expect(m.max_hit).toBe(Math.floor((110 * (82 + 64) + 320) / 640))
+    const attack = 107 * (82 + 64), defence = 109 * (50 + 64), chance = 1 - (defence + 2) / (2 * (attack + 1))
+    expect(m.accuracy).toBeCloseTo(chance * 100, 6); expect(m.dps).toBeCloseTo((chance * m.max_hit!) / 2 / 2.4, 6)
+  })
+  it('counts ammunition only for a weapon that fires it', () => {
+    const arrows = id('Dragon arrow'), bow = id('Twisted bow')
+    expect(os({ weapon: bow, ammo: arrows }).result.metrics.max_hit!).toBeGreaterThan(os({ weapon: bow }).result.metrics.max_hit!)
+    expect(errors(os({ weapon: id('Armadyl crossbow'), ammo: arrows }))).toEqual(['ammo'])
+    // Some crossbows fire only bolts of their own.
+    expect(errors(os({ weapon: id('Ascension crossbows'), ammo: id('Onyx bolts') }))).toEqual(['ammo']); expect(errors(os({ weapon: id('Ascension crossbows'), ammo: id('Ascension bolts') }))).toEqual([])
+    expect(errors(os({ weapon: id('Rune crossbow'), ammo: id('Sunlight antler bolts') }))).toEqual(['ammo'])
+  })
+  it('leaves out gear that exists only in events, minigames and other game modes', () => {
+    const names = new Set(dataset('old-school-runescape').items.map((i) => i.name))
+    expect(['Emperor ring', 'Thousand-dragon ward', 'Wilderness champion amulet', 'Blunt arrow', "Vesta's chainbody", 'The dogsword', "V's helm"].filter((n) => names.has(n))).toEqual([])
+    expect(['Torva platebody', 'Amulet of torture', 'Avernic defender', 'Ultor ring'].filter((n) => !names.has(n))).toEqual([])
+  })
+  it('refuses a shield next to a two-handed weapon and gear above your level', () => {
+    expect(errors(os({ weapon: id('Twisted bow'), shield: id('Avernic defender') }))).toEqual(['shield'])
+    expect(errors(os({ weapon: id('Abyssal whip') }, { attack: 60 }))).toEqual(['weapon'])
+  })
+})

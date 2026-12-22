@@ -15,7 +15,7 @@ export const catalog: CatalogGame[] = [
   g("MMORPGs and MMOs", "lost-ark", "Lost Ark", []),
   g("MMORPGs and MMOs", "albion-online", "Albion Online", []),
   g("MMORPGs and MMOs", "runescape-3", "RuneScape 3", ["rs3"]),
-  g("MMORPGs and MMOs", "old-school-runescape", "Old School RuneScape", ["osrs"]),
+  g("MMORPGs and MMOs", "old-school-runescape", "Old School RuneScape", ["osrs"], "available", ""),
   g("MMORPGs and MMOs", "new-world-aeternum", "New World: Aeternum", [], 'legacy', 'Amazon Games ends service on 31 January 2027 (announced January 2026).'),
   g("MMORPGs and MMOs", "throne-and-liberty", "Throne and Liberty", ["tl"]),
   g("MMORPGs and MMOs", "star-wars-the-old-republic", "Star Wars: The Old Republic", ["swtor"]),
