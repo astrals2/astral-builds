@@ -398,6 +398,18 @@
   "notes": "25 Pokémon as they were in October 2021. The game has changed many numbers since, and newer Pokémon are missing."
  },
  {
+  "game": "ragnarok-online",
+  "id": "rathena",
+  "name": "rAthena renewal item database",
+  "url": "https://github.com/rathena/rathena",
+  "type": "community_reference",
+  "licence": "GPL-3.0 (rAthena). Ragnarok Online © Gravity and Lee Myoungjin",
+  "reliability": "medium",
+  "publishedAt": "2026-12-03",
+  "verifiedAt": "2026-12-22",
+  "notes": "A community server emulator, not the official game. Values can differ on official servers. This data file is derived from GPL-3.0 files and stays under that licence."
+ },
+ {
   "game": "summoners-war-sky-arena",
   "id": "swarfarm",
   "name": "SWARFARM bestiary",

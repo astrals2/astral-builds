@@ -1,11 +1,11 @@
 # Progress
 
-- Games with builds: 38
-- Builds: 9910
+- Games with builds: 39
+- Builds: 10002
 - Games in the catalogue: 100
-- Waiting: 63
+- Waiting: 62
 - Blocked: 2
-- Last commit: 6936701
+- Last commit: c07ae0d
 
 ## Builds per game
 
@@ -38,6 +38,7 @@
 - path-of-exile-2: 286
 - path-of-exile: 560
 - pokemon-unite: 150
+- ragnarok-online: 92
 - summoners-war-sky-arena: 1648
 - titan-quest: 308
 - tom-clancys-the-division-2: 91

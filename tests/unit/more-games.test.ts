@@ -549,3 +549,12 @@ describe('Ragnarok Online', () => {
     expect(errors(run('ragnarok-online', { class: 'knight', weapon: two.id, shield: shield.id }))).toEqual(['shield'])
   })
 })
+
+describe('Palworld', () => {
+  const data = dataset('palworld'), id = (name: string) => data.items.find((i) => i.name === name)!.id
+  it('adds work levels of the team and lets each species in once', () => {
+    const r = run('palworld', { 'pal-1': id('Nyafia') })
+    expect(r.result.metrics).toMatchObject({ handiwork: 4, mining: 0, hp: 110 })
+    expect(errors(run('palworld', { 'pal-1': id('Nyafia'), 'pal-2': id('Nyafia') }))).toEqual(['pal-2'])
+  })
+})

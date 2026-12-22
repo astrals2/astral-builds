@@ -72,12 +72,6 @@
   "reason": "No source checked yet."
  },
  {
-  "slug": "ragnarok-online",
-  "name": "Ragnarok Online",
-  "state": "License Verified",
-  "reason": "rathena/rathena db, GPL-3.0."
- },
- {
   "slug": "eve-online",
   "name": "EVE Online",
   "state": "Source Research",

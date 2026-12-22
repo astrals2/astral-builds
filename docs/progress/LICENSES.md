@@ -38,6 +38,7 @@ Game names and game data belong to their publishers. A repository licence covers
 | path-of-exile-2 | [Path of Building Community](https://github.com/PathOfBuildingCommunity/PathOfBuilding-PoE2) | MIT (code and files); game data © Grinding Gear Games | 2026-12-22 |
 | path-of-exile | [Path of Building Community](https://github.com/PathOfBuildingCommunity/PathOfBuilding) | MIT (code and files); game data © Grinding Gear Games | 2026-12-22 |
 | pokemon-unite | [PvPoke UNITE](https://github.com/pvpoke/pvpoke-unite) | MIT (code and files); game data © The Pokémon Company, TiMi Studio Group | 2026-12-22 |
+| ragnarok-online | [rAthena renewal item database](https://github.com/rathena/rathena) | GPL-3.0 (rAthena). Ragnarok Online © Gravity and Lee Myoungjin | 2026-12-22 |
 | summoners-war-sky-arena | [SWARFARM bestiary](https://github.com/swarfarm/swarfarm) | Apache-2.0 (code and files); game data © Com2uS | 2026-12-22 |
 | summoners-war-sky-arena | [Summoners War Exporter](https://github.com/Xzandro/sw-exporter) | Apache-2.0 | 2026-12-22 |
 | titan-quest | [Titan Quest Calculator by ByteSquire](https://github.com/ByteSquire/TitanQuestCalculator) | MIT (code and files); game data © THQ Nordic | 2026-12-22 |

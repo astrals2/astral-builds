@@ -4,7 +4,7 @@ export interface CatalogGame { slug: string; name: string; section: string; stat
 const waiting = 'No verified dataset yet. Server status has not been checked.'
 const g = (section: string, slug: string, name: string, aliases: string[] = [], status: GameStatus = 'awaiting_data', note = status === 'awaiting_data' ? waiting : ''): CatalogGame => ({ slug, name, section, status, note, aliases })
 
-/** The 100 games from the founding brief. A listing here is not a claim of content: see `status`. */
+/** The games of the founding brief and those added since. A listing here is not a claim of content: see `status`. */
 export const catalog: CatalogGame[] = [
   g("MMORPGs and MMOs", "world-of-warcraft", "World of Warcraft", ["wow","retail"]),
   g("MMORPGs and MMOs", "world-of-warcraft-classic", "World of Warcraft Classic", ["wow classic"], "available", ""),
@@ -31,6 +31,7 @@ export const catalog: CatalogGame[] = [
   g("MMORPGs and MMOs", "the-lord-of-the-rings-online", "The Lord of the Rings Online", ["lotro"]),
   g("MMORPGs and MMOs", "adventurequest-worlds", "AdventureQuest Worlds", ["aqw"]),
   g("MMORPGs and MMOs", "mabinogi", "Mabinogi", []),
+  g("Survival and crafting", "palworld", "Palworld", [], "available", ""),
   g("Action RPGs and Soulslikes", "path-of-exile", "Path of Exile", ["poe","poe1"], "available", ""),
   g("Action RPGs and Soulslikes", "path-of-exile-2", "Path of Exile 2", ["poe2","poe 2"], "available", ""),
   g("Action RPGs and Soulslikes", "diablo-ii-resurrected", "Diablo II: Resurrected", ["d2r"], "available", ""),
