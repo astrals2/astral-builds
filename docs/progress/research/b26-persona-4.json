@@ -1,0 +1,26 @@
+{
+  "games": {
+    "persona-4": {
+      "state": "Completed",
+      "recipe": "src/games/recipes/persona-4.json",
+      "source": "https://raw.githubusercontent.com/aqiu384/megaten-fusion-tool/master/src/app/p4/data/demon-data.json",
+      "licence": "The Unlicense, https://github.com/aqiu384/megaten-fusion-tool/blob/master/LICENSE.md (repository licence field: unlicense)",
+      "stats": ["Strength", "Magic", "Endurance", "Agility", "Luck"],
+      "limitations": ["base stats only", "no acquisition or unlock data in the same file", "game version not stated", "party size of three is a choice of the recipe"]
+    },
+    "persona-4-golden": {
+      "state": "Completed",
+      "recipe": "src/games/recipes/persona-4-golden.json",
+      "source": "https://raw.githubusercontent.com/aqiu384/megaten-fusion-tool/master/src/app/p4/data/golden-demon-data.json",
+      "licence": "The Unlicense, https://github.com/aqiu384/megaten-fusion-tool/blob/master/LICENSE.md (repository licence field: unlicense)",
+      "stats": ["Strength", "Magic", "Endurance", "Agility", "Luck"],
+      "limitations": ["base stats only", "unlock data in a separate file, not used", "game version not stated", "party size of three is a choice of the recipe"]
+    }
+  },
+  "rejected_sources": [
+    {"url": "https://megatenwiki.com/wiki/Template:P4_Persona_Stats", "reason": "robots.txt blocks AI training and get.ts refuses its robots.txt"},
+    {"url": "https://megamitensei.fandom.com/wiki/Persona_4_Golden", "reason": "fandom answered 402/403 to fetches; host not on the allowlist"},
+    {"url": "https://github.com/aqiu384/megaten-database", "reason": "no licence (repository licence field is null)"},
+    {"url": "https://github.com/arantius/persona-fusion-calculator", "reason": "Apache-2.0 for code; data4golden.js has arcana, level and name only, no stats"}
+  ]
+}
