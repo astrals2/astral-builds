@@ -4,17 +4,17 @@ import { indexItems, type ItemIndex } from '@/core/engine'
 import type { GameAdapter, GameItem } from '@/core/types'
 import { getAdapter } from '@/games/registry'
 
-export interface GameData { adapter: GameAdapter; items: GameItem[]; index: ItemIndex; aux: Record<string, unknown> }
+export interface GameData { adapter: GameAdapter; items: GameItem[]; index: ItemIndex; aux: Record<string, unknown>; images: Record<string, string> }
 /** `version` is part of the address, so the browser can cache the file for good. */
 export function useGameData(game: string, version: number): { data: GameData | null; failed: boolean; retry: () => void } {
-  const [raw, setRaw] = useState<{ items: GameItem[]; aux: Record<string, unknown> } | null>(null), [failed, setFailed] = useState(false), [n, setN] = useState(0)
+  const [raw, setRaw] = useState<{ items: GameItem[]; aux: Record<string, unknown>; images: Record<string, string> } | null>(null), [failed, setFailed] = useState(false), [n, setN] = useState(0)
   useEffect(() => {
     let live = true
-    fetch(`/api/games/${game}/data?v=${version}`).then((r) => (r.ok ? r.json() : Promise.reject(r.status))).then((d) => { if (live) setRaw(d) }, () => { if (live) setFailed(true) })
+    fetch(`/api/games/${game}/data?v=${version}&a=1`).then((r) => (r.ok ? r.json() : Promise.reject(r.status))).then((d) => { if (live) setRaw(d) }, () => { if (live) setFailed(true) })
     return () => { live = false }
   }, [game, version, n])
   const adapter = getAdapter(game)
-  const data = useMemo(() => (raw && adapter ? { adapter, items: raw.items, index: indexItems(raw.items), aux: raw.aux } : null), [raw, adapter])
+  const data = useMemo(() => (raw && adapter ? { adapter, items: raw.items, index: indexItems(raw.items), aux: raw.aux, images: raw.images ?? {} } : null), [raw, adapter])
   return { data, failed, retry: () => { setFailed(false); setN(n + 1) } }
 }
 /** Counts one use. Honours Do Not Track and Global Privacy Control. */
