@@ -5,53 +5,43 @@
  },
  "diablo-ii": {
   "state": "Researching",
-  "reason": "No classic data found. blizzhackers/d2data is Resurrected, already used. MephisTools/node-diablo2-data (MIT) only has data/pod_1.13d/, whose name points to the Path of Diablo mod, not the original game; not imported. See research/b12-a.json.",
-  "attempts": 2
+  "reason": "No classic data found. blizzhackers/d2data is Resurrected, already used. MephisTools/node-diablo2-data (MIT) only has data/pod_1.13d/, whose name points to the Path of Diablo mod, not the original game; not imported. See research/b12-a.json."
  },
  "crowfall": {
   "state": "Researching",
-  "reason": "Crowcaine/crowfall-data (MIT) has one JavaScript file per power and no item table. Needs a reader for those files. See research/b12-c.json.",
-  "attempts": 2
+  "reason": "Crowcaine/crowfall-data (MIT) has one JavaScript file per power and no item table. Needs a reader for those files. See research/b12-c.json."
  },
  "shroud-of-the-avatar": {
   "state": "Researching",
-  "reason": "sotawiki.org is CC BY 3.0, but its pages are prose, not tables. See research/b12-c.json.",
-  "attempts": 2
+  "reason": "sotawiki.org is CC BY 3.0, but its pages are prose, not tables. See research/b12-c.json."
  },
  "mir4": {
   "state": "Researching",
-  "reason": "No licensed data found. See research/b12-c.json.",
-  "attempts": 2
+  "reason": "No licensed data found. See research/b12-c.json."
  },
  "night-crows": {
   "state": "Researching",
-  "reason": "No data found. See research/b12-c.json.",
-  "attempts": 2
+  "reason": "No data found. See research/b12-c.json."
  },
  "diablo-immortal": {
   "state": "Researching",
-  "reason": "No licensed data found. See research/b12-d.json.",
-  "attempts": 2
+  "reason": "No licensed data found. See research/b12-d.json."
  },
  "torchlight-iii": {
   "state": "Researching",
-  "reason": "No licensed data found; the Fandom wiki refuses automated reading. See research/b12-d.json.",
-  "attempts": 2
+  "reason": "No licensed data found; the Fandom wiki refuses automated reading. See research/b12-d.json."
  },
  "the-elder-scrolls-iii-morrowind": {
   "state": "Researching",
-  "reason": "No licensed item table found; UESP's robots.txt refuses AI agents. See research/b12-b.json.",
-  "attempts": 2
+  "reason": "No licensed item table found; UESP's robots.txt refuses AI agents. See research/b12-b.json."
  },
  "the-elder-scrolls-iv-oblivion": {
   "state": "Researching",
-  "reason": "No licensed item table found; UESP's robots.txt refuses AI agents. See research/b12-b.json.",
-  "attempts": 2
+  "reason": "No licensed item table found; UESP's robots.txt refuses AI agents. See research/b12-b.json."
  },
  "guild-wars-2": {
   "state": "Researching",
-  "reason": "Official API works without a key, but ArenaNet's current terms could not be read (empty page, 403). Needs a reading of them before import.",
-  "attempts": 1
+  "reason": "Official API works without a key, but ArenaNet's current terms could not be read (empty page, 403). Needs a reading of them before import."
  },
  "eve-online": {
   "state": "Source verified",
@@ -60,8 +50,7 @@
  },
  "dead-cells": {
   "state": "Researching",
-  "reason": "raeneau/DeadCells-DatabaseInfo (MIT, 2023) checked: it has internal ids and French names, not the official English names, and weapon files hold only hit data. Needs a source of the English names. Fandom answers 402/403 to automated reading.",
-  "attempts": 1
+  "reason": "raeneau/DeadCells-DatabaseInfo (MIT, 2023) checked: it has internal ids and French names, not the official English names, and weapon files hold only hit data. Needs a source of the English names. Fandom answers 402/403 to automated reading."
  },
  "arknights": {
   "state": "Completed",
@@ -69,13 +58,11 @@
  },
  "blue-archive": {
   "state": "Researching",
-  "reason": "SchaleDB has no licence; arufars/api-blue-archive (MIT) covers code only; bluearchive.wiki robots.txt disallows the API.",
-  "attempts": 1
+  "reason": "SchaleDB has no licence; arufars/api-blue-archive (MIT) covers code only; bluearchive.wiki robots.txt disallows the API."
  },
  "project-zomboid": {
   "state": "Researching",
-  "reason": "pmelanson/zomboid-scripts reads only Workshop mods, so the dump has no vanilla weapons. pzwiki.net refuses AI agents in robots.txt.",
-  "attempts": 1
+  "reason": "pmelanson/zomboid-scripts reads only Workshop mods, so the dump has no vanilla weapons. pzwiki.net refuses AI agents in robots.txt."
  },
  "heroes-of-the-storm": {
   "state": "Completed",
@@ -83,18 +70,15 @@
  },
  "albion-online": {
   "state": "Researching",
-  "reason": "ao-bin-dumps and albiondata-bin-dumper have no licence. OpenAlbion/api claims MIT but its LICENSE file answers 404 and the data is from the wiki and game dumps.",
-  "attempts": 1
+  "reason": "ao-bin-dumps and albiondata-bin-dumper have no licence. OpenAlbion/api claims MIT but its LICENSE file answers 404 and the data is from the wiki and game dumps."
  },
  "final-fantasy-xiv": {
   "state": "Researching",
-  "reason": "No reuse grant for the data on XIVAPI, ffxiv-datamining or EXDSchema; their licences cover code.",
-  "attempts": 1
+  "reason": "No reuse grant for the data on XIVAPI, ffxiv-datamining or EXDSchema; their licences cover code."
  },
  "wuthering-waves": {
   "state": "Researching",
-  "reason": "Data repositories have no licence; Fandom answers 402/403; Moegirlpedia refuses unauthorised API calls.",
-  "attempts": 1
+  "reason": "Data repositories have no licence; Fandom answers 402/403; Moegirlpedia refuses unauthorised API calls."
  },
  "fire-emblem-heroes": {
   "state": "Completed",
@@ -102,23 +86,19 @@
  },
  "valheim": {
   "state": "Researching",
-  "reason": "Repositories have no licence or no item stats; Fandom terms could not be read.",
-  "attempts": 1
+  "reason": "Repositories have no licence or no item stats; Fandom terms could not be read."
  },
  "rust": {
   "state": "Researching",
-  "reason": "Repositories found have no licence; Fandom and RustLabs terms could not be read.",
-  "attempts": 1
+  "reason": "Repositories found have no licence; Fandom and RustLabs terms could not be read."
  },
  "brotato": {
   "state": "Researching",
-  "reason": "Repository found has no licence; the Brotato wiki terms forbid automated queries.",
-  "attempts": 1
+  "reason": "Repository found has no licence; the Brotato wiki terms forbid automated queries."
  },
  "risk-of-rain-2": {
   "state": "Researching",
-  "reason": "Repositories have no licence or copy wiki.gg; Fandom answers 403.",
-  "attempts": 1
+  "reason": "Repositories have no licence or copy wiki.gg; Fandom answers 403."
  },
  "hades": {
   "state": "Source found",
@@ -186,8 +166,7 @@
  },
  "escape-from-tarkov": {
   "state": "Researching",
-  "reason": "sp-tarkov/server, NCSA. templates/items.json is a Git LFS pointer and media.githubusercontent.com answers 404 (2026-12-22); try another copy of the item database. TarkovTracker/tarkovdata has items.en.json but no licence; ask its maintainers.",
-  "attempts": 1
+  "reason": "sp-tarkov/server, NCSA. templates/items.json is a Git LFS pointer and media.githubusercontent.com answers 404 (2026-12-22); try another copy of the item database. TarkovTracker/tarkovdata has items.en.json but no licence; ask its maintainers."
  },
  "yu-gi-oh-master-duel": {
   "state": "Completed",
@@ -199,93 +178,75 @@
  },
  "the-elder-scrolls-online": {
   "state": "Researching",
-  "reason": "UESP text is reported as CC BY-SA 2.5 (search snippets only); its copyright page and esoapi.uesp.net answered 403, and game-extracted data belongs to ZeniMax.",
-  "attempts": 2
+  "reason": "UESP text is reported as CC BY-SA 2.5 (search snippets only); its copyright page and esoapi.uesp.net answered 403, and game-extracted data belongs to ZeniMax."
  },
  "black-desert-online": {
   "state": "Researching",
-  "reason": "BDO-REST-API (MIT) covers code only and bdo-data-extractor has no data licence.",
-  "attempts": 2
+  "reason": "BDO-REST-API (MIT) covers code only and bdo-data-extractor has no data licence."
  },
  "lost-ark": {
   "state": "Researching",
-  "reason": "Official developer API exists (developer-lostark.game.onstove.com), but its terms page was not read and it needs a key. Engraving simulators found have no licence.",
-  "attempts": 2
+  "reason": "Official developer API exists (developer-lostark.game.onstove.com), but its terms page was not read and it needs a key. Engraving simulators found have no licence."
  },
  "runescape-3": {
   "state": "Researching",
-  "reason": "runescape.wiki robots.txt blocks AI agents and disallows api.php. No other licensed RS3 data found.",
-  "attempts": 2
+  "reason": "runescape.wiki robots.txt blocks AI agents and disallows api.php. No other licensed RS3 data found."
  },
  "new-world-aeternum": {
   "state": "Researching",
-  "reason": "No open data project found. The game's closure was announced in 2025.",
-  "attempts": 2
+  "reason": "No open data project found. The game's closure was announced in 2025."
  },
  "throne-and-liberty": {
   "state": "Researching",
-  "reason": "Official terms answered 403, no API found, and the repositories found hold no reusable item data.",
-  "attempts": 2
+  "reason": "Official terms answered 403, no API found, and the repositories found hold no reusable item data."
  },
  "star-wars-the-old-republic": {
   "state": "Researching",
-  "reason": "Data repositories found have no licence; publisher legal pages answered 404.",
-  "attempts": 2
+  "reason": "Data repositories found have no licence; publisher legal pages answered 404."
  },
  "maplestory": {
   "state": "Researching",
-  "reason": "Nexon Open API terms limit retention to 30 days and bar redistribution; maplestory.io states no data licence.",
-  "attempts": 2
+  "reason": "Nexon Open API terms limit retention to 30 days and bar redistribution; maplestory.io states no data licence."
  },
  "blade-soul": {
   "state": "Researching",
-  "reason": "No official data API; BladeSoulTool (GPL-2.0, 2016) says nothing about game data.",
-  "attempts": 2
+  "reason": "No official data API; BladeSoulTool (GPL-2.0, 2016) says nothing about game data."
  },
  "aion": {
   "state": "Researching",
-  "reason": "No licence or permission for reuse of Aion data found; the official legal page was not read (redirect). Ask NCSoft/PLAYNC.",
-  "attempts": 3
+  "reason": "No licence or permission for reuse of Aion data found; the official legal page was not read (redirect). Ask NCSoft/PLAYNC."
  },
  "the-lord-of-the-rings-online": {
   "state": "Researching",
-  "reason": "LotroCompanion repositories show no data licence (SourceForge lists Apache-2.0, for code); lotro-wiki licence unread behind a bot check.",
-  "attempts": 3
+  "reason": "LotroCompanion repositories show no data licence (SourceForge lists Apache-2.0, for code); lotro-wiki licence unread behind a bot check."
  },
  "mabinogi": {
   "state": "Researching",
-  "reason": "Nexon Open API terms bar transfer of derived data and it has no build data; Mabinogi World Wiki robots.txt blocks AI agents.",
-  "attempts": 3
+  "reason": "Nexon Open API terms bar transfer of derived data and it has no build data; Mabinogi World Wiki robots.txt blocks AI agents."
  },
  "grim-dawn": {
   "state": "Researching",
-  "reason": "No Crate licence or policy for game data; community item dumps and repositories state no licence.",
-  "attempts": 3
+  "reason": "No Crate licence or policy for game data; community item dumps and repositories state no licence."
  },
  "torchlight-infinite": {
   "state": "Researching",
-  "reason": "XD EULA bars copying and redistribution (not confirmed to cover this game); the TLI Builder data licence bars rehosting.",
-  "attempts": 3
+  "reason": "XD EULA bars copying and redistribution (not confirmed to cover this game); the TLI Builder data licence bars rehosting."
  },
  "titan-quest-ii": {
   "state": "Researching",
-  "reason": "No open dataset found, only press and commercial guide sites. fonsleenaars/tqdb (MIT) covers Titan Quest Anniversary Edition, not this game.",
-  "attempts": 3
+  "reason": "No open dataset found, only press and commercial guide sites. fonsleenaars/tqdb (MIT) covers Titan Quest Anniversary Edition, not this game."
  },
  "undecember": {
   "state": "Researching",
-  "reason": "No data repository found; the Fandom wiki licence and robots.txt could not be read (402/403).",
-  "attempts": 3
+  "reason": "No data repository found; the Fandom wiki licence and robots.txt could not be read (402/403)."
  },
  "wolcen-lords-of-mayhem": {
   "state": "Researching",
-  "reason": "Wolcen EULA art. 13.2(b) forbids copying or exporting game components; no licensed dataset found.",
-  "attempts": 3
+  "reason": "Wolcen EULA art. 13.2(b) forbids copying or exporting game components; no licensed dataset found."
  },
  "bloodborne": {
   "state": "Researching",
-  "reason": "No dataset with a data licence found; datamine sheet and Paramdex have none; Fandom terms could not be read (402/403).",
-  "attempts": 3
+  "reason": "No dataset with a data licence found; datamine sheet and Paramdex have none; Fandom terms could not be read (402/403)."
  },
  "magic-the-gathering-arena": {
   "state": "Source verified",
@@ -298,48 +259,39 @@
  },
  "nioh": {
   "state": "Researching",
-  "reason": "No dataset or openly licensed table found; guides, wikis and sheets state no licence.",
-  "attempts": 2
+  "reason": "No dataset or openly licensed table found; guides, wikis and sheets state no licence."
  },
  "nioh-2": {
   "state": "Researching",
-  "reason": "No dataset or openly licensed table found. Kenja-mc/nioh4p is a mod with no item data.",
-  "attempts": 2
+  "reason": "No dataset or openly licensed table found. Kenja-mc/nioh4p is a mod with no item data."
  },
  "wo-long-fallen-dynasty": {
   "state": "Researching",
-  "reason": "No dataset or openly licensed table found.",
-  "attempts": 2
+  "reason": "No dataset or openly licensed table found."
  },
  "lies-of-p": {
   "state": "Researching",
-  "reason": "No data repository found; the tables on Fextralife and Samurai Gamers are not openly licensed.",
-  "attempts": 2
+  "reason": "No data repository found; the tables on Fextralife and Samurai Gamers are not openly licensed."
  },
  "destiny": {
   "state": "Researching",
-  "reason": "No open Destiny 1 equipment table; Bungie API terms apply and community data found is for Destiny 2 or has no licence.",
-  "attempts": 2
+  "reason": "No open Destiny 1 equipment table; Bungie API terms apply and community data found is for Destiny 2 or has no licence."
  },
  "the-first-descendant": {
   "state": "Researching",
-  "reason": "Nexon's static files are the only structured source and its API terms forbid storage and redistribution.",
-  "attempts": 2
+  "reason": "Nexon's static files are the only structured source and its API terms forbid storage and redistribution."
  },
  "tom-clancys-the-division": {
   "state": "Researching",
-  "reason": "The scraped data of the builds project has no licence; Fandom robots.txt answered 403.",
-  "attempts": 2
+  "reason": "The scraped data of the builds project has no licence; Fandom robots.txt answered 403."
  },
  "borderlands-3": {
   "state": "Researching",
-  "reason": "Data repositories license code only or have no licence; Fandom robots.txt answered 403.",
-  "attempts": 2
+  "reason": "Data repositories license code only or have no licence; Fandom robots.txt answered 403."
  },
  "borderlands-4": {
   "state": "Researching",
-  "reason": "monokrome/bl4 (BSD-2 for code) was not opened past share/manifest; the owner should decide whether game-derived data in such repositories is acceptable.",
-  "attempts": 2
+  "reason": "monokrome/bl4 (BSD-2 for code) was not opened past share/manifest; the owner should decide whether game-derived data in such repositories is acceptable."
  },
  "punishing-gray-raven": {
   "state": "Completed",
@@ -347,33 +299,27 @@
  },
  "tiny-tinas-wonderlands": {
   "state": "Researching",
-  "reason": "No licensed item or build table found; the GitHub tools found are extraction code. Fandom not read.",
-  "attempts": 2
+  "reason": "No licensed item or build table found; the GitHub tools found are extraction code. Fandom not read."
  },
  "outriders": {
   "state": "Researching",
-  "reason": "No repository found; Fandom robots.txt answered 403.",
-  "attempts": 2
+  "reason": "No repository found; Fandom robots.txt answered 403."
  },
  "warhammer-40-000-darktide": {
   "state": "Researching",
-  "reason": "Data repositories are decompiled scripts without a licence; hadrons-blessing (MIT) takes builds from Games Lantern, which has no licence.",
-  "attempts": 2
+  "reason": "Data repositories are decompiled scripts without a licence; hadrons-blessing (MIT) takes builds from Games Lantern, which has no licence."
  },
  "warhammer-vermintide-2": {
   "state": "Researching",
-  "reason": "Fandom answered 403; no data repository with a clear licence found.",
-  "attempts": 2
+  "reason": "Fandom answered 403; no data repository with a clear licence found."
  },
  "honkai-impact-3rd": {
   "state": "Researching",
-  "reason": "No data repository found; Fandom licence and robots.txt could not be read (403/402).",
-  "attempts": 2
+  "reason": "No data repository found; Fandom licence and robots.txt could not be read (403/402)."
  },
  "raid-shadow-legends": {
   "state": "Researching",
-  "reason": "raid-data (npm) answered 403 and Da-Teach/RaidStaticData 404; licences unknown, and the data appears to come from the game.",
-  "attempts": 2
+  "reason": "raid-data (npm) answered 403 and Da-Teach/RaidStaticData 404; licences unknown, and the data appears to come from the game."
  },
  "smite": {
   "state": "Source found",
@@ -382,78 +328,63 @@
  },
  "smite-2": {
   "state": "Researching",
-  "reason": "wiki.smite2.com robots.txt blocks AI agents (ClaudeBot); no other licensed item table found.",
-  "attempts": 2
+  "reason": "wiki.smite2.com robots.txt blocks AI agents (ClaudeBot); no other licensed item table found."
  },
  "honor-of-kings": {
   "state": "Researching",
-  "reason": "No licensed item data found; MLBB-API is another game and hok_env is a training environment.",
-  "attempts": 2
+  "reason": "No licensed item data found; MLBB-API is another game and hok_env is a training environment."
  },
  "league-of-legends-wild-rift": {
   "state": "Researching",
-  "reason": "Riot wiki robots.txt blocks AI agents; Fandom robots.txt answered 403; repositories found have no item stats; Data Dragon does not cover Wild Rift.",
-  "attempts": 1
+  "reason": "Riot wiki robots.txt blocks AI agents; Fandom robots.txt answered 403; repositories found have no item stats; Data Dragon does not cover Wild Rift."
  },
  "blox-fruits": {
   "state": "Researching",
-  "reason": "hnajid/blox-fruits-data has no licence and holds trading values only; Fandom answered 403/402.",
-  "attempts": 1
+  "reason": "hnajid/blox-fruits-data has no licence and holds trading values only; Fandom answered 403/402."
  },
  "deepwoken": {
   "state": "Researching",
-  "reason": "pocamind/data has the tables but no licence (checked 2026-12-22); the owner could ask its maintainer. Fandom robots.txt answered 403.",
-  "attempts": 1
+  "reason": "pocamind/data has the tables but no licence (checked 2026-12-22); the owner could ask its maintainer. Fandom robots.txt answered 403."
  },
  "type-soul": {
   "state": "Researching",
-  "reason": "No licensed repository or table found; guide sites state no licence.",
-  "attempts": 1
+  "reason": "No licensed repository or table found; guide sites state no licence."
  },
  "peroxide": {
   "state": "Researching",
-  "reason": "No data repository found; the Trello board and guides state no reuse licence.",
-  "attempts": 1
+  "reason": "No data repository found; the Trello board and guides state no reuse licence."
  },
  "jujutsu-infinite": {
   "state": "Researching",
-  "reason": "The community wiki found is All rights reserved with no numeric stats; the repository found is a script, not data.",
-  "attempts": 1
+  "reason": "The community wiki found is All rights reserved with no numeric stats; the repository found is a script, not data."
  },
  "grand-piece-online": {
   "state": "Researching",
-  "reason": "Repositories found are macros; guide sites state no licence.",
-  "attempts": 1
+  "reason": "Repositories found are macros; guide sites state no licence."
  },
  "shindo-life": {
   "state": "Researching",
-  "reason": "Repositories found are scripts with no data licence.",
-  "attempts": 1
+  "reason": "Repositories found are scripts with no data licence."
  },
  "anime-vanguards": {
   "state": "Researching",
-  "reason": "Repositories found are macros; the terms of the stat sites (animevanguardsunitstats.pages.dev, bloxodes.com) were not read; Fandom answered 402.",
-  "attempts": 1
+  "reason": "Repositories found are macros; the terms of the stat sites (animevanguardsunitstats.pages.dev, bloxodes.com) were not read; Fandom answered 402."
  },
  "world-zero": {
   "state": "Researching",
-  "reason": "Repositories found are unlicensed scripts; no weapon stat table with a licence found.",
-  "attempts": 1
+  "reason": "Repositories found are unlicensed scripts; no weapon stat table with a licence found."
  },
  "final-fantasy-xi": {
   "state": "Researching",
-  "reason": "LandSandBoat/server sql tables (code GPL-3.0; no stated licence for the game-derived data) lack modifier names and official item names. Needs a licence decision and custom code.",
-  "attempts": 1
+  "reason": "LandSandBoat/server sql tables (code GPL-3.0; no stated licence for the game-derived data) lack modifier names and official item names. Needs a licence decision and custom code."
  },
  "guild-wars": {
   "state": "Researching",
-  "reason": "build-wars/gw-skilldata (MIT) has skills but no builds; PvXwiki licence unverified (Fandom robots.txt answered 403); wiki.guildwars.com answered 403.",
-  "attempts": 1
+  "reason": "build-wars/gw-skilldata (MIT) has skills but no builds; PvXwiki licence unverified (Fandom robots.txt answered 403); wiki.guildwars.com answered 403."
  },
  "black-desert-mobile": {
   "state": "Researching",
-  "reason": "No licensed data found (web search only).",
-  "attempts": 1
+  "reason": "No licensed data found (web search only)."
  },
  "new-world": {
   "state": "Blocked",
@@ -467,28 +398,23 @@
  },
  "lineage-2-revolution": {
   "state": "Researching",
-  "reason": "No licensed data found (web search only).",
-  "attempts": 1
+  "reason": "No licensed data found (web search only)."
  },
  "lineage-m": {
   "state": "Researching",
-  "reason": "No licensed data found (web search only).",
-  "attempts": 1
+  "reason": "No licensed data found (web search only)."
  },
  "blade-soul-2": {
   "state": "Researching",
-  "reason": "No licensed data found (web search only).",
-  "attempts": 1
+  "reason": "No licensed data found (web search only)."
  },
  "tera": {
   "state": "Researching",
-  "reason": "Repositories found hold packet definitions or tools, with no data licence.",
-  "attempts": 1
+  "reason": "Repositories found hold packet definitions or tools, with no data licence."
  },
  "dungeon-and-fighter": {
   "state": "Researching",
-  "reason": "Neople API policy bars storing or distributing result data beyond the permitted scope.",
-  "attempts": 1
+  "reason": "Neople API policy bars storing or distributing result data beyond the permitted scope."
  },
  "dark-age-of-camelot": {
   "state": "Source found",
@@ -502,88 +428,71 @@
  },
  "everquest-2": {
   "state": "Researching",
-  "reason": "No data source with a stated licence found; the tools found are server or asset code.",
-  "attempts": 2
+  "reason": "No data source with a stated licence found; the tools found are server or asset code."
  },
  "archeage": {
   "state": "Researching",
-  "reason": "Ingramz/archeage (Unlicense) holds tools, not data tables; AAEmu is LGPL code. No licensed data found.",
-  "attempts": 2
+  "reason": "Ingramz/archeage (Unlicense) holds tools, not data tables; AAEmu is LGPL code. No licensed data found."
  },
  "wildstar": {
   "state": "Researching",
-  "reason": "codemasher/wildstar-database is MIT code for client extraction, not licensed data.",
-  "attempts": 2
+  "reason": "codemasher/wildstar-database is MIT code for client extraction, not licensed data."
  },
  "tree-of-savior": {
   "state": "Researching",
-  "reason": "vyne1/tos-mechanics is CC0 but has no data tables; IES extraction tools give client data with no licence.",
-  "attempts": 2
+  "reason": "vyne1/tos-mechanics is CC0 but has no data tables; IES extraction tools give client data with no licence."
  },
  "city-of-heroes": {
   "state": "Researching",
-  "reason": "Mids Reborn is GPL-3.0 code; n15g/coh-content-db-homecoming is Unlicense but states no data origin and its bundle.json was not found.",
-  "attempts": 2
+  "reason": "Mids Reborn is GPL-3.0 code; n15g/coh-content-db-homecoming is Unlicense but states no data origin and its bundle.json was not found."
  },
  "star-trek-online": {
   "state": "Researching",
-  "reason": "STOCD/SETS-Data is a backup of stowiki.net content with no licence; stowiki.net/robots.txt answered 403.",
-  "attempts": 2
+  "reason": "STOCD/SETS-Data is a backup of stowiki.net content with no licence; stowiki.net/robots.txt answered 403."
  },
  "dc-universe-online": {
   "state": "Researching",
-  "reason": "The Daybreak Census API has characters and items owned, not an ability catalogue, and grants no licence to redistribute game data.",
-  "attempts": 2
+  "reason": "The Daybreak Census API has characters and items owned, not an ability catalogue, and grants no licence to redistribute game data."
  },
  "warhammer-online": {
   "state": "Researching",
-  "reason": "dalen/rorbuilder shows no data file or licence; ask the Return of Reckoning team about their data.",
-  "attempts": 2
+  "reason": "dalen/rorbuilder shows no data file or licence; ask the Return of Reckoning team about their data."
  },
  "rift": {
   "state": "Researching",
-  "reason": "Telara DB has no licence; Trion robots.txt and terms answer 403; GitHub search found nothing.",
-  "attempts": 2
+  "reason": "Telara DB has no licence; Trion robots.txt and terms answer 403; GitHub search found nothing."
  },
  "age-of-conan": {
   "state": "Researching",
-  "reason": "Only Fandom prose (CC BY-SA), and its robots.txt answers 403; no datamine repository found.",
-  "attempts": 2
+  "reason": "Only Fandom prose (CC BY-SA), and its robots.txt answers 403; no datamine repository found."
  },
  "vindictus": {
   "state": "Researching",
-  "reason": "Only an archive extractor (HFSExtract), with no permission for the data; Nexon has filed DMCA notices on datamines.",
-  "attempts": 2
+  "reason": "Only an archive extractor (HFSExtract), with no permission for the data; Nexon has filed DMCA notices on datamines."
  },
  "toram-online": {
   "state": "Researching",
-  "reason": "Coryn Club has a JSON item API but states no licence. Needs the site's permission.",
-  "attempts": 2
+  "reason": "Coryn Club has a JSON item API but states no licence. Needs the site's permission."
  },
  "flyff": {
   "state": "Researching",
-  "reason": "Flyff Universe terms forbid scraping and derivative works; official API terms not found.",
-  "attempts": 2
+  "reason": "Flyff Universe terms forbid scraping and derivative works; official API terms not found."
  },
  "silkroad-online": {
   "state": "Researching",
-  "reason": "sokybot/silkroaddoc has no licence; no other data source found.",
-  "attempts": 2
+  "reason": "sokybot/silkroaddoc has no licence; no other data source found."
  },
  "cabal-online": {
   "state": "Researching",
-  "reason": "Freya (MIT) and Minerva (GPL-3.0) emulators have data folders not yet opened; only mob data seen so far.",
-  "attempts": 2
+  "reason": "Freya (MIT) and Minerva (GPL-3.0) emulators have data folders not yet opened; only mob data seen so far."
  },
  "wizard101": {
   "state": "Researching",
-  "reason": "Wiki-derived APIs rejected; Wizard101 Central blocks AI agents in robots.txt.",
-  "attempts": 2
+  "reason": "Wiki-derived APIs rejected; Wizard101 Central blocks AI agents in robots.txt."
  },
  "pirate101": {
   "state": "Researching",
-  "reason": "No datamine with an explicit licence found; 101universe Fandom robots.txt answers 403.",
-  "attempts": 2
+  "reason": "No datamine with an explicit licence found; 101universe Fandom robots.txt answers 403."
  },
  "ultima-online": {
   "state": "Completed",
@@ -591,278 +500,223 @@
  },
  "dragon-nest": {
   "state": "Researching",
-  "reason": "Repositories found are tools (dn-tools MIT, dnutils GPL-3.0) with no data tables seen; Fandom answered 403.",
-  "attempts": 2
+  "reason": "Repositories found are tools (dn-tools MIT, dnutils GPL-3.0) with no data tables seen; Fandom answered 403."
  },
  "elsword": {
   "state": "Researching",
-  "reason": "Elwiki answered 403 for robots.txt and licence pages; no licensed data repository found.",
-  "attempts": 2
+  "reason": "Elwiki answered 403 for robots.txt and licence pages; no licensed data repository found."
  },
  "shaiya": {
   "state": "Researching",
-  "reason": "7Power/Origin (MIT) does not state the origin of its item data; its src/ and the GPLv2 skill planner were not opened.",
-  "attempts": 2
+  "reason": "7Power/Origin (MIT) does not state the origin of its item data; its src/ and the GPLv2 skill planner were not opened."
  },
  "priston-tale": {
   "state": "Researching",
-  "reason": "Only item database found (itch.io blueprint) has no licence and copies wiki.priston.com.br, which answered 403.",
-  "attempts": 2
+  "reason": "Only item database found (itch.io blueprint) has no licence and copies wiki.priston.com.br, which answered 403."
  },
  "knight-online": {
   "state": "Researching",
-  "reason": "Open-KO answered HTTP 451; KOServer and fan sites have no licence.",
-  "attempts": 2
+  "reason": "Open-KO answered HTTP 451; KOServer and fan sites have no licence."
  },
  "metin2": {
   "state": "Researching",
-  "reason": "Gameforge wiki states no licence; no licensed item table found.",
-  "attempts": 2
+  "reason": "Gameforge wiki states no licence; no licensed item table found."
  },
  "tarisland": {
   "state": "Researching",
-  "reason": "No datamine, fan wiki or open data export found.",
-  "attempts": 2
+  "reason": "No datamine, fan wiki or open data export found."
  },
  "blue-protocol": {
   "state": "Researching",
-  "reason": "No datamine, fan wiki or open data export found.",
-  "attempts": 2
+  "reason": "No datamine, fan wiki or open data export found."
  },
  "phantasy-star-online-2": {
   "state": "Researching",
-  "reason": "No repository with a licensed item table found; Fandom robots.txt answered 403.",
-  "attempts": 2
+  "reason": "No repository with a licensed item table found; Fandom robots.txt answered 403."
  },
  "the-elder-scrolls-v-skyrim": {
   "state": "Researching",
-  "reason": "UESP (CC BY-SA, CSV) refuses AI agents in robots.txt; Fandom robots.txt answered 403; datasets on Kaggle and GitLab state no licence. See research/b13-a.json.",
-  "attempts": 1
+  "reason": "UESP (CC BY-SA, CSV) refuses AI agents in robots.txt; Fandom robots.txt answered 403; datasets on Kaggle and GitLab state no licence. See research/b13-a.json."
  },
  "fallout-3": {
   "state": "Researching",
-  "reason": "fallout.wiki refuses AI agents in robots.txt; Fandom robots.txt answered 403; no licensed record dump found. See research/b13-b.json.",
-  "attempts": 1
+  "reason": "fallout.wiki refuses AI agents in robots.txt; Fandom robots.txt answered 403; no licensed record dump found. See research/b13-b.json."
  },
  "fallout-new-vegas": {
   "state": "Researching",
-  "reason": "fallout.wiki refuses AI agents in robots.txt; Fandom robots.txt answered 403; no licensed record dump found. See research/b13-b.json.",
-  "attempts": 1
+  "reason": "fallout.wiki refuses AI agents in robots.txt; Fandom robots.txt answered 403; no licensed record dump found. See research/b13-b.json."
  },
  "fallout-4": {
   "state": "Researching",
-  "reason": "fallout.wiki refuses AI agents in robots.txt; Fandom robots.txt answered 403; no licensed record dump found. See research/b13-b.json.",
-  "attempts": 1
+  "reason": "fallout.wiki refuses AI agents in robots.txt; Fandom robots.txt answered 403; no licensed record dump found. See research/b13-b.json."
  },
  "starfield": {
   "state": "Researching",
-  "reason": "Starhopper (MIT) is a parser without data; Fandom robots.txt answered 403. See research/b13-a.json.",
-  "attempts": 1
+  "reason": "Starhopper (MIT) is a parser without data; Fandom robots.txt answered 403. See research/b13-a.json."
  },
  "sekiro-shadows-die-twice": {
   "state": "Researching",
-  "reason": "Sekiro-Save-Editor lists weapon names without stats and its licence is contradictory. See research/b13-c.json.",
-  "attempts": 1
+  "reason": "Sekiro-Save-Editor lists weapon names without stats and its licence is contradictory. See research/b13-c.json."
  },
  "mortal-shell": {
   "state": "Researching",
-  "reason": "No licensed item dataset found. See research/b13-c.json.",
-  "attempts": 1
+  "reason": "No licensed item dataset found. See research/b13-c.json."
  },
  "black-myth-wukong": {
   "state": "Researching",
-  "reason": "unacro/games-static-data (GPL-3.0) has only achievements for this game. See research/b13-c.json.",
-  "attempts": 1
+  "reason": "unacro/games-static-data (GPL-3.0) has only achievements for this game. See research/b13-c.json."
  },
  "code-vein": {
   "state": "Researching",
-  "reason": "The only licensed repository found (MIT stat editor) has no item tables. See research/b13-d.json.",
-  "attempts": 1
+  "reason": "The only licensed repository found (MIT stat editor) has no item tables. See research/b13-d.json."
  },
  "the-surge": {
   "state": "Researching",
-  "reason": "No licensed item dataset found. See research/b13-d.json.",
-  "attempts": 1
+  "reason": "No licensed item dataset found. See research/b13-d.json."
  },
  "the-surge-2": {
   "state": "Researching",
-  "reason": "No licensed item table found; the Fandom weapon table is HTML and its licence was not checked. See research/b14-a.json.",
-  "attempts": 2
+  "reason": "No licensed item table found; the Fandom weapon table is HTML and its licence was not checked. See research/b14-a.json."
  },
  "salt-and-sanctuary": {
   "state": "Researching",
-  "reason": "Only a GPL-3.0 Cheat Engine table found, no item data. See research/b14-a.json.",
-  "attempts": 2
+  "reason": "Only a GPL-3.0 Cheat Engine table found, no item data. See research/b14-a.json."
  },
  "hollow-knight": {
   "state": "Researching",
-  "reason": "zaechus/hk-charm-calc (MIT) has no data file; pindrop.gg states no licence and forbids bulk collection; hollowknight.wiki answered 403. See research/b14-a.json.",
-  "attempts": 2
+  "reason": "zaechus/hk-charm-calc (MIT) has no data file; pindrop.gg states no licence and forbids bulk collection; hollowknight.wiki answered 403. See research/b14-a.json."
  },
  "nier-automata": {
   "state": "Researching",
-  "reason": "NAWA (GPL-3.0) licenses its code, not the game data in its folders. See research/b14-b.json.",
-  "attempts": 2
+  "reason": "NAWA (GPL-3.0) licenses its code, not the game data in its folders. See research/b14-b.json."
  },
  "nier-replicant": {
   "state": "Researching",
-  "reason": "Replicant Gadget (MIT) covers code only and names no weapon data. See research/b14-b.json.",
-  "attempts": 2
+  "reason": "Replicant Gadget (MIT) covers code only and names no weapon data. See research/b14-b.json."
  },
  "kingdom-hearts-iii": {
   "state": "Researching",
-  "reason": "No openly licensed or machine-readable keyblade table found. See research/b14-b.json.",
-  "attempts": 2
+  "reason": "No openly licensed or machine-readable keyblade table found. See research/b14-b.json."
  },
  "final-fantasy-vii": {
   "state": "Researching",
-  "reason": "ff7tk (LGPL-3.0) shows no stat data files; Drahsid/ffvii has no licence and reads the user's own disc. See research/b14-c.json.",
-  "attempts": 2
+  "reason": "ff7tk (LGPL-3.0) shows no stat data files; Drahsid/ffvii has no licence and reads the user's own disc. See research/b14-c.json."
  },
  "final-fantasy-vii-remake": {
   "state": "Researching",
-  "reason": "ff7r-data-editor (MIT) ships no data; ff7-flat-wiki states no licence. See research/b14-c.json.",
-  "attempts": 2
+  "reason": "ff7r-data-editor (MIT) ships no data; ff7-flat-wiki states no licence. See research/b14-c.json."
  },
  "final-fantasy-vii-rebirth": {
   "state": "Researching",
-  "reason": "No licensed item table found. See research/b14-d.json.",
-  "attempts": 2
+  "reason": "No licensed item table found. See research/b14-d.json."
  },
  "final-fantasy-xv": {
   "state": "Researching",
-  "reason": "No licensed dataset found; wiki and guide pages state no licence. See research/b14-d.json.",
-  "attempts": 2
+  "reason": "No licensed dataset found; wiki and guide pages state no licence. See research/b14-d.json."
  },
  "final-fantasy-xvi": {
   "state": "Researching",
-  "reason": "ff16tools (MIT) is extraction code only; guide sites state no reuse terms. See research/b15-a.json.",
-  "attempts": 2
+  "reason": "ff16tools (MIT) is extraction code only; guide sites state no reuse terms. See research/b15-a.json."
  },
  "dragons-dogma": {
   "state": "Researching",
-  "reason": "No licensed item table found; Fandom answered 402/403. See research/b15-a.json.",
-  "attempts": 2
+  "reason": "No licensed item table found; Fandom answered 402/403. See research/b15-a.json."
  },
  "dragons-dogma-2": {
   "state": "Researching",
-  "reason": "gibbed.dragonsdogma2 (zlib) is modding code with no item tables seen; guide sites state no licence. See research/b15-a.json.",
-  "attempts": 2
+  "reason": "gibbed.dragonsdogma2 (zlib) is modding code with no item tables seen; guide sites state no licence. See research/b15-a.json."
  },
  "the-witcher-2": {
   "state": "Researching",
-  "reason": "haggen/Witcher2 has no licence; guide data is third-party copyright. See research/b15-b.json.",
-  "attempts": 2
+  "reason": "haggen/Witcher2 has no licence; guide data is third-party copyright. See research/b15-b.json."
  },
  "the-witcher-3": {
   "state": "Researching",
-  "reason": "vzx/witcher3armor has set numbers but no licence; MIT repositories found hold no data; witcher.fandom.com/robots.txt answered 403. See research/b15-b.json.",
-  "attempts": 2
+  "reason": "vzx/witcher3armor has set numbers but no licence; MIT repositories found hold no data; witcher.fandom.com/robots.txt answered 403. See research/b15-b.json."
  },
  "cyberpunk-2077": {
   "state": "Researching",
-  "reason": "No licensed weapon, cyberware or perk table found; cp2077-tweak-xl (MIT) data folders could not be read. See research/b15-c.json.",
-  "attempts": 2
+  "reason": "No licensed weapon, cyberware or perk table found; cp2077-tweak-xl (MIT) data folders could not be read. See research/b15-c.json."
  },
  "mass-effect": {
   "state": "Researching",
-  "reason": "No licensed numeric data found; Fandom answered 402. See research/b15-d.json.",
-  "attempts": 2
+  "reason": "No licensed numeric data found; Fandom answered 402. See research/b15-d.json."
  },
  "mass-effect-2": {
   "state": "Researching",
-  "reason": "No licensed numeric data found; Fandom answered 402. See research/b15-d.json.",
-  "attempts": 2
+  "reason": "No licensed numeric data found; Fandom answered 402. See research/b15-d.json."
  },
  "mass-effect-3": {
   "state": "Researching",
-  "reason": "No licensed numeric data found; Fandom answered 402. See research/b15-d.json.",
-  "attempts": 2
+  "reason": "No licensed numeric data found; Fandom answered 402. See research/b15-d.json."
  },
  "mass-effect-andromeda": {
   "state": "Researching",
-  "reason": "No licensed numeric data found; Fandom answered 402. See research/b15-d.json.",
-  "attempts": 2
+  "reason": "No licensed numeric data found; Fandom answered 402. See research/b15-d.json."
  },
  "dragon-age-2": {
   "state": "Researching",
-  "reason": "No licensed numeric data found; guide and wiki pages state no licence. See research/b16-a.json.",
-  "attempts": 3
+  "reason": "No licensed numeric data found; guide and wiki pages state no licence. See research/b16-a.json."
  },
  "dragon-age-inquisition": {
   "state": "Researching",
-  "reason": "csuhta/inquisition-perks is personal-use only; no other licensed table found. See research/b16-a.json.",
-  "attempts": 3
+  "reason": "csuhta/inquisition-perks is personal-use only; no other licensed table found. See research/b16-a.json."
  },
  "dragon-age-the-veilguard": {
   "state": "Researching",
-  "reason": "No licensed numeric data found; guide and wiki pages state no licence. See research/b16-a.json.",
-  "attempts": 3
+  "reason": "No licensed numeric data found; guide and wiki pages state no licence. See research/b16-a.json."
  },
  "dishonored": {
   "state": "Researching",
-  "reason": "chipolux/disrev has no licence and is extraction material; Fandom robots.txt answered 403. See research/b16-b.json.",
-  "attempts": 3
+  "reason": "chipolux/disrev has no licence and is extraction material; Fandom robots.txt answered 403. See research/b16-b.json."
  },
  "dishonored-2": {
   "state": "Researching",
-  "reason": "No licensed numeric data found. See research/b16-b.json.",
-  "attempts": 3
+  "reason": "No licensed numeric data found. See research/b16-b.json."
  },
  "deus-ex-human-revolution": {
   "state": "Researching",
-  "reason": "rrika/dxhr is a game-file extractor with no licence shown; Fandom and StrategyWiki answered 403. See research/b16-c.json.",
-  "attempts": 3
+  "reason": "rrika/dxhr is a game-file extractor with no licence shown; Fandom and StrategyWiki answered 403. See research/b16-c.json."
  },
  "deus-ex-mankind-divided": {
   "state": "Researching",
-  "reason": "Only mods, fan wikis and store pages found; Fandom answered 403. See research/b16-c.json.",
-  "attempts": 3
+  "reason": "Only mods, fan wikis and store pages found; Fandom answered 403. See research/b16-c.json."
  },
  "kingdom-come-deliverance": {
   "state": "Researching",
-  "reason": "Scrivener07/Kingdom-Come (MIT) has tools and format docs, no stat tables. See research/b16-d.json.",
-  "attempts": 3
+  "reason": "Scrivener07/Kingdom-Come (MIT) has tools and format docs, no stat tables. See research/b16-d.json."
  },
  "kingdom-come-deliverance-2": {
   "state": "Researching",
-  "reason": "kcd2.org reserves rights and bans scraping; KCD2Tools is not an item dataset. See research/b16-d.json.",
-  "attempts": 3
+  "reason": "kcd2.org reserves rights and bans scraping; KCD2Tools is not an item dataset. See research/b16-d.json."
  },
  "the-outer-worlds": {
   "state": "Researching",
-  "reason": "Only guide, wiki and unlicensed gist pages found. See research/b16-d.json.",
-  "attempts": 3
+  "reason": "Only guide, wiki and unlicensed gist pages found. See research/b16-d.json."
  },
  "the-outer-worlds-2": {
   "state": "Researching",
-  "reason": "No licensed data table found. See research/b17-a.json.",
-  "attempts": 2
+  "reason": "No licensed data table found. See research/b17-a.json."
  },
  "avowed": {
   "state": "Researching",
-  "reason": "Only mods, cheats, unlicensed repositories and guide pages found. See research/b17-b.json.",
-  "attempts": 2
+  "reason": "Only mods, cheats, unlicensed repositories and guide pages found. See research/b17-b.json."
  },
  "star-wars-jedi-fallen-order": {
   "state": "Researching",
-  "reason": "No licensed numeric table found. See research/b17-c.json.",
-  "attempts": 2
+  "reason": "No licensed numeric table found. See research/b17-c.json."
  },
  "star-wars-jedi-survivor": {
   "state": "Researching",
-  "reason": "No licensed numeric table found. See research/b17-c.json.",
-  "attempts": 2
+  "reason": "No licensed numeric table found. See research/b17-c.json."
  },
  "hogwarts-legacy": {
   "state": "Researching",
-  "reason": "Sites with gear data forbid copying; open repositories hold no numbers. See research/b17-d.json.",
-  "attempts": 2
+  "reason": "Sites with gear data forbid copying; open repositories hold no numbers. See research/b17-d.json."
  },
  "assassins-creed-origins": {
   "state": "Researching",
-  "reason": "The CC BY-SA weapon tables read for Odyssey and Valhalla also cover Origins, but its attributes are tiers without numbers, so only damage could be compared and builds would repeat. Armor and jewellery not checked. See research/b17-e.json.",
-  "attempts": 2
+  "reason": "The CC BY-SA weapon tables read for Odyssey and Valhalla also cover Origins, but its attributes are tiers without numbers, so only damage could be compared and builds would repeat. Armor and jewellery not checked. See research/b17-e.json."
  },
  "assassins-creed-odyssey": {
   "state": "Completed",
@@ -879,28 +733,23 @@
  },
  "god-of-war-2018": {
   "state": "Researching",
-  "reason": "No licensed armor or enchantment numbers found; the Fandom wiki was not read. See research/b17-h.json.",
-  "attempts": 2
+  "reason": "No licensed armor or enchantment numbers found; the Fandom wiki was not read. See research/b17-h.json."
  },
  "god-of-war-ragnarok": {
   "state": "Researching",
-  "reason": "No licensed table found; GitHub results are mods and save editors. See research/b18-b.json.",
-  "attempts": 1
+  "reason": "No licensed table found; GitHub results are mods and save editors. See research/b18-b.json."
  },
  "dying-light": {
   "state": "Researching",
-  "reason": "No data table found in mods, cheats or save editors; wiki.gg not used. See research/b18-a.json.",
-  "attempts": 1
+  "reason": "No data table found in mods, cheats or save editors; wiki.gg not used. See research/b18-a.json."
  },
  "dying-light-2": {
   "state": "Researching",
-  "reason": "Lomeli12/DL2IDScript (MIT) is a mod script with no item numbers. See research/b18-a.json.",
-  "attempts": 1
+  "reason": "Lomeli12/DL2IDScript (MIT) is a mod script with no item numbers. See research/b18-a.json."
  },
  "stellar-blade": {
   "state": "Researching",
-  "reason": "No licensed table found; the Fandom wiki refused access. See research/b18-b.json.",
-  "attempts": 1
+  "reason": "No licensed table found; the Fandom wiki refused access. See research/b18-b.json."
  },
  "dark-and-darker": {
   "state": "Blocked",
@@ -908,198 +757,159 @@
  },
  "middle-earth-shadow-of-war": {
   "state": "Researching",
-  "reason": "No open dataset found; the Fandom wiki refused access. See research/b18-h.json.",
-  "attempts": 1
+  "reason": "No open dataset found; the Fandom wiki refused access. See research/b18-h.json."
  },
  "kingdoms-of-amalur-reckoning": {
   "state": "Researching",
-  "reason": "No licensed table with weapon numbers found. See research/b18-b.json.",
-  "attempts": 1
+  "reason": "No licensed table with weapon numbers found. See research/b18-b.json."
  },
  "mount-and-blade-warband": {
   "state": "Researching",
-  "reason": "first-point/MountAndBlade-Data (tagged MIT) is an unattributed dump of wiki pages, so the tag may not cover the text; not a structured table. See research/b18-c.json.",
-  "attempts": 1
+  "reason": "first-point/MountAndBlade-Data (tagged MIT) is an unattributed dump of wiki pages, so the tag may not cover the text; not a structured table. See research/b18-c.json."
  },
  "mount-and-blade-ii-bannerlord": {
   "state": "Researching",
-  "reason": "Same unattributed wiki dump as Warband; no other licensed item table found. See research/b18-c.json.",
-  "attempts": 1
+  "reason": "Same unattributed wiki dump as Warband; no other licensed item table found. See research/b18-c.json."
  },
  "dragons-crown": {
   "state": "Researching",
-  "reason": "No open dataset found; the Fandom wiki refused access. See research/b18-h.json.",
-  "attempts": 1
+  "reason": "No open dataset found; the Fandom wiki refused access. See research/b18-h.json."
  },
  "monster-hunter-generations": {
   "state": "Researching",
-  "reason": "MHGenDatabase's MIT licence covers the app code; its data has no stated licence. See research/b18-d.json.",
-  "attempts": 1
+  "reason": "MHGenDatabase's MIT licence covers the app code; its data has no stated licence. See research/b18-d.json."
  },
  "monster-hunter-4-ultimate": {
   "state": "Researching",
-  "reason": "No licensed weapon, armour or skill table found. See research/b18-d.json.",
-  "attempts": 1
+  "reason": "No licensed weapon, armour or skill table found. See research/b18-d.json."
  },
  "monster-hunter-frontier": {
   "state": "Researching",
-  "reason": "Wycademy and EZlion are MIT tooling; the numbers are extracts from the game with no licence. See research/b18-d.json.",
-  "attempts": 1
+  "reason": "Wycademy and EZlion are MIT tooling; the numbers are extracts from the game with no licence. See research/b18-d.json."
  },
  "monster-hunter-stories-2": {
   "state": "Researching",
-  "reason": "te1/monsterbuddy is MIT for code; its data comes from unlicensed sheets, Reddit and Kiranico. See research/b18-e.json.",
-  "attempts": 1
+  "reason": "te1/monsterbuddy is MIT for code; its data comes from unlicensed sheets, Reddit and Kiranico. See research/b18-e.json."
  },
  "monster-hunter-now": {
   "state": "Researching",
-  "reason": "Only a gist without a licence. See research/b18-e.json.",
-  "attempts": 1
+  "reason": "Only a gist without a licence. See research/b18-e.json."
  },
  "borderlands": {
   "state": "Researching",
-  "reason": "No licensed table; available tools only dump the running game. See research/b18-f.json.",
-  "attempts": 1
+  "reason": "No licensed table; available tools only dump the running game. See research/b18-f.json."
  },
  "borderlands-the-pre-sequel": {
   "state": "Researching",
-  "reason": "No licensed table; available tools only dump the running game. See research/b18-f.json.",
-  "attempts": 1
+  "reason": "No licensed table; available tools only dump the running game. See research/b18-f.json."
  },
  "anthem": {
   "state": "Researching",
-  "reason": "ianmitchell/anthem-builds (MIT) ships no weapon or javelin numbers. See research/b18-a.json.",
-  "attempts": 1
+  "reason": "ianmitchell/anthem-builds (MIT) ships no weapon or javelin numbers. See research/b18-a.json."
  },
  "fallout-76": {
   "state": "Researching",
-  "reason": "FWDekker/fo76-dumps has no licence and says Bethesda owns the contents; the wikis refuse automated access. See research/b18-g.json.",
-  "attempts": 1
+  "reason": "FWDekker/fo76-dumps has no licence and says Bethesda owns the contents; the wikis refuse automated access. See research/b18-g.json."
  },
  "defiance": {
   "state": "Researching",
-  "reason": "No dataset; fan sites disallow AI crawlers and show no reuse licence. See research/b18-g.json.",
-  "attempts": 1
+  "reason": "No dataset; fan sites disallow AI crawlers and show no reuse licence. See research/b18-g.json."
  },
  "hunt-showdown": {
   "state": "Researching",
-  "reason": "dearvoodoo/Hunt-Showdown-API (GPL-3.0) has per-weapon numbers only; they do not add up into a loadout. See research/b19-a.json.",
-  "attempts": 2
+  "reason": "dearvoodoo/Hunt-Showdown-API (GPL-3.0) has per-weapon numbers only; they do not add up into a loadout. See research/b19-a.json."
  },
  "payday-2": {
   "state": "Researching",
-  "reason": "Only mods, trainers and decompiled scripts; no licensed item table. See research/b19-a.json.",
-  "attempts": 2
+  "reason": "Only mods, trainers and decompiled scripts; no licensed item table. See research/b19-a.json."
  },
  "payday-3": {
   "state": "Researching",
-  "reason": "payday-weapon-bench has no licence; the rest are cheats and trainers. See research/b19-a.json.",
-  "attempts": 2
+  "reason": "payday-weapon-bench has no licence; the rest are cheats and trainers. See research/b19-a.json."
  },
  "dead-by-daylight": {
   "state": "Researching",
-  "reason": "Open repositories hold perk text only, with no numbers to compare. See research/b19-b.json.",
-  "attempts": 2
+  "reason": "Open repositories hold perk text only, with no numbers to compare. See research/b19-b.json."
  },
  "back-4-blood": {
   "state": "Researching",
-  "reason": "b0wter/b4b (AGPL-3.0) keeps card numbers inside text, so a build needs a custom text parser; data dated 2021-12. See research/b19-b.json.",
-  "attempts": 2
+  "reason": "b0wter/b4b (AGPL-3.0) keeps card numbers inside text, so a build needs a custom text parser; data dated 2021-12. See research/b19-b.json."
  },
  "killing-floor-2": {
   "state": "Researching",
-  "reason": "Only eight base damage values and one perk, without a stated source. See research/b19-b.json.",
-  "attempts": 2
+  "reason": "Only eight base damage values and one perk, without a stated source. See research/b19-b.json."
  },
  "the-finals": {
   "state": "Researching",
-  "reason": "thefinals.wiki (CC BY-SA 4.0) keeps numbers in HTML infoboxes and disallows api.php. See research/b19-c.json.",
-  "attempts": 2
+  "reason": "thefinals.wiki (CC BY-SA 4.0) keeps numbers in HTML infoboxes and disallows api.php. See research/b19-c.json."
  },
  "minecraft-dungeons": {
   "state": "Researching",
-  "reason": "No licensed table with item statistics. See research/b19-c.json.",
-  "attempts": 2
+  "reason": "No licensed table with item statistics. See research/b19-c.json."
  },
  "ghost-recon-breakpoint": {
   "state": "Researching",
-  "reason": "No open dataset; the Fandom wiki refused access. See research/b19-c.json.",
-  "attempts": 2
+  "reason": "No open dataset; the Fandom wiki refused access. See research/b19-c.json."
  },
  "remnant-from-the-ashes": {
   "state": "Researching",
-  "reason": "The only table (CoffeeAndCode/remnant-checklist) takes its rows from Fextralife, which grants no reuse. See research/b19-d.json.",
-  "attempts": 2
+  "reason": "The only table (CoffeeAndCode/remnant-checklist) takes its rows from Fextralife, which grants no reuse. See research/b19-d.json."
  },
  "remnant-2": {
   "state": "Researching",
-  "reason": "Open item lists hold names and locations, no statistics. See research/b19-d.json.",
-  "attempts": 2
+  "reason": "Open item lists hold names and locations, no statistics. See research/b19-d.json."
  },
  "dauntless": {
   "state": "Researching",
-  "reason": "atomicptr/dauntless-builder (AGPL-3.0) has armour perk points and weapons. Not implemented: the servers closed in May 2025, and builds would need perk thresholds, which recipes cannot express. See research/b19-e.json.",
-  "attempts": 2
+  "reason": "atomicptr/dauntless-builder (AGPL-3.0) has armour perk points and weapons. Not implemented: the servers closed in May 2025, and builds would need perk thresholds, which recipes cannot express. See research/b19-e.json."
  },
  "wayfinder": {
   "state": "Researching",
-  "reason": "wayfinder.atma.gg states CC BY-NC-SA 4.0 for community content only, has HTML tables and refused one page reader. See research/b19-e.json.",
-  "attempts": 2
+  "reason": "wayfinder.atma.gg states CC BY-NC-SA 4.0 for community content only, has HTML tables and refused one page reader. See research/b19-e.json."
  },
  "fate-grand-order": {
   "state": "Researching",
-  "reason": "Atlas Academy licenses its code (AGPL-3.0) and states no terms for the data. See research/b19-f.json.",
-  "attempts": 2
+  "reason": "Atlas Academy licenses its code (AGPL-3.0) and states no terms for the data. See research/b19-f.json."
  },
  "azur-lane": {
   "state": "Researching",
-  "reason": "AzurAPI (MIT) takes its ship data from a repository with no licence. See research/b19-f.json.",
-  "attempts": 2
+  "reason": "AzurAPI (MIT) takes its ship data from a repository with no licence. See research/b19-f.json."
  },
  "granblue-fantasy": {
   "state": "Researching",
-  "reason": "hoshimi/motocal (MIT) copies its numbers from gbf-wiki, whose terms were not checked; a grid ranked by raw attack would ignore weapon skills. See research/b19-g.json.",
-  "attempts": 2
+  "reason": "hoshimi/motocal (MIT) copies its numbers from gbf-wiki, whose terms were not checked; a grid ranked by raw attack would ignore weapon skills. See research/b19-g.json."
  },
  "brown-dust-2": {
   "state": "Researching",
-  "reason": "tylim88/bd2-wiki (MIT) has character statistics, names no source and stopped in May 2024. No equipment table was checked. See research/b19-g.json.",
-  "attempts": 2
+  "reason": "tylim88/bd2-wiki (MIT) has character statistics, names no source and stopped in May 2024. No equipment table was checked. See research/b19-g.json."
  },
  "nikke-goddess-of-victory": {
   "state": "Researching",
-  "reason": "No licensed statistics found. See research/b19-g.json.",
-  "attempts": 2
+  "reason": "No licensed statistics found. See research/b19-g.json."
  },
  "girls-frontline": {
   "state": "Researching",
-  "reason": "iopwiki (CC BY-SA 3.0) has maximum doll statistics only as rendered HTML, not in wikitext; needs a custom importer and an equipment table. See research/b19-h.json.",
-  "attempts": 2
+  "reason": "iopwiki (CC BY-SA 3.0) has maximum doll statistics only as rendered HTML, not in wikitext; needs a custom importer and an equipment table. See research/b19-h.json."
  },
  "girls-frontline-2-exilium": {
   "state": "Researching",
-  "reason": "iopwiki has no base-statistic table; bonuses are free text. See research/b19-h.json.",
-  "attempts": 2
+  "reason": "iopwiki has no base-statistic table; bonuses are free text. See research/b19-h.json."
  },
  "reverse-1999": {
   "state": "Researching",
-  "reason": "No licensed data found. See research/b20-a.json.",
-  "attempts": 2
+  "reason": "No licensed data found. See research/b20-a.json."
  },
  "uma-musume-pretty-derby": {
   "state": "Researching",
-  "reason": "Only tools that read the user's own game database; no licensed data. See research/b20-a.json.",
-  "attempts": 2
+  "reason": "Only tools that read the user's own game database; no licensed data. See research/b20-a.json."
  },
  "dragalia-lost": {
   "state": "Researching",
-  "reason": "Only an unlicensed dump of the game's assets. See research/b20-a.json.",
-  "attempts": 2
+  "reason": "Only an unlicensed dump of the game's assets. See research/b20-a.json."
  },
  "puzzles-and-dragons": {
   "state": "Researching",
-  "reason": "yous/pad_monster_book is MIT for code only; data is from a fan site and dates from 2014. See research/b20-b.json.",
-  "attempts": 2
+  "reason": "yous/pad_monster_book is MIT for code only; data is from a fan site and dates from 2014. See research/b20-b.json."
  },
  "summoners-war": {
   "state": "Blocked",
@@ -1108,78 +918,63 @@
  },
  "cookie-run-kingdom": {
   "state": "Researching",
-  "reason": "cookierun.wiki (CC BY-SA 4.0) has base statistics as HTML; needs an importer and a topping table, or builds would be a character with no equipment. See research/b20-b.json.",
-  "attempts": 2
+  "reason": "cookierun.wiki (CC BY-SA 4.0) has base statistics as HTML; needs an importer and a topping table, or builds would be a character with no equipment. See research/b20-b.json."
  },
  "lords-mobile": {
   "state": "Researching",
-  "reason": "No licensed data found. See research/b20-c.json.",
-  "attempts": 2
+  "reason": "No licensed data found. See research/b20-c.json."
  },
  "idle-heroes": {
   "state": "Researching",
-  "reason": "No data found. See research/b20-c.json.",
-  "attempts": 2
+  "reason": "No data found. See research/b20-c.json."
  },
  "final-fantasy-brave-exvius": {
   "state": "Researching",
-  "reason": "aEnigmatic/ffbe is a datamine of the game; licence not confirmed, held for the owner. See research/b20-c.json.",
-  "attempts": 2
+  "reason": "aEnigmatic/ffbe is a datamine of the game; licence not confirmed, held for the owner. See research/b20-c.json."
  },
  "final-fantasy-record-keeper": {
   "state": "Researching",
-  "reason": "No licensed numeric table found. See research/b20-d.json.",
-  "attempts": 2
+  "reason": "No licensed numeric table found. See research/b20-d.json."
  },
  "dissidia-final-fantasy-opera-omnia": {
   "state": "Researching",
-  "reason": "No licensed data found. See research/b20-d.json.",
-  "attempts": 2
+  "reason": "No licensed data found. See research/b20-d.json."
  },
  "mobius-final-fantasy": {
   "state": "Researching",
-  "reason": "No licensed data found. See research/b20-d.json.",
-  "attempts": 2
+  "reason": "No licensed data found. See research/b20-d.json."
  },
  "pokemon-masters-ex": {
   "state": "Researching",
-  "reason": "The only dump found has no licence. See research/b20-e.json.",
-  "attempts": 2
+  "reason": "The only dump found has no licence. See research/b20-e.json."
  },
  "sword-art-online-integral-factor": {
   "state": "Researching",
-  "reason": "No public game data found. See research/b20-e.json.",
-  "attempts": 2
+  "reason": "No public game data found. See research/b20-e.json."
  },
  "dragon-ball-dokkan-battle": {
   "state": "Researching",
-  "reason": "Only an unlicensed, stale table and a Fandom scraper with no statistics. See research/b20-f.json.",
-  "attempts": 2
+  "reason": "Only an unlicensed, stale table and a Fandom scraper with no statistics. See research/b20-f.json."
  },
  "dragon-ball-legends": {
   "state": "Researching",
-  "reason": "RoseInjector/DB-LEGENDS-API (MIT code) has character statistics that belong to the publisher; held for the owner. See research/b20-f.json.",
-  "attempts": 2
+  "reason": "RoseInjector/DB-LEGENDS-API (MIT code) has character statistics that belong to the publisher; held for the owner. See research/b20-f.json."
  },
  "one-piece-bounty-rush": {
   "state": "Researching",
-  "reason": "The only data repository has no licence. See research/b20-g.json.",
-  "attempts": 2
+  "reason": "The only data repository has no licence. See research/b20-g.json."
  },
  "one-punch-man-the-strongest": {
   "state": "Researching",
-  "reason": "No licensed data found. See research/b20-g.json.",
-  "attempts": 2
+  "reason": "No licensed data found. See research/b20-g.json."
  },
  "ensemble-stars": {
   "state": "Researching",
-  "reason": "No data found. See research/b20-h.json.",
-  "attempts": 2
+  "reason": "No data found. See research/b20-h.json."
  },
  "dislyte": {
   "state": "Researching",
-  "reason": "No data found. See research/b20-h.json.",
-  "attempts": 2
+  "reason": "No data found. See research/b20-h.json."
  },
  "pokemon-red-blue": {
   "state": "Blocked",
@@ -1199,68 +994,55 @@
  },
  "heaven-burns-red": {
   "state": "Researching",
-  "reason": "Only fan wikis and guide sites without a data licence. See research/b21-a.json.",
-  "attempts": 1
+  "reason": "Only fan wikis and guide sites without a data licence. See research/b21-a.json."
  },
  "rage-of-bahamut": {
   "state": "Researching",
-  "reason": "Only encyclopedia and wiki pages without a data licence. See research/b21-a.json.",
-  "attempts": 1
+  "reason": "Only encyclopedia and wiki pages without a data licence. See research/b21-a.json."
  },
  "octopath-traveler-champions-of-the-continent": {
   "state": "Researching",
-  "reason": "Only fan sites and spreadsheets without a licence. See research/b21-b.json.",
-  "attempts": 1
+  "reason": "Only fan sites and spreadsheets without a licence. See research/b21-b.json."
  },
  "seven-deadly-sins-grand-cross": {
   "state": "Researching",
-  "reason": "No data repository for this game was found. See research/b21-b.json.",
-  "attempts": 1
+  "reason": "No data repository for this game was found. See research/b21-b.json."
  },
  "destiny-child": {
   "state": "Researching",
-  "reason": "The only data repository has no licence and its JSON returns 404. See research/b21-c.json.",
-  "attempts": 1
+  "reason": "The only data repository has no licence and its JSON returns 404. See research/b21-c.json."
  },
  "sinoalice": {
   "state": "Researching",
-  "reason": "No licensed repository or datamine found. See research/b21-c.json.",
-  "attempts": 1
+  "reason": "No licensed repository or datamine found. See research/b21-c.json."
  },
  "magia-record": {
   "state": "Researching",
-  "reason": "No open table of characters or equipment found. See research/b21-d.json.",
-  "attempts": 1
+  "reason": "No open table of characters or equipment found. See research/b21-d.json."
  },
  "princess-connect-re-dive": {
   "state": "Researching",
-  "reason": "Expugn/priconne-diff has no licence; an MIT scraper does not cover the fan wiki numbers. See research/b21-d.json.",
-  "attempts": 1
+  "reason": "Expugn/priconne-diff has no licence; an MIT scraper does not cover the fan wiki numbers. See research/b21-d.json."
  },
  "kantai-collection": {
   "state": "Researching",
-  "reason": "KC3Kai (MIT) ships no ship tables; no other usable dataset. See research/b21-e.json.",
-  "attempts": 1
+  "reason": "KC3Kai (MIT) ships no ship tables; no other usable dataset. See research/b21-e.json."
  },
  "pokemon-legends-arceus": {
   "state": "Researching",
-  "reason": "Pokemon Showdown has no Legends: Arceus data, only some Hisui forms under generation 8. See research/b21-e.json.",
-  "attempts": 1
+  "reason": "Pokemon Showdown has no Legends: Arceus data, only some Hisui forms under generation 8. See research/b21-e.json."
  },
  "pokemon-legends-z-a": {
   "state": "Researching",
-  "reason": "Showdown gen9legends overrides only three species, so there is no complete list. See research/b21-f.json.",
-  "attempts": 1
+  "reason": "Showdown gen9legends overrides only three species, so there is no complete list. See research/b21-f.json."
  },
  "baldurs-gate": {
   "state": "Researching",
-  "reason": "No open dataset found; Fandom and Nexus refused. See research/b21-f.json.",
-  "attempts": 1
+  "reason": "No open dataset found; Fandom and Nexus refused. See research/b21-f.json."
  },
  "baldurs-gate-2": {
   "state": "Researching",
-  "reason": "No open dataset found; Fandom refused. See research/b21-g.json.",
-  "attempts": 1
+  "reason": "No open dataset found; Fandom refused. See research/b21-g.json."
  },
  "baldurs-gate-3": {
   "state": "Source found",
@@ -1269,98 +1051,79 @@
  },
  "divinity-original-sin": {
   "state": "Researching",
-  "reason": "The only licensed repository found is a UI mod without item tables. See research/b21-h.json.",
-  "attempts": 1
+  "reason": "The only licensed repository found is a UI mod without item tables. See research/b21-h.json."
  },
  "divinity-original-sin-2": {
   "state": "Researching",
-  "reason": "No licensed stat tables found; Fandom refused. See research/b21-h.json.",
-  "attempts": 1
+  "reason": "No licensed stat tables found; Fandom refused. See research/b21-h.json."
  },
  "pillars-of-eternity": {
   "state": "Researching",
-  "reason": "No licensed table verified; Fandom refused. See research/b22-a.json.",
-  "attempts": 1
+  "reason": "No licensed table verified; Fandom refused. See research/b22-a.json."
  },
  "pillars-of-eternity-2-deadfire": {
   "state": "Researching",
-  "reason": "No licensed table verified; Fandom refused. See research/b22-a.json.",
-  "attempts": 1
+  "reason": "No licensed table verified; Fandom refused. See research/b22-a.json."
  },
  "tyranny": {
   "state": "Researching",
-  "reason": "No licensed table verified; Fandom refused. See research/b22-a.json.",
-  "attempts": 1
+  "reason": "No licensed table verified; Fandom refused. See research/b22-a.json."
  },
  "pathfinder-kingmaker": {
   "state": "Researching",
-  "reason": "Modding tools publish no data; wiki licence and robots.txt unverified. See research/b22-b.json.",
-  "attempts": 1
+  "reason": "Modding tools publish no data; wiki licence and robots.txt unverified. See research/b22-b.json."
  },
  "pathfinder-wrath-of-the-righteous": {
   "state": "Researching",
-  "reason": "The only repository found states no licence; wiki unverified. See research/b22-b.json.",
-  "attempts": 1
+  "reason": "The only repository found states no licence; wiki unverified. See research/b22-b.json."
  },
  "torment-tides-of-numenera": {
   "state": "Researching",
-  "reason": "Only a code-licensed tool whose site restricts reuse. See research/b22-b.json.",
-  "attempts": 1
+  "reason": "Only a code-licensed tool whose site restricts reuse. See research/b22-b.json."
  },
  "icewind-dale": {
   "state": "Researching",
-  "reason": "Fandom refused, IESDP is all rights reserved, parsers license code only. See research/b22-c.json.",
-  "attempts": 1
+  "reason": "Fandom refused, IESDP is all rights reserved, parsers license code only. See research/b22-c.json."
  },
  "planescape-torment": {
   "state": "Researching",
-  "reason": "Fandom refused, IESDP is all rights reserved, parsers license code only. See research/b22-c.json.",
-  "attempts": 1
+  "reason": "Fandom refused, IESDP is all rights reserved, parsers license code only. See research/b22-c.json."
  },
  "dragon-age-origins": {
   "state": "Researching",
-  "reason": "Fandom refused and no licensed data repository found. See research/b22-c.json.",
-  "attempts": 1
+  "reason": "Fandom refused and no licensed data repository found. See research/b22-c.json."
  },
  "neverwinter-nights": {
   "state": "Researching",
-  "reason": "Only tools and an unlicensed 2DA folder; Fandom refused. See research/b22-d.json.",
-  "attempts": 1
+  "reason": "Only tools and an unlicensed 2DA folder; Fandom refused. See research/b22-d.json."
  },
  "neverwinter-nights-2": {
   "state": "Researching",
-  "reason": "Only tools and an unlicensed 2DA folder; Fandom refused. See research/b22-d.json.",
-  "attempts": 1
+  "reason": "Only tools and an unlicensed 2DA folder; Fandom refused. See research/b22-d.json."
  },
  "star-wars-knights-of-the-old-republic": {
   "state": "Researching",
-  "reason": "Only code and pages with no data licence; Fandom refused. See research/b22-d.json.",
-  "attempts": 1
+  "reason": "Only code and pages with no data licence; Fandom refused. See research/b22-d.json."
  },
  "fallout-1": {
   "state": "Researching",
-  "reason": "fallout.wiki and Fandom refused; repositories license code only. See research/b22-e.json.",
-  "attempts": 1
+  "reason": "fallout.wiki and Fandom refused; repositories license code only. See research/b22-e.json."
  },
  "fallout-2": {
   "state": "Researching",
-  "reason": "fallout.wiki and Fandom refused; repositories license code only. See research/b22-e.json.",
-  "attempts": 1
+  "reason": "fallout.wiki and Fandom refused; repositories license code only. See research/b22-e.json."
  },
  "fallout-tactics": {
   "state": "Researching",
-  "reason": "No open export; fallout.wiki and Fandom refused. See research/b22-e.json.",
-  "attempts": 1
+  "reason": "No open export; fallout.wiki and Fandom refused. See research/b22-e.json."
  },
  "wasteland-2": {
   "state": "Researching",
-  "reason": "Fandom refused; repositories have unconfirmed data. See research/b22-f.json.",
-  "attempts": 1
+  "reason": "Fandom refused; repositories have unconfirmed data. See research/b22-f.json."
  },
  "wasteland-3": {
   "state": "Researching",
-  "reason": "Fandom refused; repositories have unconfirmed data. See research/b22-f.json.",
-  "attempts": 1
+  "reason": "Fandom refused; repositories have unconfirmed data. See research/b22-f.json."
  },
  "underrail": {
   "state": "Source found",
@@ -1369,23 +1132,19 @@
  },
  "disco-elysium": {
   "state": "Researching",
-  "reason": "Only tools that need the user's own game files. See research/b22-g.json.",
-  "attempts": 1
+  "reason": "Only tools that need the user's own game files. See research/b22-g.json."
  },
  "age-of-wonders-4": {
   "state": "Researching",
-  "reason": "The Paradox wiki answered robots.txt with a bot challenge; licence unverified. See research/b22-h.json.",
-  "attempts": 1
+  "reason": "The Paradox wiki answered robots.txt with a bot challenge; licence unverified. See research/b22-h.json."
  },
  "xcom-enemy-unknown": {
   "state": "Researching",
-  "reason": "Only fan stat pages and extraction tools without a data licence. See research/b23-a.json.",
-  "attempts": 1
+  "reason": "Only fan stat pages and extraction tools without a data licence. See research/b23-a.json."
  },
  "xcom-2": {
   "state": "Researching",
-  "reason": "Mod tools and forum threads only; no licence and no numeric export. See research/b23-a.json.",
-  "attempts": 1
+  "reason": "Mod tools and forum threads only; no licence and no numeric export. See research/b23-a.json."
  },
  "jagged-alliance-3": {
   "state": "Blocked",
@@ -1394,87 +1153,70 @@
  },
  "shadowrun-returns": {
   "state": "Researching",
-  "reason": "Publisher data is under commercial terms; the Fandom wiki answered robots.txt with 403. See research/b23-b.json.",
-  "attempts": 1
+  "reason": "Publisher data is under commercial terms; the Fandom wiki answered robots.txt with 403. See research/b23-b.json."
  },
  "valkyria-chronicles": {
   "state": "Researching",
-  "reason": "No licensed table; the Fandom wiki answered robots.txt with 403. See research/b23-b.json.",
-  "attempts": 1
+  "reason": "No licensed table; the Fandom wiki answered robots.txt with 403. See research/b23-b.json."
  },
  "valkyria-chronicles-4": {
   "state": "Researching",
-  "reason": "No licensed table; the Fandom wiki answered robots.txt with 403. See research/b23-b.json.",
-  "attempts": 1
+  "reason": "No licensed table; the Fandom wiki answered robots.txt with 403. See research/b23-b.json."
  },
  "triangle-strategy": {
   "state": "Researching",
-  "reason": "No open dataset found. See research/b23-c.json.",
-  "attempts": 1
+  "reason": "No open dataset found. See research/b23-c.json."
  },
  "tactics-ogre-reborn": {
   "state": "Researching",
-  "reason": "No licensed dataset; the data is in the game's binary files. See research/b23-c.json.",
-  "attempts": 1
+  "reason": "No licensed dataset; the data is in the game's binary files. See research/b23-c.json."
  },
  "final-fantasy-tactics": {
   "state": "Researching",
-  "reason": "FFTPatcher is GPL-3.0, but a code licence does not cover the game data in it. Owner decision. See research/b23-d.json.",
-  "attempts": 1
+  "reason": "FFTPatcher is GPL-3.0, but a code licence does not cover the game data in it. Owner decision. See research/b23-d.json."
  },
  "final-fantasy-tactics-the-war-of-the-lions": {
   "state": "Researching",
-  "reason": "FFTPatcher is GPL-3.0, but a code licence does not cover the game data in it. Owner decision. See research/b23-d.json.",
-  "attempts": 1
+  "reason": "FFTPatcher is GPL-3.0, but a code licence does not cover the game data in it. Owner decision. See research/b23-d.json."
  },
  "final-fantasy-x": {
   "state": "Researching",
-  "reason": "FFXDataParser (MIT) holds no data; Data Crystal (GFDL) sets ai-train=no and refused the page with 403. See research/b23-d.json.",
-  "attempts": 1
+  "reason": "FFXDataParser (MIT) holds no data; Data Crystal (GFDL) sets ai-train=no and refused the page with 403. See research/b23-d.json."
  },
  "final-fantasy-xii": {
   "state": "Researching",
-  "reason": "Only format documentation and fan pages without a licence. See research/b23-e.json.",
-  "attempts": 1
+  "reason": "Only format documentation and fan pages without a licence. See research/b23-e.json."
  },
  "final-fantasy-xiii": {
   "state": "Researching",
-  "reason": "No licensed stat table found. See research/b23-e.json.",
-  "attempts": 1
+  "reason": "No licensed stat table found. See research/b23-e.json."
  },
  "disgaea-1": {
   "state": "Researching",
-  "reason": "StrategyWiki disallows AI agents in robots.txt; other tables have no licence. See research/b23-f.json.",
-  "attempts": 1
+  "reason": "StrategyWiki disallows AI agents in robots.txt; other tables have no licence. See research/b23-f.json."
  },
  "disgaea-2": {
   "state": "Researching",
-  "reason": "StrategyWiki disallows AI agents in robots.txt; other tables have no licence. See research/b23-f.json.",
-  "attempts": 1
+  "reason": "StrategyWiki disallows AI agents in robots.txt; other tables have no licence. See research/b23-f.json."
  },
  "disgaea-5": {
   "state": "Researching",
-  "reason": "D5tools has no licence; the Fandom wiki answered with HTTP 402. See research/b23-g.json.",
-  "attempts": 1
+  "reason": "D5tools has no licence; the Fandom wiki answered with HTTP 402. See research/b23-g.json."
  },
  "disgaea-6": {
   "state": "Researching",
-  "reason": "makaikit (GPL-3.0) holds no data; the Fandom wiki answered with HTTP 402. See research/b23-g.json.",
-  "attempts": 1
+  "reason": "makaikit (GPL-3.0) holds no data; the Fandom wiki answered with HTTP 402. See research/b23-g.json."
  },
  "unicorn-overlord": {
   "state": "Researching",
-  "reason": "No dataset found; publisher terms not located. See research/b23-c.json.",
-  "attempts": 1
+  "reason": "No dataset found; publisher terms not located. See research/b23-c.json."
  },
  "octopath-traveler": {
   "state": "Researching",
-  "reason": "meowdb blocks ClaudeBot and requires permission; the modding wiki repository has no licence. Owner decision. See research/b23-h.json.",
-  "attempts": 1
+  "reason": "meowdb blocks ClaudeBot and requires permission; the modding wiki repository has no licence. Owner decision. See research/b23-h.json."
  },
  "octopath-traveler-2": {
   "state": "Researching",
-  "reason": "Only guide sites without a reuse licence. See research/b23-h.json.",
-  "attempts": 1
+  "reason": "Only guide sites without a reuse licence. See research/b23-h.json."
  }
 }

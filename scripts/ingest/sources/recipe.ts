@@ -4,13 +4,20 @@ import type { Recipe } from '../../../src/games/recipe'
 import { recipes } from '../../../src/games/recipes'
 import { getText } from '../http'
 import { clean, parseCsv, slugify, today } from '../util'
+import { pageRow, tableRows } from '../html'
+import { assertRobots } from '../robots'
 import { wikiRows } from '../wikitable'
 
 type Table = Recipe['tables'][number]
 type Row = Record<string, unknown>
-const get = (o: unknown, path: string): unknown => path.split('.').reduce<unknown>((v, k) => (v && typeof v === 'object' && Object.hasOwn(v, k) ? (v as Row)[k] : undefined), o)
+const get = (o: unknown, path: string): unknown => o && typeof o === 'object' && Object.hasOwn(o, path) ? (o as Row)[path] : path.split('.').reduce<unknown>((v, k) => (v && typeof v === 'object' && Object.hasOwn(v, k) ? (v as Row)[k] : undefined), o)
 
-export function rows(text: string, t: Table): Row[] {
+/** "+1,200" and "15%" are numbers. "10/12" is two, so it is left out. */
+const number = (v: unknown) => typeof v === 'string' && /^(?=.*\d)[+-]?(\d{1,3}(,\d{3})+|\d+)?(\.\d+)?\s*%?$/.test(v.trim()) ? Number(v.replace(/[,%\s]/g, '')) : typeof v === 'string' ? Number.NaN : Number(v)
+
+export function rows(text: string, t: Table, page = ''): Row[] {
+  if (t.format === 'html') return tableRows(text, page, [...new Set([t.name, t.id, ...Object.values(t.stats)])])
+  if (t.format === 'page') return [pageRow(text, page)]
   if (t.format === 'wikitable') return wikiRows(JSON.parse(text).parse.wikitext['*'])
   const parsed: unknown = t.format === 'csv' ? parseCsv(text) : t.format === 'yaml' ? load(text) : JSON.parse(text)
   const list = t.at ? get(parsed, t.at) : parsed
@@ -28,17 +35,30 @@ export function recipeItems(r: Recipe, tables: Row[][]): GameItem[] {
     const id = idOf(t, row), name = clean(get(row, t.name), 80)
     if (!name || id === `${t.kind}-` || seen.has(id)) return []
     seen.add(id)
-    const stats = Object.fromEntries(Object.entries(t.stats).flatMap(([stat, field]) => { const v = get(row, field), n = Number(v); return v !== '' && v != null && Number.isFinite(n) ? [[stat, n]] : [] }))
+    const stats = Object.fromEntries(Object.entries(t.stats).flatMap(([stat, field]) => { const v = get(row, field), n = number(v); return v !== '' && v != null && Number.isFinite(n) ? [[stat, n]] : [] }))
     const who = t.classes ? get(row, t.classes) : undefined
     const names = (Array.isArray(who) ? who : String(who ?? '').split(/[,|;]/)).map((v) => String(v).trim()).filter(Boolean)
     const effects = (t.effects ?? []).map((field) => clean(get(row, field))).filter(Boolean)
     const acquisition = t.acquisition && clean(get(row, t.acquisition))
-    return [{ id, kind: t.kind, name, stats, effects, tags: [], ...(acquisition && { acquisition }), sourceUrl: r.source.url, data: { ...(!t.repeat && { unique: `${t.kind}-${slugify(name)}` }), ...(names.length && { classes: names.flatMap((n) => subjects.get(slugify(n)) ?? []) }) } }]
+    return [{ id, kind: t.kind, name, stats, effects, tags: [], ...(acquisition && { acquisition }), sourceUrl: typeof row.page === 'string' ? row.page : r.source.url, data: { ...(!t.repeat && { unique: `${t.kind}-${slugify(name)}` }), ...(names.length && { classes: names.flatMap((n) => subjects.get(slugify(n)) ?? []) }) } }]
   }))
+}
+
+/** A build is a choice, so every slot needs more items than it holds. */
+export function enough(r: Recipe, items: GameItem[]) {
+  for (const s of r.slots) {
+    const need = (s.count ?? 1) + 2, own = items.filter((i) => i.kind === s.kind), numbered = own.filter((i) => Object.keys(i.stats).length).length
+    if (own.length < need || (s.kind !== r.subject && numbered < need)) throw new Error(`${r.slug}: ${s.label} needs at least ${need} items with numbers, found ${numbered} of ${own.length}`)
+  }
+  return items
 }
 
 export const recipeSources = Object.fromEntries(recipes.map((r) => [r.slug, async (): Promise<GameDataset> => {
   const tables: Row[][] = []
-  for (const t of r.tables) tables.push(rows(await getText(t.url), t))
-  return { game: r.slug, version: `${r.source.name} of ${today()}`, generatedAt: new Date().toISOString(), aux: {}, items: recipeItems(r, tables), sources: [{ id: 'recipe', type: 'public_dataset', verifiedAt: today(), ...r.source }] }
+  for (const t of r.tables) {
+    const list: Row[] = []
+    for (const url of [t.url].flat()) { await assertRobots(url); list.push(...rows(await getText(url), t, url)) }
+    tables.push(list)
+  }
+  return { game: r.slug, version: `${r.source.name} of ${today()}`, generatedAt: new Date().toISOString(), aux: {}, items: enough(r, recipeItems(r, tables)), sources: [{ id: 'recipe', type: 'public_dataset', verifiedAt: today(), ...r.source }] }
 }]))

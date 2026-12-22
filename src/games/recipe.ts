@@ -11,7 +11,11 @@ export interface Recipe {
   stats: Record<string, string>
   tables: {
     /** `wikitable`: the tables of a MediaWiki page, from `api.php?action=parse&prop=wikitext&format=json`. See scripts/ingest/wikitable.ts. */
-    kind: string; label: string; url: string; format: 'json' | 'csv' | 'yaml' | 'wikitable'
+    kind: string; label: string; 
+    /** One address or several. */
+    url: string | string[]
+    /** `html`: tables of a page, by heading. `page`: one page for each item, by label; its title is `name`. */
+    format: 'json' | 'csv' | 'yaml' | 'wikitable' | 'html' | 'page'
     /** Fields whose text is shown as the item's effects, and the field saying how to get it. */
     effects?: string[]; acquisition?: string
     /** Dotted path to the list, or to the object keyed by id, inside the file. */

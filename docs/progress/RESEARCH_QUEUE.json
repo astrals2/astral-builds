@@ -3,78 +3,67 @@
   "slug": "final-fantasy-xiv",
   "name": "Final Fantasy XIV",
   "state": "Researching",
-  "reason": "No reuse grant for the data on XIVAPI, ffxiv-datamining or EXDSchema; their licences cover code.",
-  "attempts": 1
+  "reason": "No reuse grant for the data on XIVAPI, ffxiv-datamining or EXDSchema; their licences cover code."
  },
  {
   "slug": "the-elder-scrolls-online",
   "name": "The Elder Scrolls Online",
   "state": "Researching",
-  "reason": "UESP text is reported as CC BY-SA 2.5 (search snippets only); its copyright page and esoapi.uesp.net answered 403, and game-extracted data belongs to ZeniMax.",
-  "attempts": 2
+  "reason": "UESP text is reported as CC BY-SA 2.5 (search snippets only); its copyright page and esoapi.uesp.net answered 403, and game-extracted data belongs to ZeniMax."
  },
  {
   "slug": "guild-wars-2",
   "name": "Guild Wars 2",
   "state": "Researching",
-  "reason": "Official API works without a key, but ArenaNet's current terms could not be read (empty page, 403). Needs a reading of them before import.",
-  "attempts": 1
+  "reason": "Official API works without a key, but ArenaNet's current terms could not be read (empty page, 403). Needs a reading of them before import."
  },
  {
   "slug": "black-desert-online",
   "name": "Black Desert Online",
   "state": "Researching",
-  "reason": "BDO-REST-API (MIT) covers code only and bdo-data-extractor has no data licence.",
-  "attempts": 2
+  "reason": "BDO-REST-API (MIT) covers code only and bdo-data-extractor has no data licence."
  },
  {
   "slug": "lost-ark",
   "name": "Lost Ark",
   "state": "Researching",
-  "reason": "Official developer API exists (developer-lostark.game.onstove.com), but its terms page was not read and it needs a key. Engraving simulators found have no licence.",
-  "attempts": 2
+  "reason": "Official developer API exists (developer-lostark.game.onstove.com), but its terms page was not read and it needs a key. Engraving simulators found have no licence."
  },
  {
   "slug": "albion-online",
   "name": "Albion Online",
   "state": "Researching",
-  "reason": "ao-bin-dumps and albiondata-bin-dumper have no licence. OpenAlbion/api claims MIT but its LICENSE file answers 404 and the data is from the wiki and game dumps.",
-  "attempts": 1
+  "reason": "ao-bin-dumps and albiondata-bin-dumper have no licence. OpenAlbion/api claims MIT but its LICENSE file answers 404 and the data is from the wiki and game dumps."
  },
  {
   "slug": "runescape-3",
   "name": "RuneScape 3",
   "state": "Researching",
-  "reason": "runescape.wiki robots.txt blocks AI agents and disallows api.php. No other licensed RS3 data found.",
-  "attempts": 2
+  "reason": "runescape.wiki robots.txt blocks AI agents and disallows api.php. No other licensed RS3 data found."
  },
  {
   "slug": "new-world-aeternum",
   "name": "New World: Aeternum",
   "state": "Researching",
-  "reason": "No open data project found. The game's closure was announced in 2025.",
-  "attempts": 2
+  "reason": "No open data project found. The game's closure was announced in 2025."
  },
  {
   "slug": "throne-and-liberty",
   "name": "Throne and Liberty",
   "state": "Researching",
-  "reason": "Official terms answered 403, no API found, and the repositories found hold no reusable item data.",
-  "attempts": 2
+  "reason": "Official terms answered 403, no API found, and the repositories found hold no reusable item data."
  },
  {
   "slug": "star-wars-the-old-republic",
   "name": "Star Wars: The Old Republic",
   "state": "Researching",
-  "reason": "Data repositories found have no licence; publisher legal pages answered 404.",
-  "attempts": 2
+  "reason": "Data repositories found have no licence; publisher legal pages answered 404."
  },
  {
   "slug": "maplestory",
   "name": "MapleStory",
   "state": "Researching",
-  "reason": "Nexon Open API terms limit retention to 30 days and bar redistribution; maplestory.io states no data licence.",
-  "attempts": 2
+  "reason": "Nexon Open API terms limit retention to 30 days and bar redistribution; maplestory.io states no data licence."
  },
  {
   "slug": "eve-online",
@@ -87,99 +76,85 @@
   "slug": "blade-soul",
   "name": "Blade & Soul",
   "state": "Researching",
-  "reason": "No official data API; BladeSoulTool (GPL-2.0, 2016) says nothing about game data.",
-  "attempts": 2
+  "reason": "No official data API; BladeSoulTool (GPL-2.0, 2016) says nothing about game data."
  },
  {
   "slug": "aion",
   "name": "Aion",
   "state": "Researching",
-  "reason": "No licence or permission for reuse of Aion data found; the official legal page was not read (redirect). Ask NCSoft/PLAYNC.",
-  "attempts": 3
+  "reason": "No licence or permission for reuse of Aion data found; the official legal page was not read (redirect). Ask NCSoft/PLAYNC."
  },
  {
   "slug": "the-lord-of-the-rings-online",
   "name": "The Lord of the Rings Online",
   "state": "Researching",
-  "reason": "LotroCompanion repositories show no data licence (SourceForge lists Apache-2.0, for code); lotro-wiki licence unread behind a bot check.",
-  "attempts": 3
+  "reason": "LotroCompanion repositories show no data licence (SourceForge lists Apache-2.0, for code); lotro-wiki licence unread behind a bot check."
  },
  {
   "slug": "mabinogi",
   "name": "Mabinogi",
   "state": "Researching",
-  "reason": "Nexon Open API terms bar transfer of derived data and it has no build data; Mabinogi World Wiki robots.txt blocks AI agents.",
-  "attempts": 3
+  "reason": "Nexon Open API terms bar transfer of derived data and it has no build data; Mabinogi World Wiki robots.txt blocks AI agents."
  },
  {
   "slug": "grim-dawn",
   "name": "Grim Dawn",
   "state": "Researching",
-  "reason": "No Crate licence or policy for game data; community item dumps and repositories state no licence.",
-  "attempts": 3
+  "reason": "No Crate licence or policy for game data; community item dumps and repositories state no licence."
  },
  {
   "slug": "torchlight-infinite",
   "name": "Torchlight: Infinite",
   "state": "Researching",
-  "reason": "XD EULA bars copying and redistribution (not confirmed to cover this game); the TLI Builder data licence bars rehosting.",
-  "attempts": 3
+  "reason": "XD EULA bars copying and redistribution (not confirmed to cover this game); the TLI Builder data licence bars rehosting."
  },
  {
   "slug": "titan-quest-ii",
   "name": "Titan Quest II",
   "state": "Researching",
-  "reason": "No open dataset found, only press and commercial guide sites. fonsleenaars/tqdb (MIT) covers Titan Quest Anniversary Edition, not this game.",
-  "attempts": 3
+  "reason": "No open dataset found, only press and commercial guide sites. fonsleenaars/tqdb (MIT) covers Titan Quest Anniversary Edition, not this game."
  },
  {
   "slug": "undecember",
   "name": "Undecember",
   "state": "Researching",
-  "reason": "No data repository found; the Fandom wiki licence and robots.txt could not be read (402/403).",
-  "attempts": 3
+  "reason": "No data repository found; the Fandom wiki licence and robots.txt could not be read (402/403)."
  },
  {
   "slug": "wolcen-lords-of-mayhem",
   "name": "Wolcen: Lords of Mayhem",
   "state": "Researching",
-  "reason": "Wolcen EULA art. 13.2(b) forbids copying or exporting game components; no licensed dataset found.",
-  "attempts": 3
+  "reason": "Wolcen EULA art. 13.2(b) forbids copying or exporting game components; no licensed dataset found."
  },
  {
   "slug": "bloodborne",
   "name": "Bloodborne",
   "state": "Researching",
-  "reason": "No dataset with a data licence found; datamine sheet and Paramdex have none; Fandom terms could not be read (402/403).",
-  "attempts": 3
+  "reason": "No dataset with a data licence found; datamine sheet and Paramdex have none; Fandom terms could not be read (402/403)."
  },
  {
   "slug": "nioh",
   "name": "Nioh",
   "state": "Researching",
-  "reason": "No dataset or openly licensed table found; guides, wikis and sheets state no licence.",
-  "attempts": 2
+  "reason": "No dataset or openly licensed table found; guides, wikis and sheets state no licence."
  },
  {
   "slug": "nioh-2",
   "name": "Nioh 2",
   "state": "Researching",
-  "reason": "No dataset or openly licensed table found. Kenja-mc/nioh4p is a mod with no item data.",
-  "attempts": 2
+  "reason": "No dataset or openly licensed table found. Kenja-mc/nioh4p is a mod with no item data."
  },
  {
   "slug": "wo-long-fallen-dynasty",
   "name": "Wo Long: Fallen Dynasty",
   "state": "Researching",
-  "reason": "No dataset or openly licensed table found.",
-  "attempts": 2
+  "reason": "No dataset or openly licensed table found."
  },
  {
   "slug": "lies-of-p",
   "name": "Lies of P",
   "state": "Researching",
-  "reason": "No data repository found; the tables on Fextralife and Samurai Gamers are not openly licensed.",
-  "attempts": 2
+  "reason": "No data repository found; the tables on Fextralife and Samurai Gamers are not openly licensed."
  },
  {
   "slug": "remnant-ii",
@@ -191,8 +166,7 @@
   "slug": "destiny",
   "name": "Destiny",
   "state": "Researching",
-  "reason": "No open Destiny 1 equipment table; Bungie API terms apply and community data found is for Destiny 2 or has no licence.",
-  "attempts": 2
+  "reason": "No open Destiny 1 equipment table; Bungie API terms apply and community data found is for Destiny 2 or has no licence."
  },
  {
   "slug": "helldivers",
@@ -204,43 +178,37 @@
   "slug": "the-first-descendant",
   "name": "The First Descendant",
   "state": "Researching",
-  "reason": "Nexon's static files are the only structured source and its API terms forbid storage and redistribution.",
-  "attempts": 2
+  "reason": "Nexon's static files are the only structured source and its API terms forbid storage and redistribution."
  },
  {
   "slug": "tom-clancys-the-division",
   "name": "Tom Clancy's The Division",
   "state": "Researching",
-  "reason": "The scraped data of the builds project has no licence; Fandom robots.txt answered 403.",
-  "attempts": 2
+  "reason": "The scraped data of the builds project has no licence; Fandom robots.txt answered 403."
  },
  {
   "slug": "borderlands-3",
   "name": "Borderlands 3",
   "state": "Researching",
-  "reason": "Data repositories license code only or have no licence; Fandom robots.txt answered 403.",
-  "attempts": 2
+  "reason": "Data repositories license code only or have no licence; Fandom robots.txt answered 403."
  },
  {
   "slug": "borderlands-4",
   "name": "Borderlands 4",
   "state": "Researching",
-  "reason": "monokrome/bl4 (BSD-2 for code) was not opened past share/manifest; the owner should decide whether game-derived data in such repositories is acceptable.",
-  "attempts": 2
+  "reason": "monokrome/bl4 (BSD-2 for code) was not opened past share/manifest; the owner should decide whether game-derived data in such repositories is acceptable."
  },
  {
   "slug": "tiny-tinas-wonderlands",
   "name": "Tiny Tina's Wonderlands",
   "state": "Researching",
-  "reason": "No licensed item or build table found; the GitHub tools found are extraction code. Fandom not read.",
-  "attempts": 2
+  "reason": "No licensed item or build table found; the GitHub tools found are extraction code. Fandom not read."
  },
  {
   "slug": "outriders",
   "name": "Outriders",
   "state": "Researching",
-  "reason": "No repository found; Fandom robots.txt answered 403.",
-  "attempts": 2
+  "reason": "No repository found; Fandom robots.txt answered 403."
  },
  {
   "slug": "deep-rock-galactic",
@@ -252,36 +220,31 @@
   "slug": "warhammer-40-000-darktide",
   "name": "Warhammer 40,000: Darktide",
   "state": "Researching",
-  "reason": "Data repositories are decompiled scripts without a licence; hadrons-blessing (MIT) takes builds from Games Lantern, which has no licence.",
-  "attempts": 2
+  "reason": "Data repositories are decompiled scripts without a licence; hadrons-blessing (MIT) takes builds from Games Lantern, which has no licence."
  },
  {
   "slug": "warhammer-vermintide-2",
   "name": "Warhammer: Vermintide 2",
   "state": "Researching",
-  "reason": "Fandom answered 403; no data repository with a clear licence found.",
-  "attempts": 2
+  "reason": "Fandom answered 403; no data repository with a clear licence found."
  },
  {
   "slug": "wuthering-waves",
   "name": "Wuthering Waves",
   "state": "Researching",
-  "reason": "Data repositories have no licence; Fandom answers 402/403; Moegirlpedia refuses unauthorised API calls.",
-  "attempts": 1
+  "reason": "Data repositories have no licence; Fandom answers 402/403; Moegirlpedia refuses unauthorised API calls."
  },
  {
   "slug": "honkai-impact-3rd",
   "name": "Honkai Impact 3rd",
   "state": "Researching",
-  "reason": "No data repository found; Fandom licence and robots.txt could not be read (403/402).",
-  "attempts": 2
+  "reason": "No data repository found; Fandom licence and robots.txt could not be read (403/402)."
  },
  {
   "slug": "raid-shadow-legends",
   "name": "Raid: Shadow Legends",
   "state": "Researching",
-  "reason": "raid-data (npm) answered 403 and Da-Teach/RaidStaticData 404; licences unknown, and the data appears to come from the game.",
-  "attempts": 2
+  "reason": "raid-data (npm) answered 403 and Da-Teach/RaidStaticData 404; licences unknown, and the data appears to come from the game."
  },
  {
   "slug": "smite",
@@ -294,155 +257,133 @@
   "slug": "smite-2",
   "name": "SMITE 2",
   "state": "Researching",
-  "reason": "wiki.smite2.com robots.txt blocks AI agents (ClaudeBot); no other licensed item table found.",
-  "attempts": 2
+  "reason": "wiki.smite2.com robots.txt blocks AI agents (ClaudeBot); no other licensed item table found."
  },
  {
   "slug": "honor-of-kings",
   "name": "Honor of Kings",
   "state": "Researching",
-  "reason": "No licensed item data found; MLBB-API is another game and hok_env is a training environment.",
-  "attempts": 2
+  "reason": "No licensed item data found; MLBB-API is another game and hok_env is a training environment."
  },
  {
   "slug": "league-of-legends-wild-rift",
   "name": "League of Legends: Wild Rift",
   "state": "Researching",
-  "reason": "Riot wiki robots.txt blocks AI agents; Fandom robots.txt answered 403; repositories found have no item stats; Data Dragon does not cover Wild Rift.",
-  "attempts": 1
+  "reason": "Riot wiki robots.txt blocks AI agents; Fandom robots.txt answered 403; repositories found have no item stats; Data Dragon does not cover Wild Rift."
  },
  {
   "slug": "blox-fruits",
   "name": "Blox Fruits",
   "state": "Researching",
-  "reason": "hnajid/blox-fruits-data has no licence and holds trading values only; Fandom answered 403/402.",
-  "attempts": 1
+  "reason": "hnajid/blox-fruits-data has no licence and holds trading values only; Fandom answered 403/402."
  },
  {
   "slug": "deepwoken",
   "name": "Deepwoken",
   "state": "Researching",
-  "reason": "pocamind/data has the tables but no licence (checked 2026-12-22); the owner could ask its maintainer. Fandom robots.txt answered 403.",
-  "attempts": 1
+  "reason": "pocamind/data has the tables but no licence (checked 2026-12-22); the owner could ask its maintainer. Fandom robots.txt answered 403."
  },
  {
   "slug": "type-soul",
   "name": "Type Soul",
   "state": "Researching",
-  "reason": "No licensed repository or table found; guide sites state no licence.",
-  "attempts": 1
+  "reason": "No licensed repository or table found; guide sites state no licence."
  },
  {
   "slug": "peroxide",
   "name": "Peroxide",
   "state": "Researching",
-  "reason": "No data repository found; the Trello board and guides state no reuse licence.",
-  "attempts": 1
+  "reason": "No data repository found; the Trello board and guides state no reuse licence."
  },
  {
   "slug": "jujutsu-infinite",
   "name": "Jujutsu Infinite",
   "state": "Researching",
-  "reason": "The community wiki found is All rights reserved with no numeric stats; the repository found is a script, not data.",
-  "attempts": 1
+  "reason": "The community wiki found is All rights reserved with no numeric stats; the repository found is a script, not data."
  },
  {
   "slug": "grand-piece-online",
   "name": "Grand Piece Online",
   "state": "Researching",
-  "reason": "Repositories found are macros; guide sites state no licence.",
-  "attempts": 1
+  "reason": "Repositories found are macros; guide sites state no licence."
  },
  {
   "slug": "shindo-life",
   "name": "Shindo Life",
   "state": "Researching",
-  "reason": "Repositories found are scripts with no data licence.",
-  "attempts": 1
+  "reason": "Repositories found are scripts with no data licence."
  },
  {
   "slug": "anime-vanguards",
   "name": "Anime Vanguards",
   "state": "Researching",
-  "reason": "Repositories found are macros; the terms of the stat sites (animevanguardsunitstats.pages.dev, bloxodes.com) were not read; Fandom answered 402.",
-  "attempts": 1
+  "reason": "Repositories found are macros; the terms of the stat sites (animevanguardsunitstats.pages.dev, bloxodes.com) were not read; Fandom answered 402."
  },
  {
   "slug": "world-zero",
   "name": "World // Zero",
   "state": "Researching",
-  "reason": "Repositories found are unlicensed scripts; no weapon stat table with a licence found.",
-  "attempts": 1
+  "reason": "Repositories found are unlicensed scripts; no weapon stat table with a licence found."
  },
  {
   "slug": "final-fantasy-xi",
   "name": "Final Fantasy XI",
   "state": "Researching",
-  "reason": "LandSandBoat/server sql tables (code GPL-3.0; no stated licence for the game-derived data) lack modifier names and official item names. Needs a licence decision and custom code.",
-  "attempts": 1
+  "reason": "LandSandBoat/server sql tables (code GPL-3.0; no stated licence for the game-derived data) lack modifier names and official item names. Needs a licence decision and custom code."
  },
  {
   "slug": "guild-wars",
   "name": "Guild Wars",
   "state": "Researching",
-  "reason": "build-wars/gw-skilldata (MIT) has skills but no builds; PvXwiki licence unverified (Fandom robots.txt answered 403); wiki.guildwars.com answered 403.",
-  "attempts": 1
+  "reason": "build-wars/gw-skilldata (MIT) has skills but no builds; PvXwiki licence unverified (Fandom robots.txt answered 403); wiki.guildwars.com answered 403."
  },
  {
   "slug": "black-desert-mobile",
   "name": "Black Desert Mobile",
   "state": "Researching",
-  "reason": "No licensed data found (web search only).",
-  "attempts": 1
+  "reason": "No licensed data found (web search only)."
  },
  {
   "slug": "lineage-2-revolution",
   "name": "Lineage 2 Revolution",
   "state": "Researching",
-  "reason": "No licensed data found (web search only).",
-  "attempts": 1
+  "reason": "No licensed data found (web search only)."
  },
  {
   "slug": "lineage-m",
   "name": "Lineage M",
   "state": "Researching",
-  "reason": "No licensed data found (web search only).",
-  "attempts": 1
+  "reason": "No licensed data found (web search only)."
  },
  {
   "slug": "blade-soul-2",
   "name": "Blade & Soul 2",
   "state": "Researching",
-  "reason": "No licensed data found (web search only).",
-  "attempts": 1
+  "reason": "No licensed data found (web search only)."
  },
  {
   "slug": "tera",
   "name": "TERA",
   "state": "Researching",
-  "reason": "Repositories found hold packet definitions or tools, with no data licence.",
-  "attempts": 1
+  "reason": "Repositories found hold packet definitions or tools, with no data licence."
  },
  {
   "slug": "dungeon-and-fighter",
   "name": "Dungeon & Fighter",
   "state": "Researching",
-  "reason": "Neople API policy bars storing or distributing result data beyond the permitted scope.",
-  "attempts": 1
+  "reason": "Neople API policy bars storing or distributing result data beyond the permitted scope."
  },
  {
   "slug": "archeage",
   "name": "ArcheAge",
   "state": "Researching",
-  "reason": "Ingramz/archeage (Unlicense) holds tools, not data tables; AAEmu is LGPL code. No licensed data found.",
-  "attempts": 2
+  "reason": "Ingramz/archeage (Unlicense) holds tools, not data tables; AAEmu is LGPL code. No licensed data found."
  },
  {
   "slug": "wildstar",
   "name": "WildStar",
   "state": "Researching",
-  "reason": "codemasher/wildstar-database is MIT code for client extraction, not licensed data.",
-  "attempts": 2
+  "reason": "codemasher/wildstar-database is MIT code for client extraction, not licensed data."
  },
  {
   "slug": "everquest",
@@ -455,8 +396,7 @@
   "slug": "everquest-2",
   "name": "EverQuest II",
   "state": "Researching",
-  "reason": "No data source with a stated licence found; the tools found are server or asset code.",
-  "attempts": 2
+  "reason": "No data source with a stated licence found; the tools found are server or asset code."
  },
  {
   "slug": "dark-age-of-camelot",
@@ -469,260 +409,223 @@
   "slug": "city-of-heroes",
   "name": "City of Heroes",
   "state": "Researching",
-  "reason": "Mids Reborn is GPL-3.0 code; n15g/coh-content-db-homecoming is Unlicense but states no data origin and its bundle.json was not found.",
-  "attempts": 2
+  "reason": "Mids Reborn is GPL-3.0 code; n15g/coh-content-db-homecoming is Unlicense but states no data origin and its bundle.json was not found."
  },
  {
   "slug": "dc-universe-online",
   "name": "DC Universe Online",
   "state": "Researching",
-  "reason": "The Daybreak Census API has characters and items owned, not an ability catalogue, and grants no licence to redistribute game data.",
-  "attempts": 2
+  "reason": "The Daybreak Census API has characters and items owned, not an ability catalogue, and grants no licence to redistribute game data."
  },
  {
   "slug": "star-trek-online",
   "name": "Star Trek Online",
   "state": "Researching",
-  "reason": "STOCD/SETS-Data is a backup of stowiki.net content with no licence; stowiki.net/robots.txt answered 403.",
-  "attempts": 2
+  "reason": "STOCD/SETS-Data is a backup of stowiki.net content with no licence; stowiki.net/robots.txt answered 403."
  },
  {
   "slug": "warhammer-online",
   "name": "Warhammer Online: Age of Reckoning",
   "state": "Researching",
-  "reason": "dalen/rorbuilder shows no data file or licence; ask the Return of Reckoning team about their data.",
-  "attempts": 2
+  "reason": "dalen/rorbuilder shows no data file or licence; ask the Return of Reckoning team about their data."
  },
  {
   "slug": "tree-of-savior",
   "name": "Tree of Savior",
   "state": "Researching",
-  "reason": "vyne1/tos-mechanics is CC0 but has no data tables; IES extraction tools give client data with no licence.",
-  "attempts": 2
+  "reason": "vyne1/tos-mechanics is CC0 but has no data tables; IES extraction tools give client data with no licence."
  },
  {
   "slug": "rift",
   "name": "RIFT",
   "state": "Researching",
-  "reason": "Telara DB has no licence; Trion robots.txt and terms answer 403; GitHub search found nothing.",
-  "attempts": 2
+  "reason": "Telara DB has no licence; Trion robots.txt and terms answer 403; GitHub search found nothing."
  },
  {
   "slug": "age-of-conan",
   "name": "Age of Conan",
   "state": "Researching",
-  "reason": "Only Fandom prose (CC BY-SA), and its robots.txt answers 403; no datamine repository found.",
-  "attempts": 2
+  "reason": "Only Fandom prose (CC BY-SA), and its robots.txt answers 403; no datamine repository found."
  },
  {
   "slug": "vindictus",
   "name": "Vindictus",
   "state": "Researching",
-  "reason": "Only an archive extractor (HFSExtract), with no permission for the data; Nexon has filed DMCA notices on datamines.",
-  "attempts": 2
+  "reason": "Only an archive extractor (HFSExtract), with no permission for the data; Nexon has filed DMCA notices on datamines."
  },
  {
   "slug": "toram-online",
   "name": "Toram Online",
   "state": "Researching",
-  "reason": "Coryn Club has a JSON item API but states no licence. Needs the site's permission.",
-  "attempts": 2
+  "reason": "Coryn Club has a JSON item API but states no licence. Needs the site's permission."
  },
  {
   "slug": "flyff",
   "name": "FlyFF",
   "state": "Researching",
-  "reason": "Flyff Universe terms forbid scraping and derivative works; official API terms not found.",
-  "attempts": 2
+  "reason": "Flyff Universe terms forbid scraping and derivative works; official API terms not found."
  },
  {
   "slug": "silkroad-online",
   "name": "Silkroad Online",
   "state": "Researching",
-  "reason": "sokybot/silkroaddoc has no licence; no other data source found.",
-  "attempts": 2
+  "reason": "sokybot/silkroaddoc has no licence; no other data source found."
  },
  {
   "slug": "cabal-online",
   "name": "Cabal Online",
   "state": "Researching",
-  "reason": "Freya (MIT) and Minerva (GPL-3.0) emulators have data folders not yet opened; only mob data seen so far.",
-  "attempts": 2
+  "reason": "Freya (MIT) and Minerva (GPL-3.0) emulators have data folders not yet opened; only mob data seen so far."
  },
  {
   "slug": "wizard101",
   "name": "Wizard101",
   "state": "Researching",
-  "reason": "Wiki-derived APIs rejected; Wizard101 Central blocks AI agents in robots.txt.",
-  "attempts": 2
+  "reason": "Wiki-derived APIs rejected; Wizard101 Central blocks AI agents in robots.txt."
  },
  {
   "slug": "pirate101",
   "name": "Pirate101",
   "state": "Researching",
-  "reason": "No datamine with an explicit licence found; 101universe Fandom robots.txt answers 403.",
-  "attempts": 2
+  "reason": "No datamine with an explicit licence found; 101universe Fandom robots.txt answers 403."
  },
  {
   "slug": "dragon-nest",
   "name": "Dragon Nest",
   "state": "Researching",
-  "reason": "Repositories found are tools (dn-tools MIT, dnutils GPL-3.0) with no data tables seen; Fandom answered 403.",
-  "attempts": 2
+  "reason": "Repositories found are tools (dn-tools MIT, dnutils GPL-3.0) with no data tables seen; Fandom answered 403."
  },
  {
   "slug": "elsword",
   "name": "Elsword",
   "state": "Researching",
-  "reason": "Elwiki answered 403 for robots.txt and licence pages; no licensed data repository found.",
-  "attempts": 2
+  "reason": "Elwiki answered 403 for robots.txt and licence pages; no licensed data repository found."
  },
  {
   "slug": "shaiya",
   "name": "Shaiya",
   "state": "Researching",
-  "reason": "7Power/Origin (MIT) does not state the origin of its item data; its src/ and the GPLv2 skill planner were not opened.",
-  "attempts": 2
+  "reason": "7Power/Origin (MIT) does not state the origin of its item data; its src/ and the GPLv2 skill planner were not opened."
  },
  {
   "slug": "priston-tale",
   "name": "Priston Tale",
   "state": "Researching",
-  "reason": "Only item database found (itch.io blueprint) has no licence and copies wiki.priston.com.br, which answered 403.",
-  "attempts": 2
+  "reason": "Only item database found (itch.io blueprint) has no licence and copies wiki.priston.com.br, which answered 403."
  },
  {
   "slug": "knight-online",
   "name": "Knight Online",
   "state": "Researching",
-  "reason": "Open-KO answered HTTP 451; KOServer and fan sites have no licence.",
-  "attempts": 2
+  "reason": "Open-KO answered HTTP 451; KOServer and fan sites have no licence."
  },
  {
   "slug": "metin2",
   "name": "Metin2",
   "state": "Researching",
-  "reason": "Gameforge wiki states no licence; no licensed item table found.",
-  "attempts": 2
+  "reason": "Gameforge wiki states no licence; no licensed item table found."
  },
  {
   "slug": "tarisland",
   "name": "Tarisland",
   "state": "Researching",
-  "reason": "No datamine, fan wiki or open data export found.",
-  "attempts": 2
+  "reason": "No datamine, fan wiki or open data export found."
  },
  {
   "slug": "blue-protocol",
   "name": "Blue Protocol",
   "state": "Researching",
-  "reason": "No datamine, fan wiki or open data export found.",
-  "attempts": 2
+  "reason": "No datamine, fan wiki or open data export found."
  },
  {
   "slug": "phantasy-star-online-2",
   "name": "Phantasy Star Online 2",
   "state": "Researching",
-  "reason": "No repository with a licensed item table found; Fandom robots.txt answered 403.",
-  "attempts": 2
+  "reason": "No repository with a licensed item table found; Fandom robots.txt answered 403."
  },
  {
   "slug": "crowfall",
   "name": "Crowfall",
   "state": "Researching",
-  "reason": "Crowcaine/crowfall-data (MIT) has one JavaScript file per power and no item table. Needs a reader for those files. See research/b12-c.json.",
-  "attempts": 2
+  "reason": "Crowcaine/crowfall-data (MIT) has one JavaScript file per power and no item table. Needs a reader for those files. See research/b12-c.json."
  },
  {
   "slug": "shroud-of-the-avatar",
   "name": "Shroud of the Avatar",
   "state": "Researching",
-  "reason": "sotawiki.org is CC BY 3.0, but its pages are prose, not tables. See research/b12-c.json.",
-  "attempts": 2
+  "reason": "sotawiki.org is CC BY 3.0, but its pages are prose, not tables. See research/b12-c.json."
  },
  {
   "slug": "mir4",
   "name": "MIR4",
   "state": "Researching",
-  "reason": "No licensed data found. See research/b12-c.json.",
-  "attempts": 2
+  "reason": "No licensed data found. See research/b12-c.json."
  },
  {
   "slug": "night-crows",
   "name": "Night Crows",
   "state": "Researching",
-  "reason": "No data found. See research/b12-c.json.",
-  "attempts": 2
+  "reason": "No data found. See research/b12-c.json."
  },
  {
   "slug": "diablo-ii",
   "name": "Diablo II",
   "state": "Researching",
-  "reason": "No classic data found. blizzhackers/d2data is Resurrected, already used. MephisTools/node-diablo2-data (MIT) only has data/pod_1.13d/, whose name points to the Path of Diablo mod, not the original game; not imported. See research/b12-a.json.",
-  "attempts": 2
+  "reason": "No classic data found. blizzhackers/d2data is Resurrected, already used. MephisTools/node-diablo2-data (MIT) only has data/pod_1.13d/, whose name points to the Path of Diablo mod, not the original game; not imported. See research/b12-a.json."
  },
  {
   "slug": "diablo-immortal",
   "name": "Diablo Immortal",
   "state": "Researching",
-  "reason": "No licensed data found. See research/b12-d.json.",
-  "attempts": 2
+  "reason": "No licensed data found. See research/b12-d.json."
  },
  {
   "slug": "torchlight-iii",
   "name": "Torchlight III",
   "state": "Researching",
-  "reason": "No licensed data found; the Fandom wiki refuses automated reading. See research/b12-d.json.",
-  "attempts": 2
+  "reason": "No licensed data found; the Fandom wiki refuses automated reading. See research/b12-d.json."
  },
  {
   "slug": "the-elder-scrolls-iii-morrowind",
   "name": "The Elder Scrolls III: Morrowind",
   "state": "Researching",
-  "reason": "No licensed item table found; UESP's robots.txt refuses AI agents. See research/b12-b.json.",
-  "attempts": 2
+  "reason": "No licensed item table found; UESP's robots.txt refuses AI agents. See research/b12-b.json."
  },
  {
   "slug": "the-elder-scrolls-iv-oblivion",
   "name": "The Elder Scrolls IV: Oblivion",
   "state": "Researching",
-  "reason": "No licensed item table found; UESP's robots.txt refuses AI agents. See research/b12-b.json.",
-  "attempts": 2
+  "reason": "No licensed item table found; UESP's robots.txt refuses AI agents. See research/b12-b.json."
  },
  {
   "slug": "the-elder-scrolls-v-skyrim",
   "name": "The Elder Scrolls V: Skyrim",
   "state": "Researching",
-  "reason": "UESP (CC BY-SA, CSV) refuses AI agents in robots.txt; Fandom robots.txt answered 403; datasets on Kaggle and GitLab state no licence. See research/b13-a.json.",
-  "attempts": 1
+  "reason": "UESP (CC BY-SA, CSV) refuses AI agents in robots.txt; Fandom robots.txt answered 403; datasets on Kaggle and GitLab state no licence. See research/b13-a.json."
  },
  {
   "slug": "fallout-3",
   "name": "Fallout 3",
   "state": "Researching",
-  "reason": "fallout.wiki refuses AI agents in robots.txt; Fandom robots.txt answered 403; no licensed record dump found. See research/b13-b.json.",
-  "attempts": 1
+  "reason": "fallout.wiki refuses AI agents in robots.txt; Fandom robots.txt answered 403; no licensed record dump found. See research/b13-b.json."
  },
  {
   "slug": "fallout-new-vegas",
   "name": "Fallout: New Vegas",
   "state": "Researching",
-  "reason": "fallout.wiki refuses AI agents in robots.txt; Fandom robots.txt answered 403; no licensed record dump found. See research/b13-b.json.",
-  "attempts": 1
+  "reason": "fallout.wiki refuses AI agents in robots.txt; Fandom robots.txt answered 403; no licensed record dump found. See research/b13-b.json."
  },
  {
   "slug": "fallout-4",
   "name": "Fallout 4",
   "state": "Researching",
-  "reason": "fallout.wiki refuses AI agents in robots.txt; Fandom robots.txt answered 403; no licensed record dump found. See research/b13-b.json.",
-  "attempts": 1
+  "reason": "fallout.wiki refuses AI agents in robots.txt; Fandom robots.txt answered 403; no licensed record dump found. See research/b13-b.json."
  },
  {
   "slug": "starfield",
   "name": "Starfield",
   "state": "Researching",
-  "reason": "Starhopper (MIT) is a parser without data; Fandom robots.txt answered 403. See research/b13-a.json.",
-  "attempts": 1
+  "reason": "Starhopper (MIT) is a parser without data; Fandom robots.txt answered 403. See research/b13-a.json."
  },
  {
   "slug": "elden-ring-nightreign",
@@ -734,288 +637,247 @@
   "slug": "sekiro-shadows-die-twice",
   "name": "Sekiro: Shadows Die Twice",
   "state": "Researching",
-  "reason": "Sekiro-Save-Editor lists weapon names without stats and its licence is contradictory. See research/b13-c.json.",
-  "attempts": 1
+  "reason": "Sekiro-Save-Editor lists weapon names without stats and its licence is contradictory. See research/b13-c.json."
  },
  {
   "slug": "mortal-shell",
   "name": "Mortal Shell",
   "state": "Researching",
-  "reason": "No licensed item dataset found. See research/b13-c.json.",
-  "attempts": 1
+  "reason": "No licensed item dataset found. See research/b13-c.json."
  },
  {
   "slug": "black-myth-wukong",
   "name": "Black Myth: Wukong",
   "state": "Researching",
-  "reason": "unacro/games-static-data (GPL-3.0) has only achievements for this game. See research/b13-c.json.",
-  "attempts": 1
+  "reason": "unacro/games-static-data (GPL-3.0) has only achievements for this game. See research/b13-c.json."
  },
  {
   "slug": "code-vein",
   "name": "Code Vein",
   "state": "Researching",
-  "reason": "The only licensed repository found (MIT stat editor) has no item tables. See research/b13-d.json.",
-  "attempts": 1
+  "reason": "The only licensed repository found (MIT stat editor) has no item tables. See research/b13-d.json."
  },
  {
   "slug": "the-surge",
   "name": "The Surge",
   "state": "Researching",
-  "reason": "No licensed item dataset found. See research/b13-d.json.",
-  "attempts": 1
+  "reason": "No licensed item dataset found. See research/b13-d.json."
  },
  {
   "slug": "the-surge-2",
   "name": "The Surge 2",
   "state": "Researching",
-  "reason": "No licensed item table found; the Fandom weapon table is HTML and its licence was not checked. See research/b14-a.json.",
-  "attempts": 2
+  "reason": "No licensed item table found; the Fandom weapon table is HTML and its licence was not checked. See research/b14-a.json."
  },
  {
   "slug": "salt-and-sanctuary",
   "name": "Salt and Sanctuary",
   "state": "Researching",
-  "reason": "Only a GPL-3.0 Cheat Engine table found, no item data. See research/b14-a.json.",
-  "attempts": 2
+  "reason": "Only a GPL-3.0 Cheat Engine table found, no item data. See research/b14-a.json."
  },
  {
   "slug": "hollow-knight",
   "name": "Hollow Knight",
   "state": "Researching",
-  "reason": "zaechus/hk-charm-calc (MIT) has no data file; pindrop.gg states no licence and forbids bulk collection; hollowknight.wiki answered 403. See research/b14-a.json.",
-  "attempts": 2
+  "reason": "zaechus/hk-charm-calc (MIT) has no data file; pindrop.gg states no licence and forbids bulk collection; hollowknight.wiki answered 403. See research/b14-a.json."
  },
  {
   "slug": "nier-automata",
   "name": "NieR:Automata",
   "state": "Researching",
-  "reason": "NAWA (GPL-3.0) licenses its code, not the game data in its folders. See research/b14-b.json.",
-  "attempts": 2
+  "reason": "NAWA (GPL-3.0) licenses its code, not the game data in its folders. See research/b14-b.json."
  },
  {
   "slug": "nier-replicant",
   "name": "NieR Replicant",
   "state": "Researching",
-  "reason": "Replicant Gadget (MIT) covers code only and names no weapon data. See research/b14-b.json.",
-  "attempts": 2
+  "reason": "Replicant Gadget (MIT) covers code only and names no weapon data. See research/b14-b.json."
  },
  {
   "slug": "kingdom-hearts-iii",
   "name": "Kingdom Hearts III",
   "state": "Researching",
-  "reason": "No openly licensed or machine-readable keyblade table found. See research/b14-b.json.",
-  "attempts": 2
+  "reason": "No openly licensed or machine-readable keyblade table found. See research/b14-b.json."
  },
  {
   "slug": "final-fantasy-vii",
   "name": "Final Fantasy VII",
   "state": "Researching",
-  "reason": "ff7tk (LGPL-3.0) shows no stat data files; Drahsid/ffvii has no licence and reads the user's own disc. See research/b14-c.json.",
-  "attempts": 2
+  "reason": "ff7tk (LGPL-3.0) shows no stat data files; Drahsid/ffvii has no licence and reads the user's own disc. See research/b14-c.json."
  },
  {
   "slug": "final-fantasy-vii-remake",
   "name": "Final Fantasy VII Remake",
   "state": "Researching",
-  "reason": "ff7r-data-editor (MIT) ships no data; ff7-flat-wiki states no licence. See research/b14-c.json.",
-  "attempts": 2
+  "reason": "ff7r-data-editor (MIT) ships no data; ff7-flat-wiki states no licence. See research/b14-c.json."
  },
  {
   "slug": "final-fantasy-vii-rebirth",
   "name": "Final Fantasy VII Rebirth",
   "state": "Researching",
-  "reason": "No licensed item table found. See research/b14-d.json.",
-  "attempts": 2
+  "reason": "No licensed item table found. See research/b14-d.json."
  },
  {
   "slug": "final-fantasy-xv",
   "name": "Final Fantasy XV",
   "state": "Researching",
-  "reason": "No licensed dataset found; wiki and guide pages state no licence. See research/b14-d.json.",
-  "attempts": 2
+  "reason": "No licensed dataset found; wiki and guide pages state no licence. See research/b14-d.json."
  },
  {
   "slug": "final-fantasy-xvi",
   "name": "Final Fantasy XVI",
   "state": "Researching",
-  "reason": "ff16tools (MIT) is extraction code only; guide sites state no reuse terms. See research/b15-a.json.",
-  "attempts": 2
+  "reason": "ff16tools (MIT) is extraction code only; guide sites state no reuse terms. See research/b15-a.json."
  },
  {
   "slug": "dragons-dogma",
   "name": "Dragon's Dogma: Dark Arisen",
   "state": "Researching",
-  "reason": "No licensed item table found; Fandom answered 402/403. See research/b15-a.json.",
-  "attempts": 2
+  "reason": "No licensed item table found; Fandom answered 402/403. See research/b15-a.json."
  },
  {
   "slug": "dragons-dogma-2",
   "name": "Dragon's Dogma 2",
   "state": "Researching",
-  "reason": "gibbed.dragonsdogma2 (zlib) is modding code with no item tables seen; guide sites state no licence. See research/b15-a.json.",
-  "attempts": 2
+  "reason": "gibbed.dragonsdogma2 (zlib) is modding code with no item tables seen; guide sites state no licence. See research/b15-a.json."
  },
  {
   "slug": "the-witcher-2",
   "name": "The Witcher 2: Assassins of Kings",
   "state": "Researching",
-  "reason": "haggen/Witcher2 has no licence; guide data is third-party copyright. See research/b15-b.json.",
-  "attempts": 2
+  "reason": "haggen/Witcher2 has no licence; guide data is third-party copyright. See research/b15-b.json."
  },
  {
   "slug": "the-witcher-3",
   "name": "The Witcher 3: Wild Hunt",
   "state": "Researching",
-  "reason": "vzx/witcher3armor has set numbers but no licence; MIT repositories found hold no data; witcher.fandom.com/robots.txt answered 403. See research/b15-b.json.",
-  "attempts": 2
+  "reason": "vzx/witcher3armor has set numbers but no licence; MIT repositories found hold no data; witcher.fandom.com/robots.txt answered 403. See research/b15-b.json."
  },
  {
   "slug": "cyberpunk-2077",
   "name": "Cyberpunk 2077",
   "state": "Researching",
-  "reason": "No licensed weapon, cyberware or perk table found; cp2077-tweak-xl (MIT) data folders could not be read. See research/b15-c.json.",
-  "attempts": 2
+  "reason": "No licensed weapon, cyberware or perk table found; cp2077-tweak-xl (MIT) data folders could not be read. See research/b15-c.json."
  },
  {
   "slug": "mass-effect",
   "name": "Mass Effect",
   "state": "Researching",
-  "reason": "No licensed numeric data found; Fandom answered 402. See research/b15-d.json.",
-  "attempts": 2
+  "reason": "No licensed numeric data found; Fandom answered 402. See research/b15-d.json."
  },
  {
   "slug": "mass-effect-2",
   "name": "Mass Effect 2",
   "state": "Researching",
-  "reason": "No licensed numeric data found; Fandom answered 402. See research/b15-d.json.",
-  "attempts": 2
+  "reason": "No licensed numeric data found; Fandom answered 402. See research/b15-d.json."
  },
  {
   "slug": "mass-effect-3",
   "name": "Mass Effect 3",
   "state": "Researching",
-  "reason": "No licensed numeric data found; Fandom answered 402. See research/b15-d.json.",
-  "attempts": 2
+  "reason": "No licensed numeric data found; Fandom answered 402. See research/b15-d.json."
  },
  {
   "slug": "mass-effect-andromeda",
   "name": "Mass Effect: Andromeda",
   "state": "Researching",
-  "reason": "No licensed numeric data found; Fandom answered 402. See research/b15-d.json.",
-  "attempts": 2
+  "reason": "No licensed numeric data found; Fandom answered 402. See research/b15-d.json."
  },
  {
   "slug": "dragon-age-2",
   "name": "Dragon Age II",
   "state": "Researching",
-  "reason": "No licensed numeric data found; guide and wiki pages state no licence. See research/b16-a.json.",
-  "attempts": 3
+  "reason": "No licensed numeric data found; guide and wiki pages state no licence. See research/b16-a.json."
  },
  {
   "slug": "dragon-age-inquisition",
   "name": "Dragon Age: Inquisition",
   "state": "Researching",
-  "reason": "csuhta/inquisition-perks is personal-use only; no other licensed table found. See research/b16-a.json.",
-  "attempts": 3
+  "reason": "csuhta/inquisition-perks is personal-use only; no other licensed table found. See research/b16-a.json."
  },
  {
   "slug": "dragon-age-the-veilguard",
   "name": "Dragon Age: The Veilguard",
   "state": "Researching",
-  "reason": "No licensed numeric data found; guide and wiki pages state no licence. See research/b16-a.json.",
-  "attempts": 3
+  "reason": "No licensed numeric data found; guide and wiki pages state no licence. See research/b16-a.json."
  },
  {
   "slug": "dishonored",
   "name": "Dishonored",
   "state": "Researching",
-  "reason": "chipolux/disrev has no licence and is extraction material; Fandom robots.txt answered 403. See research/b16-b.json.",
-  "attempts": 3
+  "reason": "chipolux/disrev has no licence and is extraction material; Fandom robots.txt answered 403. See research/b16-b.json."
  },
  {
   "slug": "dishonored-2",
   "name": "Dishonored 2",
   "state": "Researching",
-  "reason": "No licensed numeric data found. See research/b16-b.json.",
-  "attempts": 3
+  "reason": "No licensed numeric data found. See research/b16-b.json."
  },
  {
   "slug": "deus-ex-human-revolution",
   "name": "Deus Ex: Human Revolution",
   "state": "Researching",
-  "reason": "rrika/dxhr is a game-file extractor with no licence shown; Fandom and StrategyWiki answered 403. See research/b16-c.json.",
-  "attempts": 3
+  "reason": "rrika/dxhr is a game-file extractor with no licence shown; Fandom and StrategyWiki answered 403. See research/b16-c.json."
  },
  {
   "slug": "deus-ex-mankind-divided",
   "name": "Deus Ex: Mankind Divided",
   "state": "Researching",
-  "reason": "Only mods, fan wikis and store pages found; Fandom answered 403. See research/b16-c.json.",
-  "attempts": 3
+  "reason": "Only mods, fan wikis and store pages found; Fandom answered 403. See research/b16-c.json."
  },
  {
   "slug": "kingdom-come-deliverance",
   "name": "Kingdom Come: Deliverance",
   "state": "Researching",
-  "reason": "Scrivener07/Kingdom-Come (MIT) has tools and format docs, no stat tables. See research/b16-d.json.",
-  "attempts": 3
+  "reason": "Scrivener07/Kingdom-Come (MIT) has tools and format docs, no stat tables. See research/b16-d.json."
  },
  {
   "slug": "kingdom-come-deliverance-2",
   "name": "Kingdom Come: Deliverance II",
   "state": "Researching",
-  "reason": "kcd2.org reserves rights and bans scraping; KCD2Tools is not an item dataset. See research/b16-d.json.",
-  "attempts": 3
+  "reason": "kcd2.org reserves rights and bans scraping; KCD2Tools is not an item dataset. See research/b16-d.json."
  },
  {
   "slug": "the-outer-worlds",
   "name": "The Outer Worlds",
   "state": "Researching",
-  "reason": "Only guide, wiki and unlicensed gist pages found. See research/b16-d.json.",
-  "attempts": 3
+  "reason": "Only guide, wiki and unlicensed gist pages found. See research/b16-d.json."
  },
  {
   "slug": "the-outer-worlds-2",
   "name": "The Outer Worlds 2",
   "state": "Researching",
-  "reason": "No licensed data table found. See research/b17-a.json.",
-  "attempts": 2
+  "reason": "No licensed data table found. See research/b17-a.json."
  },
  {
   "slug": "avowed",
   "name": "Avowed",
   "state": "Researching",
-  "reason": "Only mods, cheats, unlicensed repositories and guide pages found. See research/b17-b.json.",
-  "attempts": 2
+  "reason": "Only mods, cheats, unlicensed repositories and guide pages found. See research/b17-b.json."
  },
  {
   "slug": "star-wars-jedi-fallen-order",
   "name": "Star Wars Jedi: Fallen Order",
   "state": "Researching",
-  "reason": "No licensed numeric table found. See research/b17-c.json.",
-  "attempts": 2
+  "reason": "No licensed numeric table found. See research/b17-c.json."
  },
  {
   "slug": "star-wars-jedi-survivor",
   "name": "Star Wars Jedi: Survivor",
   "state": "Researching",
-  "reason": "No licensed numeric table found. See research/b17-c.json.",
-  "attempts": 2
+  "reason": "No licensed numeric table found. See research/b17-c.json."
  },
  {
   "slug": "hogwarts-legacy",
   "name": "Hogwarts Legacy",
   "state": "Researching",
-  "reason": "Sites with gear data forbid copying; open repositories hold no numbers. See research/b17-d.json.",
-  "attempts": 2
+  "reason": "Sites with gear data forbid copying; open repositories hold no numbers. See research/b17-d.json."
  },
  {
   "slug": "assassins-creed-origins",
   "name": "Assassin's Creed Origins",
   "state": "Researching",
-  "reason": "The CC BY-SA weapon tables read for Odyssey and Valhalla also cover Origins, but its attributes are tiers without numbers, so only damage could be compared and builds would repeat. Armor and jewellery not checked. See research/b17-e.json.",
-  "attempts": 2
+  "reason": "The CC BY-SA weapon tables read for Odyssey and Valhalla also cover Origins, but its attributes are tiers without numbers, so only damage could be compared and builds would repeat. Armor and jewellery not checked. See research/b17-e.json."
  },
  {
   "slug": "assassins-creed-shadows",
@@ -1028,519 +890,445 @@
   "slug": "god-of-war-2018",
   "name": "God of War (2018)",
   "state": "Researching",
-  "reason": "No licensed armor or enchantment numbers found; the Fandom wiki was not read. See research/b17-h.json.",
-  "attempts": 2
+  "reason": "No licensed armor or enchantment numbers found; the Fandom wiki was not read. See research/b17-h.json."
  },
  {
   "slug": "god-of-war-ragnarok",
   "name": "God of War Ragnarök",
   "state": "Researching",
-  "reason": "No licensed table found; GitHub results are mods and save editors. See research/b18-b.json.",
-  "attempts": 1
+  "reason": "No licensed table found; GitHub results are mods and save editors. See research/b18-b.json."
  },
  {
   "slug": "dying-light",
   "name": "Dying Light",
   "state": "Researching",
-  "reason": "No data table found in mods, cheats or save editors; wiki.gg not used. See research/b18-a.json.",
-  "attempts": 1
+  "reason": "No data table found in mods, cheats or save editors; wiki.gg not used. See research/b18-a.json."
  },
  {
   "slug": "dying-light-2",
   "name": "Dying Light 2 Stay Human",
   "state": "Researching",
-  "reason": "Lomeli12/DL2IDScript (MIT) is a mod script with no item numbers. See research/b18-a.json.",
-  "attempts": 1
+  "reason": "Lomeli12/DL2IDScript (MIT) is a mod script with no item numbers. See research/b18-a.json."
  },
  {
   "slug": "stellar-blade",
   "name": "Stellar Blade",
   "state": "Researching",
-  "reason": "No licensed table found; the Fandom wiki refused access. See research/b18-b.json.",
-  "attempts": 1
+  "reason": "No licensed table found; the Fandom wiki refused access. See research/b18-b.json."
  },
  {
   "slug": "middle-earth-shadow-of-war",
   "name": "Middle-earth: Shadow of War",
   "state": "Researching",
-  "reason": "No open dataset found; the Fandom wiki refused access. See research/b18-h.json.",
-  "attempts": 1
+  "reason": "No open dataset found; the Fandom wiki refused access. See research/b18-h.json."
  },
  {
   "slug": "kingdoms-of-amalur-reckoning",
   "name": "Kingdoms of Amalur: Reckoning",
   "state": "Researching",
-  "reason": "No licensed table with weapon numbers found. See research/b18-b.json.",
-  "attempts": 1
+  "reason": "No licensed table with weapon numbers found. See research/b18-b.json."
  },
  {
   "slug": "mount-and-blade-warband",
   "name": "Mount & Blade: Warband",
   "state": "Researching",
-  "reason": "first-point/MountAndBlade-Data (tagged MIT) is an unattributed dump of wiki pages, so the tag may not cover the text; not a structured table. See research/b18-c.json.",
-  "attempts": 1
+  "reason": "first-point/MountAndBlade-Data (tagged MIT) is an unattributed dump of wiki pages, so the tag may not cover the text; not a structured table. See research/b18-c.json."
  },
  {
   "slug": "mount-and-blade-ii-bannerlord",
   "name": "Mount & Blade II: Bannerlord",
   "state": "Researching",
-  "reason": "Same unattributed wiki dump as Warband; no other licensed item table found. See research/b18-c.json.",
-  "attempts": 1
+  "reason": "Same unattributed wiki dump as Warband; no other licensed item table found. See research/b18-c.json."
  },
  {
   "slug": "dragons-crown",
   "name": "Dragon's Crown",
   "state": "Researching",
-  "reason": "No open dataset found; the Fandom wiki refused access. See research/b18-h.json.",
-  "attempts": 1
+  "reason": "No open dataset found; the Fandom wiki refused access. See research/b18-h.json."
  },
  {
   "slug": "monster-hunter-generations",
   "name": "Monster Hunter Generations",
   "state": "Researching",
-  "reason": "MHGenDatabase's MIT licence covers the app code; its data has no stated licence. See research/b18-d.json.",
-  "attempts": 1
+  "reason": "MHGenDatabase's MIT licence covers the app code; its data has no stated licence. See research/b18-d.json."
  },
  {
   "slug": "monster-hunter-4-ultimate",
   "name": "Monster Hunter 4 Ultimate",
   "state": "Researching",
-  "reason": "No licensed weapon, armour or skill table found. See research/b18-d.json.",
-  "attempts": 1
+  "reason": "No licensed weapon, armour or skill table found. See research/b18-d.json."
  },
  {
   "slug": "monster-hunter-frontier",
   "name": "Monster Hunter Frontier",
   "state": "Researching",
-  "reason": "Wycademy and EZlion are MIT tooling; the numbers are extracts from the game with no licence. See research/b18-d.json.",
-  "attempts": 1
+  "reason": "Wycademy and EZlion are MIT tooling; the numbers are extracts from the game with no licence. See research/b18-d.json."
  },
  {
   "slug": "monster-hunter-stories-2",
   "name": "Monster Hunter Stories 2: Wings of Ruin",
   "state": "Researching",
-  "reason": "te1/monsterbuddy is MIT for code; its data comes from unlicensed sheets, Reddit and Kiranico. See research/b18-e.json.",
-  "attempts": 1
+  "reason": "te1/monsterbuddy is MIT for code; its data comes from unlicensed sheets, Reddit and Kiranico. See research/b18-e.json."
  },
  {
   "slug": "monster-hunter-now",
   "name": "Monster Hunter Now",
   "state": "Researching",
-  "reason": "Only a gist without a licence. See research/b18-e.json.",
-  "attempts": 1
+  "reason": "Only a gist without a licence. See research/b18-e.json."
  },
  {
   "slug": "borderlands",
   "name": "Borderlands",
   "state": "Researching",
-  "reason": "No licensed table; available tools only dump the running game. See research/b18-f.json.",
-  "attempts": 1
+  "reason": "No licensed table; available tools only dump the running game. See research/b18-f.json."
  },
  {
   "slug": "borderlands-the-pre-sequel",
   "name": "Borderlands: The Pre-Sequel",
   "state": "Researching",
-  "reason": "No licensed table; available tools only dump the running game. See research/b18-f.json.",
-  "attempts": 1
+  "reason": "No licensed table; available tools only dump the running game. See research/b18-f.json."
  },
  {
   "slug": "anthem",
   "name": "Anthem",
   "state": "Researching",
-  "reason": "ianmitchell/anthem-builds (MIT) ships no weapon or javelin numbers. See research/b18-a.json.",
-  "attempts": 1
+  "reason": "ianmitchell/anthem-builds (MIT) ships no weapon or javelin numbers. See research/b18-a.json."
  },
  {
   "slug": "fallout-76",
   "name": "Fallout 76",
   "state": "Researching",
-  "reason": "FWDekker/fo76-dumps has no licence and says Bethesda owns the contents; the wikis refuse automated access. See research/b18-g.json.",
-  "attempts": 1
+  "reason": "FWDekker/fo76-dumps has no licence and says Bethesda owns the contents; the wikis refuse automated access. See research/b18-g.json."
  },
  {
   "slug": "defiance",
   "name": "Defiance",
   "state": "Researching",
-  "reason": "No dataset; fan sites disallow AI crawlers and show no reuse licence. See research/b18-g.json.",
-  "attempts": 1
+  "reason": "No dataset; fan sites disallow AI crawlers and show no reuse licence. See research/b18-g.json."
  },
  {
   "slug": "hunt-showdown",
   "name": "Hunt: Showdown",
   "state": "Researching",
-  "reason": "dearvoodoo/Hunt-Showdown-API (GPL-3.0) has per-weapon numbers only; they do not add up into a loadout. See research/b19-a.json.",
-  "attempts": 2
+  "reason": "dearvoodoo/Hunt-Showdown-API (GPL-3.0) has per-weapon numbers only; they do not add up into a loadout. See research/b19-a.json."
  },
  {
   "slug": "payday-2",
   "name": "PAYDAY 2",
   "state": "Researching",
-  "reason": "Only mods, trainers and decompiled scripts; no licensed item table. See research/b19-a.json.",
-  "attempts": 2
+  "reason": "Only mods, trainers and decompiled scripts; no licensed item table. See research/b19-a.json."
  },
  {
   "slug": "payday-3",
   "name": "PAYDAY 3",
   "state": "Researching",
-  "reason": "payday-weapon-bench has no licence; the rest are cheats and trainers. See research/b19-a.json.",
-  "attempts": 2
+  "reason": "payday-weapon-bench has no licence; the rest are cheats and trainers. See research/b19-a.json."
  },
  {
   "slug": "dead-by-daylight",
   "name": "Dead by Daylight",
   "state": "Researching",
-  "reason": "Open repositories hold perk text only, with no numbers to compare. See research/b19-b.json.",
-  "attempts": 2
+  "reason": "Open repositories hold perk text only, with no numbers to compare. See research/b19-b.json."
  },
  {
   "slug": "back-4-blood",
   "name": "Back 4 Blood",
   "state": "Researching",
-  "reason": "b0wter/b4b (AGPL-3.0) keeps card numbers inside text, so a build needs a custom text parser; data dated 2021-12. See research/b19-b.json.",
-  "attempts": 2
+  "reason": "b0wter/b4b (AGPL-3.0) keeps card numbers inside text, so a build needs a custom text parser; data dated 2021-12. See research/b19-b.json."
  },
  {
   "slug": "killing-floor-2",
   "name": "Killing Floor 2",
   "state": "Researching",
-  "reason": "Only eight base damage values and one perk, without a stated source. See research/b19-b.json.",
-  "attempts": 2
+  "reason": "Only eight base damage values and one perk, without a stated source. See research/b19-b.json."
  },
  {
   "slug": "the-finals",
   "name": "THE FINALS",
   "state": "Researching",
-  "reason": "thefinals.wiki (CC BY-SA 4.0) keeps numbers in HTML infoboxes and disallows api.php. See research/b19-c.json.",
-  "attempts": 2
+  "reason": "thefinals.wiki (CC BY-SA 4.0) keeps numbers in HTML infoboxes and disallows api.php. See research/b19-c.json."
  },
  {
   "slug": "escape-from-tarkov",
   "name": "Escape from Tarkov",
   "state": "Researching",
-  "reason": "sp-tarkov/server, NCSA. templates/items.json is a Git LFS pointer and media.githubusercontent.com answers 404 (2026-12-22); try another copy of the item database. TarkovTracker/tarkovdata has items.en.json but no licence; ask its maintainers.",
-  "attempts": 1
+  "reason": "sp-tarkov/server, NCSA. templates/items.json is a Git LFS pointer and media.githubusercontent.com answers 404 (2026-12-22); try another copy of the item database. TarkovTracker/tarkovdata has items.en.json but no licence; ask its maintainers."
  },
  {
   "slug": "minecraft-dungeons",
   "name": "Minecraft Dungeons",
   "state": "Researching",
-  "reason": "No licensed table with item statistics. See research/b19-c.json.",
-  "attempts": 2
+  "reason": "No licensed table with item statistics. See research/b19-c.json."
  },
  {
   "slug": "ghost-recon-breakpoint",
   "name": "Tom Clancy's Ghost Recon Breakpoint",
   "state": "Researching",
-  "reason": "No open dataset; the Fandom wiki refused access. See research/b19-c.json.",
-  "attempts": 2
+  "reason": "No open dataset; the Fandom wiki refused access. See research/b19-c.json."
  },
  {
   "slug": "remnant-from-the-ashes",
   "name": "Remnant: From the Ashes",
   "state": "Researching",
-  "reason": "The only table (CoffeeAndCode/remnant-checklist) takes its rows from Fextralife, which grants no reuse. See research/b19-d.json.",
-  "attempts": 2
+  "reason": "The only table (CoffeeAndCode/remnant-checklist) takes its rows from Fextralife, which grants no reuse. See research/b19-d.json."
  },
  {
   "slug": "remnant-2",
   "name": "Remnant 2",
   "state": "Researching",
-  "reason": "Open item lists hold names and locations, no statistics. See research/b19-d.json.",
-  "attempts": 2
+  "reason": "Open item lists hold names and locations, no statistics. See research/b19-d.json."
  },
  {
   "slug": "dauntless",
   "name": "Dauntless",
   "state": "Researching",
-  "reason": "atomicptr/dauntless-builder (AGPL-3.0) has armour perk points and weapons. Not implemented: the servers closed in May 2025, and builds would need perk thresholds, which recipes cannot express. See research/b19-e.json.",
-  "attempts": 2
+  "reason": "atomicptr/dauntless-builder (AGPL-3.0) has armour perk points and weapons. Not implemented: the servers closed in May 2025, and builds would need perk thresholds, which recipes cannot express. See research/b19-e.json."
  },
  {
   "slug": "wayfinder",
   "name": "Wayfinder",
   "state": "Researching",
-  "reason": "wayfinder.atma.gg states CC BY-NC-SA 4.0 for community content only, has HTML tables and refused one page reader. See research/b19-e.json.",
-  "attempts": 2
+  "reason": "wayfinder.atma.gg states CC BY-NC-SA 4.0 for community content only, has HTML tables and refused one page reader. See research/b19-e.json."
  },
  {
   "slug": "fate-grand-order",
   "name": "Fate/Grand Order",
   "state": "Researching",
-  "reason": "Atlas Academy licenses its code (AGPL-3.0) and states no terms for the data. See research/b19-f.json.",
-  "attempts": 2
+  "reason": "Atlas Academy licenses its code (AGPL-3.0) and states no terms for the data. See research/b19-f.json."
  },
  {
   "slug": "azur-lane",
   "name": "Azur Lane",
   "state": "Researching",
-  "reason": "AzurAPI (MIT) takes its ship data from a repository with no licence. See research/b19-f.json.",
-  "attempts": 2
+  "reason": "AzurAPI (MIT) takes its ship data from a repository with no licence. See research/b19-f.json."
  },
  {
   "slug": "granblue-fantasy",
   "name": "Granblue Fantasy",
   "state": "Researching",
-  "reason": "hoshimi/motocal (MIT) copies its numbers from gbf-wiki, whose terms were not checked; a grid ranked by raw attack would ignore weapon skills. See research/b19-g.json.",
-  "attempts": 2
+  "reason": "hoshimi/motocal (MIT) copies its numbers from gbf-wiki, whose terms were not checked; a grid ranked by raw attack would ignore weapon skills. See research/b19-g.json."
  },
  {
   "slug": "brown-dust-2",
   "name": "Brown Dust 2",
   "state": "Researching",
-  "reason": "tylim88/bd2-wiki (MIT) has character statistics, names no source and stopped in May 2024. No equipment table was checked. See research/b19-g.json.",
-  "attempts": 2
+  "reason": "tylim88/bd2-wiki (MIT) has character statistics, names no source and stopped in May 2024. No equipment table was checked. See research/b19-g.json."
  },
  {
   "slug": "nikke-goddess-of-victory",
   "name": "NIKKE: Goddess of Victory",
   "state": "Researching",
-  "reason": "No licensed statistics found. See research/b19-g.json.",
-  "attempts": 2
+  "reason": "No licensed statistics found. See research/b19-g.json."
  },
  {
   "slug": "girls-frontline",
   "name": "Girls' Frontline",
   "state": "Researching",
-  "reason": "iopwiki (CC BY-SA 3.0) has maximum doll statistics only as rendered HTML, not in wikitext; needs a custom importer and an equipment table. See research/b19-h.json.",
-  "attempts": 2
+  "reason": "iopwiki (CC BY-SA 3.0) has maximum doll statistics only as rendered HTML, not in wikitext; needs a custom importer and an equipment table. See research/b19-h.json."
  },
  {
   "slug": "girls-frontline-2-exilium",
   "name": "Girls' Frontline 2: Exilium",
   "state": "Researching",
-  "reason": "iopwiki has no base-statistic table; bonuses are free text. See research/b19-h.json.",
-  "attempts": 2
+  "reason": "iopwiki has no base-statistic table; bonuses are free text. See research/b19-h.json."
  },
  {
   "slug": "reverse-1999",
   "name": "Reverse: 1999",
   "state": "Researching",
-  "reason": "No licensed data found. See research/b20-a.json.",
-  "attempts": 2
+  "reason": "No licensed data found. See research/b20-a.json."
  },
  {
   "slug": "blue-archive",
   "name": "Blue Archive",
   "state": "Researching",
-  "reason": "SchaleDB has no licence; arufars/api-blue-archive (MIT) covers code only; bluearchive.wiki robots.txt disallows the API.",
-  "attempts": 1
+  "reason": "SchaleDB has no licence; arufars/api-blue-archive (MIT) covers code only; bluearchive.wiki robots.txt disallows the API."
  },
  {
   "slug": "uma-musume-pretty-derby",
   "name": "Uma Musume: Pretty Derby",
   "state": "Researching",
-  "reason": "Only tools that read the user's own game database; no licensed data. See research/b20-a.json.",
-  "attempts": 2
+  "reason": "Only tools that read the user's own game database; no licensed data. See research/b20-a.json."
  },
  {
   "slug": "dragalia-lost",
   "name": "Dragalia Lost",
   "state": "Researching",
-  "reason": "Only an unlicensed dump of the game's assets. See research/b20-a.json.",
-  "attempts": 2
+  "reason": "Only an unlicensed dump of the game's assets. See research/b20-a.json."
  },
  {
   "slug": "puzzles-and-dragons",
   "name": "Puzzle & Dragons",
   "state": "Researching",
-  "reason": "yous/pad_monster_book is MIT for code only; data is from a fan site and dates from 2014. See research/b20-b.json.",
-  "attempts": 2
+  "reason": "yous/pad_monster_book is MIT for code only; data is from a fan site and dates from 2014. See research/b20-b.json."
  },
  {
   "slug": "cookie-run-kingdom",
   "name": "Cookie Run: Kingdom",
   "state": "Researching",
-  "reason": "cookierun.wiki (CC BY-SA 4.0) has base statistics as HTML; needs an importer and a topping table, or builds would be a character with no equipment. See research/b20-b.json.",
-  "attempts": 2
+  "reason": "cookierun.wiki (CC BY-SA 4.0) has base statistics as HTML; needs an importer and a topping table, or builds would be a character with no equipment. See research/b20-b.json."
  },
  {
   "slug": "lords-mobile",
   "name": "Lords Mobile",
   "state": "Researching",
-  "reason": "No licensed data found. See research/b20-c.json.",
-  "attempts": 2
+  "reason": "No licensed data found. See research/b20-c.json."
  },
  {
   "slug": "idle-heroes",
   "name": "Idle Heroes",
   "state": "Researching",
-  "reason": "No data found. See research/b20-c.json.",
-  "attempts": 2
+  "reason": "No data found. See research/b20-c.json."
  },
  {
   "slug": "final-fantasy-brave-exvius",
   "name": "Final Fantasy Brave Exvius",
   "state": "Researching",
-  "reason": "aEnigmatic/ffbe is a datamine of the game; licence not confirmed, held for the owner. See research/b20-c.json.",
-  "attempts": 2
+  "reason": "aEnigmatic/ffbe is a datamine of the game; licence not confirmed, held for the owner. See research/b20-c.json."
  },
  {
   "slug": "final-fantasy-record-keeper",
   "name": "Final Fantasy Record Keeper",
   "state": "Researching",
-  "reason": "No licensed numeric table found. See research/b20-d.json.",
-  "attempts": 2
+  "reason": "No licensed numeric table found. See research/b20-d.json."
  },
  {
   "slug": "dissidia-final-fantasy-opera-omnia",
   "name": "Dissidia Final Fantasy Opera Omnia",
   "state": "Researching",
-  "reason": "No licensed data found. See research/b20-d.json.",
-  "attempts": 2
+  "reason": "No licensed data found. See research/b20-d.json."
  },
  {
   "slug": "mobius-final-fantasy",
   "name": "Mobius Final Fantasy",
   "state": "Researching",
-  "reason": "No licensed data found. See research/b20-d.json.",
-  "attempts": 2
+  "reason": "No licensed data found. See research/b20-d.json."
  },
  {
   "slug": "pokemon-masters-ex",
   "name": "Pokémon Masters EX",
   "state": "Researching",
-  "reason": "The only dump found has no licence. See research/b20-e.json.",
-  "attempts": 2
+  "reason": "The only dump found has no licence. See research/b20-e.json."
  },
  {
   "slug": "sword-art-online-integral-factor",
   "name": "Sword Art Online: Integral Factor",
   "state": "Researching",
-  "reason": "No public game data found. See research/b20-e.json.",
-  "attempts": 2
+  "reason": "No public game data found. See research/b20-e.json."
  },
  {
   "slug": "dragon-ball-dokkan-battle",
   "name": "Dragon Ball Z Dokkan Battle",
   "state": "Researching",
-  "reason": "Only an unlicensed, stale table and a Fandom scraper with no statistics. See research/b20-f.json.",
-  "attempts": 2
+  "reason": "Only an unlicensed, stale table and a Fandom scraper with no statistics. See research/b20-f.json."
  },
  {
   "slug": "dragon-ball-legends",
   "name": "Dragon Ball Legends",
   "state": "Researching",
-  "reason": "RoseInjector/DB-LEGENDS-API (MIT code) has character statistics that belong to the publisher; held for the owner. See research/b20-f.json.",
-  "attempts": 2
+  "reason": "RoseInjector/DB-LEGENDS-API (MIT code) has character statistics that belong to the publisher; held for the owner. See research/b20-f.json."
  },
  {
   "slug": "one-piece-bounty-rush",
   "name": "One Piece Bounty Rush",
   "state": "Researching",
-  "reason": "The only data repository has no licence. See research/b20-g.json.",
-  "attempts": 2
+  "reason": "The only data repository has no licence. See research/b20-g.json."
  },
  {
   "slug": "one-punch-man-the-strongest",
   "name": "One Punch Man: The Strongest",
   "state": "Researching",
-  "reason": "No licensed data found. See research/b20-g.json.",
-  "attempts": 2
+  "reason": "No licensed data found. See research/b20-g.json."
  },
  {
   "slug": "ensemble-stars",
   "name": "Ensemble Stars!",
   "state": "Researching",
-  "reason": "No data found. See research/b20-h.json.",
-  "attempts": 2
+  "reason": "No data found. See research/b20-h.json."
  },
  {
   "slug": "dislyte",
   "name": "Dislyte",
   "state": "Researching",
-  "reason": "No data found. See research/b20-h.json.",
-  "attempts": 2
+  "reason": "No data found. See research/b20-h.json."
  },
  {
   "slug": "heaven-burns-red",
   "name": "Heaven Burns Red",
   "state": "Researching",
-  "reason": "Only fan wikis and guide sites without a data licence. See research/b21-a.json.",
-  "attempts": 1
+  "reason": "Only fan wikis and guide sites without a data licence. See research/b21-a.json."
  },
  {
   "slug": "rage-of-bahamut",
   "name": "Rage of Bahamut",
   "state": "Researching",
-  "reason": "Only encyclopedia and wiki pages without a data licence. See research/b21-a.json.",
-  "attempts": 1
+  "reason": "Only encyclopedia and wiki pages without a data licence. See research/b21-a.json."
  },
  {
   "slug": "octopath-traveler-champions-of-the-continent",
   "name": "Octopath Traveler: Champions of the Continent",
   "state": "Researching",
-  "reason": "Only fan sites and spreadsheets without a licence. See research/b21-b.json.",
-  "attempts": 1
+  "reason": "Only fan sites and spreadsheets without a licence. See research/b21-b.json."
  },
  {
   "slug": "seven-deadly-sins-grand-cross",
   "name": "The Seven Deadly Sins: Grand Cross",
   "state": "Researching",
-  "reason": "No data repository for this game was found. See research/b21-b.json.",
-  "attempts": 1
+  "reason": "No data repository for this game was found. See research/b21-b.json."
  },
  {
   "slug": "destiny-child",
   "name": "Destiny Child",
   "state": "Researching",
-  "reason": "The only data repository has no licence and its JSON returns 404. See research/b21-c.json.",
-  "attempts": 1
+  "reason": "The only data repository has no licence and its JSON returns 404. See research/b21-c.json."
  },
  {
   "slug": "sinoalice",
   "name": "SINoALICE",
   "state": "Researching",
-  "reason": "No licensed repository or datamine found. See research/b21-c.json.",
-  "attempts": 1
+  "reason": "No licensed repository or datamine found. See research/b21-c.json."
  },
  {
   "slug": "magia-record",
   "name": "Magia Record: Puella Magi Madoka Magica Side Story",
   "state": "Researching",
-  "reason": "No open table of characters or equipment found. See research/b21-d.json.",
-  "attempts": 1
+  "reason": "No open table of characters or equipment found. See research/b21-d.json."
  },
  {
   "slug": "princess-connect-re-dive",
   "name": "Princess Connect! Re:Dive",
   "state": "Researching",
-  "reason": "Expugn/priconne-diff has no licence; an MIT scraper does not cover the fan wiki numbers. See research/b21-d.json.",
-  "attempts": 1
+  "reason": "Expugn/priconne-diff has no licence; an MIT scraper does not cover the fan wiki numbers. See research/b21-d.json."
  },
  {
   "slug": "kantai-collection",
   "name": "Kantai Collection",
   "state": "Researching",
-  "reason": "KC3Kai (MIT) ships no ship tables; no other usable dataset. See research/b21-e.json.",
-  "attempts": 1
+  "reason": "KC3Kai (MIT) ships no ship tables; no other usable dataset. See research/b21-e.json."
  },
  {
   "slug": "pokemon-legends-arceus",
   "name": "Pokémon Legends: Arceus",
   "state": "Researching",
-  "reason": "Pokemon Showdown has no Legends: Arceus data, only some Hisui forms under generation 8. See research/b21-e.json.",
-  "attempts": 1
+  "reason": "Pokemon Showdown has no Legends: Arceus data, only some Hisui forms under generation 8. See research/b21-e.json."
  },
  {
   "slug": "pokemon-legends-z-a",
   "name": "Pokémon Legends: Z-A",
   "state": "Researching",
-  "reason": "Showdown gen9legends overrides only three species, so there is no complete list. See research/b21-f.json.",
-  "attempts": 1
+  "reason": "Showdown gen9legends overrides only three species, so there is no complete list. See research/b21-f.json."
  },
  {
   "slug": "baldurs-gate",
   "name": "Baldur's Gate",
   "state": "Researching",
-  "reason": "No open dataset found; Fandom and Nexus refused. See research/b21-f.json.",
-  "attempts": 1
+  "reason": "No open dataset found; Fandom and Nexus refused. See research/b21-f.json."
  },
  {
   "slug": "baldurs-gate-2",
   "name": "Baldur's Gate II: Shadows of Amn",
   "state": "Researching",
-  "reason": "No open dataset found; Fandom refused. See research/b21-g.json.",
-  "attempts": 1
+  "reason": "No open dataset found; Fandom refused. See research/b21-g.json."
  },
  {
   "slug": "baldurs-gate-3",
@@ -1553,120 +1341,103 @@
   "slug": "divinity-original-sin",
   "name": "Divinity: Original Sin",
   "state": "Researching",
-  "reason": "The only licensed repository found is a UI mod without item tables. See research/b21-h.json.",
-  "attempts": 1
+  "reason": "The only licensed repository found is a UI mod without item tables. See research/b21-h.json."
  },
  {
   "slug": "divinity-original-sin-2",
   "name": "Divinity: Original Sin 2",
   "state": "Researching",
-  "reason": "No licensed stat tables found; Fandom refused. See research/b21-h.json.",
-  "attempts": 1
+  "reason": "No licensed stat tables found; Fandom refused. See research/b21-h.json."
  },
  {
   "slug": "pillars-of-eternity",
   "name": "Pillars of Eternity",
   "state": "Researching",
-  "reason": "No licensed table verified; Fandom refused. See research/b22-a.json.",
-  "attempts": 1
+  "reason": "No licensed table verified; Fandom refused. See research/b22-a.json."
  },
  {
   "slug": "pillars-of-eternity-2-deadfire",
   "name": "Pillars of Eternity II: Deadfire",
   "state": "Researching",
-  "reason": "No licensed table verified; Fandom refused. See research/b22-a.json.",
-  "attempts": 1
+  "reason": "No licensed table verified; Fandom refused. See research/b22-a.json."
  },
  {
   "slug": "pathfinder-kingmaker",
   "name": "Pathfinder: Kingmaker",
   "state": "Researching",
-  "reason": "Modding tools publish no data; wiki licence and robots.txt unverified. See research/b22-b.json.",
-  "attempts": 1
+  "reason": "Modding tools publish no data; wiki licence and robots.txt unverified. See research/b22-b.json."
  },
  {
   "slug": "pathfinder-wrath-of-the-righteous",
   "name": "Pathfinder: Wrath of the Righteous",
   "state": "Researching",
-  "reason": "The only repository found states no licence; wiki unverified. See research/b22-b.json.",
-  "attempts": 1
+  "reason": "The only repository found states no licence; wiki unverified. See research/b22-b.json."
  },
  {
   "slug": "icewind-dale",
   "name": "Icewind Dale",
   "state": "Researching",
-  "reason": "Fandom refused, IESDP is all rights reserved, parsers license code only. See research/b22-c.json.",
-  "attempts": 1
+  "reason": "Fandom refused, IESDP is all rights reserved, parsers license code only. See research/b22-c.json."
  },
  {
   "slug": "planescape-torment",
   "name": "Planescape: Torment",
   "state": "Researching",
-  "reason": "Fandom refused, IESDP is all rights reserved, parsers license code only. See research/b22-c.json.",
-  "attempts": 1
+  "reason": "Fandom refused, IESDP is all rights reserved, parsers license code only. See research/b22-c.json."
  },
  {
   "slug": "neverwinter-nights",
   "name": "Neverwinter Nights",
   "state": "Researching",
-  "reason": "Only tools and an unlicensed 2DA folder; Fandom refused. See research/b22-d.json.",
-  "attempts": 1
+  "reason": "Only tools and an unlicensed 2DA folder; Fandom refused. See research/b22-d.json."
  },
  {
   "slug": "neverwinter-nights-2",
   "name": "Neverwinter Nights 2",
   "state": "Researching",
-  "reason": "Only tools and an unlicensed 2DA folder; Fandom refused. See research/b22-d.json.",
-  "attempts": 1
+  "reason": "Only tools and an unlicensed 2DA folder; Fandom refused. See research/b22-d.json."
  },
  {
   "slug": "dragon-age-origins",
   "name": "Dragon Age: Origins",
   "state": "Researching",
-  "reason": "Fandom refused and no licensed data repository found. See research/b22-c.json.",
-  "attempts": 1
+  "reason": "Fandom refused and no licensed data repository found. See research/b22-c.json."
  },
  {
   "slug": "star-wars-knights-of-the-old-republic",
   "name": "Star Wars: Knights of the Old Republic",
   "state": "Researching",
-  "reason": "Only code and pages with no data licence; Fandom refused. See research/b22-d.json.",
-  "attempts": 1
+  "reason": "Only code and pages with no data licence; Fandom refused. See research/b22-d.json."
  },
  {
   "slug": "fallout-1",
   "name": "Fallout",
   "state": "Researching",
-  "reason": "fallout.wiki and Fandom refused; repositories license code only. See research/b22-e.json.",
-  "attempts": 1
+  "reason": "fallout.wiki and Fandom refused; repositories license code only. See research/b22-e.json."
  },
  {
   "slug": "fallout-2",
   "name": "Fallout 2",
   "state": "Researching",
-  "reason": "fallout.wiki and Fandom refused; repositories license code only. See research/b22-e.json.",
-  "attempts": 1
+  "reason": "fallout.wiki and Fandom refused; repositories license code only. See research/b22-e.json."
  },
  {
   "slug": "fallout-tactics",
   "name": "Fallout Tactics: Brotherhood of Steel",
   "state": "Researching",
-  "reason": "No open export; fallout.wiki and Fandom refused. See research/b22-e.json.",
-  "attempts": 1
+  "reason": "No open export; fallout.wiki and Fandom refused. See research/b22-e.json."
  },
  {
   "slug": "wasteland-2",
   "name": "Wasteland 2",
   "state": "Researching",
-  "reason": "Fandom refused; repositories have unconfirmed data. See research/b22-f.json.",
-  "attempts": 1
+  "reason": "Fandom refused; repositories have unconfirmed data. See research/b22-f.json."
  },
  {
   "slug": "wasteland-3",
   "name": "Wasteland 3",
   "state": "Researching",
-  "reason": "Fandom refused; repositories have unconfirmed data. See research/b22-f.json.",
-  "attempts": 1
+  "reason": "Fandom refused; repositories have unconfirmed data. See research/b22-f.json."
  },
  {
   "slug": "underrail",
@@ -1679,162 +1450,139 @@
   "slug": "tyranny",
   "name": "Tyranny",
   "state": "Researching",
-  "reason": "No licensed table verified; Fandom refused. See research/b22-a.json.",
-  "attempts": 1
+  "reason": "No licensed table verified; Fandom refused. See research/b22-a.json."
  },
  {
   "slug": "disco-elysium",
   "name": "Disco Elysium",
   "state": "Researching",
-  "reason": "Only tools that need the user's own game files. See research/b22-g.json.",
-  "attempts": 1
+  "reason": "Only tools that need the user's own game files. See research/b22-g.json."
  },
  {
   "slug": "torment-tides-of-numenera",
   "name": "Torment: Tides of Numenera",
   "state": "Researching",
-  "reason": "Only a code-licensed tool whose site restricts reuse. See research/b22-b.json.",
-  "attempts": 1
+  "reason": "Only a code-licensed tool whose site restricts reuse. See research/b22-b.json."
  },
  {
   "slug": "age-of-wonders-4",
   "name": "Age of Wonders 4",
   "state": "Researching",
-  "reason": "The Paradox wiki answered robots.txt with a bot challenge; licence unverified. See research/b22-h.json.",
-  "attempts": 1
+  "reason": "The Paradox wiki answered robots.txt with a bot challenge; licence unverified. See research/b22-h.json."
  },
  {
   "slug": "xcom-enemy-unknown",
   "name": "XCOM: Enemy Unknown",
   "state": "Researching",
-  "reason": "Only fan stat pages and extraction tools without a data licence. See research/b23-a.json.",
-  "attempts": 1
+  "reason": "Only fan stat pages and extraction tools without a data licence. See research/b23-a.json."
  },
  {
   "slug": "xcom-2",
   "name": "XCOM 2",
   "state": "Researching",
-  "reason": "Mod tools and forum threads only; no licence and no numeric export. See research/b23-a.json.",
-  "attempts": 1
+  "reason": "Mod tools and forum threads only; no licence and no numeric export. See research/b23-a.json."
  },
  {
   "slug": "shadowrun-returns",
   "name": "Shadowrun Returns",
   "state": "Researching",
-  "reason": "Publisher data is under commercial terms; the Fandom wiki answered robots.txt with 403. See research/b23-b.json.",
-  "attempts": 1
+  "reason": "Publisher data is under commercial terms; the Fandom wiki answered robots.txt with 403. See research/b23-b.json."
  },
  {
   "slug": "valkyria-chronicles",
   "name": "Valkyria Chronicles",
   "state": "Researching",
-  "reason": "No licensed table; the Fandom wiki answered robots.txt with 403. See research/b23-b.json.",
-  "attempts": 1
+  "reason": "No licensed table; the Fandom wiki answered robots.txt with 403. See research/b23-b.json."
  },
  {
   "slug": "valkyria-chronicles-4",
   "name": "Valkyria Chronicles 4",
   "state": "Researching",
-  "reason": "No licensed table; the Fandom wiki answered robots.txt with 403. See research/b23-b.json.",
-  "attempts": 1
+  "reason": "No licensed table; the Fandom wiki answered robots.txt with 403. See research/b23-b.json."
  },
  {
   "slug": "triangle-strategy",
   "name": "Triangle Strategy",
   "state": "Researching",
-  "reason": "No open dataset found. See research/b23-c.json.",
-  "attempts": 1
+  "reason": "No open dataset found. See research/b23-c.json."
  },
  {
   "slug": "tactics-ogre-reborn",
   "name": "Tactics Ogre: Reborn",
   "state": "Researching",
-  "reason": "No licensed dataset; the data is in the game's binary files. See research/b23-c.json.",
-  "attempts": 1
+  "reason": "No licensed dataset; the data is in the game's binary files. See research/b23-c.json."
  },
  {
   "slug": "final-fantasy-tactics",
   "name": "Final Fantasy Tactics",
   "state": "Researching",
-  "reason": "FFTPatcher is GPL-3.0, but a code licence does not cover the game data in it. Owner decision. See research/b23-d.json.",
-  "attempts": 1
+  "reason": "FFTPatcher is GPL-3.0, but a code licence does not cover the game data in it. Owner decision. See research/b23-d.json."
  },
  {
   "slug": "final-fantasy-tactics-the-war-of-the-lions",
   "name": "Final Fantasy Tactics: The War of the Lions",
   "state": "Researching",
-  "reason": "FFTPatcher is GPL-3.0, but a code licence does not cover the game data in it. Owner decision. See research/b23-d.json.",
-  "attempts": 1
+  "reason": "FFTPatcher is GPL-3.0, but a code licence does not cover the game data in it. Owner decision. See research/b23-d.json."
  },
  {
   "slug": "final-fantasy-x",
   "name": "Final Fantasy X",
   "state": "Researching",
-  "reason": "FFXDataParser (MIT) holds no data; Data Crystal (GFDL) sets ai-train=no and refused the page with 403. See research/b23-d.json.",
-  "attempts": 1
+  "reason": "FFXDataParser (MIT) holds no data; Data Crystal (GFDL) sets ai-train=no and refused the page with 403. See research/b23-d.json."
  },
  {
   "slug": "final-fantasy-xii",
   "name": "Final Fantasy XII",
   "state": "Researching",
-  "reason": "Only format documentation and fan pages without a licence. See research/b23-e.json.",
-  "attempts": 1
+  "reason": "Only format documentation and fan pages without a licence. See research/b23-e.json."
  },
  {
   "slug": "final-fantasy-xiii",
   "name": "Final Fantasy XIII",
   "state": "Researching",
-  "reason": "No licensed stat table found. See research/b23-e.json.",
-  "attempts": 1
+  "reason": "No licensed stat table found. See research/b23-e.json."
  },
  {
   "slug": "disgaea-1",
   "name": "Disgaea: Hour of Darkness",
   "state": "Researching",
-  "reason": "StrategyWiki disallows AI agents in robots.txt; other tables have no licence. See research/b23-f.json.",
-  "attempts": 1
+  "reason": "StrategyWiki disallows AI agents in robots.txt; other tables have no licence. See research/b23-f.json."
  },
  {
   "slug": "disgaea-2",
   "name": "Disgaea 2: Cursed Memories",
   "state": "Researching",
-  "reason": "StrategyWiki disallows AI agents in robots.txt; other tables have no licence. See research/b23-f.json.",
-  "attempts": 1
+  "reason": "StrategyWiki disallows AI agents in robots.txt; other tables have no licence. See research/b23-f.json."
  },
  {
   "slug": "disgaea-5",
   "name": "Disgaea 5: Alliance of Vengeance",
   "state": "Researching",
-  "reason": "D5tools has no licence; the Fandom wiki answered with HTTP 402. See research/b23-g.json.",
-  "attempts": 1
+  "reason": "D5tools has no licence; the Fandom wiki answered with HTTP 402. See research/b23-g.json."
  },
  {
   "slug": "disgaea-6",
   "name": "Disgaea 6: Defiance of Destiny",
   "state": "Researching",
-  "reason": "makaikit (GPL-3.0) holds no data; the Fandom wiki answered with HTTP 402. See research/b23-g.json.",
-  "attempts": 1
+  "reason": "makaikit (GPL-3.0) holds no data; the Fandom wiki answered with HTTP 402. See research/b23-g.json."
  },
  {
   "slug": "unicorn-overlord",
   "name": "Unicorn Overlord",
   "state": "Researching",
-  "reason": "No dataset found; publisher terms not located. See research/b23-c.json.",
-  "attempts": 1
+  "reason": "No dataset found; publisher terms not located. See research/b23-c.json."
  },
  {
   "slug": "octopath-traveler",
   "name": "Octopath Traveler",
   "state": "Researching",
-  "reason": "meowdb blocks ClaudeBot and requires permission; the modding wiki repository has no licence. Owner decision. See research/b23-h.json.",
-  "attempts": 1
+  "reason": "meowdb blocks ClaudeBot and requires permission; the modding wiki repository has no licence. Owner decision. See research/b23-h.json."
  },
  {
   "slug": "octopath-traveler-2",
   "name": "Octopath Traveler II",
   "state": "Researching",
-  "reason": "Only guide sites without a reuse licence. See research/b23-h.json.",
-  "attempts": 1
+  "reason": "Only guide sites without a reuse licence. See research/b23-h.json."
  },
  {
   "slug": "octopath-traveler-0",
@@ -2158,8 +1906,7 @@
   "slug": "dead-cells",
   "name": "Dead Cells",
   "state": "Researching",
-  "reason": "raeneau/DeadCells-DatabaseInfo (MIT, 2023) checked: it has internal ids and French names, not the official English names, and weapon files hold only hit data. Needs a source of the English names. Fandom answers 402/403 to automated reading.",
-  "attempts": 1
+  "reason": "raeneau/DeadCells-DatabaseInfo (MIT, 2023) checked: it has internal ids and French names, not the official English names, and weapon files hold only hit data. Needs a source of the English names. Fandom answers 402/403 to automated reading."
  },
  {
   "slug": "rogue-legacy",
@@ -2328,8 +2075,7 @@
   "slug": "risk-of-rain-2",
   "name": "Risk of Rain 2",
   "state": "Researching",
-  "reason": "Repositories have no licence or copy wiki.gg; Fandom answers 403.",
-  "attempts": 1
+  "reason": "Repositories have no licence or copy wiki.gg; Fandom answers 403."
  },
  {
   "slug": "noita",
@@ -2341,8 +2087,7 @@
   "slug": "brotato",
   "name": "Brotato",
   "state": "Researching",
-  "reason": "Repository found has no licence; the Brotato wiki terms forbid automated queries.",
-  "attempts": 1
+  "reason": "Repository found has no licence; the Brotato wiki terms forbid automated queries."
  },
  {
   "slug": "vampire-survivors",
@@ -2444,8 +2189,7 @@
   "slug": "valheim",
   "name": "Valheim",
   "state": "Researching",
-  "reason": "Repositories have no licence or no item stats; Fandom terms could not be read.",
-  "attempts": 1
+  "reason": "Repositories have no licence or no item stats; Fandom terms could not be read."
  },
  {
   "slug": "the-forest",
@@ -2523,8 +2267,7 @@
   "slug": "rust",
   "name": "Rust",
   "state": "Researching",
-  "reason": "Repositories found have no licence; Fandom and RustLabs terms could not be read.",
-  "attempts": 1
+  "reason": "Repositories found have no licence; Fandom and RustLabs terms could not be read."
  },
  {
   "slug": "icarus",
@@ -2578,8 +2321,7 @@
   "slug": "project-zomboid",
   "name": "Project Zomboid",
   "state": "Researching",
-  "reason": "pmelanson/zomboid-scripts reads only Workshop mods, so the dump has no vanilla weapons. pzwiki.net refuses AI agents in robots.txt.",
-  "attempts": 1
+  "reason": "pmelanson/zomboid-scripts reads only Workshop mods, so the dump has no vanilla weapons. pzwiki.net refuses AI agents in robots.txt."
  },
  {
   "slug": "dragon-quest-builders-2",

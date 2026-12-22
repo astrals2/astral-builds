@@ -41,6 +41,9 @@ Passar de 51 para 300 jogos com builds (mínimo 200), aproveitando a fila de 521
 
 Se a fonte é uma tabela (JSON, CSV ou YAML) com números que se somam, **não escreva código**. Crie `src/games/recipes/<slug>.json`, rode `npm run recipes`, `npm run -s ingest <slug>` e `npx tsx scripts/derive-builds.ts <slug>`. O formato está em `src/games/recipe.ts` e um exemplo em `tests/unit/recipe.test.ts`. A receita já registra o jogo no catálogo, no importador e nas builds.
 
+- Não achou arquivo pronto? Use páginas da internet: `"format": "html"` lê as tabelas de uma página pelo nome das colunas (`section` é o título acima da tabela); `"format": "page"` lê uma página por item (`url` aceita lista). O código extrai os números. **Nunca digite um número de jogo à mão nem de memória.**
+- Sites oficiais, manuais e wikis servem se o `robots.txt` e os termos permitirem. O código confere o `robots.txt` e recusa. Registre a licença ou os termos do site em `source.licence`; se proíbem reuso, procure outro. Só números e nomes, sem copiar textos.
+- Cada slot precisa de pelo menos 2 itens com números a mais do que comporta; senão a importação falha.
 - Cada `scout` pode escrever a receita dos jogos que pesquisou; só a sessão principal roda os comandos e faz commit.
 - Host novo entra em `ALLOWED_HOSTS` (`scripts/ingest/http.ts`) pela sessão principal, depois de conferir licença e `robots.txt`.
 - Abra as builds geradas antes do commit. Descarte o jogo se vierem itens de teste, impossíveis de obter ou builds iguais.
