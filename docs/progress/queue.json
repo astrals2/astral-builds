@@ -543,46 +543,46 @@
  "dragon-nest": {
   "state": "Researching",
   "reason": "Repositories found are tools (dn-tools MIT, dnutils GPL-3.0) with no data tables seen; Fandom answered 403.",
-  "attempts": 1
+  "attempts": 2
  },
  "elsword": {
   "state": "Researching",
   "reason": "Elwiki answered 403 for robots.txt and licence pages; no licensed data repository found.",
-  "attempts": 1
+  "attempts": 2
  },
  "shaiya": {
   "state": "Researching",
   "reason": "7Power/Origin (MIT) does not state the origin of its item data; its src/ and the GPLv2 skill planner were not opened.",
-  "attempts": 1
+  "attempts": 2
  },
  "priston-tale": {
   "state": "Researching",
   "reason": "Only item database found (itch.io blueprint) has no licence and copies wiki.priston.com.br, which answered 403.",
-  "attempts": 1
+  "attempts": 2
  },
  "knight-online": {
   "state": "Researching",
   "reason": "Open-KO answered HTTP 451; KOServer and fan sites have no licence.",
-  "attempts": 1
+  "attempts": 2
  },
  "metin2": {
   "state": "Researching",
   "reason": "Gameforge wiki states no licence; no licensed item table found.",
-  "attempts": 1
+  "attempts": 2
  },
  "tarisland": {
   "state": "Researching",
   "reason": "No datamine, fan wiki or open data export found.",
-  "attempts": 1
+  "attempts": 2
  },
  "blue-protocol": {
   "state": "Researching",
   "reason": "No datamine, fan wiki or open data export found.",
-  "attempts": 1
+  "attempts": 2
  },
  "phantasy-star-online-2": {
   "state": "Researching",
   "reason": "No repository with a licensed item table found; Fandom robots.txt answered 403.",
-  "attempts": 1
+  "attempts": 2
  }
 }

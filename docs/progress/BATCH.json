@@ -1,15 +1,15 @@
 {
- "number": 11,
+ "number": 12,
  "games": [
-  "dragon-nest",
-  "elsword",
-  "shaiya",
-  "priston-tale",
-  "knight-online",
-  "metin2",
-  "tarisland",
-  "blue-protocol",
-  "ultima-online",
-  "phantasy-star-online-2"
+  "crowfall",
+  "shroud-of-the-avatar",
+  "mir4",
+  "night-crows",
+  "diablo",
+  "diablo-ii",
+  "diablo-immortal",
+  "torchlight-iii",
+  "the-elder-scrolls-iii-morrowind",
+  "the-elder-scrolls-iv-oblivion"
  ]
 }
