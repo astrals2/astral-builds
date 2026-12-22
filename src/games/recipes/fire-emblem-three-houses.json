@@ -1,0 +1,33 @@
+{
+  "slug": "fire-emblem-three-houses",
+  "name": "Fire Emblem: Three Houses",
+  "section": "Strategy",
+  "source": {
+    "name": "Fire Emblem Wiki, weapon and equipment lists of Fire Emblem: Three Houses",
+    "url": "https://fireemblemwiki.org/wiki/List_of_weapons_in_Fire_Emblem:_Three_Houses",
+    "licence": "GNU Free Documentation License 1.3 (https://fireemblemwiki.org/wiki/Fire_Emblem_Wiki:Copyrights). Fire Emblem is the property of Nintendo and Intelligent Systems.",
+    "reliability": "medium",
+    "notes": "Community wiki tables, read from the page HTML. The pages state no game version; values not checked against the game."
+  },
+  "stats": { "might": "Might", "hit": "Hit", "crit": "Critical", "protection": "Protection", "resilience": "Resilience" },
+  "tables": [
+    {
+      "kind": "weapon-type", "label": "Weapon types", "url": [], "format": "json", "id": "name", "name": "name", "stats": {},
+      "rows": [{ "name": "Sword" }, { "name": "Lance" }, { "name": "Axe" }, { "name": "Bow" }, { "name": "Gauntlet" }]
+    },
+    { "kind": "weapon", "label": "Weapons", "url": "https://fireemblemwiki.org/wiki/List_of_weapons_in_Fire_Emblem:_Three_Houses", "format": "html", "id": "Weapon", "name": "Weapon", "stats": { "might": "Might", "hit": "Hit", "crit": "Crit" }, "where": { "Type": ["Sword", "Lance", "Axe", "Bow", "Gauntlet"] }, "except": { "Sell price": ["--"] }, "classes": "Type", "effects": ["Other effects and notes"] },
+    { "kind": "equipment", "label": "Equipment", "url": "https://fireemblemwiki.org/wiki/List_of_items_in_Fire_Emblem:_Three_Houses", "format": "html", "id": "Item", "name": "Item", "stats": { "protection": "Protection", "resilience": "Resilience" }, "effects": ["Effects and notes"] }
+  ],
+  "slots": [
+    { "id": "weapon-type", "label": "Weapon type", "kind": "weapon-type", "required": true },
+    { "id": "weapon", "label": "Weapon", "kind": "weapon" },
+    { "id": "equipment", "label": "Equipment", "kind": "equipment" }
+  ],
+  "subject": "weapon-type",
+  "limitations": [
+    "Only the might, hit and critical of the weapon and the protection and resilience of the equipment are added. Weight, range, durability, abilities and combat arts are not counted.",
+    "Character stats, class, weapon rank and battalions are not counted.",
+    "Weapons without a sell price, which the source uses for monster stones, are left out. Magic is not included, and restrictions to one character or Crest are not checked.",
+    "The source does not state the game version."
+  ]
+}
