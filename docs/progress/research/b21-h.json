@@ -1,0 +1,38 @@
+{
+  "batch": "b21-h",
+  "games": ["divinity-original-sin", "divinity-original-sin-2"],
+  "date": "2026-12-22",
+  "method": "WebSearch for each game (general, GitHub/dataset and modding-tool queries), then licence check of the one candidate repository via scripts/expansion/get.ts (raw.githubusercontent.com LICENSE and README). Fandom robots.txt requests returned 403 and were not retried or worked around. wiki.gg not used. No recipe written for either game.",
+  "results": {
+    "divinity-original-sin": {
+      "state": "Researching",
+      "source": null,
+      "recipe_written": false,
+      "numbers_found": "None under an open licence.",
+      "reason": "PinewoodPip/ep1p is MIT (LICENSE checked on master and main, Copyright 2023 Kamil), but it is a QoL and UI mod codebase whose README describes no item or stat tables, so the MIT licence does not cover game numbers. Search hits for stat data were mods (Epic Encounters) or other games (RePoE, Skyrim and Baldur's Gate 3 datasets). The camelotherald.com item database does not state which game it covers. The Divinity fandom wiki (divinityoriginalsin.fandom.com, divinity.fandom.com) refused robots.txt with 403, so it was not used.",
+      "next": "Find a repository of extracted Divinity: Original Sin Enhanced Edition stat files with a LICENSE file, or ask the owner whether a wiki with explicit permission exists. Do not use wiki.gg."
+    },
+    "divinity-original-sin-2": {
+      "state": "Researching",
+      "source": null,
+      "recipe_written": false,
+      "numbers_found": "None under an open licence.",
+      "reason": "No GitHub repository of extracted DOS2 stat files or a DOS2 Builder data source was found; the DOS2 Builder search returned no repository or licence. Extracted stat files (Armor.txt, Shield.txt, Weapon.txt) are described in Steam Workshop guides only, with no licence stated, and are game assets under Larian's terms. Steam, SteamDB, SteamSpy, SteamPlayerCount, OpenCritic and Steam Community give player counts, achievements and review scores, not item or build numbers. Fextralife's balancing notes are copyrighted wiki text with no reuse licence. The Divinity fandom wiki refused robots.txt with 403, so it was not used.",
+      "next": "Look for a GitHub repository of DOS2 stat data with a LICENSE file (for example a builder or planner project). Otherwise leave as Researching."
+    }
+  },
+  "urls_checked": [
+    "https://raw.githubusercontent.com/PinewoodPip/ep1p/master/LICENSE (MIT, read)",
+    "https://raw.githubusercontent.com/PinewoodPip/ep1p/main/LICENSE (MIT, read)",
+    "https://raw.githubusercontent.com/PinewoodPip/ep1p/master/README.md (read, no item tables)",
+    "https://divinityoriginalsin.fandom.com/robots.txt (403)",
+    "https://divinity.fandom.com/robots.txt (403)"
+  ],
+  "policy_notes": [
+    "No licensed JSON, CSV or YAML table with additive numbers was found for either game, so no src/games/recipes file was written.",
+    "An MIT licence on a mod's code was not treated as a data licence: ep1p ships no item or stat tables.",
+    "Extracted game asset files and wiki text without a reuse licence were not used.",
+    "A 403 on robots.txt was treated as a refusal and not worked around."
+  ],
+  "next": "Both games stay Researching. Look for a GitHub repository of Divinity stat data with a LICENSE file; the DOS1 and DOS2 Fandom wikis need an owner decision because robots.txt refused access."
+}

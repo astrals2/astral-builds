@@ -25,5 +25,29 @@
   "state": "Blocked",
   "reason": "Duplicate of summoners-war-sky-arena, which is already in the catalogue.",
   "attempts": 1
+ },
+ {
+  "slug": "pokemon-red-blue",
+  "name": "Pokémon Red and Blue",
+  "state": "Blocked",
+  "reason": "Duplicate candidate: already in the catalogue with builds as pokemon-red-blue-yellow."
+ },
+ {
+  "slug": "pokemon-gold-silver",
+  "name": "Pokémon Gold and Silver",
+  "state": "Blocked",
+  "reason": "Duplicate candidate: already in the catalogue with builds as pokemon-gold-silver-crystal."
+ },
+ {
+  "slug": "pokemon-ruby-sapphire",
+  "name": "Pokémon Ruby and Sapphire",
+  "state": "Blocked",
+  "reason": "Duplicate candidate: already in the catalogue with builds as pokemon-ruby-sapphire-emerald."
+ },
+ {
+  "slug": "pokemon-diamond-pearl",
+  "name": "Pokémon Diamond and Pearl",
+  "state": "Blocked",
+  "reason": "Duplicate candidate: already in the catalogue with builds as pokemon-diamond-pearl-platinum."
  }
 ]

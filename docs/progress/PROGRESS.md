@@ -3,9 +3,9 @@
 - Games with builds: 66
 - Builds: 15584
 - Games in the catalogue: 120
-- Waiting: 478
-- Blocked: 4
-- Last commit: 57297f5
+- Waiting: 474
+- Blocked: 8
+- Last commit: 18a40cd
 
 ## Builds per game
 
@@ -82,3 +82,7 @@
 - runescape: Same game as runescape-3, already in the catalogue queue.
 - dark-and-darker: darkanddarker.wiki.spellsandguns.com has Data:Weapon.json and Data:Armor.json, but its Terms of Use forbid automated scripts and agents, and say all rights reserved although the footer links CC BY-SA 4.0. Needs the site's permission. See research/b18-h.json.
 - summoners-war: Duplicate of summoners-war-sky-arena, which is already in the catalogue.
+- pokemon-red-blue: Duplicate candidate: already in the catalogue with builds as pokemon-red-blue-yellow.
+- pokemon-gold-silver: Duplicate candidate: already in the catalogue with builds as pokemon-gold-silver-crystal.
+- pokemon-ruby-sapphire: Duplicate candidate: already in the catalogue with builds as pokemon-ruby-sapphire-emerald.
+- pokemon-diamond-pearl: Duplicate candidate: already in the catalogue with builds as pokemon-diamond-pearl-platinum.

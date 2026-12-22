@@ -1180,5 +1180,101 @@
   "state": "Researching",
   "reason": "No data found. See research/b20-h.json.",
   "attempts": 2
+ },
+ "pokemon-red-blue": {
+  "state": "Blocked",
+  "reason": "Duplicate candidate: already in the catalogue with builds as pokemon-red-blue-yellow."
+ },
+ "pokemon-gold-silver": {
+  "state": "Blocked",
+  "reason": "Duplicate candidate: already in the catalogue with builds as pokemon-gold-silver-crystal."
+ },
+ "pokemon-ruby-sapphire": {
+  "state": "Blocked",
+  "reason": "Duplicate candidate: already in the catalogue with builds as pokemon-ruby-sapphire-emerald."
+ },
+ "pokemon-diamond-pearl": {
+  "state": "Blocked",
+  "reason": "Duplicate candidate: already in the catalogue with builds as pokemon-diamond-pearl-platinum."
+ },
+ "heaven-burns-red": {
+  "state": "Researching",
+  "reason": "Only fan wikis and guide sites without a data licence. See research/b21-a.json.",
+  "attempts": 1
+ },
+ "rage-of-bahamut": {
+  "state": "Researching",
+  "reason": "Only encyclopedia and wiki pages without a data licence. See research/b21-a.json.",
+  "attempts": 1
+ },
+ "octopath-traveler-champions-of-the-continent": {
+  "state": "Researching",
+  "reason": "Only fan sites and spreadsheets without a licence. See research/b21-b.json.",
+  "attempts": 1
+ },
+ "seven-deadly-sins-grand-cross": {
+  "state": "Researching",
+  "reason": "No data repository for this game was found. See research/b21-b.json.",
+  "attempts": 1
+ },
+ "destiny-child": {
+  "state": "Researching",
+  "reason": "The only data repository has no licence and its JSON returns 404. See research/b21-c.json.",
+  "attempts": 1
+ },
+ "sinoalice": {
+  "state": "Researching",
+  "reason": "No licensed repository or datamine found. See research/b21-c.json.",
+  "attempts": 1
+ },
+ "magia-record": {
+  "state": "Researching",
+  "reason": "No open table of characters or equipment found. See research/b21-d.json.",
+  "attempts": 1
+ },
+ "princess-connect-re-dive": {
+  "state": "Researching",
+  "reason": "Expugn/priconne-diff has no licence; an MIT scraper does not cover the fan wiki numbers. See research/b21-d.json.",
+  "attempts": 1
+ },
+ "kantai-collection": {
+  "state": "Researching",
+  "reason": "KC3Kai (MIT) ships no ship tables; no other usable dataset. See research/b21-e.json.",
+  "attempts": 1
+ },
+ "pokemon-legends-arceus": {
+  "state": "Researching",
+  "reason": "Pokemon Showdown has no Legends: Arceus data, only some Hisui forms under generation 8. See research/b21-e.json.",
+  "attempts": 1
+ },
+ "pokemon-legends-z-a": {
+  "state": "Researching",
+  "reason": "Showdown gen9legends overrides only three species, so there is no complete list. See research/b21-f.json.",
+  "attempts": 1
+ },
+ "baldurs-gate": {
+  "state": "Researching",
+  "reason": "No open dataset found; Fandom and Nexus refused. See research/b21-f.json.",
+  "attempts": 1
+ },
+ "baldurs-gate-2": {
+  "state": "Researching",
+  "reason": "No open dataset found; Fandom refused. See research/b21-g.json.",
+  "attempts": 1
+ },
+ "baldurs-gate-3": {
+  "state": "Source found",
+  "reason": "bg3.wiki (CC BY-SA / BY-NC-SA) has the numbers, but Larian content falls under its Fan Content Policy and no class build source was found. Owner decision. See research/b21-g.json.",
+  "attempts": 1
+ },
+ "divinity-original-sin": {
+  "state": "Researching",
+  "reason": "The only licensed repository found is a UI mod without item tables. See research/b21-h.json.",
+  "attempts": 1
+ },
+ "divinity-original-sin-2": {
+  "state": "Researching",
+  "reason": "No licensed stat tables found; Fandom refused. See research/b21-h.json.",
+  "attempts": 1
  }
 }

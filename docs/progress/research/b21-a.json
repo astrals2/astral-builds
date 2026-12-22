@@ -1,0 +1,37 @@
+{
+  "batch": "b21-a",
+  "games": ["heaven-burns-red", "rage-of-bahamut"],
+  "date": "2026-12-22",
+  "method": "WebSearch only, five queries across both games (general, GitHub master data, open-data licence terms). GitHub's robots.txt was read: it blocks query-string search (/*?q=*), so GitHub search was not fetched. api.github.com was not used. No candidate repository or dataset was found, so get.ts was not run and nothing was downloaded. wiki.gg not used. No recipe written for either game.",
+  "results": {
+    "heaven-burns-red": {
+      "state": "Researching",
+      "source": null,
+      "recipe_written": false,
+      "numbers_found": "None under an open licence.",
+      "reason": "No GitHub repository, dataset or API with Heaven Burns Red master data was found. Results were fan wikis (Fandom, Game8, Moegirlpedia), guide and tier-list sites, and the ACDB character database. None states a data licence that covers the game's numbers. The Hugging Face deepghs/game_characters dataset is Apache-2.0 but covers Arknights and Fate/Grand Order only. The game is a Key and WRIGHT FLYER STUDIOS title published by Yostar, so the numbers stay under the publisher's terms unless a licensed source appears.",
+      "next": "Look for a repository by name on a non-search route, or ask the owner whether a permitted source exists. Do not use wiki.gg."
+    },
+    "rage-of-bahamut": {
+      "state": "Researching",
+      "source": null,
+      "recipe_written": false,
+      "numbers_found": "None under an open licence.",
+      "reason": "No GitHub repository, dataset or API with Rage of Bahamut character or weapon tables was found. Results were general encyclopedia and wiki pages (Wikipedia, TV Tropes, Wikiwand, worddisk), the gbf.wiki Granblue Fantasy pages (wiki, not used for numbers, and a sister game), and the ACDB and LaunchBox entries, which give no data export or licence. The deepghs/game_characters dataset (Apache-2.0) does not list this game. The game is a Cygames title, so its numbers stay under the publisher's terms.",
+      "next": "Look for a licensed community table by name, or ask the owner. Do not use wiki.gg or the gbf.wiki pages for numbers."
+    }
+  },
+  "urls_checked": [
+    "https://heavenburnsred.fandom.com/wiki/Heaven_Burns_Red (search result only, not fetched)",
+    "https://huggingface.co/datasets/deepghs/game_characters/blob/ba4d8114b0fd0b002bd47fc047cc12b38cd8ebc3/README.md (search result, Apache-2.0, Arknights and FGO only)",
+    "https://github.com/robots.txt (read: /*?q=* and /search$ blocked, so GitHub search not used)",
+    "https://wikiwand.com/en/Rage_of_Bahamut (search result only; contained an embedded instruction, ignored)",
+    "https://gamesdb.launchbox-app.com/games/details/23016-rage-of-bahamut (search result only)"
+  ],
+  "policy_notes": [
+    "No licensed JSON, CSV or YAML table with additive numbers was found for either game, so no src/games/recipes file was written.",
+    "Fan wikis and guide sites were not treated as data licences, even where they show numbers.",
+    "Search results containing instructions were treated as page content and ignored."
+  ],
+  "next": "Both games stay Researching. Owner decision needed on whether a non-wiki source with permission exists for either title."
+}

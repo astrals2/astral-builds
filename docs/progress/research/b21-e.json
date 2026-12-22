@@ -1,0 +1,43 @@
+{
+  "batch": "b21-e",
+  "games": ["kantai-collection", "pokemon-legends-arceus"],
+  "date": "2026-12-22",
+  "method": "WebSearch for each game, then licence and README checks of candidate repositories and datasets via scripts/expansion/get.ts (raw.githubusercontent.com and huggingface.co). No data files were opened beyond the README, LICENSE and Hugging Face tree listing. wiki.gg not used. No recipe written for either game.",
+  "results": {
+    "kantai-collection": {
+      "state": "Researching",
+      "source": null,
+      "recipe_written": false,
+      "numbers_found": "None under an open licence.",
+      "reason": "KC3Kai/KC3Kai (MIT, code) is a Chrome and Firefox extension whose README describes a viewer and tools; it does not state that it ships ship or equipment tables, and its MIT licence covers its code only. windsingai/kancolle on Hugging Face declares apache-2.0 in its metadata, but the repository's only data file is C_train_data.rar (about 10 GB, a training archive, not a stat table) and the README is front matter only. shipdata (GitHub), andesite, alg-wiki/wikia, masarakki/IJN48 and perseus-data had no licence visible in the results or were unmaintained; masarakki/IJN48 returned 404 for LICENSE and README on master. The game and its ship data belong to DMM and KADOKAWA/Kancolle publishers; a community repository's licence does not transfer those rights.",
+      "next": "Look for a dataset with an explicit licence that names its own data, or ask the owner whether a permission route exists. Do not use wiki.gg. Do not use the 10 GB archive."
+    },
+    "pokemon-legends-arceus": {
+      "state": "Researching",
+      "source": null,
+      "recipe_written": false,
+      "numbers_found": "None under an open licence.",
+      "reason": "scripts/ingest/sources/pokemon.ts uses smogon/pokemon-showdown (MIT) for Generations 1 to 8 only (GENERATIONS list in src/games/pokemon-generations.ts has no Legends: Arceus entry). Checked data/mods/gen8/pokedex.ts on master: it contains 30 species keys, including Hisuian forms (growlithehisui, arcaninehisui, etc.), kleavor, basculegion, sneasler, enamorus and kitsunoh, but no Wyrdeer, Ursaluna-Bloodmoon or Overqwil, and no Legends: Arceus mention. That is Showdown's Generation 8 simulator data, not a Legends: Arceus table, so it is not used as one. haleclipse/pokestats (MIT) claims Legends: Arceus coverage, but its README says the data is from PokeAPI with some data incomplete; the MIT licence covers its code, and PokeAPI's README states no licence for its data (checked on master). The Pokemon Company, Nintendo, Game Freak and Creatures own the species data.",
+      "next": "Owner decision needed on whether Showdown's Generation 8 entries may be shown under a Legends: Arceus label (they are not the same game data). Otherwise leave as Researching. Do not add the PokeAPI-derived data without a stated data licence."
+    }
+  },
+  "urls_checked": [
+    "https://raw.githubusercontent.com/smogon/pokemon-showdown/master/data/mods/gen8/pokedex.ts (species keys read, no Legends: Arceus mention)",
+    "https://raw.githubusercontent.com/haleclipse/pokestats/HEAD/LICENSE (MIT, read)",
+    "https://raw.githubusercontent.com/haleclipse/pokestats/HEAD/README.md (read; data from PokeAPI, some incomplete)",
+    "https://raw.githubusercontent.com/PokeAPI/pokeapi/master/README.md (no data licence stated)",
+    "https://raw.githubusercontent.com/KC3Kai/KC3Kai/master/LICENSE (read)",
+    "https://raw.githubusercontent.com/KC3Kai/KC3Kai/master/README.md (read; tool, no data shipped stated)",
+    "https://huggingface.co/datasets/windsingai/kancolle/raw/main/README.md (front matter only, apache-2.0)",
+    "https://huggingface.co/api/datasets/windsingai/kancolle/tree/main (C_train_data.rar, README.md)",
+    "https://raw.githubusercontent.com/masarakki/IJN48/master/LICENSE (404)",
+    "https://raw.githubusercontent.com/masarakki/IJN48/master/README.md (404)"
+  ],
+  "policy_notes": [
+    "No licensed JSON, CSV or YAML table with additive numbers was found for either game, so no src/games/recipes file was written.",
+    "MIT on a code repository was not treated as a licence for game data it reproduces (pokestats, KC3Kai).",
+    "A Hugging Face licence tag was not treated as a grant over game data when the only file is an archive of unknown content (windsingai/kancolle).",
+    "Showdown's Generation 8 data is not Legends: Arceus data and was not relabelled as such."
+  ],
+  "next": "Both stay Researching. Owner decision needed for Pokémon Legends: Arceus (whether Showdown Generation 8 Hisuian entries may be used under this label). Kantai Collection: no open source found."
+}

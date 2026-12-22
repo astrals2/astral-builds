@@ -1,0 +1,37 @@
+{
+  "batch": "b21-b",
+  "games": ["octopath-traveler-champions-of-the-continent", "seven-deadly-sins-grand-cross"],
+  "date": "2026-12-22",
+  "method": "WebSearch for each game (general, GitHub-targeted, and Kaggle/Hugging Face-targeted queries), then one README and one LICENSE check via scripts/expansion/get.ts. wiki.gg not used. No recipe written for either game. No commit.",
+  "results": {
+    "octopath-traveler-champions-of-the-continent": {
+      "state": "Researching",
+      "source": null,
+      "recipe_written": false,
+      "numbers_found": "None under an open licence.",
+      "reason": "No GitHub repository, Kaggle or Hugging Face dataset, or CSV/JSON export for Champions of the Continent turned up in search. The stat sources found are fan databases (meowdb.com/db/octopath-traveler-cotc, which lists stats at Lv120 for Global and JP versions) and community Google Sheets. None of the results states a licence or reuse terms for its data. Square Enix and Acquire hold the copyright in the game's numbers, so a fan database without a stated licence cannot be used.",
+      "next": "Look for a repository or dataset with an explicit licence (MIT, CC0 or CC BY) that states it contains the game's data. If only meowdb is available, read its terms of use first and record the outcome here before any download."
+    },
+    "seven-deadly-sins-grand-cross": {
+      "state": "Researching",
+      "source": null,
+      "recipe_written": false,
+      "numbers_found": "None under an open licence.",
+      "reason": "No GitHub repository, Kaggle or Hugging Face dataset, or open CSV for The Seven Deadly Sins: Grand Cross turned up. The only GitHub hit, risvh/OneLifeData7, is the data repository for Two Hours One Life (a different game). Its README was downloaded and confirms this; the repository has no LICENSE at HEAD (404). The remaining hits were fan wikis, tier lists, and a progress-tracking Google Sheet, none with a stated licence. Netmarble and the Kodansha-licensed IP hold the rights to the game's numbers.",
+      "next": "Look for a repository or dataset with an explicit data licence that names this game. Otherwise leave as Researching."
+    }
+  },
+  "urls_checked": [
+    "https://raw.githubusercontent.com/risvh/OneLifeData7/HEAD/README.md (read: Two Hours One Life data, not this game)",
+    "https://raw.githubusercontent.com/risvh/OneLifeData7/HEAD/LICENSE (404)",
+    "https://meowdb.com/db/octopath-traveler-cotc/characters (seen in search snippet only, not downloaded)",
+    "https://docs.google.com/spreadsheets/d/1gjTr5MOsGAmNllHHsQ_bofhJ_R56f_jR_JKedHaKPjo (seen in search snippet only, not downloaded)"
+  ],
+  "policy_notes": [
+    "No licensed JSON, CSV or YAML table with additive numbers was found for either game, so no src/games/recipes file was written.",
+    "Fan databases and tier-list sites were not downloaded because no licence covering their data was found.",
+    "api.github.com was not queried in this batch. The earlier batch recorded 403 responses from it, and none was retried here.",
+    "A search hit for a different game's repository (OneLifeData7) was checked and rejected as off-topic."
+  ],
+  "next": "Both games stay Researching. Owner decision needed on whether fan databases with no stated licence may be used as a source."
+}

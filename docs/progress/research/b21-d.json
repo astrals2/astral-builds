@@ -1,0 +1,38 @@
+{
+  "batch": "b21-d",
+  "games": ["magia-record", "princess-connect-re-dive"],
+  "date": "2026-12-22",
+  "method": "WebSearch for each game, then licence and README checks of candidate repositories via scripts/expansion/get.ts (raw.githubusercontent.com LICENSE and README, master and main branches). No table was downloaded for use as a source. wiki.gg not used. No recipe written for either game.",
+  "results": {
+    "magia-record": {
+      "state": "Researching",
+      "source": null,
+      "recipe_written": false,
+      "numbers_found": "None under an open licence.",
+      "reason": "Searches found no GitHub or open-data repository with Magia Record character or equipment tables. Hits were a Google Sheets spreadsheet with no stated licence and maintainer, a Todestrieb gallery project (LiviaMedeiros, 2021) whose README says the main licence does not cover the whole repository and that each file's status must be checked, and unrelated Hugging Face character indexes. Magia Record is a commercial title by Aniplex/Delightworks; its numbers are not released under an open licence. The Puella Magi wiki is a wiki and was not scraped.",
+      "next": "Look for a repository that names a licence covering its data files (checked in the repo's own LICENSE or CONTRIBUTING file), or ask the owner whether a permissioned source exists."
+    },
+    "princess-connect-re-dive": {
+      "state": "Researching",
+      "source": null,
+      "recipe_written": false,
+      "numbers_found": "None under an open licence.",
+      "reason": "Expugn/priconne-diff publishes JSON, CSV and Markdown tables from master.db, but has no LICENSE file on master or main (404 on both), and its README says 'All assets belong to their respective owners'. Its data is game data from Cygames. kirainmoe/pcredive-biligame-wiki-data is MIT (LICENSE checked on master), but the MIT licence covers the scraper only; its stats are scraped from a Chinese fan wiki whose own terms were not checked, so the numbers are not licensed by that file. Expugn/priconne-database, the upstream of the .db files, has no LICENSE on master (404). The global server ended service on 2023-04-30 per Crunchyroll's announcement, so global data may be frozen.",
+      "next": "Owner to decide whether a README disclaimer ('all assets belong to their owners') without a licence can ever count as permission. Otherwise, look for a source whose licence explicitly covers its data files, or the fan wiki's own licence after it is verified."
+    }
+  },
+  "urls_checked": [
+    "https://raw.githubusercontent.com/Expugn/priconne-diff/master/LICENSE (404)",
+    "https://raw.githubusercontent.com/Expugn/priconne-diff/main/LICENSE (404)",
+    "https://raw.githubusercontent.com/Expugn/priconne-diff/master/README.md (read)",
+    "https://raw.githubusercontent.com/Expugn/priconne-database/master/LICENSE (404)",
+    "https://raw.githubusercontent.com/kirainmoe/pcredive-biligame-wiki-data/master/LICENSE (MIT, read; covers scraper)"
+  ],
+  "policy_notes": [
+    "No licensed JSON, CSV or YAML table with additive numbers was found for either game, so no src/games/recipes file was written.",
+    "A README disclaimer that assets belong to their owners is not a licence and was not treated as one.",
+    "An MIT licence on a scraper does not cover the data it scrapes from a fan wiki.",
+    "Game-asset dumps (master.db) without a data licence were not used."
+  ],
+  "next": "Both stay Researching. Owner decision needed on whether unlicensed game-asset dumps or fan-wiki scrapes are acceptable; the current policy says no."
+}

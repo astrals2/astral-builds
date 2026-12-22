@@ -1,0 +1,44 @@
+{
+  "batch": "b21-g",
+  "games": ["baldurs-gate-2", "baldurs-gate-3"],
+  "date": "2026-12-22",
+  "method": "WebSearch for licence and candidate sources. bg3.wiki robots.txt read via WebFetch (no AI-specific rules; only User-agent * group; /w/api.php, /w/rest.php and /wiki/Special: disallowed; /wiki/ article paths allowed). Article pages downloaded with scripts/expansion/get.ts (https://bg3.wiki/wiki/Armour and /wiki/Weapons). The api.php endpoints were not used. Table rows parsed from the downloaded HTML with a scratch script under .cache/b21-scratch (not project code). wiki.gg not used. Fandom sources refused (robots.txt 403, terms 402) and were not scraped. No recipe written.",
+  "results": {
+    "baldurs-gate-3": {
+      "state": "Researching",
+      "source": {
+        "name": "bg3.wiki (Armour page)",
+        "url": "https://bg3.wiki/wiki/Armour",
+        "licence": "Page footer: content available under CC BY-NC-SA 4.0 or CC BY-SA 4.0, see bg3wiki:Copyrights. That page says Larian-owned content falls under Larian's Fan Content Policy and the Baldur's Gate 3 Fan Content Terms, not CC. Attribution requested.",
+        "reliability": "medium"
+      },
+      "recipe_written": false,
+      "numbers_found": "Armour tables: 99 item rows (3 wikitable tables, duplicates not removed) with Armour Class, Stealth disadvantage (Yes/No), Weight and Price. Checked values: Leather Armour AC 11, 4.5 kg, price 40; Padded Armour AC 11, 3.6 kg, price 30; Plate Armour AC 18, Stealth disadvantage Yes, 20 kg, price 400; Helldusk Armour AC 21, Stealth disadvantage No, 20 kg, price 8000; Armour of Persistence AC 20, price 6400. The price unit is not shown in the parsed text. Weapons page downloaded but not parsed.",
+      "reason": "No recipe: the armour table gives one item per body slot and AC does not add up across a build, so the recipe format (summed stats across slots) does not fit. The page has no classes or characters, so there is no subject for builds. Larian's fan content policy may limit use of the numbers even though the wiki text is CC-licensed; the owner should decide before the numbers are used.",
+      "next": "Owner decision on Larian fan content policy for game numbers. If accepted, a build-level source (class or character builds with a licence) is still needed. Weapons page can be parsed the same way for a future decision."
+    },
+    "baldurs-gate-2": {
+      "state": "Researching",
+      "source": null,
+      "recipe_written": false,
+      "numbers_found": "None under an open licence.",
+      "reason": "No open-licence dataset of Baldur's Gate II item statistics was found. The hits were mods (Gibberlings3 ItemRevisions, IWDification), GemRB (GPL-2 engine, no game data), a paid Fantasy Grounds item pack and a Nexus stats page for a mod. The Baldur's Gate Fandom wiki (baldursgate.fandom.com) refused the robots.txt request (403) and the Fandom terms (402), so it was not scraped. The Infinity Engine data belongs to its rights holders, so extraction from the user's own install would need the owner's decision.",
+      "next": "Find a licensed build or item source, or a wiki with a stated licence and a robots.txt that allows reads. Owner decision needed on extraction from a local install."
+    }
+  },
+  "urls_checked": [
+    "https://bg3.wiki/robots.txt (read via WebFetch; no AI-specific rules)",
+    "https://bg3.wiki/wiki/Armour (downloaded, licence footer confirmed, numbers parsed)",
+    "https://bg3.wiki/wiki/Weapons (downloaded, not parsed)",
+    "https://bg3.wiki/wiki/bg3wiki:Copyrights (search snippet only)",
+    "https://baldursgate.fandom.com/robots.txt (403)",
+    "https://www.fandom.com/terms (402)",
+    "https://www.nexusmods.com/baldursgate2ee/about/stats (search result only)"
+  ],
+  "policy_notes": [
+    "bg3.wiki content is dual-licensed CC BY-NC-SA 4.0 and CC BY-SA 4.0, but its own copyright page says Larian-owned game content is governed by Larian's fan content policy. Game numbers from the wiki therefore carry a licence question beyond the wiki's CC licence.",
+    "No recipe written: the armour table does not fit the summed-stat recipe format.",
+    "wiki.gg not used. Fandom refused. No api.php endpoint was called."
+  ],
+  "next": "Owner decision needed on Larian fan content policy for bg3.wiki numbers. Baldur's Gate II stays Researching until a licensed source is found."
+}

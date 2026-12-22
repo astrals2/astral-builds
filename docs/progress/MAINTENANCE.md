@@ -21,3 +21,6 @@
 - Batch 20: Bash was denied to at least one scout (b20-c).
 - Batch 20: owner to decide whether game data published under a repository's code licence may be used (Dragon Ball Legends, Final Fantasy Brave Exvius, Puzzle & Dragons). Until then these are not imported.
 - Batch 20: `summoners-war` in the candidate list duplicates `summoners-war-sky-arena`.
+- Batch 21: `pokemon-red-blue`, `pokemon-gold-silver`, `pokemon-ruby-sapphire` and `pokemon-diamond-pearl` duplicate the generation entries already in the catalogue.
+- Batch 21: owner to decide whether bg3.wiki numbers may be used under Larian's Fan Content Policy, and whether dumps from the owner's own game install may be a source (Baldur's Gate, Uma Musume).
+- Batch 21: the main session was denied a heredoc script that would edit `queue.json`; the Edit tool was used instead.

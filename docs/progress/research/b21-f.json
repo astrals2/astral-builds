@@ -1,0 +1,48 @@
+{
+  "batch": "b21-f",
+  "games": ["pokemon-legends-z-a", "baldurs-gate"],
+  "date": "2026-12-22",
+  "method": "Downloads with scripts/expansion/get.ts. Showdown files checked on raw.githubusercontent.com master branch: LICENSE, data/mods/gen9legends/pokedex.ts, learnsets.ts, scripts.ts (moves, items, abilities and conditions return 404 for that mod). WebSearch for Legends Z-A and Baldur's Gate open data. Kaggle and Baselight pages fetched for the Z-A candidate. Fandom robots.txt for baldursgate.fandom.com returned 403 to the client; not retried or worked around. wiki.gg not used. No recipe written for either game.",
+  "results": {
+    "pokemon-legends-z-a": {
+      "state": "Researching",
+      "source": "smogon/pokemon-showdown, branch master, data/mods/gen9legends/",
+      "recipe_written": false,
+      "numbers_found": "Only 3 species overrides in pokedex.ts (starmiemega, mawilemega, medichammega, with baseStats). Learnsets file holds about 396 species blocks in gen 9 notation (e.g. bulbasaur with 9M and 9L codes), which matches the Scarlet and Violet set rather than a Legends Z-A roster. scripts.ts is { gen: 9, inherit: 'gen9' }, so the mod inherits everything else from gen9.",
+      "reason": "The mod is a gen 9 base with three Mega changes. It does not give a Legends Z-A roster, its base stats, or its move and item tables, so it cannot make a build table. The repository is MIT (LICENSE checked: Copyright 2011-2026 Guangcong Luo and other contributors). That covers the code and data of the simulator; Pokemon data remains under Nintendo, Creatures and GAME FREAK copyright, as the existing pokemon.ts source already notes. Kaggle dataset joewthep/updated-gen-9-with-new-mega-from-za-pokemon: page shows only the title 'Pokemon with Stats (Champions Ver.) Season 2', no licence or source stated; rejected. otterlyclueless/pokemon-champions-data is CC BY 4.0 but covers Pokemon Champions, not Z-A; rejected. fanzeyi/pokemon.json states its data belongs to The Pokemon Company and is a compilation from Bulbapedia; not Z-A and not licensed; rejected.",
+      "next": "Check whether the mod's 3 Mega entries should be added to the existing gen9 data only once a full Legends Z-A list is available from an open source with a stated licence. Do not use wiki.gg. Showdown's gen9legends is a candidate only if a full roster exists in another file of the repo (not found on this pass)."
+    },
+    "baldurs-gate": {
+      "state": "Researching",
+      "source": null,
+      "recipe_written": false,
+      "numbers_found": "None under an open licence.",
+      "reason": "Searches found no open CSV or JSON dataset of Baldur's Gate 1 items or stats with a licence. BG3 Forge (pypi bg3forge) covers Baldur's Gate 3, not this game, and is a toolkit. Moebius Toolkit is a tool; its licence and any data were not read. GemRB is GPLv2+ for the engine code only. Fantasy Grounds item pack is commercial. The Baldur's Gate fandom wiki (CC BY-SA text, Interplay/Beamdog game data) refused the robots.txt request with 403, so it was not used. Nexus Mods stats page returned 403 and was not used.",
+      "next": "Owner decision on a non-wiki source with permission, or a tool-derived dump from the user's own installation (same question as Uma Musume in b20-a). Do not use wiki.gg."
+    }
+  },
+  "urls_checked": [
+    "https://raw.githubusercontent.com/smogon/pokemon-showdown/master/LICENSE (MIT, read)",
+    "https://raw.githubusercontent.com/smogon/pokemon-showdown/master/data/mods/gen9legends/pokedex.ts (read, 3 overrides)",
+    "https://raw.githubusercontent.com/smogon/pokemon-showdown/master/data/mods/gen9legends/learnsets.ts (read, gen 9 notation)",
+    "https://raw.githubusercontent.com/smogon/pokemon-showdown/master/data/mods/gen9legends/scripts.ts (read, inherits gen9)",
+    "https://raw.githubusercontent.com/smogon/pokemon-showdown/master/data/mods/gen9legends/moves.ts (404)",
+    "https://raw.githubusercontent.com/smogon/pokemon-showdown/master/data/mods/gen9legends/items.ts (404)",
+    "https://raw.githubusercontent.com/smogon/pokemon-showdown/master/data/mods/gen9legends/abilities.ts (404)",
+    "https://raw.githubusercontent.com/smogon/pokemon-showdown/master/data/mods/gen9legends/conditions.ts (404)",
+    "https://raw.githubusercontent.com/smogon/pokemon-showdown/master/data/mods/gen9legends/typechart.ts (404)",
+    "https://raw.githubusercontent.com/smogon/pokemon-showdown/master/data/mods/gen9/pokedex.ts (404)",
+    "https://raw.githubusercontent.com/smogon/pokemon-showdown/master/data/mods/legends/pokedex.ts (404)",
+    "https://www.kaggle.com/datasets/joewthep/updated-gen-9-with-new-mega-from-za-pokemon (title only)",
+    "https://baselight.ai/u/kaggle/dataset/joewthep_updated_gen_9_with_new_mega_from_za_pokemon (announcement page, no dataset)",
+    "https://baldursgate.fandom.com/robots.txt (403)",
+    "https://www.nexusmods.com/baldursgate/about/stats (403)"
+  ],
+  "policy_notes": [
+    "No licensed table with additive numbers was found for either game, so no src/games/recipes file was written.",
+    "The Showdown MIT licence covers the simulator's code and data files, not the Pokemon species, moves or names, which stay under the rights of their owners.",
+    "A Showdown file that only overrides three species is not a roster and was not used as a source of stats.",
+    "Denied (403) responses were not retried by other routes."
+  ],
+  "next": "Legends Z-A: needs a full roster with a stated licence; Showdown gen9legends has only three Mega overrides. Baldur's Gate: owner decision needed (same as Uma Musume in b20-a)."
+}

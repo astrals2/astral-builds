@@ -1316,7 +1316,7 @@
   "name": "Reverse: 1999",
   "state": "Researching",
   "reason": "No licensed data found. See research/b20-a.json.",
-  "attempts": 1
+  "attempts": 2
  },
  {
   "slug": "blue-archive",
@@ -1330,246 +1330,222 @@
   "name": "Uma Musume: Pretty Derby",
   "state": "Researching",
   "reason": "Only tools that read the user's own game database; no licensed data. See research/b20-a.json.",
-  "attempts": 1
+  "attempts": 2
  },
  {
   "slug": "dragalia-lost",
   "name": "Dragalia Lost",
   "state": "Researching",
   "reason": "Only an unlicensed dump of the game's assets. See research/b20-a.json.",
-  "attempts": 1
+  "attempts": 2
  },
  {
   "slug": "puzzles-and-dragons",
   "name": "Puzzle & Dragons",
   "state": "Researching",
   "reason": "yous/pad_monster_book is MIT for code only; data is from a fan site and dates from 2014. See research/b20-b.json.",
-  "attempts": 1
+  "attempts": 2
  },
  {
   "slug": "cookie-run-kingdom",
   "name": "Cookie Run: Kingdom",
   "state": "Researching",
   "reason": "cookierun.wiki (CC BY-SA 4.0) has base statistics as HTML; needs an importer and a topping table, or builds would be a character with no equipment. See research/b20-b.json.",
-  "attempts": 1
+  "attempts": 2
  },
  {
   "slug": "lords-mobile",
   "name": "Lords Mobile",
   "state": "Researching",
   "reason": "No licensed data found. See research/b20-c.json.",
-  "attempts": 1
+  "attempts": 2
  },
  {
   "slug": "idle-heroes",
   "name": "Idle Heroes",
   "state": "Researching",
   "reason": "No data found. See research/b20-c.json.",
-  "attempts": 1
+  "attempts": 2
  },
  {
   "slug": "final-fantasy-brave-exvius",
   "name": "Final Fantasy Brave Exvius",
   "state": "Researching",
   "reason": "aEnigmatic/ffbe is a datamine of the game; licence not confirmed, held for the owner. See research/b20-c.json.",
-  "attempts": 1
+  "attempts": 2
  },
  {
   "slug": "final-fantasy-record-keeper",
   "name": "Final Fantasy Record Keeper",
   "state": "Researching",
   "reason": "No licensed numeric table found. See research/b20-d.json.",
-  "attempts": 1
+  "attempts": 2
  },
  {
   "slug": "dissidia-final-fantasy-opera-omnia",
   "name": "Dissidia Final Fantasy Opera Omnia",
   "state": "Researching",
   "reason": "No licensed data found. See research/b20-d.json.",
-  "attempts": 1
+  "attempts": 2
  },
  {
   "slug": "mobius-final-fantasy",
   "name": "Mobius Final Fantasy",
   "state": "Researching",
   "reason": "No licensed data found. See research/b20-d.json.",
-  "attempts": 1
+  "attempts": 2
  },
  {
   "slug": "pokemon-masters-ex",
   "name": "Pokémon Masters EX",
   "state": "Researching",
   "reason": "The only dump found has no licence. See research/b20-e.json.",
-  "attempts": 1
+  "attempts": 2
  },
  {
   "slug": "sword-art-online-integral-factor",
   "name": "Sword Art Online: Integral Factor",
   "state": "Researching",
   "reason": "No public game data found. See research/b20-e.json.",
-  "attempts": 1
+  "attempts": 2
  },
  {
   "slug": "dragon-ball-dokkan-battle",
   "name": "Dragon Ball Z Dokkan Battle",
   "state": "Researching",
   "reason": "Only an unlicensed, stale table and a Fandom scraper with no statistics. See research/b20-f.json.",
-  "attempts": 1
+  "attempts": 2
  },
  {
   "slug": "dragon-ball-legends",
   "name": "Dragon Ball Legends",
   "state": "Researching",
   "reason": "RoseInjector/DB-LEGENDS-API (MIT code) has character statistics that belong to the publisher; held for the owner. See research/b20-f.json.",
-  "attempts": 1
+  "attempts": 2
  },
  {
   "slug": "one-piece-bounty-rush",
   "name": "One Piece Bounty Rush",
   "state": "Researching",
   "reason": "The only data repository has no licence. See research/b20-g.json.",
-  "attempts": 1
+  "attempts": 2
  },
  {
   "slug": "one-punch-man-the-strongest",
   "name": "One Punch Man: The Strongest",
   "state": "Researching",
   "reason": "No licensed data found. See research/b20-g.json.",
-  "attempts": 1
+  "attempts": 2
  },
  {
   "slug": "ensemble-stars",
   "name": "Ensemble Stars!",
   "state": "Researching",
   "reason": "No data found. See research/b20-h.json.",
-  "attempts": 1
+  "attempts": 2
  },
  {
   "slug": "dislyte",
   "name": "Dislyte",
   "state": "Researching",
   "reason": "No data found. See research/b20-h.json.",
-  "attempts": 1
+  "attempts": 2
  },
  {
   "slug": "heaven-burns-red",
   "name": "Heaven Burns Red",
-  "state": "Pending",
-  "reason": "No source checked yet."
+  "state": "Researching",
+  "reason": "Only fan wikis and guide sites without a data licence. See research/b21-a.json."
  },
  {
   "slug": "rage-of-bahamut",
   "name": "Rage of Bahamut",
-  "state": "Pending",
-  "reason": "No source checked yet."
+  "state": "Researching",
+  "reason": "Only encyclopedia and wiki pages without a data licence. See research/b21-a.json."
  },
  {
   "slug": "octopath-traveler-champions-of-the-continent",
   "name": "Octopath Traveler: Champions of the Continent",
-  "state": "Pending",
-  "reason": "No source checked yet."
+  "state": "Researching",
+  "reason": "Only fan sites and spreadsheets without a licence. See research/b21-b.json."
  },
  {
   "slug": "seven-deadly-sins-grand-cross",
   "name": "The Seven Deadly Sins: Grand Cross",
-  "state": "Pending",
-  "reason": "No source checked yet."
+  "state": "Researching",
+  "reason": "No data repository for this game was found. See research/b21-b.json."
  },
  {
   "slug": "destiny-child",
   "name": "Destiny Child",
-  "state": "Pending",
-  "reason": "No source checked yet."
+  "state": "Researching",
+  "reason": "The only data repository has no licence and its JSON returns 404. See research/b21-c.json."
  },
  {
   "slug": "sinoalice",
   "name": "SINoALICE",
-  "state": "Pending",
-  "reason": "No source checked yet."
+  "state": "Researching",
+  "reason": "No licensed repository or datamine found. See research/b21-c.json."
  },
  {
   "slug": "magia-record",
   "name": "Magia Record: Puella Magi Madoka Magica Side Story",
-  "state": "Pending",
-  "reason": "No source checked yet."
+  "state": "Researching",
+  "reason": "No open table of characters or equipment found. See research/b21-d.json."
  },
  {
   "slug": "princess-connect-re-dive",
   "name": "Princess Connect! Re:Dive",
-  "state": "Pending",
-  "reason": "No source checked yet."
+  "state": "Researching",
+  "reason": "Expugn/priconne-diff has no licence; an MIT scraper does not cover the fan wiki numbers. See research/b21-d.json."
  },
  {
   "slug": "kantai-collection",
   "name": "Kantai Collection",
-  "state": "Pending",
-  "reason": "No source checked yet."
- },
- {
-  "slug": "pokemon-red-blue",
-  "name": "Pokémon Red and Blue",
-  "state": "Pending",
-  "reason": "No source checked yet."
- },
- {
-  "slug": "pokemon-gold-silver",
-  "name": "Pokémon Gold and Silver",
-  "state": "Pending",
-  "reason": "No source checked yet."
- },
- {
-  "slug": "pokemon-ruby-sapphire",
-  "name": "Pokémon Ruby and Sapphire",
-  "state": "Pending",
-  "reason": "No source checked yet."
- },
- {
-  "slug": "pokemon-diamond-pearl",
-  "name": "Pokémon Diamond and Pearl",
-  "state": "Pending",
-  "reason": "No source checked yet."
+  "state": "Researching",
+  "reason": "KC3Kai (MIT) ships no ship tables; no other usable dataset. See research/b21-e.json."
  },
  {
   "slug": "pokemon-legends-arceus",
   "name": "Pokémon Legends: Arceus",
-  "state": "Pending",
-  "reason": "No source checked yet."
+  "state": "Researching",
+  "reason": "Pokemon Showdown has no Legends: Arceus data, only some Hisui forms under generation 8. See research/b21-e.json."
  },
  {
   "slug": "pokemon-legends-z-a",
   "name": "Pokémon Legends: Z-A",
-  "state": "Pending",
-  "reason": "No source checked yet."
+  "state": "Researching",
+  "reason": "Showdown gen9legends overrides only three species, so there is no complete list. See research/b21-f.json."
  },
  {
   "slug": "baldurs-gate",
   "name": "Baldur's Gate",
-  "state": "Pending",
-  "reason": "No source checked yet."
+  "state": "Researching",
+  "reason": "No open dataset found; Fandom and Nexus refused. See research/b21-f.json."
  },
  {
   "slug": "baldurs-gate-2",
   "name": "Baldur's Gate II: Shadows of Amn",
-  "state": "Pending",
-  "reason": "No source checked yet."
+  "state": "Researching",
+  "reason": "No open dataset found; Fandom refused. See research/b21-g.json."
  },
  {
   "slug": "baldurs-gate-3",
   "name": "Baldur's Gate 3",
-  "state": "Pending",
-  "reason": "No source checked yet."
+  "state": "Source found",
+  "reason": "bg3.wiki (CC BY-SA / BY-NC-SA) has the numbers, but Larian content falls under its Fan Content Policy and no class build source was found. Owner decision. See research/b21-g.json."
  },
  {
   "slug": "divinity-original-sin",
   "name": "Divinity: Original Sin",
-  "state": "Pending",
-  "reason": "No source checked yet."
+  "state": "Researching",
+  "reason": "The only licensed repository found is a UI mod without item tables. See research/b21-h.json."
  },
  {
   "slug": "divinity-original-sin-2",
   "name": "Divinity: Original Sin 2",
-  "state": "Pending",
-  "reason": "No source checked yet."
+  "state": "Researching",
+  "reason": "No licensed stat tables found; Fandom refused. See research/b21-h.json."
  },
  {
   "slug": "pillars-of-eternity",

@@ -1,0 +1,40 @@
+{
+  "batch": "b21-c",
+  "games": ["destiny-child", "sinoalice"],
+  "date": "2026-12-22",
+  "method": "WebSearch for each game, then README and licence checks of candidate repositories via scripts/expansion/get.ts (raw.githubusercontent.com LICENSE on master and main, README on master). api.github.com licence endpoint for LokiCoder/destiny-child-tools failed and was not retried. wiki.gg not used. No recipe written for any game.",
+  "results": {
+    "destiny-child": {
+      "state": "Rejected",
+      "source": null,
+      "recipe_written": false,
+      "numbers_found": "None under an open licence.",
+      "reason": "badzhang/destiny-child-tools is a fork-style copy of LokiCoder/destiny-child-tools. Its README (downloaded) lists a data viewer with a JSON file at lokicoder.github.io/destiny-child-tools/data/childs.json, but the README states no licence, and LICENSE returned 404 on master and main for both repositories. The JSON file itself returned 404 when fetched. The repository also hosts an NSFW wiki export, which is not used. Destiny Child service ended 2023-09-21. No other GitHub or Hugging Face dataset with an open licence was found.",
+      "next": "Only revisit if a LICENSE file appears in LokiCoder/destiny-child-tools or the owner grants permission for its data."
+    },
+    "sinoalice": {
+      "state": "Researching",
+      "source": null,
+      "recipe_written": false,
+      "numbers_found": "None under an open licence.",
+      "reason": "No GitHub or GitLab repository with SINoALICE master data or a datamine was found in search. The deepghs/game_characters Hugging Face dataset (Apache-2.0) does not include SINoALICE. The D&D Wiki user page describes the stat system (200 Build Points across five primary stats) but is a fan page with no licence and is not a table. Commercial title by Pokelabo and Square Enix: extracted data would fall under the publisher's copyright.",
+      "next": "Search again for a named datamine repository with a LICENSE file. Do not use wiki.gg."
+    }
+  },
+  "urls_checked": [
+    "https://raw.githubusercontent.com/badzhang/destiny-child-tools/master/LICENSE (404)",
+    "https://raw.githubusercontent.com/badzhang/destiny-child-tools/main/LICENSE (404)",
+    "https://raw.githubusercontent.com/badzhang/destiny-child-tools/master/README.md (read)",
+    "https://raw.githubusercontent.com/LokiCoder/destiny-child-tools/master/LICENSE (404)",
+    "https://raw.githubusercontent.com/LokiCoder/destiny-child-tools/main/LICENSE (404)",
+    "https://raw.githubusercontent.com/LokiCoder/destiny-child-tools/master/README.md (404)",
+    "https://lokicoder.github.io/destiny-child-tools/data/childs.json (404)",
+    "https://api.github.com/repos/LokiCoder/destiny-child-tools/license (failed, not retried)"
+  ],
+  "policy_notes": [
+    "No licensed JSON, CSV or YAML table with additive numbers was found for either game, so no src/games/recipes file was written.",
+    "A README that links to a data file does not give the data a licence.",
+    "Unlicensed game data was not used."
+  ],
+  "next": "Both games stay out of the catalogue for now. Destiny Child needs a LICENSE from its repository owner; SINoALICE needs a licensed datamine."
+}
