@@ -223,6 +223,18 @@ describe('patches', () => {
     await applyDataset(db, nerf); await seedBuilds(db, [seed], new Map([['warframe', nerf]])); expect(await state()).toBe('awaiting_review')
     await seedBuilds(db, [{ ...seed, method: { evaluations: 2 } }], new Map([['warframe', nerf]])); expect(await state()).toBe('current')
   })
+  it('deletes platform builds that left the list, and only those', async () => {
+    const set = smallDataset('warframe', WF), sets = new Map([['warframe', set]])
+    const seed = (slug: string): SeedBuild => ({ game: 'warframe', slug, title: slug, category: 'primary', difficulty: 1, summary: 'x', guide: '', config: { slots: { weapon: 'soma-prime' }, inputs: {} }, method: {} })
+    const slugs = async () => (await db.system<{ slug: string }>("select slug from builds where game_slug = 'warframe' and origin = 'platform'")).map((r) => r.slug).sort()
+    const mine = await saveBuild(db, ana, draft({ title: 'Mine stays' }))
+    await applyDataset(db, set); await seedBuilds(db, [seed('keep'), seed('drop')], sets)
+    expect(await slugs()).toEqual(expect.arrayContaining(['drop', 'keep']))
+    await seedBuilds(db, [seed('keep')], sets); expect(await slugs()).toEqual(['keep'])
+    // A list without a game says nothing about that game.
+    await seedBuilds(db, [], sets); expect(await slugs()).toEqual(['keep'])
+    expect(await db.system('select 1 from builds where id = $1', [mine.id])).toHaveLength(1)
+  })
 })
 
 describe('search', () => {

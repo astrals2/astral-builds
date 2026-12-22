@@ -8,6 +8,7 @@ export interface SeedGuide { game: string; slug: string; title: string; summary:
 /**
  * Publish the derived builds. An existing one becomes current again only when the search was
  * redone: the import has already recalculated it and decided whether it needs a review.
+ * A platform build that is no longer in the list is deleted; community builds are never touched.
  */
 export async function seedBuilds(db: Db, builds: SeedBuild[], datasets: Map<string, GameDataset>) {
   for (const b of builds) {
@@ -32,6 +33,8 @@ export async function seedBuilds(db: Db, builds: SeedBuild[], datasets: Map<stri
       await q(`insert into build_items (build_id, slot, game_slug, item_id) select $1::text::uuid, key, $2, value from jsonb_each_text($3::text::jsonb) where value is not null`, [row.id, b.game, JSON.stringify(config.slots)])
     })
   }
+  for (const game of new Set(builds.map((b) => b.game)))
+    await db.system("delete from builds where origin = 'platform' and game_slug = $1 and slug <> all(select jsonb_array_elements_text($2::text::jsonb))", [game, JSON.stringify(builds.filter((b) => b.game === game).map((b) => b.slug))])
 }
 export async function seedGuides(db: Db, guides: SeedGuide[]) {
   for (const g of guides) await db.system(

@@ -39,7 +39,7 @@ export function skillScope(name: string, text: string): Scope {
 }
 
 interface Skill { name: string; level: number }
-interface AuxSkill { description: string; ranks: { level: number; text: string }[] }
+interface AuxSkill { description: string; ranks: { level: number; text: string }[]; /** Top levels that need another skill. */ secret?: number; unlockedBy?: string }
 interface AuxSet { pieces: number; skill: string | null; level: number; text: string }
 export interface MhRules {
   slug: string; adapterVersion: string; decoSlots: SlotDef[]
@@ -73,7 +73,7 @@ export function createMonsterHunter(rules: MhRules): GameAdapter {
     const active = [...levels].flatMap(([name, level]) => {
       const def = aux.skills[name]
       if (!def) return []
-      const capped = Math.min(level, def.ranks.length), rank = def.ranks[capped - 1]
+      const capped = Math.min(level, def.ranks.length - (def.secret && !levels.has(def.unlockedBy ?? '') ? def.secret : 0)), rank = def.ranks[capped - 1]
       return rank ? [{ name, level: capped, wasted: level - capped, text: rank.text }] : []
     })
     return { active, bonuses }

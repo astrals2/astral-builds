@@ -10,6 +10,7 @@ import { monsterHunterWilds } from '@/games/monster-hunter-wilds'
 import { monsterHunterWorld } from '@/games/monster-hunter-world'
 import { parseSkillText, skillScope } from '@/games/shared/monster-hunter'
 import { warframe } from '@/games/warframe'
+import type { GameItem } from '@/core/types'
 import { ctx, dataset } from '../helpers'
 
 describe('Elden Ring', () => {
@@ -77,6 +78,18 @@ describe('Monster Hunter: World', () => {
     const slots = { weapon: 'purgations-atrocity', 'deco-1': jewel.id }
     expect(monsterHunterWorld.calculate(ctx(monsterHunterWorld, slots)).metrics.affinity).toBe(0)
     expect(monsterHunterWorld.calculate(ctx(monsterHunterWorld, slots, { weak_point: true })).metrics.affinity).toBeCloseTo(0.1, 9)
+  })
+  it('has Master Rank weapons, and negative affinity where the game has it', () => {
+    const w = dataset('monster-hunter-world').items.filter((i) => i.kind === 'weapon')
+    expect(w.filter((i) => Number(i.rarity) >= 9).length).toBeGreaterThan(1000)
+    expect(w.find((i) => i.name === 'Flammenzahn')!.stats.affinity).toBe(-30)
+  })
+  it('stops a skill at its normal limit until the matching secret raises it', () => {
+    const d = dataset('monster-hunter-world'), skill = (name: string, level: number, id: string) => ({ id, kind: 'charm', name: id, stats: {}, effects: [], tags: [], data: { skills: [{ name, level }] } })
+    const with_ = (slots: Record<string, GameItem>) => monsterHunterWorld.calculate({ ...ctx(monsterHunterWorld, { weapon: 'purgations-atrocity' }, { conditional: true }), equipped: { weapon: d.items.find((i) => i.id === 'purgations-atrocity')!, ...slots } }).metrics.true_raw!
+    const five = with_({ charm: skill('Agitator', 5, 'five') }), seven = with_({ charm: skill('Agitator', 7, 'seven') })
+    expect(seven).toBe(five)
+    expect(with_({ charm: skill('Agitator', 7, 'seven'), head: { ...skill('Agitator Secret', 1, 'secret'), kind: 'head' } })).toBeGreaterThan(five)
   })
   it('rejects a decoration that no slot can hold', () => {
     const d = dataset('monster-hunter-world').items.find((i) => i.kind === 'decoration' && i.stats.slot === 4)!

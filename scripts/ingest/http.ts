@@ -4,7 +4,7 @@ import { join } from 'node:path'
 
 /** Only these hosts may ever be contacted. Redirects are re-checked, so a source cannot steer us inward (SSRF). */
 export const ALLOWED_HOSTS = new Set([
-  'mhw-db.com', 'wilds.mhdb.io', 'raw.githubusercontent.com', 'api.github.com', 'www.bungie.net',
+  'wilds.mhdb.io', 'raw.githubusercontent.com', 'api.github.com', 'www.bungie.net',
 ])
 const CACHE = join(process.cwd(), '.cache', 'ingest')
 const MAX_BYTES = 260 * 1024 * 1024
@@ -38,15 +38,15 @@ async function request(raw: string): Promise<Buffer> {
   throw new Error(`Too many redirects from ${raw}`)
 }
 
-/** GET JSON with a one-day disk cache, per-host spacing and bounded retries. */
-export async function getJson<T = unknown>(url: string, maxAge = DAY): Promise<T> {
-  const file = join(CACHE, createHash('sha256').update(url).digest('hex') + '.json')
+/** GET with a one-day disk cache, per-host spacing and bounded retries. Only a body that parses is cached. */
+async function get<T>(url: string, maxAge: number, extension: string, parse: (body: Buffer) => T): Promise<T> {
+  const file = join(CACHE, createHash('sha256').update(url).digest('hex') + extension)
   const cached = await stat(file).catch(() => null)
-  if (cached && Date.now() - cached.mtimeMs < maxAge) return JSON.parse(await readFile(file, 'utf8')) as T
+  if (cached && Date.now() - cached.mtimeMs < maxAge) return parse(await readFile(file))
   for (let attempt = 1; ; attempt++) {
     try {
       const body = await request(url)
-      const parsed = JSON.parse(body.toString('utf8')) as T
+      const parsed = parse(body)
       await mkdir(CACHE, { recursive: true })
       await writeFile(file, body)
       return parsed
@@ -57,3 +57,7 @@ export async function getJson<T = unknown>(url: string, maxAge = DAY): Promise<T
     }
   }
 }
+
+export const getJson = <T = unknown>(url: string, maxAge = DAY) => get<T>(url, maxAge, '.json', (b) => JSON.parse(b.toString('utf8')) as T)
+export const getText = (url: string, maxAge = DAY) => get(url, maxAge, '.txt', (b) => b.toString('utf8'))
+export const getBytes = (url: string, maxAge = DAY) => get(url, maxAge, '.bin', (b) => b)

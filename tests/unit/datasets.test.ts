@@ -49,8 +49,8 @@ it('leaves out Drifter weapons, which take no Warframe mods', () => {
 
 describe('ingestion allowlist', () => {
   it('refuses internal, plain-http and unknown hosts', () => {
-    for (const u of ['http://mhw-db.com/x', 'https://127.0.0.1/', 'https://169.254.169.254/latest', 'https://mhw-db.com.evil.test/', 'https://user@mhw-db.com/', 'https://mhw-db.com:8443/', 'file:///etc/passwd'])
+    for (const u of ['http://wilds.mhdb.io/x', 'https://127.0.0.1/', 'https://169.254.169.254/latest', 'https://wilds.mhdb.io.evil.test/', 'https://user@wilds.mhdb.io/', 'https://wilds.mhdb.io:8443/', 'file:///etc/passwd'])
       expect(() => assertAllowed(u), u).toThrow()
-    expect(assertAllowed('https://mhw-db.com/weapons').hostname).toBe('mhw-db.com')
+    expect(assertAllowed('https://wilds.mhdb.io/weapons').hostname).toBe('wilds.mhdb.io')
   })
 })
