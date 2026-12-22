@@ -40,5 +40,5 @@ export function sessionEnv(source: Record<string, string | undefined>): NodeJS.P
   const env: Record<string, string | undefined> = { ...source }
   // A token with a junk value would be sent and refused: the public API works without one.
   for (const key of Object.keys(env)) if (/^(ANTHROPIC_|CLAUDE|DATABASE_URL|VERCEL|NEON|GH_TOKEN|GITHUB_TOKEN)/i.test(key) && key !== 'CLAUDE_CONFIG_DIR') delete env[key]
-  return { ...env, GIT_TERMINAL_PROMPT: '0', GIT_CONFIG_COUNT: '1', GIT_CONFIG_KEY_0: 'remote.origin.pushurl', GIT_CONFIG_VALUE_0: 'disabled://no-push-during-expansion' } as NodeJS.ProcessEnv
+  return { ...env, GIT_TERMINAL_PROMPT: '0', GIT_CONFIG_COUNT: '1', GIT_CONFIG_KEY_0: 'remote.origin.pushurl', GIT_CONFIG_VALUE_0: 'disabled://no-push-during-expansion' } as unknown as NodeJS.ProcessEnv
 }
