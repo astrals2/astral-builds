@@ -1,11 +1,11 @@
 # Progress
 
-- Games with builds: 60
-- Builds: 15408
+- Games with builds: 61
+- Builds: 15523
 - Games in the catalogue: 115
-- Waiting: 488
+- Waiting: 487
 - Blocked: 0
-- Last commit: 201b9de
+- Last commit: 98b1d0d
 
 ## Builds per game
 
@@ -56,6 +56,7 @@
 - pokemon-sword-shield: 386
 - pokemon-unite: 150
 - pokemon-x-y: 382
+- punishing-gray-raven: 115
 - ragnarok-online: 92
 - summoners-war-sky-arena: 1648
 - terraria: 12

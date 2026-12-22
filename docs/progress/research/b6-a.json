@@ -1,0 +1,61 @@
+{
+  "batch": "b6-a",
+  "date": "2026-12-22",
+  "games": {
+    "tiny-tinas-wonderlands": {
+      "state": "Researching",
+      "usable": false,
+      "recipe": null,
+      "sources_checked": [
+        {
+          "url": "https://github.com/Natsu235/Gibbed.TinyTinaAoDK.Datamining",
+          "licence": "zlib (code only, from GitHub API licence field)",
+          "how_verified": "GitHub API repository search via scripts/expansion/get.ts (wl-search.json), repository metadata read.",
+          "fields": null,
+          "why_rejected": "Datamining tools for Tiny Tina's Assault on Dragon Keep (one-shot adventure), not Wonderlands. Repo is 36 KB of tooling and contains no item tables. The zlib licence covers the code, not the game's extracted assets."
+        },
+        {
+          "url": "https://github.com/BLCM/BLCMods/wiki/Wonderlands-Modding-Info",
+          "licence": "not verified",
+          "how_verified": "search result only; not downloaded",
+          "fields": null,
+          "why_rejected": "Modding documentation and pakfile tooling pointers, not a data table. Apocalyptech's wldata repo is an extraction script (unpack_wl.py); no exported dataset or licence was confirmed."
+        }
+      ],
+      "reason": "No open-licensed data table of Wonderlands items with additive numbers was found. Only extraction tools exist, and game assets remain the publisher's property. Fandom wiki answers 403 to robots.txt, so it was not used."
+    },
+    "outriders": {
+      "state": "Researching",
+      "usable": false,
+      "recipe": null,
+      "sources_checked": [
+        {
+          "url": "https://api.github.com/search/repositories?q=outriders+datamine",
+          "licence": null,
+          "how_verified": "GitHub API search via get.ts (outriders-search.json)",
+          "fields": null,
+          "why_rejected": "Zero repositories returned."
+        },
+        {
+          "url": "https://outriders.fandom.com/robots.txt",
+          "licence": "not readable",
+          "how_verified": "get.ts returned HTTP 403",
+          "fields": null,
+          "why_rejected": "Outriders Fandom wiki (potentially CC-BY-SA) could not be checked for licence or robots rules, so it was not scraped. Matches earlier Fandom 403/402 results in RESEARCH_QUEUE.json."
+        },
+        {
+          "url": "https://outriders.wiki.fextralife.com/Items",
+          "licence": "not verified; commercial wiki",
+          "how_verified": "search result only; not downloaded",
+          "fields": null,
+          "why_rejected": "Licence not open; terms not checked."
+        }
+      ],
+      "reason": "No open-licensed table of Outriders items or stats found. A March 2021 news article reports a datamine leak, but no repository or licence was located."
+    }
+  },
+  "next_steps": [
+    "Owner check of outriders.fandom.com and tiny-tinas-wonderlands.fandom.com licence and robots.txt manually, if Fandom access is permitted.",
+    "Owner check of Apocalyptech wldata repository licence on GitHub (not reached by this search)."
+  ]
+}

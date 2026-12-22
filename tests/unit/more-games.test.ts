@@ -670,6 +670,30 @@ describe('AdventureQuest Worlds', () => {
   })
 })
 
+describe('Punishing: Gray Raven', () => {
+  const link = (n: string) => `<a href="/wiki/${n}" title="${n}"><img /></a>`
+  const table = (names: string[]) => `<table class="wikitable" id="build"><tbody><tr>${names.map((n, i) => `<td><div class="number">0${i + 1}</div><div class="image">${link(n)}</div></td>`).join('')}</tr></tbody></table>`
+  const tab = (label: string, names: string[]) => `<article class="tabber__panel" role="tabpanel" id="tabber-${label.replace(/ /g, '_')}">${table(names)}<div class="cb-title"><div>Usage</div></div><div class="cb-text"><div><ul><li>War Zone</li></ul></div></div></article>`
+  const main = ['Heisen', 'Heisen', 'Heisen', 'Frederick', 'Heisen', 'Frederick']
+  const page = `<div id="header">Class</div><div id="content"></div><div id="text">Attacker</div><p>Optimal Weapon: <a href="/wiki/Tonitrus" title="Tonitrus">Tonitrus</a></p><p>Optimal CUB: <a href="/wiki/Toniris" title="Toniris">Toniris</a></p><h2 id="Memory_Builds_x">Memory Builds</h2>${tab('Main Build', main)}${tab('Same Again', [...main].reverse())}${tab('Gaps', main.slice(1))}<h2 id="Weapon_Resonance">x</h2>`
+  it('reads one build for each complete and distinct memory set', async () => {
+    const { pgrItems } = await import('../../scripts/ingest/sources/punishing-gray-raven')
+    const items = pgrItems([{ name: 'Bianca: Veritas', html: page, url: 'u' }, { name: 'No Builds: Frame', html: '<p></p>', url: 'u2' }])
+    const frame = items.find((i) => i.kind === 'frame')!
+    expect(items.filter((i) => i.kind === 'frame')).toHaveLength(1)
+    expect(frame).toMatchObject({ name: 'Bianca: Veritas', type: 'Attacker', data: { gear: { weapon: 'weapon-tonitrus', cub: 'cub-toniris' } } })
+    expect(frame.data!.builds).toEqual([{ label: 'Main Build', memories: main.map((n) => `memory-${n.toLowerCase()}`), usage: ['War Zone'], details: [] }])
+  })
+  it('publishes each frame with the memories the wiki recommends', () => {
+    const data = dataset('punishing-gray-raven'), builds = JSON.parse(readFileSync('data/builds/punishing-gray-raven.json', 'utf8')) as { config: { slots: Record<string, string> } }[]
+    expect(builds.length).toBeGreaterThanOrEqual(10)
+    for (const b of builds) {
+      const sets = data.items.find((i) => i.id === b.config.slots.frame)!.data!.builds as { memories: string[] }[]
+      expect(sets.map((s) => s.memories)).toContainEqual([1, 2, 3, 4, 5, 6].map((n) => b.config.slots[`memory-${n}`]))
+    }
+  })
+})
+
 describe('Demon’s Souls', () => {
   it('reads plain tables and script tables', async () => {
     const { tableRows, demonsSoulsItem } = await import('../../scripts/ingest/sources/demons-souls')

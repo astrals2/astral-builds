@@ -610,6 +610,17 @@
   "notes": "Species statistics, moves, type chart and learnsets used by the battle simulator. Where one generation has several games, the simulator has one set of values."
  },
  {
+  "game": "punishing-gray-raven",
+  "id": "grayravens",
+  "name": "GRAY RAVENS wiki",
+  "url": "https://grayravens.com/wiki/Characters",
+  "type": "community_reference",
+  "licence": "CC BY-SA 4.0. Punishing: Gray Raven © Kuro Games",
+  "reliability": "medium",
+  "verifiedAt": "2026-12-22",
+  "notes": "Character pages with a complete recommended memory set and weapon. Global version of the game."
+ },
+ {
   "game": "ragnarok-online",
   "id": "rathena",
   "name": "rAthena renewal item database",

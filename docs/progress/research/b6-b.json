@@ -1,0 +1,76 @@
+{
+  "batch": "b6",
+  "researched_on": "2026-12-22",
+  "games": {
+    "warhammer-40-000-darktide": {
+      "state": "Researching",
+      "usable_source": null,
+      "checked": [
+        {
+          "url": "https://github.com/Aussiemon/Darktide-Source-Code",
+          "licence": "none visible (no LICENSE file in the listing; README has no licence text)",
+          "verified": "WebFetch of repo page",
+          "why_rejected": "Decompiled Fatshark game scripts. No licence grants reuse of game content; cannot be used as a data source."
+        },
+        {
+          "url": "https://github.com/hummat/hadrons-blessing",
+          "licence": "MIT (LICENSE file present; covers the tool code)",
+          "verified": "WebFetch of repo page",
+          "why_rejected": "Build data in data/builds comes from Games Lantern pages (third-party copyright, no licence stated). Ground-truth data is generated from the decompiled source above. MIT does not cover either."
+        },
+        {
+          "url": "https://backup158.github.io/Darktide_Resources.html",
+          "licence": "none stated",
+          "verified": "search snippet only",
+          "why_rejected": "Links to the decompiled source mirror and a loadout tool; no data licence."
+        },
+        {
+          "url": "https://nexusmods.com/warhammer40kdarktide/mods/216",
+          "licence": "mod-page statement only",
+          "verified": "search snippet only",
+          "why_rejected": "Assets of a single mod author; not a data set."
+        }
+      ],
+      "notes": "Guide sites (Prima Games, GamePressure, Nerd Stash, Bloxodes) describe weapon stats in prose with no licence. No JSON/CSV table with a clear licence found. Fatshark game data is not licensed for reuse here."
+    },
+    "warhammer-vermintide-2": {
+      "state": "Researching",
+      "usable_source": null,
+      "checked": [
+        {
+          "url": "https://vermintide.fandom.com/wiki/Vermintide_Wiki",
+          "licence": "Fandom community content is generally CC BY-SA, but the terms were not read",
+          "verified": "robots.txt request answered 403 Forbidden to automated reading; not retried",
+          "why_rejected": "Fandom blocks automated reading here; the robots.txt rules could not be confirmed, so no wiki data was fetched."
+        },
+        {
+          "url": "https://github.com/fatshark-mods",
+          "licence": "per-repo, mostly mods",
+          "verified": "search snippet only",
+          "why_rejected": "Mods, not game data dumps."
+        },
+        {
+          "url": "https://github.com/uladz/vermintide",
+          "licence": "not read",
+          "verified": "search snippet only",
+          "why_rejected": "Not opened; no licence seen. Could be checked later."
+        },
+        {
+          "url": "https://docs.google.com/spreadsheets/d/1n8fq0MF6xvZlwSSM__O6N8mEsgHbPKbrBWA8NJOSPx8/export?format=pdf",
+          "licence": "none stated",
+          "verified": "search snippet only",
+          "why_rejected": "Community calculator sheet, no licence, PDF export."
+        },
+        {
+          "url": "https://www.nexusmods.com/vermintide/mods/36",
+          "licence": "mod page",
+          "verified": "search snippet only",
+          "why_rejected": "Vermintide 1 value extractor, not Vermintide 2."
+        }
+      ],
+      "notes": "No GitHub data repository with a clear licence for Vermintide 2 items, talents or careers was found. Next step if the owner allows: read the LICENSE of uladz/vermintide and the Vermintide Mod Framework repositories."
+    }
+  },
+  "recipes_written": [],
+  "reason_no_recipe": "No table source with a verified licence and additive numbers exists for either game."
+}

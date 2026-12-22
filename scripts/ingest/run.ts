@@ -59,6 +59,7 @@ const SOURCES: Record<string, () => Promise<GameDataset>> = {
   'world-of-warcraft': async () => (await import('./sources/world-of-warcraft')).worldOfWarcraft(),
   'adventurequest-worlds': async () => (await import('./sources/adventurequest-worlds')).adventureQuestWorlds(),
   'demons-souls': async () => (await import('./sources/demons-souls')).demonsSouls(),
+  'punishing-gray-raven': async () => (await import('./sources/punishing-gray-raven')).punishingGrayRaven(),
   ...pokemonSources,
   ...recipeSources,
   'destiny-2': async () => (await import('./sources/destiny')).destiny2(),

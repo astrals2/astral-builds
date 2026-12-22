@@ -1,0 +1,96 @@
+{
+  "task": "Licensed build data: honkai-impact-3rd, punishing-gray-raven, raid-shadow-legends",
+  "date": "2026-12-22",
+  "notes": "Bash was denied (don't-ask mode), so scripts/expansion/get.ts was not run and no file was downloaded. Findings come from WebSearch and WebFetch only. Fandom returned 402/403 for robots.txt and terms, so no Fandom licence or crawler rule was read. wiki.gg was not used. No recipe file was written because no table source with a verified licence and readable numbers was found.",
+  "games": {
+    "honkai-impact-3rd": {
+      "status": "no_licensed_source_found",
+      "searched": "WebSearch for open JSON/CSV datasets and GitHub data repos for Honkai Impact 3rd, and for the fan wiki licence.",
+      "candidate_sources_seen": [
+        {
+          "name": "BH3_pictures_archive (MissPinkElfLady)",
+          "url": "https://github.com/MissPinkElfLady/BH3_pictures_archive",
+          "licence_for_data": null,
+          "status": "rejected",
+          "reason": "Scraper for images posted on miyoushe.com. Not game stat data. Licence not read."
+        },
+        {
+          "name": "Honkai Impact Wiki (honkaiimpact3.fandom.com)",
+          "url": "https://honkaiimpact3.fandom.com/robots.txt",
+          "licence_for_data": null,
+          "status": "blocked_by_access",
+          "reason": "robots.txt returned 403. Fandom terms returned 402 in an earlier run. Licence and crawler rules unverified, so the wiki is not used."
+        }
+      ],
+      "build_fields_possible": "None confirmed.",
+      "recommendation": "Do not ingest. Re-check when the Fandom robots.txt and terms are readable from a permitted copy, or find a data repo with a LICENSE file."
+    },
+    "punishing-gray-raven": {
+      "status": "no_licensed_source_found",
+      "searched": "WebSearch for GitHub JSON datasets of characters and weapons, and for the licence of any PGR data repo.",
+      "candidate_sources_seen": [
+        {
+          "name": "alt3ri/PGR_Data",
+          "url": "https://github.com/alt3ri/PGR_Data",
+          "licence_for_data": null,
+          "status": "rejected",
+          "reason": "Datamined client files, already noted in research/gacha-roblox.json. No licence. Data is the publisher's (Kuro Games) and stats are unconfirmed."
+        },
+        {
+          "name": "MAA_Punish (overflow65537)",
+          "url": "https://repos.ecosyste.ms/hosts/GitHub/repositories/overflow65537%2FMAA_Punish/readme",
+          "licence_for_data": "MIT, for the code only (per search metadata)",
+          "status": "rejected",
+          "reason": "Daily-task automation tool, not a build or stat dataset. MIT does not cover the game's data."
+        },
+        {
+          "name": "Punishing Gray Raven Fandom wiki",
+          "url": null,
+          "licence_for_data": null,
+          "status": "not_checked",
+          "reason": "No reachable URL confirmed in results. Same Fandom access limits as above."
+        }
+      ],
+      "build_fields_possible": "None confirmed.",
+      "recommendation": "Do not ingest. Drop from this batch or find a data repo whose LICENSE covers the data."
+    },
+    "raid-shadow-legends": {
+      "status": "licence_unverified",
+      "searched": "WebSearch for open-licensed RSL champion JSON and for the raid-data and RaidStaticData licences.",
+      "candidate_sources_seen": [
+        {
+          "name": "raid-data (npm, Goctionni)",
+          "url": "https://www.npmjs.com/package/raid-data",
+          "licence_for_data": "unknown. npm page returned 403 and search showed no licence field.",
+          "status": "blocked_by_access",
+          "reason": "Champion lists by rarity, affinity, faction, role, aura and base info. Says data comes from the game and from the Ayumilove site, so the upstream source is not open. Licence not verified."
+        },
+        {
+          "name": "Da-Teach/RaidStaticData (via vnoctem/raid-data-parser)",
+          "url": "https://github.com/Da-Teach/RaidStaticData",
+          "licence_for_data": "unknown. URL returned 404.",
+          "status": "blocked_by_access",
+          "reason": "Repo could not be opened. The parser's README says it reads JSON from this repo, but its contents and licence are unknown."
+        },
+        {
+          "name": "RaidExtractor (LukeCroteau)",
+          "url": "https://github.com/LukeCroteau/RaidExtractor",
+          "licence_for_data": null,
+          "status": "rejected",
+          "reason": "Extracts data from the game client. Extracted game data may breach the game's terms."
+        },
+        {
+          "name": "Ayumilove and Inteleria champion databases",
+          "url": "https://ayumilove.net/?p=42423",
+          "licence_for_data": null,
+          "status": "rejected",
+          "reason": "Commercial or community sites with no reuse licence found."
+        }
+      ],
+      "build_fields_possible": "Champion names and base info could come from raid-data if its licence allows reuse. Build text is not confirmed.",
+      "recommendation": "Open the LICENSE of raid-data and Da-Teach/RaidStaticData from a permitted route. Do not ingest until a licence covering the data is confirmed. Otherwise drop from this batch."
+    }
+  },
+  "alternatives": {},
+  "recommendation_summary": "None of the three games has a source with a verified licence covering game data for reuse on a free, non-commercial site. HI3 and PGR fan wikis were blocked (402/403). RSL's candidate data repos (raid-data, RaidStaticData) could not be opened, so licence is unknown. No recipe was written."
+}

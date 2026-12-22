@@ -94,7 +94,7 @@ export const catalog: CatalogGame[] = [
   g("Gacha and team RPGs", "wuthering-waves", "Wuthering Waves", ["wuwa"]),
   g("Gacha and team RPGs", "zenless-zone-zero", "Zenless Zone Zero", ["zzz"], "available", ""),
   g("Gacha and team RPGs", "honkai-impact-3rd", "Honkai Impact 3rd", ["hi3"]),
-  g("Gacha and team RPGs", "punishing-gray-raven", "Punishing: Gray Raven", ["pgr"]),
+  g("Gacha and team RPGs", "punishing-gray-raven", "Punishing: Gray Raven", ["pgr"], "available", ""),
   g("Gacha and team RPGs", "tower-of-fantasy", "Tower of Fantasy", ["tof"], "available", ""),
   g("Gacha and team RPGs", "arknights", "Arknights", [], "available", ""),
   g("Gacha and team RPGs", "epic-seven", "Epic Seven", ["e7"], "available", ""),

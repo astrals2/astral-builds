@@ -291,5 +291,54 @@
   "state": "Researching",
   "reason": "monokrome/bl4 (BSD-2 for code) was not opened past share/manifest; the owner should decide whether game-derived data in such repositories is acceptable.",
   "attempts": 2
+ },
+ "punishing-gray-raven": {
+  "state": "Completed",
+  "reason": "Recommended sets from the GRAY RAVENS wiki (CC BY-SA 4.0). Frames whose page names no optimal weapon or CUB are left out."
+ },
+ "tiny-tinas-wonderlands": {
+  "state": "Researching",
+  "reason": "No licensed item or build table found; the GitHub tools found are extraction code. Fandom not read.",
+  "attempts": 1
+ },
+ "outriders": {
+  "state": "Researching",
+  "reason": "No repository found; Fandom robots.txt answered 403.",
+  "attempts": 1
+ },
+ "warhammer-40-000-darktide": {
+  "state": "Researching",
+  "reason": "Data repositories are decompiled scripts without a licence; hadrons-blessing (MIT) takes builds from Games Lantern, which has no licence.",
+  "attempts": 1
+ },
+ "warhammer-vermintide-2": {
+  "state": "Researching",
+  "reason": "Fandom answered 403; no data repository with a clear licence found.",
+  "attempts": 1
+ },
+ "honkai-impact-3rd": {
+  "state": "Researching",
+  "reason": "No data repository found; Fandom licence and robots.txt could not be read (403/402).",
+  "attempts": 1
+ },
+ "raid-shadow-legends": {
+  "state": "Researching",
+  "reason": "raid-data (npm) answered 403 and Da-Teach/RaidStaticData 404; licences unknown, and the data appears to come from the game.",
+  "attempts": 1
+ },
+ "smite": {
+  "state": "Source found",
+  "reason": "Kaggle mattop item table is marked CC0 (zip not opened; scraped Hi-Rez data, items only, no god builds). Check the columns and whether the uploader can license it.",
+  "attempts": 1
+ },
+ "smite-2": {
+  "state": "Researching",
+  "reason": "wiki.smite2.com robots.txt blocks AI agents (ClaudeBot); no other licensed item table found.",
+  "attempts": 1
+ },
+ "honor-of-kings": {
+  "state": "Researching",
+  "reason": "No licensed item data found; MLBB-API is another game and hok_env is a training environment.",
+  "attempts": 1
  }
 }

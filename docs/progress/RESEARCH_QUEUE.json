@@ -158,28 +158,28 @@
   "name": "Nioh",
   "state": "Researching",
   "reason": "No dataset or openly licensed table found; guides, wikis and sheets state no licence.",
-  "attempts": 1
+  "attempts": 2
  },
  {
   "slug": "nioh-2",
   "name": "Nioh 2",
   "state": "Researching",
   "reason": "No dataset or openly licensed table found. Kenja-mc/nioh4p is a mod with no item data.",
-  "attempts": 1
+  "attempts": 2
  },
  {
   "slug": "wo-long-fallen-dynasty",
   "name": "Wo Long: Fallen Dynasty",
   "state": "Researching",
   "reason": "No dataset or openly licensed table found.",
-  "attempts": 1
+  "attempts": 2
  },
  {
   "slug": "lies-of-p",
   "name": "Lies of P",
   "state": "Researching",
   "reason": "No data repository found; the tables on Fextralife and Samurai Gamers are not openly licensed.",
-  "attempts": 1
+  "attempts": 2
  },
  {
   "slug": "remnant-ii",
@@ -192,7 +192,7 @@
   "name": "Destiny",
   "state": "Researching",
   "reason": "No open Destiny 1 equipment table; Bungie API terms apply and community data found is for Destiny 2 or has no licence.",
-  "attempts": 1
+  "attempts": 2
  },
  {
   "slug": "helldivers",
@@ -205,40 +205,42 @@
   "name": "The First Descendant",
   "state": "Researching",
   "reason": "Nexon's static files are the only structured source and its API terms forbid storage and redistribution.",
-  "attempts": 1
+  "attempts": 2
  },
  {
   "slug": "tom-clancys-the-division",
   "name": "Tom Clancy's The Division",
   "state": "Researching",
   "reason": "The scraped data of the builds project has no licence; Fandom robots.txt answered 403.",
-  "attempts": 1
+  "attempts": 2
  },
  {
   "slug": "borderlands-3",
   "name": "Borderlands 3",
   "state": "Researching",
   "reason": "Data repositories license code only or have no licence; Fandom robots.txt answered 403.",
-  "attempts": 1
+  "attempts": 2
  },
  {
   "slug": "borderlands-4",
   "name": "Borderlands 4",
   "state": "Researching",
   "reason": "monokrome/bl4 (BSD-2 for code) was not opened past share/manifest; the owner should decide whether game-derived data in such repositories is acceptable.",
-  "attempts": 1
+  "attempts": 2
  },
  {
   "slug": "tiny-tinas-wonderlands",
   "name": "Tiny Tina's Wonderlands",
-  "state": "Pending",
-  "reason": "No source checked yet."
+  "state": "Researching",
+  "reason": "No licensed item or build table found; the GitHub tools found are extraction code. Fandom not read.",
+  "attempts": 1
  },
  {
   "slug": "outriders",
   "name": "Outriders",
-  "state": "Pending",
-  "reason": "No source checked yet."
+  "state": "Researching",
+  "reason": "No repository found; Fandom robots.txt answered 403.",
+  "attempts": 1
  },
  {
   "slug": "deep-rock-galactic",
@@ -249,14 +251,16 @@
  {
   "slug": "warhammer-40-000-darktide",
   "name": "Warhammer 40,000: Darktide",
-  "state": "Pending",
-  "reason": "No source checked yet."
+  "state": "Researching",
+  "reason": "Data repositories are decompiled scripts without a licence; hadrons-blessing (MIT) takes builds from Games Lantern, which has no licence.",
+  "attempts": 1
  },
  {
   "slug": "warhammer-vermintide-2",
   "name": "Warhammer: Vermintide 2",
-  "state": "Pending",
-  "reason": "No source checked yet."
+  "state": "Researching",
+  "reason": "Fandom answered 403; no data repository with a clear licence found.",
+  "attempts": 1
  },
  {
   "slug": "wuthering-waves",
@@ -268,38 +272,37 @@
  {
   "slug": "honkai-impact-3rd",
   "name": "Honkai Impact 3rd",
-  "state": "Pending",
-  "reason": "No source checked yet."
- },
- {
-  "slug": "punishing-gray-raven",
-  "name": "Punishing: Gray Raven",
-  "state": "Pending",
-  "reason": "No source checked yet."
+  "state": "Researching",
+  "reason": "No data repository found; Fandom licence and robots.txt could not be read (403/402).",
+  "attempts": 1
  },
  {
   "slug": "raid-shadow-legends",
   "name": "Raid: Shadow Legends",
-  "state": "Pending",
-  "reason": "No source checked yet."
+  "state": "Researching",
+  "reason": "raid-data (npm) answered 403 and Da-Teach/RaidStaticData 404; licences unknown, and the data appears to come from the game.",
+  "attempts": 1
  },
  {
   "slug": "smite",
   "name": "SMITE",
-  "state": "Pending",
-  "reason": "No source checked yet."
+  "state": "Source found",
+  "reason": "Kaggle mattop item table is marked CC0 (zip not opened; scraped Hi-Rez data, items only, no god builds). Check the columns and whether the uploader can license it.",
+  "attempts": 1
  },
  {
   "slug": "smite-2",
   "name": "SMITE 2",
-  "state": "Pending",
-  "reason": "No source checked yet."
+  "state": "Researching",
+  "reason": "wiki.smite2.com robots.txt blocks AI agents (ClaudeBot); no other licensed item table found.",
+  "attempts": 1
  },
  {
   "slug": "honor-of-kings",
   "name": "Honor of Kings",
-  "state": "Pending",
-  "reason": "No source checked yet."
+  "state": "Researching",
+  "reason": "No licensed item data found; MLBB-API is another game and hok_env is a training environment.",
+  "attempts": 1
  },
  {
   "slug": "league-of-legends-wild-rift",

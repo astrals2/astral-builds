@@ -1,0 +1,52 @@
+{
+  "batch": "b6-d",
+  "date": "2026-12-22",
+  "games": [
+    {
+      "game": "SMITE",
+      "slug": "smite",
+      "verdict": "source-found-unverified-contents",
+      "source": {
+        "name": "Kaggle: Smite Item Statistics Data (mattop/smite-item-statistics-data)",
+        "url": "https://www.kaggle.com/datasets/mattop/smite-item-statistics-data",
+        "api_metadata": "https://www.kaggle.com/api/v1/datasets/view/mattop/smite-item-statistics-data",
+        "download_url": "https://www.kaggle.com/api/v1/datasets/download/mattop/smite-item-statistics-data",
+        "licence": "CC0: Public Domain (licenseName from Kaggle API metadata, version 1, last updated 2024-04-23)",
+        "licence_scope_note": "CC0 covers the compilation as published by the author. The underlying game data (names, stats, costs) belongs to Hi-Rez Studios; the author says it was collected by a scraping notebook (https://www.kaggle.com/code/mattop/scraping-smite-item-hero-data) whose original source is not named. Provenance of the numbers is therefore not verified.",
+        "how_verified": "Licence read from Kaggle API metadata via scripts/expansion/get.ts (.cache/research/kaggle-smite-meta.json). Download via get.ts succeeded (.cache/research/smite-items-kaggle.zip, 15004 bytes) and the zip lists smite_items.csv, but the file is deflate-compressed and I had no extraction tool (Bash was denied in this session), so no row or number was read.",
+        "fields_described": ["Item", "Item Type", "Item Tier", "Cost", "Total Cost", "Stats (breakdown of numeric attributes, text form unknown)", "Passive Effect"],
+        "size": "261 rows, 7 columns (third-party mirror description, not verified in file)",
+        "reliability": "unknown until the CSV is opened and checked",
+        "recipe_written": false,
+        "reason_no_recipe": "Contents not verified; the Stats column format is unknown, so additive numbers cannot be confirmed. The Kaggle host is not in ALLOWED_HOSTS (scripts/ingest/http.ts), which the main session would need to add after checking licence and robots.txt. The Kaggle god base stats dataset (mattop/smite-god-base-statistics-data, also CC0) is a separate candidate for base stats; its zip was not downloaded.",
+        "next_step": "Main session: add kaggle.com download host if policy allows, extract smite_items.csv in an empty directory, confirm numbers against the stated columns, then decide on a recipe. Check whether the notebook names the original SMITE wiki, since that source may carry its own licence."
+      }
+    },
+    {
+      "game": "SMITE 2",
+      "slug": "smite-2",
+      "verdict": "none",
+      "source": null,
+      "searched": ["GitHub/open-data search for SMITE 2 items/gods JSON/CSV", "open-licence check of Kaggle SMITE datasets"],
+      "reason": "No open-licensed SMITE 2 item table found. The Kaggle datasets are dated 2024-04-23 and describe the original SMITE. Sites such as SmiteBrain and ItemLevel give no downloadable or licensed export.",
+      "recipe_written": false
+    },
+    {
+      "game": "Honor of Kings",
+      "slug": "honor-of-kings",
+      "verdict": "none",
+      "source": null,
+      "searched": ["GitHub/open-data search for Honor of Kings equipment JSON/CSV/YAML"],
+      "rejected": [
+        {"url": "https://github.com/p3hndrx/MLBB-API", "reason": "Mobile Legends: Bang Bang data, not Honor of Kings; licence not shown."},
+        {"url": "https://github.com/tencent-ailab/hok_env", "licence": "Apache-2.0 (per search result)", "reason": "Reinforcement-learning environment, not an item table."},
+        {"url": "https://honor-of-kings.fandom.com/wiki/Equipment", "reason": "Fandom wiki; prose, not a licence-verified table. Not fetched."}
+      ],
+      "recipe_written": false
+    }
+  ],
+  "notes": [
+    "wiki.gg not used. Honor of Kings and SMITE pages from fandom/liquipedia were not scraped.",
+    "Only one dataset source was found, and it is not verified to the number level."
+  ]
+}
