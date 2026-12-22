@@ -1,11 +1,13 @@
 {
  "guild-wars-2": {
   "state": "Researching",
-  "reason": "Official API works without a key, but ArenaNet's current terms could not be read (empty page, 403). Needs a reading of them before import."
+  "reason": "Official API works without a key, but ArenaNet's current terms could not be read (empty page, 403). Needs a reading of them before import.",
+  "attempts": 1
  },
  "eve-online": {
   "state": "Source verified",
-  "reason": "EVE SDE, non-commercial use. Needs developers.eveonline.com on the allowlist and a ship fitting model (slots, CPU, powergrid)."
+  "reason": "EVE SDE, non-commercial use. Needs developers.eveonline.com on the allowlist and a ship fitting model (slots, CPU, powergrid).",
+  "attempts": 1
  },
  "dead-cells": {
   "state": "Researching",
@@ -29,11 +31,13 @@
  },
  "albion-online": {
   "state": "Researching",
-  "reason": "ao-bin-dumps and albiondata-bin-dumper have no licence. OpenAlbion/api claims MIT but its LICENSE file answers 404 and the data is from the wiki and game dumps."
+  "reason": "ao-bin-dumps and albiondata-bin-dumper have no licence. OpenAlbion/api claims MIT but its LICENSE file answers 404 and the data is from the wiki and game dumps.",
+  "attempts": 1
  },
  "final-fantasy-xiv": {
   "state": "Researching",
-  "reason": "No reuse grant for the data on XIVAPI, ffxiv-datamining or EXDSchema; their licences cover code."
+  "reason": "No reuse grant for the data on XIVAPI, ffxiv-datamining or EXDSchema; their licences cover code.",
+  "attempts": 1
  },
  "wuthering-waves": {
   "state": "Researching",
@@ -125,7 +129,8 @@
  },
  "escape-from-tarkov": {
   "state": "Researching",
-  "reason": "sp-tarkov/server, NCSA. templates/items.json is a Git LFS pointer and media.githubusercontent.com answers 404 (2026-12-22); try another copy of the item database. TarkovTracker/tarkovdata has items.en.json but no licence; ask its maintainers."
+  "reason": "sp-tarkov/server, NCSA. templates/items.json is a Git LFS pointer and media.githubusercontent.com answers 404 (2026-12-22); try another copy of the item database. TarkovTracker/tarkovdata has items.en.json but no licence; ask its maintainers.",
+  "attempts": 1
  },
  "yu-gi-oh-master-duel": {
   "state": "Completed",
@@ -133,6 +138,7 @@
  },
  "magic-the-gathering-arena": {
   "state": "Source verified",
-  "reason": "Scryfall API (terms allow reuse). Needs api.scryfall.com on the allowlist and a way to group decks that the data itself supports; cards have no archetype field."
+  "reason": "Scryfall API (terms allow reuse). Needs api.scryfall.com on the allowlist and a way to group decks that the data itself supports; cards have no archetype field.",
+  "attempts": 1
  }
 }
