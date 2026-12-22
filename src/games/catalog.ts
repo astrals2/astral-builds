@@ -40,7 +40,7 @@ export const catalog: CatalogGame[] = [
   g("Action RPGs and Soulslikes", "grim-dawn", "Grim Dawn", []),
   g("Action RPGs and Soulslikes", "torchlight-ii", "Torchlight II", []),
   g("Action RPGs and Soulslikes", "torchlight-infinite", "Torchlight: Infinite", []),
-  g("Action RPGs and Soulslikes", "titan-quest", "Titan Quest", []),
+  g("Action RPGs and Soulslikes", "titan-quest", "Titan Quest", [], "available", ""),
   g("Action RPGs and Soulslikes", "titan-quest-ii", "Titan Quest II", []),
   g("Action RPGs and Soulslikes", "undecember", "Undecember", []),
   g("Action RPGs and Soulslikes", "wolcen-lords-of-mayhem", "Wolcen: Lords of Mayhem", [], 'legacy', 'Official servers closed in September 2024. The game is still playable offline.'),

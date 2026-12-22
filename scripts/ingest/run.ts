@@ -39,6 +39,7 @@ const SOURCES: Record<string, () => Promise<GameDataset>> = {
   'last-epoch': async () => (await import('./sources/last-epoch')).lastEpoch(),
   'tower-of-fantasy': async () => (await import('./sources/tower-of-fantasy')).towerOfFantasy(),
   'pokemon-unite': async () => (await import('./sources/pokemon-unite')).pokemonUnite(),
+  'titan-quest': async () => (await import('./sources/titan-quest')).titanQuest(),
   'destiny-2': async () => (await import('./sources/destiny')).destiny2(),
 }
 

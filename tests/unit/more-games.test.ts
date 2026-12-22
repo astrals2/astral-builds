@@ -484,3 +484,25 @@ describe('Pokémon UNITE', () => {
     expect(errors(run('pokemon-unite', { pokemon: 'charizard', 'move-1': 'venusaur-giga-drain' }))).toEqual(['move-1']); expect(errors(unite({ 'held-1': 'leftovers', 'held-2': 'leftovers' }))).toEqual(['held-2'])
   })
 })
+
+describe('Titan Quest', () => {
+  const tq = (slots: Record<string, string>, inputs = {}) => run('titan-quest', { 'mastery-1': 'earth', 'mastery-2': 'storm', ...slots }, inputs)
+  it('counts a spell with its modifiers and percent bonuses', () => {
+    // Volcanic Orb at rank 12: 109.5 fire and 55 physical. Earth Enchantment adds 100% fire damage.
+    expect(tq({ main: 'earth-volcanic-orb' }).result.metrics.damage).toBeCloseTo(164.5, 6)
+    expect(tq({ main: 'earth-volcanic-orb', 'skill-1': 'earth-earth-enchantment' }).result.metrics.damage).toBeCloseTo(109.5 * 2 + 55, 6)
+    expect(tq({ main: 'storm-ice-shard', 'skill-1': 'earth-earth-enchantment' }).result.metrics.damage).toBeCloseTo(71.5, 6)
+  })
+  it('spends points on skills and on the mastery level they need', () => {
+    expect(tq({ main: 'earth-volcanic-orb' }).result.metrics.points).toBe(12 + 4)
+    expect(errors(tq({ main: 'earth-volcanic-orb', 'skill-1': 'earth-fragmentation' }, { level: 10 }))).toContain('skill-1')
+    expect(errors(tq({ main: 'earth-volcanic-orb', 'skill-1': 'earth-fragmentation' }))).toEqual([])
+  })
+  it('refuses a modifier without its skill, another mastery and the wrong weapon', () => {
+    expect(errors(tq({ 'skill-1': 'earth-fragmentation' }))).toEqual(['skill-1']); expect(errors(tq({ 'skill-1': 'rogue-anatomy' }))).toEqual(['skill-1'])
+    expect(errors(tq({ 'mastery-2': 'warfare', main: 'warfare-onslaught', weapon: 'staff' }))).toEqual(['main'])
+  })
+  it('adds weapon damage only to attacks that use the weapon', () => {
+    expect(tq({ 'mastery-2': 'warfare', main: 'warfare-onslaught', weapon: 'bow' }, { weapon_damage: 100 }).result.metrics.damage).toBeCloseTo(152, 6)
+  })
+})
