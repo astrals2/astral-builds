@@ -1,15 +1,15 @@
 {
- "number": 2,
+ "number": 3,
  "games": [
-  "wuthering-waves",
-  "arknights",
-  "fire-emblem-heroes",
-  "blue-archive",
-  "dead-cells",
-  "risk-of-rain-2",
-  "brotato",
-  "valheim",
-  "rust",
-  "project-zomboid"
+  "world-of-warcraft",
+  "the-elder-scrolls-online",
+  "black-desert-online",
+  "lost-ark",
+  "runescape-3",
+  "new-world-aeternum",
+  "throne-and-liberty",
+  "star-wars-the-old-republic",
+  "maplestory",
+  "blade-soul"
  ]
 }

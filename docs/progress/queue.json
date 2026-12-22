@@ -11,7 +11,8 @@
  },
  "dead-cells": {
   "state": "Researching",
-  "reason": "raeneau/DeadCells-DatabaseInfo (MIT, 2023) checked: it has internal ids and French names, not the official English names, and weapon files hold only hit data. Needs a source of the English names. Fandom answers 402/403 to automated reading."
+  "reason": "raeneau/DeadCells-DatabaseInfo (MIT, 2023) checked: it has internal ids and French names, not the official English names, and weapon files hold only hit data. Needs a source of the English names. Fandom answers 402/403 to automated reading.",
+  "attempts": 1
  },
  "arknights": {
   "state": "Completed",
@@ -19,11 +20,13 @@
  },
  "blue-archive": {
   "state": "Researching",
-  "reason": "SchaleDB has no licence; arufars/api-blue-archive (MIT) covers code only; bluearchive.wiki robots.txt disallows the API."
+  "reason": "SchaleDB has no licence; arufars/api-blue-archive (MIT) covers code only; bluearchive.wiki robots.txt disallows the API.",
+  "attempts": 1
  },
  "project-zomboid": {
   "state": "Researching",
-  "reason": "pmelanson/zomboid-scripts reads only Workshop mods, so the dump has no vanilla weapons. pzwiki.net refuses AI agents in robots.txt."
+  "reason": "pmelanson/zomboid-scripts reads only Workshop mods, so the dump has no vanilla weapons. pzwiki.net refuses AI agents in robots.txt.",
+  "attempts": 1
  },
  "heroes-of-the-storm": {
   "state": "Completed",
@@ -41,7 +44,8 @@
  },
  "wuthering-waves": {
   "state": "Researching",
-  "reason": "Data repositories have no licence; Fandom answers 402/403; Moegirlpedia refuses unauthorised API calls."
+  "reason": "Data repositories have no licence; Fandom answers 402/403; Moegirlpedia refuses unauthorised API calls.",
+  "attempts": 1
  },
  "fire-emblem-heroes": {
   "state": "Completed",
@@ -49,19 +53,23 @@
  },
  "valheim": {
   "state": "Researching",
-  "reason": "Repositories have no licence or no item stats; Fandom terms could not be read."
+  "reason": "Repositories have no licence or no item stats; Fandom terms could not be read.",
+  "attempts": 1
  },
  "rust": {
   "state": "Researching",
-  "reason": "Repositories found have no licence; Fandom and RustLabs terms could not be read."
+  "reason": "Repositories found have no licence; Fandom and RustLabs terms could not be read.",
+  "attempts": 1
  },
  "brotato": {
   "state": "Researching",
-  "reason": "Repository found has no licence; the Brotato wiki terms forbid automated queries."
+  "reason": "Repository found has no licence; the Brotato wiki terms forbid automated queries.",
+  "attempts": 1
  },
  "risk-of-rain-2": {
   "state": "Researching",
-  "reason": "Repositories have no licence or copy wiki.gg; Fandom answers 403."
+  "reason": "Repositories have no licence or copy wiki.gg; Fandom answers 403.",
+  "attempts": 1
  },
  "hades": {
   "state": "Source found",
