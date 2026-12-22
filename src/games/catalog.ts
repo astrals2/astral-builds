@@ -20,7 +20,7 @@ export const catalog: CatalogGame[] = [
   g("MMORPGs and MMOs", "throne-and-liberty", "Throne and Liberty", ["tl"]),
   g("MMORPGs and MMOs", "star-wars-the-old-republic", "Star Wars: The Old Republic", ["swtor"]),
   g("MMORPGs and MMOs", "maplestory", "MapleStory", []),
-  g("MMORPGs and MMOs", "ragnarok-online", "Ragnarok Online", ["ro"]),
+  g("MMORPGs and MMOs", "ragnarok-online", "Ragnarok Online", ["ro"], "available", ""),
   g("MMORPGs and MMOs", "eve-online", "EVE Online", []),
   g("MMORPGs and MMOs", "dofus", "Dofus", [], "available", ""),
   g("MMORPGs and MMOs", "wakfu", "Wakfu", [], "available", ""),

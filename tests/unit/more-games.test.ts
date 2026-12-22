@@ -535,3 +535,17 @@ describe('Torchlight II', () => {
     expect(errors(tl({ weapon: named('Iron-Prod Crossbow') }, { level: 1 }))).toEqual(['weapon'])
   })
 })
+
+describe('Ragnarok Online', () => {
+  const data = dataset('ragnarok-online')
+  it('counts only bonuses that always apply', async () => {
+    const { scriptBonuses } = await import('../../scripts/ingest/sources/ragnarok-online')
+    expect(scriptBonuses('.@r = getrefine();\nbonus bStr,2;\nif (.@r > 5)\n   bonus bAtk,10;\nif (.@r > 7) {\n   bonus bDex,3;\n}\nbonus bBaseAtk,50+BaseLevel;\nbonus2 bSubEle,Ele_Fire,5;\nbonus bMaxHP,100;')).toEqual({ str: 2, max_hp: 100 })
+  })
+  it('leaves out game master and event items', () => expect(data.items.filter((i) => /angra manyu|ahura mazdah|boosting/i.test(i.name))).toEqual([]))
+  it('keeps a job to its own gear and a shield out of a two-handed build', () => {
+    const two = data.items.find((i) => i.data?.twoHanded && Number(i.data.level) <= 99 && (i.data.classes as string[] | undefined)?.includes('knight'))!, shield = data.items.find((i) => i.kind === 'shield' && Number(i.data!.level) <= 99 && (i.data!.classes as string[] | undefined)?.includes('knight'))!
+    expect(errors(run('ragnarok-online', { class: 'knight', weapon: two.id }))).toEqual([])
+    expect(errors(run('ragnarok-online', { class: 'knight', weapon: two.id, shield: shield.id }))).toEqual(['shield'])
+  })
+})

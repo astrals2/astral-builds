@@ -126,12 +126,6 @@
   "reason": "No source checked yet."
  },
  {
-  "slug": "torchlight-ii",
-  "name": "Torchlight II",
-  "state": "License Verified",
-  "reason": "Faust404/Torchlight-2-Database, GPL-3.0, values read from the game files."
- },
- {
   "slug": "torchlight-infinite",
   "name": "Torchlight: Infinite",
   "state": "Discovered",

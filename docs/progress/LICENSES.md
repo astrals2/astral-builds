@@ -42,6 +42,7 @@ Game names and game data belong to their publishers. A repository licence covers
 | summoners-war-sky-arena | [Summoners War Exporter](https://github.com/Xzandro/sw-exporter) | Apache-2.0 | 2026-12-22 |
 | titan-quest | [Titan Quest Calculator by ByteSquire](https://github.com/ByteSquire/TitanQuestCalculator) | MIT (code and files); game data © THQ Nordic | 2026-12-22 |
 | tom-clancys-the-division-2 | [The Division 2 - Item database](https://github.com/faildruid/division-2-db) | MIT (code and files); game data © Ubisoft | 2026-12-22 |
+| torchlight-ii | [Torchlight-2-Database by Faust404](https://github.com/Faust404/Torchlight-2-Database) | GPL-3.0 (repository). Values are read from the game files; Torchlight II © Runic Games | 2026-12-22 |
 | tower-of-fantasy | [Tower of Fantasy damage tools by apache1123](https://github.com/apache1123/tof-tools) | MIT (code and files); game data © Hotta Studio | 2026-12-22 |
 | wakfu | [WakForge](https://github.com/Tmktahu/WakForge) | MIT (code and files); game data © Ankama | 2026-12-22 |
 | warframe | [WFCD warframe-items](https://github.com/WFCD/warframe-items) | MIT | 2026-12-22 |

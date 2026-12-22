@@ -1,11 +1,11 @@
 # Progress
 
-- Games with builds: 37
-- Builds: 9817
+- Games with builds: 38
+- Builds: 9910
 - Games in the catalogue: 100
-- Waiting: 64
+- Waiting: 63
 - Blocked: 2
-- Last commit: 38e9b14
+- Last commit: 6936701
 
 ## Builds per game
 
@@ -41,6 +41,7 @@
 - summoners-war-sky-arena: 1648
 - titan-quest: 308
 - tom-clancys-the-division-2: 91
+- torchlight-ii: 93
 - tower-of-fantasy: 240
 - wakfu: 150
 - warframe: 577

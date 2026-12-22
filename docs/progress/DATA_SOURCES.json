@@ -445,6 +445,18 @@
   "notes": "Written from a spreadsheet kept by players. It has attributes, mods, talents and skills, but no brand sets, gear sets, exotic armour or weapons."
  },
  {
+  "game": "torchlight-ii",
+  "id": "tl2db",
+  "name": "Torchlight-2-Database by Faust404",
+  "url": "https://github.com/Faust404/Torchlight-2-Database",
+  "type": "public_dataset",
+  "licence": "GPL-3.0 (repository). Values are read from the game files; Torchlight II © Runic Games",
+  "reliability": "medium",
+  "publishedAt": "2026-09-23",
+  "verifiedAt": "2026-12-22",
+  "notes": "Item, effect and set tables. Only effect lines with a plain number are counted."
+ },
+ {
   "game": "tower-of-fantasy",
   "id": "tof-tools",
   "name": "Tower of Fantasy damage tools by apache1123",

@@ -33,6 +33,7 @@ import { pokemonUnite } from './pokemon-unite'
 import { titanQuest } from './titan-quest'
 import { borderlands2 } from './borderlands-2'
 import { torchlight2 } from './torchlight-ii'
+import { ragnarokOnline } from './ragnarok-online'
 
 export type Quick = Pick<Spec, 'title' | 'category' | 'objective' | 'equip' | 'summary' | 'when'> & Partial<Pick<Spec, 'avoid' | 'adapt' | 'inputs' | 'slots' | 'pool' | 'allocate' | 'limits'>>
 export interface GameBuilds {
@@ -75,4 +76,5 @@ export const GAMES: Record<string, GameBuilds> = {
   'titan-quest': titanQuest,
   'borderlands-2': borderlands2,
   'torchlight-ii': torchlight2,
+  'ragnarok-online': ragnarokOnline,
 }
