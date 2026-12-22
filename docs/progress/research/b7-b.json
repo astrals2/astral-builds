@@ -1,0 +1,93 @@
+{
+  "batch": "b7",
+  "researched_on": "2026-12-22",
+  "games": {
+    "deepwoken": {
+      "state": "Researching",
+      "usable_source": null,
+      "checked": [
+        {
+          "url": "https://github.com/pocamind/data",
+          "licence": "none. GitHub API returns license: null; no LICENSE file in the repository listing; README has no licence or usage-terms section",
+          "verified": "WebFetch of repo page, README (raw) and api.github.com/repos/pocamind/data",
+          "why_rejected": "Holds talents, weapons, mantras, aspects and other data (folders aspects, talents, weapons, mantras, etc.), but the data carries no licence. README only says it is public and that contributions are welcome. Not usable as a licensed data source. The data files were not downloaded."
+        },
+        {
+          "url": "https://github.com/pocamind/deep-sdk",
+          "licence": "MIT (crates.io entry for crate deepwoken 0.5.83)",
+          "verified": "WebFetch of crates.io API and docs.rs source of crate deepwoken 0.1.82",
+          "why_rejected": "MIT covers the SDK code only. The crate fetches its data from pocamind/data by default (OWNER=pocamind, REPO=data, asset all.json), so the data inherits the missing licence above."
+        },
+        {
+          "url": "https://deepwoken.fandom.com/robots.txt",
+          "licence": "Fandom community content is generally CC BY-SA; terms and robots rules not confirmed",
+          "verified": "WebFetch of robots.txt returned HTTP 403 Forbidden",
+          "why_rejected": "robots.txt could not be read, so the access rules are unknown. No Fandom page content was fetched. Do not use until robots.txt is readable and permits it."
+        }
+      ],
+      "notes": "Blocked on data licence. The only open data repository found (pocamind/data) has no licence. Search turned up guide sites with no licence stated. Next step: ask the project owner whether a permission request to pocamind, or a licence statement from the maintainer, is acceptable; or find a repository with an explicit licence."
+    },
+    "type-soul": {
+      "state": "Researching",
+      "usable_source": null,
+      "checked": [
+        {
+          "url": "https://github.com/zulquix/TypeSoul",
+          "licence": "none (GitHub API license: null). Description asks for credit if used",
+          "verified": "WebFetch of repo page and api.github.com/repos/zulquix/TypeSoul",
+          "why_rejected": "Open-source Roblox script (folder OpenSource), not a data table. No licence grants reuse, only a request for credit."
+        },
+        {
+          "url": "https://bloxinformer.com/wikis/type-soul",
+          "licence": "none stated",
+          "verified": "search snippet only",
+          "why_rejected": "Third-party wiki with no licence. Not fetched."
+        },
+        {
+          "url": "https://progameguides.com/roblox/best-accessories-for-max-stats-in-type-soul/ ; https://sportskeeda.com/roblox-news/type-soul-stats-guide ; https://itemlevel.net/type-soul-best-accessories-guide-updated/",
+          "licence": "none stated (commercial guide sites)",
+          "verified": "search snippet only",
+          "why_rejected": "Prose guides with no licence and no data table. Not fetched. Their stat values are not used because they are unlicensed and unverified."
+        }
+      ],
+      "notes": "No licensed GitHub repository or JSON/CSV/YAML table for Type Soul was found. The Type Soul Fandom wiki was not reached by search, and its robots.txt was not read. Next step: read the official Type Soul Fandom wiki's robots.txt and licence (CC BY-SA expected) only if robots.txt permits, or ask the owner."
+    },
+    "peroxide": {
+      "state": "Researching",
+      "usable_source": null,
+      "checked": [
+        {
+          "url": "https://www.roblox.com/games/9096881148/Peroxide",
+          "licence": "Roblox platform terms. No data licence for game content",
+          "verified": "search snippet only",
+          "why_rejected": "Store page with the game description only. Game content is not licensed for reuse."
+        },
+        {
+          "url": "https://mobilematters.gg/roblox/peroxide-wiki-guide",
+          "licence": "none stated",
+          "verified": "search snippet only",
+          "why_rejected": "Third-party wiki guide, work in progress, no licence. Not fetched."
+        },
+        {
+          "url": "https://primagames.com/gaming/best-builds-in-roblox-peroxide",
+          "licence": "commercial publisher, all rights reserved (no reuse licence)",
+          "verified": "search snippet only",
+          "why_rejected": "Prose build guide. Not a data table; no licence for reuse."
+        },
+        {
+          "url": "https://itemlevel.net/peroxide-best-stat-build-in-the-game/",
+          "licence": "none stated",
+          "verified": "search snippet only",
+          "why_rejected": "Prose guide. Not fetched."
+        },
+        {
+          "url": "https://github.com/Axect/Peroxide",
+          "licence": "not read in snippets",
+          "verified": "search snippet only",
+          "why_rejected": "A Rust numeric library, not a game. Unrelated to the Roblox game Peroxide."
+        }
+      ],
+      "notes": "Peroxide is a Roblox game (Bleach-inspired anime RPG). No GitHub repository with game data was found. The developers' Trello board is the main official reference, but it has no licence for reuse and is not a table. Guides give build advice in prose (Strength vs Spirit paths, Hell's Executioner item), which is not verified numeric data and is not used here."
+    }
+  }
+}

@@ -1,0 +1,68 @@
+{
+  "game": "league-of-legends-wild-rift",
+  "date": "2026-12-22",
+  "verdict": "unverified: no licensed table of Wild Rift items or base stats found; recipe not written",
+  "state_suggested": "Researching",
+  "recipe_written": false,
+  "reason_no_recipe": "No source with Wild Rift item or champion base-stat numbers under a licence that covers the data. Nothing was downloaded with get.ts because Bash was denied in this session, so no real numbers were confirmed.",
+  "sources_checked": [
+    {
+      "name": "Riot wiki (wiki.leagueoflegends.com), Module:ChampionDataWR/data",
+      "url": "https://wiki.leagueoflegends.com/robots.txt",
+      "robots_result": "ClaudeBot and Claude-SearchBot are Disallow: /. Wildcard disallows API, /hp/, /cors/, query-string URLs. Not used for collection.",
+      "licence": "none visible in the page header or first 100000 characters",
+      "items_present": false,
+      "notes": "Champion stats table only (hp_base, ar, etc.). Excluded because ClaudeBot is blocked. Process note: this Module page was fetched in the same parallel batch as its robots.txt, before the robots result was read. Its content is not recorded here and nothing was saved from it."
+    },
+    {
+      "name": "Fandom Wild Rift wiki (wildrift.fandom.com)",
+      "url": "https://wildrift.fandom.com/robots.txt",
+      "robots_result": "HTTP 403 when fetched; rules could not be read",
+      "licence": "not verified (Fandom terms returned HTTP 402 on fetch)",
+      "notes": "Excluded: permission cannot be confirmed without a readable robots.txt."
+    },
+    {
+      "name": "ry2x/WildRift-Merged-Champion-Data",
+      "url": "https://github.com/ry2x/WildRift-Merged-Champion-Data",
+      "licence": "MIT per README badge; no LICENSE file visible in listing",
+      "data_origin": "Riot Data Dragon (LoL PC) and a Chinese Wild Rift API, per README",
+      "items_present": false,
+      "base_stats_present": false,
+      "fields": "name, id, four 1-3 ratings (difficult, damage, survive, utility), type",
+      "notes": "Ratings only; cannot support stat comparison. Riot content is copyright Riot; an MIT label on a repo does not license the underlying data."
+    },
+    {
+      "name": "iArmanKarimi/wildrift-champions-api",
+      "url": "https://github.com/iArmanKarimi/wildrift-champions-api",
+      "licence": "MIT (README: MIT © Arman); LICENSE file not read",
+      "data_origin": "Riot public web endpoints, no key (README)",
+      "items_present": false,
+      "base_stats_present": false,
+      "fields": "id, name, image URL, role, difficulty, skins, intro video, abilities",
+      "notes": "Champion headers only. No numeric stats. Does not state it is unofficial."
+    },
+    {
+      "name": "Riot Legal Jibber Jabber",
+      "url": "https://www.riotgames.com/en/legal",
+      "licence": "Riot fan-project policy: non-commercial community use, with disclaimer 'Riot Games does not endorse or sponsor this project' (Section 6)",
+      "notes": "Grants a limited licence for non-commercial fan projects. Does not mention game data or wikis. Gives no right to scrape or redistribute stats."
+    },
+    {
+      "name": "Riot Developer policies (general)",
+      "url": "https://developer.riotgames.com/policies/general",
+      "notes": "'Products should use supported services from Riot Games for data ingestion.' Data Dragon covers LoL PC, TFT and LoR, not Wild Rift, so there is no supported Wild Rift static-data service."
+    },
+    {
+      "name": "npm @wildrift/champions-api",
+      "url": "https://www.npmjs.com/package/@wildrift/champions-api",
+      "notes": "HTTP 403; not read. Search snippet says champion headers only, MIT."
+    }
+  ],
+  "new_hosts": [],
+  "new_hosts_note": "No new host recommended. ddragon.leagueoflegends.com is already allowlisted but serves LoL PC data, not Wild Rift. Do not add the Riot wiki or the Fandom host.",
+  "next_steps": [
+    "Find a Wild Rift item or base-stat table in a repo with a LICENSE file whose licence covers data, and whose origin is not Riot scraping.",
+    "Ask the owner whether Riot or Fandom permission exists for the Wild Rift wiki before any further collection.",
+    "Check other Riot-licensed Wild Rift data endpoints only if Riot publishes one."
+  ]
+}

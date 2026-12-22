@@ -1,0 +1,106 @@
+{
+  "batch": "b7-a",
+  "date": "2026-12-22",
+  "branch": "feat/all-games",
+  "bash_note": "Bash was denied in this session, so scripts/expansion/get.ts was not run. Nothing was downloaded. Checks used WebSearch, WebFetch of GitHub API and rblxguide, and Fandom ToU search results only. No data file was saved.",
+  "games": [
+    {
+      "slug": "blox-fruits",
+      "name": "Blox Fruits",
+      "verdict": "blocked",
+      "usable_sources": [],
+      "checked": [
+        {
+          "source": "github.com/hnajid/blox-fruits-data",
+          "licence": null,
+          "licence_check": "GitHub API: license null, description null, pushed_at 2026-12-22, 0 stars, not archived. Files: codes.json, fruits.json, history.json, stock.json, tierlist.json, images/.",
+          "content": "Community market values (value, permanent, demand, trend, beli, robux) and stock, not in-game combat stats. No damage or cooldown numbers.",
+          "decision": "Not used. No licence, so reuse is not permitted. Content is trading values only."
+        },
+        {
+          "source": "rblxguide.com/games/blox-fruits (llms-full.txt dump)",
+          "licence": "Dump says data comes from Fandom community wikis under CC BY-SA 3.0. No terms page text was read.",
+          "content": "Devil Fruit rarity, type, Beli and Robux prices, awakening flag, boss level and location. Dump says facts were AI-assisted, hand-loaded, not tested in-game, and not refreshed automatically. No damage or stat numbers.",
+          "decision": "Not used. Licence claim is second-hand, provenance is unverified, and it has no combat numbers."
+        },
+        {
+          "source": "Blox Fruits Fandom wiki (bloxfruits.fandom.com)",
+          "licence": "CC BY-SA content per Fandom, but Fandom terms (as quoted by third-party copies) prohibit robots, spiders and scraping. Terms page returned HTTP 402 and robots.txt returned HTTP 403 to the fetch tool, so the current terms and robots rules were not read.",
+          "decision": "Not used. Automated collection is not allowed by the quoted terms, and robots.txt could not be read."
+        },
+        {
+          "source": "GitHub script repos (e.g. sidredmind2002/blox-fruits-script, blickrbdev)",
+          "decision": "Not used. Game-client scripts, not data, and several are exploit tools."
+        }
+      ],
+      "reason": "No licensed, permitted table with combat numbers found. Only trading values are available, and their licence is missing.",
+      "next_try": "Find a repo that states a licence and includes fruit or weapon damage tables. Or ask the owner whether a Fandom or other wiki may be used."
+    },
+    {
+      "slug": "grand-piece-online",
+      "name": "Grand Piece Online",
+      "verdict": "blocked",
+      "usable_sources": [],
+      "checked": [
+        {
+          "source": "GitHub repo search: 'grand piece online' (api.github.com/search/repositories)",
+          "result": "52 hits. The first 15 are fishing macros, Santa macros, and scripts (arielldev/gpo-fishing MIT, others null). No data repo with weapon or skill tables.",
+          "decision": "Not used. Macro and exploit scripts, not data. The one MIT item is a macro, so it is not build data."
+        },
+        {
+          "source": "Pro Game Guides weapons page (progameguides.com/roblox/all-weapons-in-gpo-and-how-to-get-them-roblox/)",
+          "licence": "Not stated. Commercial guide site.",
+          "content": "Weapon damage and damage type table (e.g. Bisento 10 heavy, Shotgun 20). No skill breakdown.",
+          "decision": "Not used. No licence. Numbers are not clearly verifiable."
+        },
+        {
+          "source": "ItemLevel patch guide (itemlevel.net/gpo-all-new-update-weapon-changes-guide/)",
+          "licence": "Not stated.",
+          "decision": "Not used. Prose only, no table."
+        },
+        {
+          "source": "bloxodes.com/wiki/grand-piece-online/swords",
+          "licence": "Not stated.",
+          "decision": "Not used. No licence, and the search snippet shows only a count (88 swords), not numbers."
+        },
+        {
+          "source": "GPO Fandom wiki",
+          "decision": "Not searched. Fandom terms as above, and no wiki URL was found in search results."
+        }
+      ],
+      "reason": "No licensed, permitted data source found. Only unlicensed guide sites have weapon numbers.",
+      "next_try": "Look for a GPO community data repo that states a licence. Check whether the owner allows a specific Fandom wiki under its terms."
+    },
+    {
+      "slug": "world-zero",
+      "name": "World // Zero",
+      "verdict": "blocked",
+      "usable_sources": [],
+      "checked": [
+        {
+          "source": "GitHub repo search: 'world zero roblox' (api.github.com/search/repositories)",
+          "result": "9 hits. KAKAZ1T/World-Zero (loadstring script, null licence), k27432179/WorldZero-Fix (null licence), FelixEdenborgh/World-Zero-Anime-RPG-autofighter (auto-fighter, null licence), Martintiger4/Roblox-World-Zero (null). No data repo.",
+          "decision": "Not used. Scripts with no licence, and no data."
+        },
+        {
+          "source": "Sportskeeda 'World // Zero: All Classes, Class skills, and Class Tiers'",
+          "licence": "Not stated. Commercial guide site.",
+          "content": "Class list (18 classes), tier and prestige rank requirements. No weapon stat table in the returned text.",
+          "decision": "Not used. No licence. Class names and tiers are not stat numbers."
+        },
+        {
+          "source": "World // Zero Fandom or other wiki",
+          "decision": "Not found in search. No wiki URL was returned."
+        }
+      ],
+      "reason": "No licensed data table or wiki found. Only unlicensed guide text and scripts.",
+      "next_try": "Search for a World Zero community wiki that publishes its licence. Otherwise keep it Blocked."
+    }
+  ],
+  "limitations": [
+    "Bash was denied, so get.ts could not run and no source file was saved.",
+    "No recipe written at src/games/recipes/, because no licensed table with additive numbers was found.",
+    "wiki.gg was not used. Fandom pages were not fetched because the fetch tool returned 402 and 403 and the terms quoted by third parties forbid automated access.",
+    "Search snippets were only partly read. Some GitHub results were truncated (World Zero search, 6235 characters not read)."
+  ]
+}

@@ -1,0 +1,96 @@
+{
+  "task": "Licensed build data: jujutsu-infinite, shindo-life, anime-vanguards",
+  "date": "2026-12-22",
+  "notes": "Bash was denied (don't-ask mode), so scripts/expansion/get.ts was not run and no file was downloaded. Findings come from WebSearch and WebFetch only. wiki.gg was not used. Fandom terms and robots.txt returned 402 again, so no Fandom licence or crawler rule was read. No recipe file was written because no table source with a verified licence and readable numbers was found.",
+  "games": {
+    "jujutsu-infinite": {
+      "status": "no_licensed_source_found",
+      "searched": "WebSearch for a GitHub data repo, open licence, and wiki licence for Jujutsu Infinite. WebFetch of the community wiki at jujutsu-infinite-coral.vercel.app.",
+      "candidate_sources_seen": [
+        {
+          "name": "jujutsu-roblox-script-engine (Ranpops)",
+          "url": "https://gh.r-mj.com/Ranpops/jujutsu-roblox-script-engine",
+          "licence_for_data": "MIT, for the code only (per search snippet)",
+          "status": "rejected",
+          "reason": "Scripting tool, not game data. MIT does not cover the game's data."
+        },
+        {
+          "name": "Jujutsu Infinite community wiki (jujutsu-infinite-coral.vercel.app)",
+          "url": "https://jujutsu-infinite-coral.vercel.app/en/wiki/characters-and-factions",
+          "licence_for_data": "none stated. Footer reads 'All rights reserved'.",
+          "status": "rejected",
+          "reason": "All rights reserved. Page has no numeric character stats and no named data source."
+        },
+        {
+          "name": "Roblox Limited Use License",
+          "url": "https://create.roblox.com/docs/resources/limited-use-license",
+          "licence_for_data": "generic Roblox terms",
+          "status": "rejected",
+          "reason": "Generic licence for Roblox materials. Does not grant reuse of this experience's game data."
+        }
+      ],
+      "build_fields_possible": "None confirmed.",
+      "recommendation": "Do not ingest. Look for an official developer data repo with a LICENSE file, or drop from this batch."
+    },
+    "shindo-life": {
+      "status": "no_licensed_source_found",
+      "searched": "WebSearch for GitHub data repos and licences. WebFetch of GitHub repository search for 'shindo life'.",
+      "candidate_sources_seen": [
+        {
+          "name": "GitHub search results for 'shindo life' (about 106 repos)",
+          "url": "https://github.com/search?q=%22shindo+life%22&type=repositories",
+          "licence_for_data": null,
+          "status": "rejected",
+          "reason": "Every repo on page 1 is a script, auto-farm or hack. None shows a data licence and none holds game data."
+        },
+        {
+          "name": "Roblox API Dump (TheEmptynessProject)",
+          "url": "https://github.com/TheEmptynessProject/Roblox-API-Dump",
+          "licence_for_data": "not shown on the page",
+          "status": "rejected",
+          "reason": "Covers the Roblox engine API, not Shindo Life content."
+        }
+      ],
+      "build_fields_possible": "None confirmed.",
+      "recommendation": "Do not ingest. Scripts and hacks are not a licensed source and may breach the game's terms. Drop from this batch unless an official data repo with a licence turns up."
+    },
+    "anime-vanguards": {
+      "status": "no_licensed_source_found",
+      "searched": "WebSearch for GitHub data repos, JSON datasets and licences. WebFetch of GitHub repository search for 'anime vanguards'.",
+      "candidate_sources_seen": [
+        {
+          "name": "GitHub search results for 'anime vanguards' (about 206 repos)",
+          "url": "https://github.com/search?q=%22anime+vanguards%22&type=repositories",
+          "licence_for_data": null,
+          "status": "rejected",
+          "reason": "Almost all are cheat or script pages with no licence. The closest, a trait reroll macro (kcweronike), is automation, not data."
+        },
+        {
+          "name": "Anime Vanguards Unit Stats (animevanguardsunitstats.pages.dev)",
+          "url": "https://animevanguardsunitstats.pages.dev",
+          "licence_for_data": null,
+          "status": "not_checked",
+          "reason": "Third-party stat site with no licence found in search results. Terms unread."
+        },
+        {
+          "name": "Bloxodes Anime Vanguards units wiki",
+          "url": "https://bloxodes.com/wiki/anime-vanguards/units",
+          "licence_for_data": null,
+          "status": "not_checked",
+          "reason": "Wiki with no licence found in search results. Terms unread. Not used."
+        },
+        {
+          "name": "Guide sites (earlygame, pockettactics, progameguides, gamezebo)",
+          "url": null,
+          "licence_for_data": "all rights reserved by default (commercial guide sites)",
+          "status": "rejected",
+          "reason": "Commercial guides. No reuse licence. Unit counts disagree (100 vs 359) depending on how variants are counted."
+        }
+      ],
+      "build_fields_possible": "Unit names, rarity and the three core stats (speed per attack, range, attack) are described in guides, but no licensed copy was found.",
+      "recommendation": "Do not ingest. Check the terms of animevanguardsunitstats.pages.dev and bloxodes.com/wiki first, from a permitted route. Some units were removed after copyright complaints, so any dataset must be checked against that."
+    }
+  },
+  "alternatives": {},
+  "recommendation_summary": "None of the three games has a source with a verified licence covering game data for reuse on a free, non-commercial site. Jujutsu Infinite's community wiki is all rights reserved. Shindo Life and Anime Vanguards GitHub results are scripts and hacks with no licence. Fandom terms returned 402. No recipe was written."
+}

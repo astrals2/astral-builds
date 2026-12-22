@@ -233,14 +233,14 @@
   "name": "Tiny Tina's Wonderlands",
   "state": "Researching",
   "reason": "No licensed item or build table found; the GitHub tools found are extraction code. Fandom not read.",
-  "attempts": 1
+  "attempts": 2
  },
  {
   "slug": "outriders",
   "name": "Outriders",
   "state": "Researching",
   "reason": "No repository found; Fandom robots.txt answered 403.",
-  "attempts": 1
+  "attempts": 2
  },
  {
   "slug": "deep-rock-galactic",
@@ -253,14 +253,14 @@
   "name": "Warhammer 40,000: Darktide",
   "state": "Researching",
   "reason": "Data repositories are decompiled scripts without a licence; hadrons-blessing (MIT) takes builds from Games Lantern, which has no licence.",
-  "attempts": 1
+  "attempts": 2
  },
  {
   "slug": "warhammer-vermintide-2",
   "name": "Warhammer: Vermintide 2",
   "state": "Researching",
   "reason": "Fandom answered 403; no data repository with a clear licence found.",
-  "attempts": 1
+  "attempts": 2
  },
  {
   "slug": "wuthering-waves",
@@ -274,95 +274,105 @@
   "name": "Honkai Impact 3rd",
   "state": "Researching",
   "reason": "No data repository found; Fandom licence and robots.txt could not be read (403/402).",
-  "attempts": 1
+  "attempts": 2
  },
  {
   "slug": "raid-shadow-legends",
   "name": "Raid: Shadow Legends",
   "state": "Researching",
   "reason": "raid-data (npm) answered 403 and Da-Teach/RaidStaticData 404; licences unknown, and the data appears to come from the game.",
-  "attempts": 1
+  "attempts": 2
  },
  {
   "slug": "smite",
   "name": "SMITE",
   "state": "Source found",
   "reason": "Kaggle mattop item table is marked CC0 (zip not opened; scraped Hi-Rez data, items only, no god builds). Check the columns and whether the uploader can license it.",
-  "attempts": 1
+  "attempts": 2
  },
  {
   "slug": "smite-2",
   "name": "SMITE 2",
   "state": "Researching",
   "reason": "wiki.smite2.com robots.txt blocks AI agents (ClaudeBot); no other licensed item table found.",
-  "attempts": 1
+  "attempts": 2
  },
  {
   "slug": "honor-of-kings",
   "name": "Honor of Kings",
   "state": "Researching",
   "reason": "No licensed item data found; MLBB-API is another game and hok_env is a training environment.",
-  "attempts": 1
+  "attempts": 2
  },
  {
   "slug": "league-of-legends-wild-rift",
   "name": "League of Legends: Wild Rift",
-  "state": "Pending",
-  "reason": "No source checked yet."
+  "state": "Researching",
+  "reason": "Riot wiki robots.txt blocks AI agents; Fandom robots.txt answered 403; repositories found have no item stats; Data Dragon does not cover Wild Rift.",
+  "attempts": 1
  },
  {
   "slug": "blox-fruits",
   "name": "Blox Fruits",
-  "state": "Pending",
-  "reason": "No source checked yet."
+  "state": "Researching",
+  "reason": "hnajid/blox-fruits-data has no licence and holds trading values only; Fandom answered 403/402.",
+  "attempts": 1
  },
  {
   "slug": "deepwoken",
   "name": "Deepwoken",
-  "state": "Pending",
-  "reason": "No source checked yet."
+  "state": "Researching",
+  "reason": "pocamind/data has the tables but no licence (checked 2026-12-22); the owner could ask its maintainer. Fandom robots.txt answered 403.",
+  "attempts": 1
  },
  {
   "slug": "type-soul",
   "name": "Type Soul",
-  "state": "Pending",
-  "reason": "No source checked yet."
+  "state": "Researching",
+  "reason": "No licensed repository or table found; guide sites state no licence.",
+  "attempts": 1
  },
  {
   "slug": "peroxide",
   "name": "Peroxide",
-  "state": "Pending",
-  "reason": "No source checked yet."
+  "state": "Researching",
+  "reason": "No data repository found; the Trello board and guides state no reuse licence.",
+  "attempts": 1
  },
  {
   "slug": "jujutsu-infinite",
   "name": "Jujutsu Infinite",
-  "state": "Pending",
-  "reason": "No source checked yet."
+  "state": "Researching",
+  "reason": "The community wiki found is All rights reserved with no numeric stats; the repository found is a script, not data.",
+  "attempts": 1
  },
  {
   "slug": "grand-piece-online",
   "name": "Grand Piece Online",
-  "state": "Pending",
-  "reason": "No source checked yet."
+  "state": "Researching",
+  "reason": "Repositories found are macros; guide sites state no licence.",
+  "attempts": 1
  },
  {
   "slug": "shindo-life",
   "name": "Shindo Life",
-  "state": "Pending",
-  "reason": "No source checked yet."
+  "state": "Researching",
+  "reason": "Repositories found are scripts with no data licence.",
+  "attempts": 1
  },
  {
   "slug": "anime-vanguards",
   "name": "Anime Vanguards",
-  "state": "Pending",
-  "reason": "No source checked yet."
+  "state": "Researching",
+  "reason": "Repositories found are macros; the terms of the stat sites (animevanguardsunitstats.pages.dev, bloxodes.com) were not read; Fandom answered 402.",
+  "attempts": 1
  },
  {
   "slug": "world-zero",
   "name": "World // Zero",
-  "state": "Pending",
-  "reason": "No source checked yet."
+  "state": "Researching",
+  "reason": "Repositories found are unlicensed scripts; no weapon stat table with a licence found.",
+  "attempts": 1
  },
  {
   "slug": "final-fantasy-xi",

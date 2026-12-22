@@ -340,5 +340,55 @@
   "state": "Researching",
   "reason": "No licensed item data found; MLBB-API is another game and hok_env is a training environment.",
   "attempts": 2
+ },
+ "league-of-legends-wild-rift": {
+  "state": "Researching",
+  "reason": "Riot wiki robots.txt blocks AI agents; Fandom robots.txt answered 403; repositories found have no item stats; Data Dragon does not cover Wild Rift.",
+  "attempts": 1
+ },
+ "blox-fruits": {
+  "state": "Researching",
+  "reason": "hnajid/blox-fruits-data has no licence and holds trading values only; Fandom answered 403/402.",
+  "attempts": 1
+ },
+ "deepwoken": {
+  "state": "Researching",
+  "reason": "pocamind/data has the tables but no licence (checked 2026-12-22); the owner could ask its maintainer. Fandom robots.txt answered 403.",
+  "attempts": 1
+ },
+ "type-soul": {
+  "state": "Researching",
+  "reason": "No licensed repository or table found; guide sites state no licence.",
+  "attempts": 1
+ },
+ "peroxide": {
+  "state": "Researching",
+  "reason": "No data repository found; the Trello board and guides state no reuse licence.",
+  "attempts": 1
+ },
+ "jujutsu-infinite": {
+  "state": "Researching",
+  "reason": "The community wiki found is All rights reserved with no numeric stats; the repository found is a script, not data.",
+  "attempts": 1
+ },
+ "grand-piece-online": {
+  "state": "Researching",
+  "reason": "Repositories found are macros; guide sites state no licence.",
+  "attempts": 1
+ },
+ "shindo-life": {
+  "state": "Researching",
+  "reason": "Repositories found are scripts with no data licence.",
+  "attempts": 1
+ },
+ "anime-vanguards": {
+  "state": "Researching",
+  "reason": "Repositories found are macros; the terms of the stat sites (animevanguardsunitstats.pages.dev, bloxodes.com) were not read; Fandom answered 402.",
+  "attempts": 1
+ },
+ "world-zero": {
+  "state": "Researching",
+  "reason": "Repositories found are unlicensed scripts; no weapon stat table with a licence found.",
+  "attempts": 1
  }
 }
