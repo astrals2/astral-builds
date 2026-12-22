@@ -1,0 +1,27 @@
+{
+  "star-ocean-the-second-story-r": {
+    "state": "Researching",
+    "recipe": null,
+    "tried": [
+      "starocean.fandom.com robots.txt answered 403 and the page answered 402: blocked, not used",
+      "altema.jp/starocean2/bukilist (has ATK/DEF columns): robots.txt 503, page 403: not used",
+      "almarsguides.com weapon lists: original PS1 game, not the R remake; no licence found",
+      "rpgsite.net Item Encyclopedia: no numbers on the page; footer says all rights reserved",
+      "primagames, pcinvasion, gamepressure: guides with a few numbers, no table and no reuse licence",
+      "web search for CC BY-SA or open data (csv, json, github): nothing found"
+    ],
+    "reason": "No source with a licence covering reuse and a table of attack and defence numbers for the R version."
+  },
+  "eiyuden-chronicle-hundred-heroes": {
+    "state": "Researching",
+    "recipe": null,
+    "tried": [
+      "eiyuden.wiki.gg: not used (off limits)",
+      "gamerguides.com equipment and battle database: page answered 403",
+      "appmedia.jp/hyakueiyuden: Japanese wiki page states that its data may not be reused without permission",
+      "altema.jp/hyakueiyuden: robots.txt 503, not used",
+      "web search for open data (json, csv, github): nothing found"
+    ],
+    "reason": "Every candidate with equipment numbers either blocks access, forbids reuse, or is wiki.gg."
+  }
+}

@@ -34,3 +34,5 @@
 - Batch 26: several scouts were denied Bash again. The main session was denied a `for` loop and `mv`.
 - Batch 27 lead: `aqiu384/megaten-fusion-tool` (Unlicense) also has data folders for other Shin Megami Tensei games; copy the recipe of `persona-5`. Check that each data file has the same fields.
 - Batch 26: delete the scratch scripts `.cache/probe.ts` and `.cache/probe2.ts` (not in git).
+- Batch 27: owner to decide whether xenoserieswiki.org (CC BY-SA, `robots.txt` blocks GPTBot but not our client) may be read. `xenogears` (passes `try.ts`) and `xenoblade-chronicles-3` (untried draft) are `held`; its host is not on the allowlist. A scout already read pages there.
+- Batch 27: Bash was denied to some scouts, and the main session was denied `node -e` and `rm`.

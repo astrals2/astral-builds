@@ -1,0 +1,19 @@
+{
+  "slugs": ["soul-hackers-2"],
+  "state": "Completed",
+  "recipe": "src/games/recipes/soul-hackers-2.json",
+  "source": {
+    "name": "megaten-fusion-tool, Soul Hackers 2 demon data",
+    "url": "https://raw.githubusercontent.com/aqiu384/megaten-fusion-tool/master/src/app/sh2/data/demon-data.json",
+    "repository": "https://github.com/aqiu384/megaten-fusion-tool",
+    "licence": "The Unlicense (https://github.com/aqiu384/megaten-fusion-tool/blob/master/LICENSE.md)",
+    "host": "raw.githubusercontent.com (already on ALLOWED_HOSTS, no new host)",
+    "verification": "Ai-ho stats match the MIT-licensed Squiddleton/Megaten data (https://github.com/Squiddleton/Megaten): strength 6, magic 9, endurance 6, agility 8, luck 8. Fixes the stat order.",
+    "try": "npx tsx scripts/expansion/try.ts soul-hackers-2 gives 193 items and passes."
+  },
+  "limitations": [
+    "Downloadable, request, story and Deluxe Edition demons are not marked or removed: the demon data does not state how each one is obtained. sh2/data/demon-unlocks.json lists them but is not joined by the recipe.",
+    "Only the five base stats are compared. Skills, resistances and fusion are not scored.",
+    "The source does not state the game version and was not checked against the game."
+  ]
+}

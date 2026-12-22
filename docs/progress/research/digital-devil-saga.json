@@ -1,0 +1,15 @@
+{
+  "slugs": ["digital-devil-saga"],
+  "state": "Researching",
+  "recipe": null,
+  "reason": "No usable source found. No recipe written.",
+  "tried": [
+    "megaten-fusion-tool (aqiu384, Unlicense): no Digital Devil Saga folder. Its folders are for Devil Survivor (desu1, desu2) and the other series in the README.",
+    "Squiddleton/Megaten (MIT): README lists no Digital Devil Saga data; demonData.ts is TypeScript, not a table.",
+    "megatenwiki.com (demon pages with Avatar Tuner stats): robots.txt has Allow for generic bots but Disallow: / for ClaudeBot, and Content-Signal ai-train=no. Not used.",
+    "megamitensei.fandom.com: robots.txt returns HTTP 403 and the host is not on ALLOWED_HOSTS. Not used.",
+    "strategywiki.org (DDS pages): robots.txt disallows ClaudeBot, states no content licence, and its pages give no per-demon base stats. Not used.",
+    "pixiv encyclopedia and other search hits: not a data source with a licence that allows reuse. Not used."
+  ],
+  "needed": "A licensed table of Digital Devil Saga (or Avatar Tuner) demons with level, race and the five base stats, or permission from a wiki that allows this use."
+}

@@ -1,0 +1,32 @@
+{
+  "slug": "xenoblade-chronicles-3",
+  "name": "Xenoblade Chronicles 3",
+  "section": "RPG",
+  "held": "Xeno Series Wiki's robots.txt blocks GPTBot. Not collected unless the site permits it or the owner decides otherwise. Draft never tried.",
+  "source": {
+    "name": "Xeno Series Wiki, Weapon (XC3) page, List of weapons",
+    "url": "https://www.xenoserieswiki.org/wiki/Weapon_(XC3)",
+    "licence": "Creative Commons Attribution-ShareAlike 4.0 International (CC BY-SA 4.0) for the wiki text and some images, as stated on https://www.xenoserieswiki.org/wiki/Xeno_Series_Wiki:Copyrights. Xenoblade Chronicles 3 is the property of Nintendo and Monolith Soft.",
+    "reliability": "medium",
+    "notes": "Community wiki tables, read from the page HTML. The page's Normal weapons tables are read; the Ouroboros tables are not. The page does not state a game version."
+  },
+  "stats": { "attack": "Weapon attack", "crit": "Crit rate", "block": "Block rate", "stability": "Stability" },
+  "tables": [
+    {
+      "kind": "weapon", "label": "Weapons", "url": "https://www.xenoserieswiki.org/wiki/Weapon_(XC3)", "format": "html",
+      "id": "Weapon", "name": "Weapon",
+      "stats": { "attack": "Weapon attack", "crit": "Crit rate", "block": "Block rate", "stability": "Stability" },
+      "where": { "section": ["Normal weapons"] }
+    }
+  ],
+  "slots": [
+    { "id": "weapon", "label": "Weapon", "kind": "weapon", "required": true }
+  ],
+  "limitations": [
+    "Only the weapon attack, crit rate, block rate and stability of each weapon are compared. Weapon upgrades, weapon level, Core Chip effects, arts and the damage formula are not counted.",
+    "No character, class, accessory or party is chosen: the source has no numbers for accessories (its table lists value and effect text only), so the builds are weapon-only.",
+    "The page has a Future Redeemed section with its own Normal weapons table that has the same heading text as the base game table. The source does not separate the two, so Future Redeemed weapons may be included.",
+    "Each table's section title is taken from the nearest heading above it. If the page's Normal weapons label is not a heading, the rows will not be read.",
+    "The page does not state the game version, and values were not checked against the game."
+  ]
+}

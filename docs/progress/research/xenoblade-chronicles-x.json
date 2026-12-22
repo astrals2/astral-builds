@@ -1,0 +1,22 @@
+{
+  "slug": "xenoblade-chronicles-x",
+  "state": "Researching",
+  "reason": "No recipe written. Bash was denied (don't-ask mode), so get.ts and try.ts could not run and no file could be validated. No complete XCX weapon or Skell table found on xenoserieswiki.org.",
+  "tried": [
+    "Xeno Series Wiki search for a 'Weapon (XCX)' or 'List of weapons' page: not found by search. Found Raygun and Skell Art battle-art tables (no Attack column in Raygun table) and 'Sakuraba Industries' with weapon categories.",
+    "Prima Games eGuide shop listings show per-weapon Attack or Force values, but are not a licensed table and were not downloaded.",
+    "get.ts was denied by the permission system before any request."
+  ],
+  "candidate_sources": [
+    {
+      "name": "Xeno Series Wiki (same host as XC1, see xenoblade-chronicles.json)",
+      "url": "https://www.xenoserieswiki.org/wiki/Sakuraba_Industries",
+      "licence": "CC BY-SA 4.0 for text (Xeno_Series_Wiki:Copyrights)",
+      "new_host": "xenoserieswiki.org, not in ALLOWED_HOSTS"
+    }
+  ],
+  "limitations": [
+    "Prima Games and Game8 pages are not licensed for reuse and were not used.",
+    "Fandom Skell Weapons page (xenoblade.fandom.com) not checked for licence or robots."
+  ]
+}

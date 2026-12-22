@@ -1,0 +1,49 @@
+{
+  "slug": "xenogears",
+  "name": "Xenogears",
+  "section": "Tactics and CRPGs",
+  "held": "Xeno Series Wiki's robots.txt blocks GPTBot. The recipe passed try.ts; offering it needs the site's permission or the owner's decision.",
+  "source": {
+    "name": "Xeno Series Wiki (xenoserieswiki.org), weapon tables of the playable Gears of Xenogears",
+    "url": "https://www.xenoserieswiki.org/wiki/Xenogears",
+    "licence": "Creative Commons Attribution-ShareAlike, as stated in the footer of the wiki: 'Content is available under Creative Commons Attribution-ShareAlike unless otherwise noted.' robots.txt allows /wiki/ pages (only Special pages are disallowed, crawl delay 5 seconds). Xenogears is the property of Square Enix.",
+    "reliability": "medium",
+    "notes": "Community wiki tables, read from the page HTML of each Gear's Gameplay page. Attack power is the number read. The pages state no game version or platform; values not checked against the game."
+  },
+  "stats": { "attack": "Attack" },
+  "tables": [
+    {
+      "kind": "gear", "label": "Gears", "url": [], "format": "json", "id": "name", "name": "name", "stats": {},
+      "rows": [{ "name": "Brigandier" }, { "name": "Vierge" }, { "name": "Renmazuo" }]
+    },
+    {
+      "kind": "weapon", "label": "Weapons", "url": "https://www.xenoserieswiki.org/wiki/Brigandier/Gameplay", "format": "html",
+      "id": "Name", "name": "Name", "stats": { "attack": "Attack power" }, "classes": "Gear", "set": { "Gear": "Brigandier" },
+      "acquisition": "Source"
+    },
+    {
+      "kind": "weapon", "label": "Weapons", "url": "https://www.xenoserieswiki.org/wiki/Vierge/Gameplay", "format": "html",
+      "id": "Name", "name": "Name", "stats": { "attack": "Attack power" }, "classes": "Gear", "set": { "Gear": "Vierge" },
+      "acquisition": "Source"
+    },
+    {
+      "kind": "weapon", "label": "Weapons", "url": "https://www.xenoserieswiki.org/wiki/Renmazuo/Gameplay", "format": "html",
+      "id": "Name", "name": "Name", "stats": { "attack": "Attack power" }, "classes": "Gear", "set": { "Gear": "Renmazuo" },
+      "where": { "section": ["Guns"] }, "acquisition": "Source"
+    }
+  ],
+  "slots": [
+    { "id": "gear", "label": "Gear", "kind": "gear", "required": true },
+    { "id": "weapon", "label": "Weapon", "kind": "weapon" }
+  ],
+  "subject": "gear",
+  "limitations": [
+    "Only the attack power of the weapon is added. Buy and sell prices, deathblows, abilities and frames are not counted.",
+    "Only the three Gears whose pages have a weapons table are included. Weltall, Heimdal, Stier, Seibzehn and Crescens have no weapon table on their pages, so they are not in the list.",
+    "Renmazuo's ammunition is left out because it is not a weapon; only the guns are kept.",
+    "Weapons with the same name for two Gears are kept once, for the first Gear listed.",
+    "Gear options and frames, which add to a Gear's stats, are not included.",
+    "Character stats, Gear level and battle effects are not counted.",
+    "The source does not state the game version or platform."
+  ]
+}

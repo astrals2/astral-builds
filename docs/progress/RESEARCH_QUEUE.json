@@ -1834,127 +1834,112 @@
   "name": "Octopath Traveler 0",
   "state": "Researching",
   "reason": "Only guide sites without a reuse licence; Fandom refuses and meowdb needs permission.",
-  "attempts": 1
- },
- {
-  "slug": "shin-megami-tensei-iii-nocturne",
-  "name": "Shin Megami Tensei III: Nocturne",
-  "state": "Pending",
-  "reason": "No source checked yet."
- },
- {
-  "slug": "shin-megami-tensei-iv",
-  "name": "Shin Megami Tensei IV",
-  "state": "Pending",
-  "reason": "No source checked yet."
- },
- {
-  "slug": "shin-megami-tensei-v",
-  "name": "Shin Megami Tensei V",
-  "state": "Pending",
-  "reason": "No source checked yet."
- },
- {
-  "slug": "shin-megami-tensei-v-vengeance",
-  "name": "Shin Megami Tensei V: Vengeance",
-  "state": "Pending",
-  "reason": "No source checked yet."
+  "attempts": 2
  },
  {
   "slug": "digital-devil-saga",
   "name": "Digital Devil Saga",
-  "state": "Pending",
-  "reason": "No source checked yet."
- },
- {
-  "slug": "soul-hackers-2",
-  "name": "Soul Hackers 2",
-  "state": "Pending",
-  "reason": "No source checked yet."
+  "state": "Researching",
+  "reason": "No data in megaten-fusion-tool or Squiddleton/Megaten; megatenwiki and StrategyWiki refuse AI agents. See research/digital-devil-saga.json.",
+  "attempts": 1
  },
  {
   "slug": "chrono-trigger",
   "name": "Chrono Trigger",
-  "state": "Pending",
-  "reason": "No source checked yet."
+  "state": "Researching",
+  "reason": "No reusable source: robots.txt refusals or all rights reserved. See research/chrono-trigger-chrono-cross.json.",
+  "attempts": 1
  },
  {
   "slug": "chrono-cross",
   "name": "Chrono Cross",
-  "state": "Pending",
-  "reason": "No source checked yet."
+  "state": "Researching",
+  "reason": "No reusable source found. See research/chrono-trigger-chrono-cross.json.",
+  "attempts": 1
  },
  {
   "slug": "xenoblade-chronicles",
   "name": "Xenoblade Chronicles",
-  "state": "Pending",
-  "reason": "No source checked yet."
+  "state": "Researching",
+  "reason": "No weapon table with numbers found; Xeno Series Wiki blocks GPTBot. See research/xenoblade-chronicles.json.",
+  "attempts": 1
  },
  {
   "slug": "xenoblade-chronicles-2",
   "name": "Xenoblade Chronicles 2",
-  "state": "Pending",
-  "reason": "No source checked yet."
+  "state": "Researching",
+  "reason": "No full numeric table found; Xeno Series Wiki blocks GPTBot. See research/xenoblade-chronicles-2-3.json.",
+  "attempts": 1
  },
  {
   "slug": "xenoblade-chronicles-3",
   "name": "Xenoblade Chronicles 3",
-  "state": "Pending",
-  "reason": "No source checked yet."
+  "state": "Researching",
+  "reason": "Untried draft recipe is held: Xeno Series Wiki (CC BY-SA 4.0) blocks GPTBot. Needs permission or the owner's decision.",
+  "attempts": 1
  },
  {
   "slug": "xenoblade-chronicles-x",
   "name": "Xenoblade Chronicles X",
-  "state": "Pending",
-  "reason": "No source checked yet."
+  "state": "Researching",
+  "reason": "No weapon or Skell list found. See research/xenoblade-chronicles-x.json.",
+  "attempts": 1
  },
  {
   "slug": "tales-of-berseria",
   "name": "Tales of Berseria",
-  "state": "Pending",
-  "reason": "No source checked yet."
+  "state": "Researching",
+  "reason": "No licensed source; Fandom answers 403 to robots.txt.",
+  "attempts": 1
  },
  {
   "slug": "tales-of-arise",
   "name": "Tales of Arise",
-  "state": "Pending",
-  "reason": "No source checked yet."
+  "state": "Researching",
+  "reason": "No licensed source; Fandom answers 403 to robots.txt.",
+  "attempts": 1
  },
  {
   "slug": "tales-of-vesperia",
   "name": "Tales of Vesperia",
-  "state": "Pending",
-  "reason": "No source checked yet."
+  "state": "Researching",
+  "reason": "No licensed source. See research/tales-of-vesperia-zestiria.json.",
+  "attempts": 1
  },
  {
   "slug": "tales-of-zestiria",
   "name": "Tales of Zestiria",
-  "state": "Pending",
-  "reason": "No source checked yet."
+  "state": "Researching",
+  "reason": "No licensed source. See research/tales-of-vesperia-zestiria.json.",
+  "attempts": 1
  },
  {
   "slug": "star-ocean-the-second-story-r",
   "name": "Star Ocean: The Second Story R",
-  "state": "Pending",
-  "reason": "No source checked yet."
+  "state": "Researching",
+  "reason": "Sites found refuse access or reuse. See research/star-ocean-2r-eiyuden-notes.json.",
+  "attempts": 1
  },
  {
   "slug": "eiyuden-chronicle-hundred-heroes",
   "name": "Eiyuden Chronicle: Hundred Heroes",
-  "state": "Pending",
-  "reason": "No source checked yet."
+  "state": "Researching",
+  "reason": "Only wiki.gg and sites that refuse access or reuse. See research/star-ocean-2r-eiyuden-notes.json.",
+  "attempts": 1
  },
  {
   "slug": "lost-odyssey",
   "name": "Lost Odyssey",
-  "state": "Pending",
-  "reason": "No source checked yet."
+  "state": "Researching",
+  "reason": "Fandom refuses automated reading; no other table found.",
+  "attempts": 1
  },
  {
   "slug": "xenogears",
   "name": "Xenogears",
-  "state": "Pending",
-  "reason": "No source checked yet."
+  "state": "Researching",
+  "reason": "Recipe passes try.ts but is held: Xeno Series Wiki (CC BY-SA) blocks GPTBot. Needs permission or the owner's decision.",
+  "attempts": 1
  },
  {
   "slug": "trails-of-cold-steel",
@@ -2009,63 +1994,63 @@
   "name": "Fire Emblem: Shadow Dragon",
   "state": "Researching",
   "reason": "Recipe written and passing, held: fireemblemwiki (GFDL) gives only weapon numbers, and one weapon is not a build. Needs a second choice with numbers, or an owner decision.",
-  "attempts": 1
+  "attempts": 2
  },
  {
   "slug": "fire-emblem-the-sacred-stones",
   "name": "Fire Emblem: The Sacred Stones",
   "state": "Researching",
   "reason": "Recipe written and passing, held: fireemblemwiki (GFDL) gives only weapon numbers, and one weapon is not a build. Needs a second choice with numbers, or an owner decision.",
-  "attempts": 1
+  "attempts": 2
  },
  {
   "slug": "fire-emblem-path-of-radiance",
   "name": "Fire Emblem: Path of Radiance",
   "state": "Researching",
   "reason": "fireemblemwiki (GFDL) has a weapon table only; one weapon is not a build. No recipe yet.",
-  "attempts": 1
+  "attempts": 2
  },
  {
   "slug": "fire-emblem-radiant-dawn",
   "name": "Fire Emblem: Radiant Dawn",
   "state": "Researching",
   "reason": "fireemblemwiki (GFDL) item list has no numbers to pair with weapons; one weapon is not a build. No recipe yet.",
-  "attempts": 1
+  "attempts": 2
  },
  {
   "slug": "fire-emblem-awakening",
   "name": "Fire Emblem Awakening",
   "state": "Researching",
   "reason": "fireemblemwiki (GFDL) has a weapon table only; one weapon is not a build. A character and class pair needs who may use each class. No recipe yet.",
-  "attempts": 1
+  "attempts": 2
  },
  {
   "slug": "fire-emblem-fates",
   "name": "Fire Emblem Fates",
   "state": "Researching",
   "reason": "fireemblemwiki (GFDL) has a weapon table only; one weapon is not a build. A character and class pair needs who may use each class. No recipe yet.",
-  "attempts": 1
+  "attempts": 2
  },
  {
   "slug": "fire-emblem-engage",
   "name": "Fire Emblem Engage",
   "state": "Researching",
   "reason": "fireemblemwiki (GFDL) weapon tables only so far; needs stat bonuses of Emblems or rings as a second choice. Enemy-only rows are marked in the notes.",
-  "attempts": 1
+  "attempts": 2
  },
  {
   "slug": "fire-emblem-echoes-shadows-of-valentia",
   "name": "Fire Emblem Echoes: Shadows of Valentia",
   "state": "Researching",
   "reason": "Recipe written and passing, held: the item list has no numbers, and one weapon is not a build.",
-  "attempts": 1
+  "attempts": 2
  },
  {
   "slug": "fire-emblem-genealogy-of-the-holy-war",
   "name": "Fire Emblem: Genealogy of the Holy War",
   "state": "Researching",
   "reason": "Recipe written and passing, held: ring bonuses are only in text, and one weapon is not a build.",
-  "attempts": 1
+  "attempts": 2
  },
  {
   "slug": "slay-the-spire",

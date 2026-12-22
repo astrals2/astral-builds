@@ -1,11 +1,11 @@
 # Progress
 
-- Games with builds: 77
-- Builds: 15728
-- Games in the catalogue: 131
-- Waiting: 462
+- Games with builds: 82
+- Builds: 15789
+- Games in the catalogue: 136
+- Waiting: 457
 - Blocked: 9
-- Last commit: 8075359
+- Last commit: aa664af
 
 ## Builds per game
 
@@ -72,6 +72,11 @@
 - pokemon-x-y: 382
 - punishing-gray-raven: 115
 - ragnarok-online: 92
+- shin-megami-tensei-iii-nocturne: 13
+- shin-megami-tensei-iv: 12
+- shin-megami-tensei-v-vengeance: 12
+- shin-megami-tensei-v: 10
+- soul-hackers-2: 14
 - summoners-war-sky-arena: 1648
 - terraria: 12
 - titan-quest: 308

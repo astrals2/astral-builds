@@ -1,0 +1,38 @@
+{
+  "games": [
+    {
+      "slug": "chrono-trigger",
+      "state": "Blocked",
+      "reason": "No source with a licence that covers reuse of the equipment numbers was found. No recipe was written.",
+      "tried": [
+        { "url": "https://chrono.fandom.com/wiki/Weapons", "result": "robots.txt answered 403 to the tool; WebFetch answered 402" },
+        { "url": "https://strategywiki.org/wiki/Chrono_Trigger/Weapons", "result": "robots.txt refuses the page" },
+        { "url": "https://almarsguides.com/retro/walkthroughs/snes/games/ChronoTrigger/Misc/Lists/Weapons", "result": "downloaded, but the page footer reads 'Copyright 2008-2026 Almar's Guides. All rights reserved.' and no table headings were found; not usable" },
+        { "url": "https://www.cavesofnarshe.com/ct/weapons.php", "result": "downloaded; copyright notice ('©1997–2026 Josh Alvies') with no licence; the weapons are labelled blocks, not a table; not usable" },
+        { "url": "https://www.chronocompendium.com/Term/Weapons_CT.html", "result": "robots.txt refuses the page" },
+        { "url": "https://guides.gamercorner.net/ct/weapons/", "result": "no copyright or licence statement; the table has Attack but no Defense column; not usable" },
+        { "url": "https://tcrf.net/Proto:Chrono_Trigger_(SNES)/Item_Differences", "result": "no licence named; no table of final-game numbers" }
+      ],
+      "limitations": ["Blocked for licence and robots reasons, not for lack of data."]
+    },
+    {
+      "slug": "chrono-cross",
+      "state": "Blocked",
+      "reason": "No source with a licence that covers reuse of the equipment numbers was found. No recipe was written.",
+      "tried": [
+        { "url": "https://almarsguides.com/Retro/Walkthroughs/Ps1/Games/ChronoCross/Misc/Lists/Weapons/", "result": "downloaded; same site as the Chrono Trigger list, which states 'All rights reserved'; not usable" },
+        { "url": "https://game8.co/games/Chrono-Cross-Radical-Dreamers-Edition", "result": "seen in search results only; not downloaded; a commercial guide site with no reuse licence found" },
+        { "url": "https://tcrf.net/Chrono_Cross", "result": "no licence named in the page; no weapon or armour table" },
+        { "url": "https://www.chronocompendium.com/", "result": "robots.txt refuses the Term pages" }
+      ],
+      "limitations": ["Blocked for licence and robots reasons, not for lack of data. The original PS1 numbers exist only on copyrighted pages in the sources found."]
+    }
+  ],
+  "new_hosts": [],
+  "licences_checked": [
+    "almarsguides.com: 'All rights reserved' (no reuse)",
+    "cavesofnarshe.com: copyright of one author, no licence",
+    "guides.gamercorner.net: no statement",
+    "tcrf.net: no licence named on the pages read"
+  ]
+}

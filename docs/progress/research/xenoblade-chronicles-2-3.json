@@ -1,0 +1,46 @@
+{
+  "games": ["xenoblade-chronicles-2", "xenoblade-chronicles-3"],
+  "date": "2026-12-22",
+  "sources": [
+    {
+      "url": "https://www.xenoserieswiki.org/wiki/Xeno_Series_Wiki:Copyrights",
+      "use": "licence",
+      "licence": "CC BY-SA 4.0 for text and some images"
+    },
+    {
+      "url": "https://www.xenoserieswiki.org/robots.txt",
+      "use": "robots",
+      "result": "User-agent * allows /wiki/ pages (Disallow only /w/, /tools/, /wiki/Special:), Crawl-delay 5. GPTBot and amazon-QBusiness are disallowed site-wide; the ingest client is neither."
+    },
+    {
+      "url": "https://www.xenoserieswiki.org/wiki/Weapon_(XC3)",
+      "use": "xenoblade-chronicles-3 recipe",
+      "columns": ["Weapon", "Weapon attack", "Crit rate", "Block rate", "Stability"],
+      "tables": "Normal weapons and Ouroboros weapons under Xenoblade Chronicles 3 and Future Redeemed",
+      "note": "Numbers not verified by download: the download step was denied in this session."
+    },
+    {
+      "url": "https://www.xenoserieswiki.org/wiki/Weapon_(XC2)",
+      "use": "xenoblade-chronicles-2 (no recipe)",
+      "columns": "List of weapons: Weapon, Role, Just Range (no numbers). Example of Core Chip effects: 5 rows (Aegis Sword, Twin Rings, Drill Shield, Whipswords, Big Bang Edge) with stat columns.",
+      "result": "No full per-weapon numeric table on this page."
+    },
+    {
+      "url": "https://www.xenoserieswiki.org/wiki/Accessory_(XC3)",
+      "use": "not used",
+      "columns": "Name, Value, Effect (Common), Effect (Rare), Effect (Legendary)",
+      "result": "No numeric stat columns."
+    },
+    {
+      "url": "https://xenobladedata.github.io",
+      "use": "rejected",
+      "result": "Data hub with BDAT-derived HTML and CSV tables for XC2 and XC3, but no licence or terms of use stated on the page. Host is not on the ingest allowlist."
+    }
+  ],
+  "blocked": [
+    "Bash was denied in this session, so get.ts and try.ts were not run. The recipe is untested.",
+    "www.xenoserieswiki.org is not on ALLOWED_HOSTS (scripts/ingest/http.ts); the main session must add it after review.",
+    "xenobladedata.github.io has no licence; also needs an allowlist entry if licensed later.",
+    "Xenoblade Chronicles 2: no full numeric weapon or accessory table found on Xeno Series Wiki."
+  ]
+}

@@ -787,6 +787,61 @@
   "notes": "A community server emulator, not the official game. Values can differ on official servers. This data file is derived from GPL-3.0 files and stays under that licence."
  },
  {
+  "game": "shin-megami-tensei-iii-nocturne",
+  "id": "recipe",
+  "name": "megaten-fusion-tool, Shin Megami Tensei III demon data (src/app/smt3/data/demon-data.json)",
+  "url": "https://github.com/aqiu384/megaten-fusion-tool",
+  "type": "public_dataset",
+  "licence": "The Unlicense, public domain dedication (https://github.com/aqiu384/megaten-fusion-tool/blob/master/LICENSE.md). Shin Megami Tensei III: Nocturne is the property of Atlus and SEGA.",
+  "reliability": "medium",
+  "verifiedAt": "2026-12-22",
+  "notes": "Data file of a community fusion tool, read from the raw repository file. Stats are read in the order of the tool's comp-config (HP, MP, St, Ma, Vi, Ag, Lu); the file holds seven values per demon. Not checked against the game. The file does not state the game version, and the folder name is the only sign of which release it covers."
+ },
+ {
+  "game": "shin-megami-tensei-iv",
+  "id": "recipe",
+  "name": "megaten-fusion-tool, Shin Megami Tensei IV demon data (src/app/smt4/data/demon-data.json)",
+  "url": "https://github.com/aqiu384/megaten-fusion-tool",
+  "type": "public_dataset",
+  "licence": "The Unlicense, public domain dedication (https://github.com/aqiu384/megaten-fusion-tool/blob/master/LICENSE.md). Shin Megami Tensei IV is the property of Atlus and SEGA.",
+  "reliability": "medium",
+  "verifiedAt": "2026-12-22",
+  "notes": "Data file of a community fusion tool, read from the raw repository file. The file holds nine values per demon: HP base, MP base, HP and MP growth, then the five stats. The order of the stat values was read from the tool's compendium module, which builds the seven base stats from them. Not checked against the game. The file does not state the game version."
+ },
+ {
+  "game": "shin-megami-tensei-v-vengeance",
+  "id": "recipe",
+  "name": "megaten-fusion-tool, Shin Megami Tensei V: Vengeance demon data (src/app/smt5/data/ven-demon-data.json, with the base demon-data.json for demons Vengeance keeps)",
+  "url": "https://github.com/aqiu384/megaten-fusion-tool",
+  "type": "public_dataset",
+  "licence": "The Unlicense, public domain dedication (https://github.com/aqiu384/megaten-fusion-tool/blob/master/LICENSE.md). Shin Megami Tensei V: Vengeance is the property of Atlus and SEGA.",
+  "reliability": "medium",
+  "verifiedAt": "2026-12-22",
+  "notes": "Data files of a community fusion tool, read from the raw repository files. Where a demon is in both files, the Vengeance entry is used. The order of the seven stat values is taken from comp-config.json in the same folder (HP, MP, St, Vi, Ma, Ag, Lu). Not checked against the game. The files do not state the game version."
+ },
+ {
+  "game": "shin-megami-tensei-v",
+  "id": "recipe",
+  "name": "megaten-fusion-tool, Shin Megami Tensei V demon data (src/app/smt5/data/demon-data.json)",
+  "url": "https://github.com/aqiu384/megaten-fusion-tool",
+  "type": "public_dataset",
+  "licence": "The Unlicense, public domain dedication (https://github.com/aqiu384/megaten-fusion-tool/blob/master/LICENSE.md). Shin Megami Tensei V is the property of Atlus and SEGA.",
+  "reliability": "medium",
+  "verifiedAt": "2026-12-22",
+  "notes": "Data file of a community fusion tool, read from the raw repository file. The order of the seven stat values is taken from comp-config.json in the same folder (HP, MP, St, Vi, Ma, Ag, Lu). Not checked against the game. The file does not state the game version."
+ },
+ {
+  "game": "soul-hackers-2",
+  "id": "recipe",
+  "name": "megaten-fusion-tool, Soul Hackers 2 demon data (src/app/sh2/data/demon-data.json)",
+  "url": "https://github.com/aqiu384/megaten-fusion-tool",
+  "type": "public_dataset",
+  "licence": "The Unlicense, public domain dedication (https://github.com/aqiu384/megaten-fusion-tool/blob/master/LICENSE.md). Soul Hackers 2 is the property of Atlus and SEGA.",
+  "reliability": "medium",
+  "verifiedAt": "2026-12-22",
+  "notes": "Data file of a community fusion tool, read from the raw repository file. The order of the five stats was checked against one demon (Ai-ho, level 16: 6 strength, 9 magic, 6 endurance, 8 agility, 8 luck) in the MIT-licensed Squiddleton/Megaten data. Not checked against the game. The file does not state the game version."
+ },
+ {
   "game": "summoners-war-sky-arena",
   "id": "swarfarm",
   "name": "SWARFARM bestiary",

@@ -1,0 +1,42 @@
+{
+  "games": ["tales-of-vesperia", "tales-of-zestiria"],
+  "date": "2026-12-22",
+  "result": "no legitimate source found; no recipe written",
+  "attempts": [
+    {
+      "source": "aselia.fandom.com (Aselia Wiki, Fandom)",
+      "outcome": "robots.txt answers HTTP 403, so the rules cannot be read and the host is not on the allowlist; fetch refused",
+      "host_new": false
+    },
+    {
+      "source": "tales-of.fandom.com (Tales Wiki, Fandom)",
+      "outcome": "robots.txt answers HTTP 403; fetch refused",
+      "host_new": false
+    },
+    {
+      "source": "www.ludo.guide Tales of Vesperia main weapons page",
+      "outcome": "robots.txt refuses the path",
+      "host_new": false
+    },
+    {
+      "source": "GitHub repositories found by search (AzureHaze21/VesperiaSaveEditor, 4aiman/Toz-Fusion-Calc, Zestria/Tales-of-Zestiria, talestra/tov)",
+      "outcome": "no licence (license null) so no reuse right; contents are save editor, fusion calculator, learning project and tools with no equipment stat tables",
+      "host_new": false
+    },
+    {
+      "source": "Prima Games eGuides (Tales of Zestiria weapons page)",
+      "outcome": "commercial guide with weapon numbers, no reuse licence found; not used",
+      "host_new": true
+    },
+    {
+      "source": "Miraheze Tales wikis",
+      "outcome": "searches found no Miraheze wiki for either game",
+      "host_new": false
+    }
+  ],
+  "limitations": [
+    "Aselia Wiki and Tales Wiki block the robots.txt check with 403; a permission or a different path would be needed",
+    "Ludo.guide refuses its pages to robots"
+  ],
+  "next": "ask the owner whether a licensed Tales wiki or a dataset with equipment stats exists to add to ALLOWED_HOSTS"
+}

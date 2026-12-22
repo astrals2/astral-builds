@@ -1,0 +1,29 @@
+{
+  "slug": "xenoblade-chronicles",
+  "state": "Researching",
+  "reason": "No recipe written. Bash was denied (don't-ask mode), so get.ts and try.ts could not run and no file could be validated. No weapon table with numbers found yet on xenoserieswiki.org.",
+  "tried": [
+    "Xeno Series Wiki 'Weapon (XC1)' page (https://www.xenoserieswiki.org/wiki/Weapon_(XC1)): its only table maps characters to weapon types, no per-weapon stats.",
+    "Web searches for XC1 weapon lists: StrategyWiki and Fandom pages have per-weapon or partial tables, not verified as complete.",
+    "get.ts on xenoserieswiki.org was denied by the permission system before any request."
+  ],
+  "candidate_sources": [
+    {
+      "name": "Xeno Series Wiki",
+      "url": "https://www.xenoserieswiki.org/wiki/Weapon_(XC1)",
+      "licence": "Copyrights page https://xenoserieswiki.org/wiki/Xeno_Series_Wiki:Copyrights says text is CC BY-SA 4.0; image terms not confirmed.",
+      "robots": "Default rules disallow /w/ (api.php, so wikitable format unusable) and /wiki/Special:. /wiki/ article pages are allowed for generic bots. GPTBot is fully disallowed. 5-second crawl delay.",
+      "new_host": "xenoserieswiki.org (and www.xenoserieswiki.org): not in ALLOWED_HOSTS; redirects http to www, so both forms would be needed."
+    },
+    {
+      "name": "StrategyWiki Xenoblade Chronicles weapons",
+      "url": "https://strategywiki.org/wiki/Xenoblade_Chronicles/Weapons",
+      "licence": "not checked",
+      "note": "Partial table seen in search snippet only."
+    }
+  ],
+  "limitations": [
+    "Source for weapon numbers not yet identified as a complete table.",
+    "Fandom (xenoblade.fandom.com) was not used: its licence and robots terms were not checked."
+  ]
+}
