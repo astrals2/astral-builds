@@ -102,6 +102,7 @@ export const catalog: CatalogGame[] = [
   g("Gacha and team RPGs", "raid-shadow-legends", "Raid: Shadow Legends", ["rsl"]),
   g("Competitive and MOBAs", "league-of-legends", "League of Legends", ["lol"], "available", ""),
   g("Competitive and MOBAs", "dota-2", "Dota 2", [], "available", ""),
+  g("Competitive and MOBAs", "heroes-of-the-storm", "Heroes of the Storm", ["hots"], "available", ""),
   g("Competitive and MOBAs", "smite", "SMITE", []),
   g("Competitive and MOBAs", "smite-2", "SMITE 2", []),
   g("Competitive and MOBAs", "mobile-legends-bang-bang", "Mobile Legends: Bang Bang", ["mlbb"], "available", ""),

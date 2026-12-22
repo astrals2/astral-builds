@@ -1,11 +1,11 @@
 # Progress
 
-- Games with builds: 52
-- Builds: 12792
-- Games in the catalogue: 112
-- Waiting: 498
+- Games with builds: 53
+- Builds: 12871
+- Games in the catalogue: 113
+- Waiting: 497
 - Blocked: 0
-- Last commit: 60451ab
+- Last commit: 9efb896
 
 ## Builds per game
 
@@ -25,6 +25,7 @@
 - epic-seven: 788
 - genshin-impact: 126
 - helldivers-2: 156
+- heroes-of-the-storm: 79
 - honkai-star-rail: 248
 - last-epoch: 399
 - league-of-legends: 346

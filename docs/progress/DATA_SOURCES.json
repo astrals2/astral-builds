@@ -234,6 +234,18 @@
   "notes": "Used only for pieces of armour. Last changed on 2025-02-07."
  },
  {
+  "game": "heroes-of-the-storm",
+  "id": "heroes-talents",
+  "name": "heroes-talents by Heroes Patch Notes",
+  "url": "https://github.com/heroespatchnotes/heroes-talents",
+  "type": "public_dataset",
+  "licence": "MIT (repository). Heroes of the Storm © Blizzard Entertainment",
+  "reliability": "medium",
+  "publishedAt": "2023-11-17",
+  "verifiedAt": "2026-12-22",
+  "notes": "Heroes, abilities and talents. Newer balance patches may not be included."
+ },
+ {
   "game": "honkai-star-rail",
   "id": "hsr-optimizer",
   "name": "Fribbels Honkai: Star Rail Optimizer",

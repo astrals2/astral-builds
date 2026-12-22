@@ -24,8 +24,8 @@
   "reason": "MIT file mixes game and third-party mod weapons."
  },
  "heroes-of-the-storm": {
-  "state": "Source verified",
-  "reason": "heroespatchnotes/heroes-talents, MIT, talents; last updated 2023."
+  "state": "Completed",
+  "reason": "79 ability-focused talent builds from heroes-talents (MIT), data of 2023."
  },
  "albion-online": {
   "state": "Researching",
@@ -124,8 +124,8 @@
   "reason": "CleverRaven/Cataclysm-DDA, CC BY-SA 3.0."
  },
  "escape-from-tarkov": {
-  "state": "Source verified",
-  "reason": "sp-tarkov/server, NCSA, item database (archived)."
+  "state": "Researching",
+  "reason": "sp-tarkov/server, NCSA. templates/items.json is a Git LFS pointer and media.githubusercontent.com answers 404 (2026-12-22); try another copy of the item database."
  },
  "yu-gi-oh-master-duel": {
   "state": "Source verified",

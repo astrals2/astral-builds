@@ -551,6 +551,21 @@ describe('Battle for Wesnoth', () => {
   })
 })
 
+describe('Heroes of the Storm', () => {
+  it('links talents to the basic abilities the data names', async () => {
+    const { heroItems } = await import('../../scripts/ingest/sources/heroes-of-the-storm')
+    const items = heroItems({ name: 'Valla', abilities: { Valla: [{ name: 'Multishot', description: 'Deal damage.', hotkey: 'W', abilityId: 'Valla|W1' }] }, talents: { '4': [{ name: 'Fire At Will', description: 'Quest.', abilityLinks: ['Valla|W1'], isQuest: true }] } }, 'https://example.org')
+    expect(items.map((i) => i.kind)).toEqual(['hero', 'ability', 'talent-b'])
+    expect(items[2]!.data).toEqual({ classes: ['valla'], links: ['valla-multishot'], quest: true })
+  })
+  it('counts linked talents and keeps a hero to their own', () => {
+    const data = dataset('heroes-of-the-storm'), talent = data.items.find((i) => i.kind === 'talent-a' &&(i.data!.links as string[]).includes('valla-multishot'))!
+    const slots = { class: 'valla', skill: 'valla-multishot', 'talent-1': talent.id }
+    expect(run('heroes-of-the-storm', slots).result.metrics.linked).toBe(1)
+    expect(errors(run('heroes-of-the-storm', { ...slots, class: 'abathur' }))).toContain('talent-1')
+  })
+})
+
 describe('Ragnarok Online', () => {
   const data = dataset('ragnarok-online')
   it('counts only bonuses that always apply', async () => {

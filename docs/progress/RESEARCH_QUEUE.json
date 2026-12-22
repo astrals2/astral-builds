@@ -1130,8 +1130,8 @@
  {
   "slug": "escape-from-tarkov",
   "name": "Escape from Tarkov",
-  "state": "Source verified",
-  "reason": "sp-tarkov/server, NCSA, item database (archived)."
+  "state": "Researching",
+  "reason": "sp-tarkov/server, NCSA. templates/items.json is a Git LFS pointer and media.githubusercontent.com answers 404 (2026-12-22); try another copy of the item database."
  },
  {
   "slug": "minecraft-dungeons",
@@ -2734,12 +2734,6 @@
   "name": "PUBG: Battlegrounds",
   "state": "Pending",
   "reason": "No source checked yet."
- },
- {
-  "slug": "heroes-of-the-storm",
-  "name": "Heroes of the Storm",
-  "state": "Source verified",
-  "reason": "heroespatchnotes/heroes-talents, MIT, talents; last updated 2023."
  },
  {
   "slug": "paragon",

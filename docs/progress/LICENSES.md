@@ -24,6 +24,7 @@ Game names and game data belong to their publishers. A repository licence covers
 | genshin-impact | [Genshin Optimizer](https://github.com/frzyc/genshin-optimizer) | MIT (code); game data © HoYoverse | 2026-12-22 |
 | helldivers-2 | [Helldivers Hub Loadout Data](https://github.com/damiascus/helldivers-hub-loadout-data) | MIT (code and files); game data © Arrowhead Game Studios / Sony Interactive Entertainment | 2026-12-22 |
 | helldivers-2 | [helldivers-2/json](https://github.com/helldivers-2/json) | MIT | 2026-12-22 |
+| heroes-of-the-storm | [heroes-talents by Heroes Patch Notes](https://github.com/heroespatchnotes/heroes-talents) | MIT (repository). Heroes of the Storm © Blizzard Entertainment | 2026-12-22 |
 | honkai-star-rail | [Fribbels Honkai: Star Rail Optimizer](https://github.com/fribbels/hsr-optimizer) | MIT (code and files); game data © HoYoverse | 2026-12-22 |
 | last-epoch | [Last Epoch Planner](https://github.com/Musholic/LastEpochPlanner) | MIT (code and files); game data © Eleventh Hour Games | 2026-12-22 |
 | league-of-legends | [Riot Games Data Dragon](https://developer.riotgames.com/docs/lol#data-dragon) | Riot Games' Legal Jibber Jabber policy; game data © Riot Games | 2026-12-22 |
