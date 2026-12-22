@@ -93,56 +93,65 @@
  {
   "slug": "aion",
   "name": "Aion",
-  "state": "Pending",
-  "reason": "No source checked yet."
+  "state": "Researching",
+  "reason": "No licence or permission for reuse of Aion data found; the official legal page was not read (redirect). Ask NCSoft/PLAYNC.",
+  "attempts": 2
  },
  {
   "slug": "the-lord-of-the-rings-online",
   "name": "The Lord of the Rings Online",
-  "state": "Pending",
-  "reason": "No source checked yet."
+  "state": "Researching",
+  "reason": "LotroCompanion repositories show no data licence (SourceForge lists Apache-2.0, for code); lotro-wiki licence unread behind a bot check.",
+  "attempts": 2
  },
  {
   "slug": "mabinogi",
   "name": "Mabinogi",
-  "state": "Pending",
-  "reason": "No source checked yet."
+  "state": "Researching",
+  "reason": "Nexon Open API terms bar transfer of derived data and it has no build data; Mabinogi World Wiki robots.txt blocks AI agents.",
+  "attempts": 2
  },
  {
   "slug": "grim-dawn",
   "name": "Grim Dawn",
-  "state": "Pending",
-  "reason": "No source checked yet."
+  "state": "Researching",
+  "reason": "No Crate licence or policy for game data; community item dumps and repositories state no licence.",
+  "attempts": 2
  },
  {
   "slug": "torchlight-infinite",
   "name": "Torchlight: Infinite",
-  "state": "Pending",
-  "reason": "No source checked yet."
+  "state": "Researching",
+  "reason": "XD EULA bars copying and redistribution (not confirmed to cover this game); the TLI Builder data licence bars rehosting.",
+  "attempts": 2
  },
  {
   "slug": "titan-quest-ii",
   "name": "Titan Quest II",
-  "state": "Pending",
-  "reason": "No source checked yet."
+  "state": "Researching",
+  "reason": "No open dataset found, only press and commercial guide sites. fonsleenaars/tqdb (MIT) covers Titan Quest Anniversary Edition, not this game.",
+  "attempts": 2
  },
  {
   "slug": "undecember",
   "name": "Undecember",
-  "state": "Pending",
-  "reason": "No source checked yet."
+  "state": "Researching",
+  "reason": "No data repository found; the Fandom wiki licence and robots.txt could not be read (402/403).",
+  "attempts": 2
  },
  {
   "slug": "wolcen-lords-of-mayhem",
   "name": "Wolcen: Lords of Mayhem",
-  "state": "Pending",
-  "reason": "No source checked yet."
+  "state": "Researching",
+  "reason": "Wolcen EULA art. 13.2(b) forbids copying or exporting game components; no licensed dataset found.",
+  "attempts": 2
  },
  {
   "slug": "bloodborne",
   "name": "Bloodborne",
-  "state": "Pending",
-  "reason": "No source checked yet."
+  "state": "Researching",
+  "reason": "No dataset with a data licence found; datamine sheet and Paramdex have none; Fandom terms could not be read (402/403).",
+  "attempts": 2
  },
  {
   "slug": "demons-souls",

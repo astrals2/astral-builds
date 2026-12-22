@@ -1,0 +1,32 @@
+{
+  "task": "Second pass: licensed reusable data for The Lord of the Rings Online (LotroCompanion) and Bloodborne",
+  "date": "2026-12-22",
+  "notes": "Bash was denied (don't-ask mode), so scripts/expansion/get.ts was not run. Findings come from WebSearch and WebFetch only. No numbers were downloaded or confirmed. No recipe written. wiki.gg not used. Fandom robots.txt and terms pages returned 402/403, so they are unverified.",
+  "games": {
+    "the-lord-of-the-rings-online": {
+      "status": "no_licence_for_data",
+      "urls_checked": [
+        "https://github.com/dmorcellet (profile: pinned repos are LotroCompanion/lotro-companion, dmorcellet/delta-genea, LotroCompanion/lotro-tools, LotroCompanion/lotro-core; no lotro-data or lotro-items-db repo shown; no licence shown)",
+        "https://github.com/LotroCompanion/lotro-companion (no licence shown; only pom.xml as data-like file at top level)",
+        "https://raw.githubusercontent.com/LotroCompanion/lotro-companion/master/LICENSE (404)",
+        "https://sourceforge.net/p/lotrocompanion/code/HEAD/tree/trunk/LICENSE (licence text not readable; SourceForge lists Apache License 2.0 for the project)"
+      ],
+      "licence": "Apache-2.0 per SourceForge listing (code only, not verified from file). No licence on GitHub repo page. Apache-2.0 covers code, not LOTRO game data.",
+      "verdict": "Not usable for data. Apache code licence does not grant rights to LOTRO game data, which belongs to rights holders. No data files with a licence found. lotro-data, lotro-items-db not found."
+    },
+    "bloodborne": {
+      "status": "no_licence_for_data",
+      "urls_checked": [
+        "https://github.com/LotroCompanion (n/a)",
+        "WebSearch: Bloodborne weapons CSV/JSON/Kaggle with licence (no dataset found)",
+        "https://docs.google.com/spreadsheets/d/1uty5UD7fdiLSAPn7mG648SZu9iL5xonZodJF9X8HIuY/edit (IDs only, no licence, no attack/scaling seen)",
+        "https://bloodborne.gamepedia.com/robots.txt (301 to bloodborne-archive.fandom.com)",
+        "https://bloodborne-archive.fandom.com/robots.txt (403, not read)",
+        "https://www.fandom.com/terms-of-use (402, not read)"
+      ],
+      "licence": "Bloodborne wiki text CC BY-NC-SA 3.0 (per search snippet, wiki text only, now Fandom-hosted). No licence on any dataset found. Fandom ToU reportedly bar scrapers (secondhand, unverified).",
+      "verdict": "No recipe. No clearly licensed Bloodborne weapon dataset with attack, scaling or requirements found. Wiki text licence does not cover numbers derived from game files and Fandom ToU bar automated collection as quoted. Values stay null."
+    }
+  },
+  "recipe_written": false
+}

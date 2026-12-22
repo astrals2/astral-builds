@@ -193,6 +193,51 @@
   "reason": "No official data API; BladeSoulTool (GPL-2.0, 2016) says nothing about game data.",
   "attempts": 2
  },
+ "aion": {
+  "state": "Researching",
+  "reason": "No licence or permission for reuse of Aion data found; the official legal page was not read (redirect). Ask NCSoft/PLAYNC.",
+  "attempts": 3
+ },
+ "the-lord-of-the-rings-online": {
+  "state": "Researching",
+  "reason": "LotroCompanion repositories show no data licence (SourceForge lists Apache-2.0, for code); lotro-wiki licence unread behind a bot check.",
+  "attempts": 3
+ },
+ "mabinogi": {
+  "state": "Researching",
+  "reason": "Nexon Open API terms bar transfer of derived data and it has no build data; Mabinogi World Wiki robots.txt blocks AI agents.",
+  "attempts": 3
+ },
+ "grim-dawn": {
+  "state": "Researching",
+  "reason": "No Crate licence or policy for game data; community item dumps and repositories state no licence.",
+  "attempts": 3
+ },
+ "torchlight-infinite": {
+  "state": "Researching",
+  "reason": "XD EULA bars copying and redistribution (not confirmed to cover this game); the TLI Builder data licence bars rehosting.",
+  "attempts": 3
+ },
+ "titan-quest-ii": {
+  "state": "Researching",
+  "reason": "No open dataset found, only press and commercial guide sites. fonsleenaars/tqdb (MIT) covers Titan Quest Anniversary Edition, not this game.",
+  "attempts": 3
+ },
+ "undecember": {
+  "state": "Researching",
+  "reason": "No data repository found; the Fandom wiki licence and robots.txt could not be read (402/403).",
+  "attempts": 3
+ },
+ "wolcen-lords-of-mayhem": {
+  "state": "Researching",
+  "reason": "Wolcen EULA art. 13.2(b) forbids copying or exporting game components; no licensed dataset found.",
+  "attempts": 3
+ },
+ "bloodborne": {
+  "state": "Researching",
+  "reason": "No dataset with a data licence found; datamine sheet and Paramdex have none; Fandom terms could not be read (402/403).",
+  "attempts": 3
+ },
  "magic-the-gathering-arena": {
   "state": "Source verified",
   "reason": "Scryfall API (terms allow reuse). Needs api.scryfall.com on the allowlist and a way to group decks that the data itself supports; cards have no archetype field.",

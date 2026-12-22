@@ -1,0 +1,74 @@
+{
+  "task": "Second-pass search for licensed reusable data: Grim Dawn, Titan Quest II, Wolcen, Undecember, Mabinogi, Aion, Torchlight Infinite",
+  "date": "2026-12-22",
+  "notes": "Bash was denied (don't-ask mode), so scripts/expansion/get.ts was not run and nothing was downloaded. Findings come from WebSearch and WebFetch only. Prior files b4-a to b4-d were read and not repeated. wiki.gg was not fetched. No recipe was written because no source had a clear licence covering game data with summable numbers.",
+  "games": {
+    "grim_dawn": {
+      "urls_checked": [
+        "https://github.com/ddoapps/data (not Grim Dawn, skipped)",
+        "https://github.com/solael/GrimDawn (from b4-c, no licence)",
+        "https://github.com/Ecmelt/game-data (404)",
+        "https://grimdawn-archive.fandom.com/wiki/Grim_Dawn (search snippet only, no licence or robots read)",
+        "https://wikiwiki.jp/gdcrate/ (search snippet: footer says proper nouns and images belong to Crate)",
+        "https://forums.crateentertainment.com/t/permission-to-publish-an-unofficial-open-grim-dawn-file-format-reference/156556 (from b4-c; CC BY 4.0 would exclude Crate IP)",
+        "https://camelotherald.com/node/1498 (item database JSON, no licence stated, last updated 2019)"
+      ],
+      "licence": "none clear",
+      "verdict": "Rejected. No MIT or CC0 dataset for game records. The file-format thread's CC BY 4.0 covers only the contributor's own prose and excludes Crate IP. Fandom archive and Japanese wiki are not verified."
+    },
+    "titan_quest_ii": {
+      "urls_checked": [
+        "https://github.com/fonsleenaars/tqdb (MIT code, but it is for Titan Quest Anniversary Edition, not TQ2. Data is extracted from the user's own install and not shipped.)",
+        "https://titanquest2.wiki.fextralife.com/Masteries (commercial wiki, terms not read)",
+        "https://game8.co/games/Titan-Quest-2 (commercial guide, no data licence)",
+        "https://www.nexusmods.com/titanquest2/about/stats (mod page, no data licence seen)"
+      ],
+      "licence": "none for TQ2 data",
+      "verdict": "Rejected. The only repo is for a different game, and its data is extracted from a local install."
+    },
+    "wolcen_lords_of_mayhem": {
+      "urls_checked": [
+        "https://wolcengame.com/?p=1427 (from b4-d: Art. 13.2(b) bars copying and exporting game components)",
+        "https://store.epicgames.com/p/wolcen-lords-of-mayhem-e893e7 (no data licence)",
+        "https://steamdb.info/app/424370/ufs (save-file path only)"
+      ],
+      "licence": "none",
+      "verdict": "Rejected. No GitHub dataset found. The EULA forbids copying and exporting game components. Save files are player data and out of scope."
+    },
+    "undecember": {
+      "urls_checked": [
+        "Generic GitHub search (results: github/open-data-on-github, blackspade/JSON-DATA-MINE, GH Archive; none are Undecember data)"
+      ],
+      "licence": "none found",
+      "verdict": "Rejected. No Undecember data repository found. Fandom status unchanged from b4-c."
+    },
+    "mabinogi": {
+      "urls_checked": [
+        "https://forums.mabinogiworld.com/view/Mabinogi_World_Wiki:Policy/Content (wiki policy: report data includes item and skill text and icons)",
+        "https://wiki.mabinogiworld.com/view/Thread:Talk:Wiki_Home/Regarding_the_recent_policy_changes. (Nexon asked the wiki to stop using data-mined client information)",
+        "https://cdn.projectgorgon.com/v434/data/index.html (different game, Project Gorgon; not in scope)"
+      ],
+      "licence": "none usable",
+      "verdict": "Rejected. No Mabinogi GitHub dataset found. The wiki's data-mining issue is ToS-related, as noted in b4-b."
+    },
+    "aion": {
+      "urls_checked": [
+        "https://metabot.gg/en/aion-2/methodology (AION 2, not Aion Classic. Reads client tables. No licence found.)",
+        "https://github.com/Boidlz/aion-server (server emulator code, not data; licence text not shown)",
+        "https://cmsstatic.aion.gameforge.com/Misc/AIONClassic_Patchnotes_EN_final.pdf (official patch notes, not a dataset)"
+      ],
+      "licence": "none found for Aion data",
+      "verdict": "Rejected. No Aion Classic JSON dataset with a licence found. Official patch notes are text only and contain no build values."
+    },
+    "torchlight_infinite": {
+      "urls_checked": [
+        "https://github.com/Tyrayla/TLIBuilder (from b4-b: DATA-LICENSE forbids rehosting or scraping compiled data)",
+        "Search for TLIDB licence and permission (no result found)",
+        "https://extension.wikiwand.com/en/Torchlight:_Infinite (Wikipedia text is CC BY-SA 4.0, but that covers text only and not game data)"
+      ],
+      "licence": "none for game data",
+      "verdict": "Rejected. XD's EULA (b4-b) still applies. No open dataset found."
+    }
+  },
+  "recommendation_summary": "No new licensed source with summable numbers was found for any of the seven games. Titan Quest II and Torchlight Infinite datasets are either for another game or restrict rehosting. Grim Dawn, Wolcen, Undecember, Mabinogi and Aion have no licence covering game data. The owner's options from b4-a to b4-d still stand: seek written permission from each publisher, limit these pages to user-entered builds, or drop the games."
+}
