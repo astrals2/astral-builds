@@ -34,7 +34,7 @@ const AGENTS = { scout: { description: 'Looks for licensed data for a few games.
 const prompt = (note: string) => process.env.EXPANSION_SMOKE || `Sessão automática e desacompanhada. Leia EXPANSION_TASK.md e execute exatamente um lote, depois termine. Ninguém vai responder perguntas.
 Retome pelos arquivos: docs/progress/ e git status (se houver trabalho não commitado, conclua-o primeiro).
 Não releia o repositório inteiro. Prefira receitas (EXPANSION_TASK.md); para código, siga o padrão de um jogo recente (git log --stat -3).
-Use o subagente "scout", oito ao mesmo tempo, lançados na mesma mensagem, com os jogos do lote divididos entre eles sem repetição. Não escreva relatórios. Você já está na raiz do projeto: não use cd nos comandos, e leia arquivos com Read, Glob e Grep em vez de cat, ls e find. Ferramenta negada: não contorne, anote e siga.
+Use o subagente "scout", na quantidade que EXPANSION_TASK.md permite, lançados na mesma mensagem, com os jogos do lote divididos entre eles sem repetição. Não escreva relatórios. Você já está na raiz do projeto: não use cd nos comandos, e leia arquivos com Read, Glob e Grep em vez de cat, ls e find. Ferramenta negada: não contorne, anote e siga.
 Faça commit a cada jogo concluído, não só no fim do lote.${note}`
 
 async function session(note: string): Promise<Omit<Outcome, 'progressed'>> {
