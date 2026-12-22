@@ -2976,12 +2976,6 @@
   "reason": "A wiki.gg wiki has data tables under Creative Commons, but wiki.gg blocks AI agents in robots.txt. Needs the owner’s decision or the wiki’s permission."
  },
  {
-  "slug": "battle-for-wesnoth",
-  "name": "battle-for-wesnoth",
-  "state": "Source verified",
-  "reason": "wesnoth/wesnoth, GPL-2.0, unit files."
- },
- {
   "slug": "cataclysm-dda",
   "name": "cataclysm-dda",
   "state": "Source verified",

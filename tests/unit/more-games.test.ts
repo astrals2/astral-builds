@@ -536,6 +536,21 @@ describe('Torchlight II', () => {
   })
 })
 
+describe('Battle for Wesnoth', () => {
+  it('reads unit values from the game files', async () => {
+    const { unitType } = await import('../../scripts/ingest/sources/battle-for-wesnoth')
+    const u = unitType('[unit_type]\n id=Spearman\n name= _ "Spearman"\n hitpoints=36\n movement=5\n cost=14\n [attack]\n  name=spear\n  description=_"spear"\n  type=pierce\n  range=melee\n  damage=7\n  number=3\n [/attack]\n [attack_anim]\n  [filter_attack]\n   name=spear\n  [/filter_attack]\n [/attack_anim]\n[/unit_type]')!
+    expect(u).toMatchObject({ id: 'Spearman', stats: { cost: 14, hp: 36, movement: 5, melee: 21 } })
+  })
+  it('keeps a recruit list to its faction, its gold and two of each unit', () => {
+    const w = (slots: Record<string, string>, inputs = {}) => run('battle-for-wesnoth', { class: 'loyalists', ...slots }, inputs)
+    expect(w({ 'unit-1': 'spearman', 'unit-2': 'spearman' }).result.metrics).toMatchObject({ cost: 28, hp: 72, melee: 42 })
+    expect(errors(w({ 'unit-1': 'spearman', 'unit-2': 'spearman', 'unit-3': 'spearman' }))).toContain('unit-3')
+    expect(errors(w({ 'unit-1': 'spearman', 'unit-2': 'spearman' }, { gold: 20 }))).not.toEqual([])
+    expect(errors(w({ 'unit-1': 'elvish-archer' }))).toEqual(['unit-1'])
+  })
+})
+
 describe('Ragnarok Online', () => {
   const data = dataset('ragnarok-online')
   it('counts only bonuses that always apply', async () => {

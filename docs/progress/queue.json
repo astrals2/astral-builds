@@ -116,8 +116,8 @@
   "reason": "A wiki.gg wiki has data tables under Creative Commons, but wiki.gg blocks AI agents in robots.txt. Needs the owner’s decision or the wiki’s permission."
  },
  "battle-for-wesnoth": {
-  "state": "Source verified",
-  "reason": "wesnoth/wesnoth, GPL-2.0, unit files."
+  "state": "Completed",
+  "reason": "28 recruit lists from wesnoth/wesnoth unit files (GPL-2.0)."
  },
  "cataclysm-dda": {
   "state": "Source verified",

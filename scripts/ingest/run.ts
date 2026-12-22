@@ -49,6 +49,7 @@ const SOURCES: Record<string, () => Promise<GameDataset>> = {
   'palworld': async () => (await import('./sources/palworld')).palworld(),
   'terraria': async () => (await import('./sources/terraria')).terraria(),
   'lineage-ii': async () => (await import('./sources/lineage-ii')).lineage2(),
+  'battle-for-wesnoth': async () => (await import('./sources/battle-for-wesnoth')).battleForWesnoth(),
   ...pokemonSources,
   'destiny-2': async () => (await import('./sources/destiny')).destiny2(),
 }

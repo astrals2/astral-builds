@@ -5,6 +5,7 @@ Game names and game data belong to their publishers. A repository licence covers
 | Game | Source | Licence | Verified |
 |---|---|---|---|
 | arcane-odyssey | [Arcane Odyssey Armor Optimizer](https://github.com/gorewood/arcane-optimizer) | MIT (code and files); game data © Vetex | 2026-12-22 |
+| battle-for-wesnoth | [Battle for Wesnoth repository](https://github.com/wesnoth/wesnoth) | GPL-2.0-or-later (repository) | 2026-12-22 |
 | borderlands-2 | [bl2skills.com by Joshua Seigler](https://github.com/seigler/bl2skills.com) | MIT (code and files); game data © Gearbox Software | 2026-12-22 |
 | dark-souls-ii | [ds2-armor-optimizer](https://github.com/wuerges/ds2-armor-optimizer) | BSD-2-Clause (code and files); game data © FromSoftware / Bandai Namco | 2026-12-22 |
 | dark-souls-iii | [Ashen Build](https://github.com/corvinus2003/AshenBuild) | MIT (code and files); game data © FromSoftware / Bandai Namco | 2026-12-22 |

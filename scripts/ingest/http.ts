@@ -20,6 +20,10 @@ export function assertAllowed(raw: string): URL {
   return url
 }
 
+/** `disabled` is what automatic sessions set so that nothing can publish. Public files are then read anonymously. */
+export const githubAuth = (url: URL, token: string | undefined): Record<string, string> =>
+  url.hostname === 'api.github.com' && token && token !== 'disabled' ? { authorization: `Bearer ${token}` } : {}
+
 async function request(raw: string): Promise<Buffer> {
   let url = assertAllowed(raw)
   for (let hop = 0; hop < 4; hop++) {
@@ -28,7 +32,7 @@ async function request(raw: string): Promise<Buffer> {
     const res = await fetch(url, {
       redirect: 'manual', signal: AbortSignal.timeout(90_000),
       // The workflow's own token raises GitHub's hourly limit. No other host ever sees it.
-      headers: { 'user-agent': 'build-platform-ingest/0.1', ...(url.hostname === 'api.github.com' && process.env.GITHUB_TOKEN && { authorization: `Bearer ${process.env.GITHUB_TOKEN}` }) },
+      headers: { 'user-agent': 'build-platform-ingest/0.1', ...githubAuth(url, process.env.GITHUB_TOKEN) },
     })
     const location = res.headers.get('location')
     if (res.status >= 300 && res.status < 400 && location) { url = assertAllowed(new URL(location, url).href); continue }

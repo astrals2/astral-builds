@@ -3,7 +3,16 @@ import { describe, expect, it } from 'vitest'
 import { datasetSchema } from '@/core/dataset-schema'
 import { evaluate, defaultConfig } from '@/core/engine'
 import { adapters } from '@/games/registry'
-import { assertAllowed } from '../../scripts/ingest/http'
+import { assertAllowed, githubAuth } from '../../scripts/ingest/http'
+
+describe('GitHub token', () => {
+  it('is sent to the API only, and never as the placeholder of automatic sessions', () => {
+    const api = new URL('https://api.github.com/x')
+    expect(githubAuth(api, 'abc')).toEqual({ authorization: 'Bearer abc' })
+    expect(githubAuth(api, 'disabled')).toEqual({})
+    expect(githubAuth(new URL('https://raw.githubusercontent.com/x'), 'abc')).toEqual({})
+  })
+})
 import { dataset } from '../helpers'
 
 const slugs = readdirSync('data/games').filter((f) => f.endsWith('.json')).map((f) => f.replace('.json', ''))
