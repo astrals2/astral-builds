@@ -33,9 +33,9 @@ export function completeBuild(adapter: GameAdapter, start: BuildConfig, items: G
   const index = indexItems(items), reasons: Record<string, string> = {}
   const kept = adapter.metrics.find((m) => m.id === options.keep)!, order = kept.higherIsBetter ? 1 : -1
   const put = (c: BuildConfig, slot: string, id: string | null): BuildConfig => ({ ...c, slots: { ...c.slots, [slot]: id } })
-  const look = (c: BuildConfig, metric: string, sign: number) => {
+  const look = (c: BuildConfig, metric: string, sign: number, more: OptimizeOptions['limits'] = []) => {
     const { issues, result } = evaluateContext(adapter, contextFrom(c, index, aux)), v = result.metrics[metric]
-    const within = (options.limits ?? []).every((l) => (result.metrics[l.metric] ?? 0) >= (l.min ?? -Infinity) - 1e-9 && (result.metrics[l.metric] ?? 0) <= (l.max ?? Infinity) + 1e-9)
+    const within = [...(options.limits ?? []), ...more].every((l) => (result.metrics[l.metric] ?? 0) >= (l.min ?? -Infinity) - 1e-9 && (result.metrics[l.metric] ?? 0) <= (l.max ?? Infinity) + 1e-9)
     return { legal: within && !issues.some((i) => i.level === 'error'), value: v == null ? -Infinity : sign * v }
   }
   const harmless = (c: BuildConfig, floor: number) => { const r = look(c, kept.id, order); return r.legal && r.value >= floor - 1e-9 }
@@ -56,9 +56,9 @@ export function completeBuild(adapter: GameAdapter, start: BuildConfig, items: G
     const found = optimize(adapter, assumed, items, aux, { objective: stage.objective, slots: free, pool: [...pool], limits, maxEvaluations: options.maxEvaluations })
     if (!found.feasible) continue
     let next = found.config
-    // Take back whatever this reason does not explain, so a later one can.
+    // Take back whatever this reason does not explain, so a later one can. What keeps the rest within the limits of the stage is explained.
     for (const slot of [...free].reverse()) if (next.slots[slot]) {
-      const without = put(next, slot, null), a = look(next, stage.objective, sign), b = look(without, stage.objective, sign)
+      const without = put(next, slot, null), a = look(next, stage.objective, sign), b = look(without, stage.objective, sign, stage.limits)
       if (b.legal && b.value >= a.value - 1e-9) next = without
     }
     next = { ...next, inputs: config.inputs }

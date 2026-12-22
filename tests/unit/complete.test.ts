@@ -34,6 +34,11 @@ describe('completeBuild', () => {
     expect(r.config.slots).toEqual({ a: 'sword', b: 'charm', c: 'zinc' })
     expect(r.reasons).toEqual({ b: 'by name', c: 'by name' })
   })
+  it('keeps an item that makes room for the others under the limit of a stage', () => {
+    const game: GameAdapter = { ...toy, metrics: [...toy.metrics, { ...metric('weight'), higherIsBetter: false, objective: false }], calculate(ctx) { const r = toy.calculate(ctx); return { ...r, metrics: { ...r.metrics, weight: Object.values(ctx.equipped).reduce((n, i) => n + (i.stats.weight ?? 0), 0) } } } }
+    const r = completeBuild(game, start('sword'), [sword, item('anvil', { defence: 9, weight: 5 }), item('balloon', { weight: -2 })], {}, { keep: 'attack', slots: [], last: 'by name', stages: [{ objective: 'defence', slots: ['b', 'c'], limits: [{ metric: 'weight', max: 3 }], why: 'defence' }] })
+    expect(Object.values(r.config.slots).sort()).toEqual(['anvil', 'balloon', 'sword'])
+  })
   it('leaves the conditions and what was already chosen alone', () => {
     const r = run([sword, fury, plate], 'sword')
     expect(r.config.inputs).toEqual({ angry: false })

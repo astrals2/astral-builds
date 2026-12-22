@@ -18,7 +18,9 @@ export const lordsOfTheFallen: GameBuilds = {
     search: points({ total: 153, damage: ['strength', 'agility', 'radiance', 'inferno'], keep: { vitality: 25, endurance: 18 }, spare: 'vitality', gear: [...RUNES, ...SHIELD], limits: LIGHT }),
     stages: () => [
       { objective: 'block_physical', slots: ['shield'], limits: LIGHT, why: 'Blocks the most physical damage' }, { objective: 'ehp', slots: SHIELD, limits: LIGHT, why: 'Raises effective health' },
-      { objective: 'def_total', slots: [...ARMOUR, ...SHIELD], limits: LIGHT, why: 'Highest defence found with weight load up to 75%' }, { objective: 'poise', slots: SHIELD, why: 'Raises poise' }, { objective: 'max_load', slots: SHIELD, why: 'Raises maximum weight' },
+      { objective: 'def_total', slots: [...ARMOUR, ...SHIELD, ...RUNES], limits: LIGHT, why: 'Highest defence found with weight load up to 75%' },
+      // The heaviest weapons leave no room under 75%.
+      { objective: 'def_total', slots: [...ARMOUR, ...SHIELD, ...RUNES], limits: [{ metric: 'load', max: 1 }], why: 'Highest defence found without going over the maximum weight' }, { objective: 'poise', slots: SHIELD, why: 'Raises poise' }, { objective: 'max_load', slots: SHIELD, why: 'Raises maximum weight' },
     ],
     steps: ['The build is for level 100, with at least 25 Vitality and 18 Endurance.', 'For each starting class, the best split of points was worked out exactly.'],
   },

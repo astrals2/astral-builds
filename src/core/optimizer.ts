@@ -26,6 +26,11 @@ export interface OptimizeResult {
 interface Rank { errors: number; score: number }
 const better = (a: Rank, b: Rank) => (a.errors !== b.errors ? a.errors < b.errors : a.score > b.score + 1e-9)
 
+/** How finely the room under a cap is divided. */
+const STEPS = 1000
+/** One choice in the knapsack, linked to the choice for the slot before. */
+interface Step { gain: number; id: string | null; from?: Step }
+
 /** Deterministic search: exhaustive when small enough, otherwise coordinate ascent with pair swaps. */
 export function optimize(adapter: GameAdapter, start: BuildConfig, items: GameItem[], aux: Record<string, unknown>, options: OptimizeOptions): OptimizeResult {
   const metric = adapter.metrics.find((m) => m.id === options.objective && m.objective)
@@ -85,7 +90,7 @@ export function optimize(adapter: GameAdapter, start: BuildConfig, items: GameIt
       }
       return improved
     }
-    for (let round = 0; round < 8; round++) {
+    const climb = () => { for (let round = 0; round < 8; round++) {
       while (pass()) { /* climb until no single change helps */ }
       if (evaluations >= cap) break
       // Escape combinations that only pay off together, such as set bonuses.
@@ -97,6 +102,35 @@ export function optimize(adapter: GameAdapter, start: BuildConfig, items: GameIt
           if (better(r, best)) { best = r; config = next; improved = true }
         }
       if (!improved) break
+    } }
+    climb()
+    // Under a cap, such as weight, the first good item can use up the room of the others. Treat the change each item makes as if it simply added up,
+    // solve that as a knapsack, and climb again from the answer.
+    const cap1 = options.limits?.find((l) => l.max != null && l.max > 0)
+    for (let round = 0; cap1 && slots.length > 1 && round < 4 && evaluations < cap; round++) {
+      const measure = (c: BuildConfig) => { evaluations++; const m = evaluateContext(adapter, contextFrom(c, index, aux)).result.metrics; return { gain: sign * (m[metric.id] ?? -Infinity), use: (m[cap1.metric] ?? 0) / cap1.max! } }
+      const home = config, before = best, now = measure(home), found: { config: BuildConfig; best: Rank }[] = []
+      const changes = slots.map((slot) => candidates(slot, home).map((id) => { const m = measure(set(home, slot.id, id)); return { id, gain: m.gain - now.gain, use: m.use - now.use } }).filter((x) => Number.isFinite(x.gain)))
+      if (changes.some((l) => !l.length)) break
+      const least = changes.map((l) => Math.min(...l.map((x) => x.use))), room = 1 - now.use - least.reduce((n, x) => n + x, 0)
+      if (!(room > 0)) break
+      let table: (Step | undefined)[] = [{ gain: 0, id: null }]
+      changes.forEach((list, i) => {
+        const next: typeof table = [], cost = list.map((x) => Math.ceil(((x.use - least[i]!) / room) * STEPS - 1e-6))
+        table.forEach((t, used) => { if (t) list.forEach((x, n) => { const to = used + cost[n]!; if (to <= STEPS && t.gain + x.gain > (next[to]?.gain ?? -Infinity)) next[to] = { gain: t.gain + x.gain, id: x.id, from: t } }) })
+        table = next
+      })
+      for (const share of [1, 0.97, 0.9]) {
+        const pick = table.slice(0, STEPS * share + 1).reduce((x, y) => (y && y.gain > (x?.gain ?? -Infinity) ? y : x), undefined)
+        if (!pick) continue
+        config = home
+        for (let i = slots.length - 1, at: Step = pick; i >= 0; i--, at = at.from!) config = set(config, slots[i]!.id, at.id)
+        best = rank(config); climb()
+        found.push({ config, best })
+      }
+      const top1 = found.reduce((x, y) => (better(y.best, x.best) ? y : x), { config: home, best: before })
+      config = top1.config; best = top1.best
+      if (!better(best, before)) break
     }
   }
 

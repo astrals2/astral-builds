@@ -3,6 +3,7 @@ import { compareResults, decodeBuild, encodeBuild, evaluate, sanitizeConfig } fr
 import { optimize } from '@/core/optimizer'
 import { diffDatasets } from '@/core/diff'
 import { eldenRing } from '@/games/elden-ring'
+import { adapters } from '@/games/registry'
 import { warframe } from '@/games/warframe'
 import { ctx, dataset } from '../helpers'
 
@@ -102,5 +103,16 @@ describe('diffDatasets', () => {
     const d = diffDatasets({ items: [item('a', 1), item('b', 1)] }, { items: [item('b', 2), item('c', 1)] })
     expect(d.added).toEqual(['c']); expect(d.removed).toEqual(['a'])
     expect(d.changed).toEqual([{ id: 'b', name: 'b', fields: [{ field: 'stats.raw', before: 1, after: 2 }] }])
+  })
+})
+
+describe('search under a weight cap', () => {
+  it.each([[5, 'physical'], [10, 'physical'], [15, 'poison'], [25, 'poise'], [30, 'magic']])('comes close to the exact best for %d weight and %s', (max, stat) => {
+    const d = dataset('dark-souls'), adapter = adapters['dark-souls']!, slots = adapter.slots.map((s) => s.id), size = max * 10
+    // Every total is a sum over the pieces, so a table over the weight gives the exact answer.
+    let table = Array<number>(size + 1).fill(0)
+    for (const s of slots) { const before = table, list = d.items.filter((i) => i.kind === s); table = before.map((none, w) => list.reduce((n, i) => { const rest = before[w - Math.round(i.stats.weight! * 10)]; return rest === undefined ? n : Math.max(n, rest + i.stats[stat]!) }, none)) }
+    const r = optimize(adapter, { slots: {}, inputs: {} }, d.items, d.aux, { objective: stat, slots, limits: [{ metric: 'weight', max }] })
+    expect(r.feasible).toBe(true); expect(r.score!).toBeGreaterThanOrEqual(table[size]! * 0.97)
   })
 })
