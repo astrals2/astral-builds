@@ -1,0 +1,46 @@
+{
+  "batch": "b18-a",
+  "games": ["dying-light", "dying-light-2", "anthem"],
+  "date": "2026-12-22",
+  "method": "WebSearch, GitHub public API via WebFetch (search and repo tree reads). Bash was denied for gh, so no download was kept. No recipe was written.",
+  "results": {
+    "dying-light": {
+      "state": "Rejected",
+      "source": null,
+      "recipe_written": false,
+      "numbers_found": "None under an open licence.",
+      "reason": "GitHub repositories returned are mods, cheats and save editors with no licence or no data table (GooseMcGee/DyingLight-GMod MIT is a Garry's Mod passthrough; Soul-Charge/dl1-safezone-weapons MIT changes safe-zone rules). Wiki results are wiki.gg (not used) and Nexus pages are mod documentation with no licence for data."
+    },
+    "dying-light-2": {
+      "state": "Rejected",
+      "source": null,
+      "recipe_written": false,
+      "numbers_found": "None under an open licence.",
+      "reason": "Lomeli12/DL2IDScript (MIT) is a Python script that generates a durability mod; its tree is DL2IDScript.py, LICENSE, README.md, .gitignore, build.bat, with no item or stat table. Other hits are unlicensed mods and tools, Nexus pages, or guides with no reuse terms."
+    },
+    "anthem": {
+      "state": "Rejected",
+      "source": "https://github.com/ianmitchell/anthem-builds",
+      "licence": "MIT (Copyright (c) 2019 Ian Mitchell), verified from the LICENSE file",
+      "recipe_written": false,
+      "numbers_found": "None.",
+      "reason": "Repository is a Javelin build-sharing tool. Its data directory holds only versions.json (stable 0.0.0) and empty version folders; no weapon, javelin or part numbers. The search found no CC0 or other openly licensed Anthem data set."
+    }
+  },
+  "urls_checked": [
+    "https://api.github.com/search/repositories?q=dying+light+weapons+in:name,description",
+    "https://api.github.com/search/repositories?q=dying+light+2+data+in:name,description",
+    "https://api.github.com/search/repositories?q=anthem+javelin+weapons+in:name,description",
+    "https://api.github.com/repos/ianmitchell/anthem-builds",
+    "https://api.github.com/repos/ianmitchell/anthem-builds/contents",
+    "https://api.github.com/repos/ianmitchell/anthem-builds/contents/data",
+    "https://raw.githubusercontent.com/ianmitchell/anthem-builds/master/LICENSE",
+    "https://api.github.com/repos/Lomeli12/DL2IDScript/git/trees/HEAD?recursive=1"
+  ],
+  "policy_notes": [
+    "wiki.gg was not used (dyinglight.wiki.gg appeared in search results only and was not fetched).",
+    "Fandom (anthem.fandom.com) appeared in search results only and was not fetched.",
+    "Game-file extraction and mod-pack data were not treated as licensed data."
+  ],
+  "next": "Ask the owner whether a permitted non-wiki.gg source may be used for Dying Light, Dying Light 2 and Anthem. Otherwise these games stay out of the catalogue."
+}

@@ -3,9 +3,9 @@
 - Games with builds: 66
 - Builds: 15584
 - Games in the catalogue: 120
-- Waiting: 480
-- Blocked: 2
-- Last commit: a7c54b4
+- Waiting: 479
+- Blocked: 3
+- Last commit: 1776952
 
 ## Builds per game
 
@@ -80,3 +80,4 @@
 
 - new-world: Same game as new-world-aeternum, already in the catalogue queue.
 - runescape: Same game as runescape-3, already in the catalogue queue.
+- dark-and-darker: darkanddarker.wiki.spellsandguns.com has Data:Weapon.json and Data:Armor.json, but its Terms of Use forbid automated scripts and agents, and say all rights reserved although the footer links CC BY-SA 4.0. Needs the site's permission. See research/b18-h.json.

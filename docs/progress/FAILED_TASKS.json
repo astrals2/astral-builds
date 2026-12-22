@@ -12,5 +12,11 @@
   "state": "Blocked",
   "reason": "Same game as runescape-3, already in the catalogue queue.",
   "attempts": 1
+ },
+ {
+  "slug": "dark-and-darker",
+  "name": "Dark and Darker",
+  "state": "Blocked",
+  "reason": "darkanddarker.wiki.spellsandguns.com has Data:Weapon.json and Data:Armor.json, but its Terms of Use forbid automated scripts and agents, and say all rights reserved although the footer links CC BY-SA 4.0. Needs the site's permission. See research/b18-h.json."
  }
 ]

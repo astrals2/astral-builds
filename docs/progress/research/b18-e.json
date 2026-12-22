@@ -1,0 +1,57 @@
+{
+  "batch": "b18-e",
+  "date": "2026-12-22",
+  "method": "WebSearch to find candidates; scripts/expansion/get.ts to download (raw files in .cache/research, not committed). No recipe written.",
+  "games": {
+    "monster-hunter-stories-2": {
+      "state": "Not usable: the only table-like source found is MIT for code only, and its data provenance is unlicensed. No recipe written.",
+      "source": {
+        "name": "te1/monsterbuddy (companion app), data/2 (MHST2 data as .json5)",
+        "url": "https://github.com/te1/monsterbuddy",
+        "licence": "Repository LICENSE is MIT (copyright 2026 te; verified via GitHub API, SPDX MIT). The data README (data/2/README.md) states no licence for the data.",
+        "download": ".cache/research/b18-e-mhs2-monsters.json5 (164,522 bytes; data/2/monsters.json5, 'Aptonoth' first entry, numbers such as maxHp 5, speed 3 verified by reading the file), plus b18-e-mhs2-readme.md and b18-e-data-readme.md"
+      },
+      "numbers_found": "Per-monster Monstie base stats (maxHp, speed, recovery, critRate), attack and defence values by element, rarity, habitat, weakness, egg colours. Verified in the downloaded file.",
+      "recipe_written": false,
+      "blocker": "The MIT licence is on the repository's code. The data README lists sources that have no licence or terms that do not cover redistribution: a Google Sheet by iSharingan and another by dorgesilas (no licence stated), Reddit posts, Kiranico (no licence stated), and the Monster Hunter Wiki on Fandom (CC BY-SA, but earlier batches hit HTTP 402/403 on Fandom, so it was not used). The data itself is game content owned by Capcom. An MIT grant on the code does not show that the author may license the data.",
+      "next": "Ask the owner whether a licence on the data itself (or permission from the Google Sheet authors) is acceptable. Alternatively find a dataset that states its own licence.",
+      "urls_checked": [
+        "https://github.com/te1/monsterbuddy (MIT on the repo; data README lists sources)",
+        "https://api.github.com/repos/te1/monsterbuddy/license (MIT)",
+        "https://api.github.com/repos/te1/monsterbuddy/git/trees/main?recursive=1 (data/2 file list)",
+        "https://gist.github.com/AsteriskAmpersand/6da310376fb4caba8a67196c610087b5 (gist, description 'MH Stories 2 Monster List', file gistfile1.txt; no licence field; not downloaded in full)"
+      ],
+      "tried": [
+        "WebSearch: Monster Hunter Stories 2 data github json open license weapons monsters",
+        "WebSearch: Monster Hunter Stories 2 monsters dataset CSV license CC BY-SA OR CC0 OR MIT",
+        "monsterhunterwiki.org MHST2 pages: not used. Its robots.txt disallows ClaudeBot for all paths, and the api.php call returned 403."
+      ]
+    },
+    "monster-hunter-now": {
+      "state": "Not found: no open-licensed data source. No recipe written.",
+      "source": {
+        "name": "No qualifying source. Candidate gist 'Monster Hunter Now items' (thinhbuzz, file mhn-items.json)",
+        "url": "https://gist.github.com/thinhbuzz/cb06f4231710d5fff6b1c117d215cfd8",
+        "licence": "None stated. A gist has no licence field and the metadata and content contain no licence text (checked via GitHub API; the file was not downloaded in full).",
+        "download": ".cache/research/b18-e-gist-mhnow.json (39,530 bytes, gist API metadata only)"
+      },
+      "numbers_found": "None used.",
+      "recipe_written": false,
+      "blocker": "The only items table found has no licence, so it is out of scope under the licence policy. Other hits are for Monster Hunter World, Freedom Unite or Stories 3 (MHWorldData, MHWDB docs, MH3DB), and their data is Capcom game content. MHWorldData code is MIT, but its data is not covered. monsterhunterwiki.org was not used (robots.txt disallows ClaudeBot; the API returned 403).",
+      "next": "Ask the owner whether a licence can be obtained for the gist author's data. Otherwise look for an MHNow dataset that names its own licence, or wait for the official game data to be published under an open licence.",
+      "urls_checked": [
+        "https://api.github.com/gists/cb06f4231710d5fff6b1c117d215cfd8 (description 'Monster Hunter Now items', file mhn-items.json, no licence)",
+        "https://monsterhunterwiki.org/robots.txt (ClaudeBot disallowed; not used further)"
+      ],
+      "tried": [
+        "WebSearch: Monster Hunter Now weapons data csv github license dataset",
+        "WebSearch: github Monster Hunter Now data repository weapons json MIT OR CC0 OR CC BY"
+      ]
+    }
+  },
+  "policy_notes": [
+    "No recipe written for either game: neither source states a licence that covers the data.",
+    "wiki.gg not used. Fandom not used (earlier batches saw HTTP 402/403). monsterhunterwiki.org not used for data: its robots.txt disallows ClaudeBot.",
+    "Downloads sit in .cache/research and are not committed."
+  ]
+}

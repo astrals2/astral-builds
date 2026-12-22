@@ -1,0 +1,49 @@
+{
+  "batch": "b18-c",
+  "date": "2026-12-22",
+  "method": "WebSearch, WebFetch of licence pages, and scripts/expansion/get.ts downloads of two CSV files from a Hugging Face dataset. No wiki.gg source was used. Fandom was not fetched.",
+  "games": {
+    "mount-and-blade-warband": {
+      "state": "Researching",
+      "source": {
+        "url": "https://huggingface.co/datasets/first-point/MountAndBlade-Data",
+        "file": "https://huggingface.co/datasets/first-point/MountAndBlade-Data/resolve/main/warband.csv",
+        "licence_stated": "MIT (dataset card metadata tag 'license: mit')",
+        "downloaded_to": ".cache/research/mb-warband-csv (3,949,537 bytes)"
+      },
+      "recipe_written": false,
+      "numbers_found": "Real weapon and armour numbers exist in the file (for example 'Weight Swing Thrust Speed Reach' and 'Weight Head Armor Body Armor Leg Armor' rows), confirmed by grep.",
+      "blocker": "The CSV is a flat text dump of Mount & Blade wiki pages (columns title,content; each row is one whole page as prose with infobox fields run together). It is not a structured item table, so it cannot be turned into a recipe without guessing field boundaries. Its content comes from a wiki, so the MIT tag on the dataset card may not cover the wiki text. The card names no upstream source. Owner decision needed before use."
+    },
+    "mount-and-blade-ii-bannerlord": {
+      "state": "Researching",
+      "source": {
+        "url": "https://huggingface.co/datasets/first-point/MountAndBlade-Data",
+        "file": "https://huggingface.co/datasets/first-point/MountAndBlade-Data/resolve/main/bannerlord.csv",
+        "licence_stated": "MIT (dataset card metadata tag 'license: mit')",
+        "downloaded_to": ".cache/research/mb-bannerlord-csv (2,876,085 bytes)"
+      },
+      "recipe_written": false,
+      "numbers_found": "Item lines with 'Base value' and 'Weight' fields exist (73 matching lines), confirmed by grep.",
+      "blocker": "Same problem as Warband: a flat wiki-text dump with no stated upstream licence, not a structured item table. Not used."
+    }
+  },
+  "rejected_sources": [
+    {
+      "url": "https://github.com/int19h/warbend",
+      "licence": "MIT",
+      "reason": "Python library for saved games. Its modules/Native folder is empty; the game module data is not in the repo, so it holds no item numbers."
+    },
+    {
+      "url": "https://github.com/Fellow93/RealisticBattleProject",
+      "licence": "none stated",
+      "reason": "Bannerlord mod source with XML folders, but no licence on the page or in the file listing. Not usable."
+    },
+    {
+      "url": "https://github.com/butr/Bannerlord.XmlSchemas",
+      "licence": "not checked",
+      "reason": "XSD schemas, not item data."
+    }
+  ],
+  "next": "Ask the owner whether a dataset that is a copy of wiki text, tagged MIT by an uploader, counts as licensed. If not, look for a structured item export with its own licence (for example a CC0 or MIT repo with a JSON or CSV of weapons)."
+}

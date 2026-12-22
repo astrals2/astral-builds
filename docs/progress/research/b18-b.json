@@ -1,0 +1,68 @@
+{
+  "batch": "b18-b",
+  "date": "2026-12-22",
+  "method": "WebSearch, WebFetch of the GitHub REST API search (repository name and description), and WebFetch of the candidate wikis and their robots.txt. No file was downloaded with scripts/expansion/get.ts because no candidate had a licence that covers game data. No recipe was written because no licensed numeric table was found.",
+  "games": {
+    "god-of-war-ragnarok": {
+      "state": "Researching",
+      "source": null,
+      "recipe_written": false,
+      "urls_checked": [
+        "https://api.github.com/search/repositories?q=%22god+of+war+ragnarok%22+in:name,description (168 results; the first 10 read. Repositories are mods, cheat tables, save editors, launchers and a website clone. Licences are MIT, GPL-3.0, NOASSERTION or none. None is a data repository of weapons, armour or stats.)",
+        "https://game8.co/games/God-of-War-Ragnarok (search result only, not fetched; commercial guide site with no reuse licence)",
+        "https://www.wikipedia.org/wiki/God_of_War_Ragnarok (search result only; prose article, no stat tables used)"
+      ],
+      "numbers_found": "None under an open licence. Search snippets name the six stats (Strength, Defense, Runic, Vitality, Luck, Cooldown) but give no values in a licensed source.",
+      "blocker": "No openly licensed God of War Ragnarok table with numbers was found. The GitHub hits are mods, cheat tools or save editors, which extract commercial game data and were not opened or run. The Fandom wiki was not used because it blocks automated access (robots.txt returned 403).",
+      "tried": [
+        "WebSearch: God of War Ragnarok weapons armor stats wiki license CC BY-SA",
+        "WebFetch: GitHub API repository search for 'god of war ragnarok' in name or description"
+      ],
+      "next": "Revisit only if a repository with an explicit LICENSE file (CC0, CC BY, MIT, Apache-2.0) and original, non-extracted data appears, or if the wiki owner grants permission."
+    },
+    "stellar-blade": {
+      "state": "Researching",
+      "source": null,
+      "recipe_written": false,
+      "urls_checked": [
+        "https://api.github.com/search/repositories?q=%22stellar+blade%22+in:name,description (138 results; the first 10 read. Repositories are modding guides, mods, save converters, speedrun tools and sound kits. Only the speedrun tools (Unlicense) and the sound kit (MIT) carry an open licence, and neither holds game stat data.)",
+        "https://stellarblade.fandom.com/wiki/Stellar_Blade_Wiki (WebFetch returned HTTP 402; no content read, licence not confirmed)",
+        "https://stellarblade.fandom.com/robots.txt (WebFetch returned HTTP 403; not read)"
+      ],
+      "numbers_found": "None under an open licence. Samurai Gamers and CheatCC gear lists carry stats but have no reuse licence in the snippets read.",
+      "blocker": "The Fandom wiki refuses automated access (403 on robots.txt, 402 on the page), so its licence and tables could not be checked, and access was not forced. Samurai Gamers and CheatCC state no licence. The mod repositories extract commercial game data.",
+      "tried": [
+        "WebSearch: Stellar Blade weapons stats wiki CC BY-SA license data",
+        "WebFetch: stellarblade.fandom.com robots.txt and the main wiki page",
+        "WebFetch: GitHub API repository search for 'stellar blade' in name or description"
+      ],
+      "next": "Only if the Fandom wiki's licence is confirmed in a way that is accessible without bypassing its access block, or the owner obtains written permission."
+    },
+    "kingdoms-of-amalur-reckoning": {
+      "state": "Researching",
+      "source": null,
+      "recipe_written": false,
+      "urls_checked": [
+        "https://api.github.com/search/repositories?q=%22kingdoms+of+amalur%22+in:name,description (22 results; the first 10 read. Repositories are save editors, a PAK dumper (GPL-3.0), VR and co-op mods, and cheat tables. The PAK dumper extracts commercial game assets and was not run.)",
+        "https://kingdomsofamalur.wiki.fextralife.com/Weapons (footer reads 'Contributions to Fextralife Wikis are licensed under a Custom License', copyright Valnet Inc.; the custom licence text was not available. The page lists weapon types and names, not numeric stats.)",
+        "https://amalur.fandom.com/wiki/Weapon (search result only, not fetched; Fandom access is blocked for automated clients)"
+      ],
+      "numbers_found": "None under an open licence. Fextralife's Greatsword, Faeblade and Sceptre pages carry base damage values, but the custom licence does not state reuse terms, so they were not used.",
+      "blocker": "Fextralife's contributions use a custom licence whose text was not available, so reuse cannot be confirmed. The Fandom wiki blocks automated access. The GitHub hits are save editors and modding tools for extracted commercial data.",
+      "tried": [
+        "WebSearch: Kingdoms of Amalur Reckoning weapons stats wiki CC BY-SA license",
+        "WebFetch: Fextralife Weapons page footer and licence statement",
+        "WebFetch: GitHub API repository search for 'kingdoms of amalur' in name or description"
+      ],
+      "next": "Read the full text of Fextralife's Custom License and the Fandom wiki's licence page, only through public pages, before any further download. Do not extract data from game files."
+    }
+  },
+  "policy_notes": [
+    "No licence was found that covers the game data of these three games.",
+    "wiki.gg was not used.",
+    "Fandom wikis refused automated access (403 and 402); access was not forced.",
+    "Fextralife uses a custom licence with no published reuse terms in the page read; it is not treated as open.",
+    "Mods, save editors, extractors and cheat tables were not downloaded or executed.",
+    "Game data extracted from the commercial games is not treated as licensed."
+  ]
+}

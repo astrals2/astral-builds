@@ -1,0 +1,50 @@
+{
+  "batch": "b18-d",
+  "date": "2026-12-22",
+  "method": "WebSearch and WebFetch, plus one get.ts download (MHGenDatabase LICENSE.txt, to read the licence scope). No game table was downloaded. No recipe was written, because no candidate table had a licence that covers its numbers.",
+  "games": {
+    "monster-hunter-generations": {
+      "state": "Researching",
+      "source": null,
+      "recipe_written": false,
+      "urls_checked": [
+        "https://github.com/gatheringhallstudios/MHGenDatabase (app source, MIT for the code; the README gives no data licence; the database ships as a SQLite asset, whose licence is not stated)",
+        "https://raw.githubusercontent.com/gatheringhallstudios/MHGenDatabase/master/LICENSE.txt (MIT, 'Copyright (c) 2014 DavianCorp'; it covers the Software, not the game data)",
+        "https://monsterhunterwiki.org/robots.txt (Content-Signal ai-train=no; ClaudeBot, anthropic-ai, GPTBot, CCBot and others set to Disallow: /; not fetched further, because this scout is an AI agent)",
+        "https://monsterhunterwiki.org/wiki/Monster_Hunter_Wiki:Copyrights (HTTP 403; licence not read)",
+        "https://monsterhunter.fandom.com/robots.txt (HTTP 403; not read)"
+      ],
+      "numbers_found": "None under a licence that covers reuse.",
+      "blocker": "The only open-source Generations app found (MHGenDatabase) is MIT for code. Its data is a SQLite asset with no stated licence, and the game data belongs to Capcom. The Monster Hunter Wiki refuses AI agents in robots.txt, and Fandom returned 403."
+    },
+    "monster-hunter-4-ultimate": {
+      "state": "Researching",
+      "source": null,
+      "recipe_written": false,
+      "urls_checked": [
+        "https://monsterhunter.fandom.com/wiki/Monster_Hunter_4_Ultimate (search result only; not fetched; Fandom robots.txt returned 403)",
+        "https://monsterhunterwiki.org/robots.txt (see the Generations entry; the same wiki)"
+      ],
+      "numbers_found": "None.",
+      "blocker": "Searches found no openly licensed MH4U weapon, armour or skill table. The results were game guides and wiki pages. The MHWorld and MHFU repos cover other games."
+    },
+    "monster-hunter-frontier": {
+      "state": "Researching",
+      "source": null,
+      "recipe_written": false,
+      "urls_checked": [
+        "https://github.com/DorielRivalet/wycademy (MIT for the project; its README says some assets come from MH Frontier Z and are used under fair use; no licence for the game data; not downloaded)",
+        "https://github.com/DorielRivalet/EZlion (MIT for the tooling; it is a data retrieval tool, not a data licence; not downloaded)",
+        "https://github.com/var-username/Monster-Hunter-Frontier-Patterns (LGPL-3.0; file formats only, no gear or weapon numbers)"
+      ],
+      "numbers_found": "None under a licence that covers reuse.",
+      "blocker": "Frontier data comes from Capcom's game. The open repos that cover it are either tooling under MIT or documentation of file formats. Their licences cover the code, not the numbers. Several Google Sheets appeared in search, but none showed a licence, so they were not used."
+    }
+  },
+  "policy_notes": [
+    "No licence was found that covers numeric weapon, armour or skill data for any of the three games.",
+    "wiki.gg was not used.",
+    "monsterhunterwiki.org was not fetched: its robots.txt disallows AI agents and sets ai-train=no.",
+    "Code licences (MIT, LGPL, GPL) were not treated as covering the game data they ship with."
+  ]
+}

@@ -1,0 +1,49 @@
+{
+  "batch": "b18-f",
+  "date": "2026-12-22",
+  "method": "WebSearch and WebFetch only. Bash was denied in this session (don't-ask mode), so scripts/expansion/get.ts was not run and nothing was downloaded to .cache/research. No recipe was written because no licensed numeric table was found. wiki.gg was not used.",
+  "games": {
+    "borderlands": {
+      "state": "Researching",
+      "source": null,
+      "recipe_written": false,
+      "urls_checked": [
+        "https://github.com/BLCM/DataDumper (GPL-3.0 per About and License section, COPYING.txt; ships dumper code and enums.dat; numbers come from running the commercial game, so the output is not licensed data)",
+        "https://github.com/mopioid/Borderlands-Live-Feed (live game state as JSON from a running game; no static weapon table)",
+        "https://borderlands.fandom.com/robots.txt (WebFetch returned HTTP 403; wiki not fetched, robots.txt not satisfied)",
+        "https://borderlands.fandom.com/wiki/Borderlands:_The_Pre-Sequel_Wiki (WebFetch returned HTTP 402; not fetched)"
+      ],
+      "numbers_found": "None usable. Gear numbers come from the commercial game files or from guides and wikis without a confirmed reuse licence.",
+      "blocker": "No openly licensed Borderlands weapon, item or stat table was found. The GitHub tools are licensed, but they produce data only by dumping a game the user owns, which is extraction from commercial game files and is not allowed. The Fandom wiki refused automated access (403 and 402).",
+      "tried": [
+        "WebSearch: Borderlands weapons data CSV json github open license dataset",
+        "WebSearch: Borderlands The Pre-Sequel gear data github license MIT CC0 json",
+        "WebSearch: Borderlands 2 Pre-Sequel item pool stats csv github repository MIT OR CC0 OR CC BY export",
+        "WebFetch: BLCM/DataDumper licence and contents",
+        "WebFetch: gibbed/Gibbed.BorderlandsOz licence and contents",
+        "WebFetch: borderlands.fandom.com robots.txt (403)"
+      ],
+      "next": "Revisit only if a repository ships Borderlands item tables under an explicit licence (CC0, CC BY, CC BY-SA, MIT or GPL) and was not produced by dumping the game. Check each LICENSE file before any download. Re-run the Fandom check only if robots.txt allows it, and do not work around a 403 or 402."
+    },
+    "borderlands-the-pre-sequel": {
+      "state": "Researching",
+      "source": null,
+      "recipe_written": false,
+      "urls_checked": [
+        "https://github.com/gibbed/Gibbed.BorderlandsOz (zlib licence per listing, LICENSE.txt present; tools to dump a running Pre-Sequel game; no pre-generated data tables seen on the page)",
+        "https://github.com/BLCM/DataDumper (GPL-3.0; supports The Pre-Sequel dumps but the output comes from the game, not shipped data)",
+        "https://github.com/BLCM/BLCMods/wiki (Pre-Sequel Container Reference; contents not read, and it describes game file containers, so it is not a licensed table)",
+        "https://borderlands.fandom.com/robots.txt (WebFetch returned HTTP 403; not fetched)"
+      ],
+      "numbers_found": "None usable.",
+      "blocker": "The only licensed repositories are dumping tools that need the commercial game. No openly licensed Pre-Sequel gear or stat table was found.",
+      "tried": [
+        "WebSearch: Borderlands The Pre-Sequel gear data github license MIT CC0 json",
+        "WebSearch: Borderlands 2 Pre-Sequel item pool stats csv github repository MIT OR CC0 OR CC BY export",
+        "WebSearch: borderlands.fandom.com Borderlands The Pre-Sequel weapons stats table licence CC BY-SA",
+        "WebFetch: gibbed/Gibbed.BorderlandsOz licence and contents"
+      ],
+      "next": "Same as borderlands. A licensed Pre-Sequel table would be needed, with a LICENSE file checked before download."
+    }
+  }
+}

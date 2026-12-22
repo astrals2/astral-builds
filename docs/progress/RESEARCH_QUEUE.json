@@ -980,176 +980,170 @@
   "name": "The Outer Worlds 2",
   "state": "Researching",
   "reason": "No licensed data table found. See research/b17-a.json.",
-  "attempts": 1
+  "attempts": 2
  },
  {
   "slug": "avowed",
   "name": "Avowed",
   "state": "Researching",
   "reason": "Only mods, cheats, unlicensed repositories and guide pages found. See research/b17-b.json.",
-  "attempts": 1
+  "attempts": 2
  },
  {
   "slug": "star-wars-jedi-fallen-order",
   "name": "Star Wars Jedi: Fallen Order",
   "state": "Researching",
   "reason": "No licensed numeric table found. See research/b17-c.json.",
-  "attempts": 1
+  "attempts": 2
  },
  {
   "slug": "star-wars-jedi-survivor",
   "name": "Star Wars Jedi: Survivor",
   "state": "Researching",
   "reason": "No licensed numeric table found. See research/b17-c.json.",
-  "attempts": 1
+  "attempts": 2
  },
  {
   "slug": "hogwarts-legacy",
   "name": "Hogwarts Legacy",
   "state": "Researching",
   "reason": "Sites with gear data forbid copying; open repositories hold no numbers. See research/b17-d.json.",
-  "attempts": 1
+  "attempts": 2
  },
  {
   "slug": "assassins-creed-origins",
   "name": "Assassin's Creed Origins",
   "state": "Researching",
   "reason": "The CC BY-SA weapon tables read for Odyssey and Valhalla also cover Origins, but its attributes are tiers without numbers, so only damage could be compared and builds would repeat. Armor and jewellery not checked. See research/b17-e.json.",
-  "attempts": 1
+  "attempts": 2
  },
  {
   "slug": "assassins-creed-shadows",
   "name": "Assassin's Creed Shadows",
   "state": "Source found",
   "reason": "The same weapon tables have Shadows (damage and perk percentages). They do not say which character uses which weapon, needed to avoid impossible builds; katana is used by both Naoe and Yasuke. The next step is a character table from a licensed page. See research/b17-g.json.",
-  "attempts": 1
+  "attempts": 2
  },
  {
   "slug": "god-of-war-2018",
   "name": "God of War (2018)",
   "state": "Researching",
   "reason": "No licensed armor or enchantment numbers found; the Fandom wiki was not read. See research/b17-h.json.",
-  "attempts": 1
+  "attempts": 2
  },
  {
   "slug": "god-of-war-ragnarok",
   "name": "God of War Ragnarök",
-  "state": "Pending",
-  "reason": "No source checked yet."
+  "state": "Researching",
+  "reason": "No licensed table found; GitHub results are mods and save editors. See research/b18-b.json."
  },
  {
   "slug": "dying-light",
   "name": "Dying Light",
-  "state": "Pending",
-  "reason": "No source checked yet."
+  "state": "Researching",
+  "reason": "No data table found in mods, cheats or save editors; wiki.gg not used. See research/b18-a.json."
  },
  {
   "slug": "dying-light-2",
   "name": "Dying Light 2 Stay Human",
-  "state": "Pending",
-  "reason": "No source checked yet."
+  "state": "Researching",
+  "reason": "Lomeli12/DL2IDScript (MIT) is a mod script with no item numbers. See research/b18-a.json."
  },
  {
   "slug": "stellar-blade",
   "name": "Stellar Blade",
-  "state": "Pending",
-  "reason": "No source checked yet."
- },
- {
-  "slug": "dark-and-darker",
-  "name": "Dark and Darker",
-  "state": "Pending",
-  "reason": "No source checked yet."
+  "state": "Researching",
+  "reason": "No licensed table found; the Fandom wiki refused access. See research/b18-b.json."
  },
  {
   "slug": "middle-earth-shadow-of-war",
   "name": "Middle-earth: Shadow of War",
-  "state": "Pending",
-  "reason": "No source checked yet."
+  "state": "Researching",
+  "reason": "No open dataset found; the Fandom wiki refused access. See research/b18-h.json."
  },
  {
   "slug": "kingdoms-of-amalur-reckoning",
   "name": "Kingdoms of Amalur: Reckoning",
-  "state": "Pending",
-  "reason": "No source checked yet."
+  "state": "Researching",
+  "reason": "No licensed table with weapon numbers found. See research/b18-b.json."
  },
  {
   "slug": "mount-and-blade-warband",
   "name": "Mount & Blade: Warband",
-  "state": "Pending",
-  "reason": "No source checked yet."
+  "state": "Researching",
+  "reason": "first-point/MountAndBlade-Data (tagged MIT) is an unattributed dump of wiki pages, so the tag may not cover the text; not a structured table. See research/b18-c.json."
  },
  {
   "slug": "mount-and-blade-ii-bannerlord",
   "name": "Mount & Blade II: Bannerlord",
-  "state": "Pending",
-  "reason": "No source checked yet."
+  "state": "Researching",
+  "reason": "Same unattributed wiki dump as Warband; no other licensed item table found. See research/b18-c.json."
  },
  {
   "slug": "dragons-crown",
   "name": "Dragon's Crown",
-  "state": "Pending",
-  "reason": "No source checked yet."
+  "state": "Researching",
+  "reason": "No open dataset found; the Fandom wiki refused access. See research/b18-h.json."
  },
  {
   "slug": "monster-hunter-generations",
   "name": "Monster Hunter Generations",
-  "state": "Pending",
-  "reason": "No source checked yet."
+  "state": "Researching",
+  "reason": "MHGenDatabase's MIT licence covers the app code; its data has no stated licence. See research/b18-d.json."
  },
  {
   "slug": "monster-hunter-4-ultimate",
   "name": "Monster Hunter 4 Ultimate",
-  "state": "Pending",
-  "reason": "No source checked yet."
+  "state": "Researching",
+  "reason": "No licensed weapon, armour or skill table found. See research/b18-d.json."
  },
  {
   "slug": "monster-hunter-frontier",
   "name": "Monster Hunter Frontier",
-  "state": "Pending",
-  "reason": "No source checked yet."
+  "state": "Researching",
+  "reason": "Wycademy and EZlion are MIT tooling; the numbers are extracts from the game with no licence. See research/b18-d.json."
  },
  {
   "slug": "monster-hunter-stories-2",
   "name": "Monster Hunter Stories 2: Wings of Ruin",
-  "state": "Pending",
-  "reason": "No source checked yet."
+  "state": "Researching",
+  "reason": "te1/monsterbuddy is MIT for code; its data comes from unlicensed sheets, Reddit and Kiranico. See research/b18-e.json."
  },
  {
   "slug": "monster-hunter-now",
   "name": "Monster Hunter Now",
-  "state": "Pending",
-  "reason": "No source checked yet."
+  "state": "Researching",
+  "reason": "Only a gist without a licence. See research/b18-e.json."
  },
  {
   "slug": "borderlands",
   "name": "Borderlands",
-  "state": "Pending",
-  "reason": "No source checked yet."
+  "state": "Researching",
+  "reason": "No licensed table; available tools only dump the running game. See research/b18-f.json."
  },
  {
   "slug": "borderlands-the-pre-sequel",
   "name": "Borderlands: The Pre-Sequel",
-  "state": "Pending",
-  "reason": "No source checked yet."
+  "state": "Researching",
+  "reason": "No licensed table; available tools only dump the running game. See research/b18-f.json."
  },
  {
   "slug": "anthem",
   "name": "Anthem",
-  "state": "Pending",
-  "reason": "No source checked yet."
+  "state": "Researching",
+  "reason": "ianmitchell/anthem-builds (MIT) ships no weapon or javelin numbers. See research/b18-a.json."
  },
  {
   "slug": "fallout-76",
   "name": "Fallout 76",
-  "state": "Pending",
-  "reason": "No source checked yet."
+  "state": "Researching",
+  "reason": "FWDekker/fo76-dumps has no licence and says Bethesda owns the contents; the wikis refuse automated access. See research/b18-g.json."
  },
  {
   "slug": "defiance",
   "name": "Defiance",
-  "state": "Pending",
-  "reason": "No source checked yet."
+  "state": "Researching",
+  "reason": "No dataset; fan sites disallow AI crawlers and show no reuse licence. See research/b18-g.json."
  },
  {
   "slug": "hunt-showdown",

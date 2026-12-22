@@ -1,0 +1,55 @@
+{
+  "batch": "b18-g",
+  "date": "2026-12-22",
+  "method": "WebSearch, then scripts/expansion/get.ts for GitHub pages, README, robots.txt and one page. No wiki.gg source used. No fandom page content was fetched because fallout.fandom.com and defiance.fandom.com returned 403 for robots.txt, so their rules could not be read.",
+  "games": {
+    "fallout-76": {
+      "state": "Blocked",
+      "source": null,
+      "recipe_written": false,
+      "urls_checked": [
+        "https://github.com/FWDekker/fo76-dumps (README and repo page downloaded; no licence file: raw LICENSE returned 404 on master and main; README copyright section says all dump contents are owned by Bethesda Softworks LLC; not usable as an open licence)",
+        "https://fallout.wiki/robots.txt (downloaded; Content-Signal ai-train=no, use=reference; Disallow: / for Claude-User and other AI agents; page content not fetched)",
+        "https://fallout.fandom.com/robots.txt (HTTP 403, rules unreadable; not fetched)",
+        "https://github.com/jambolo/fallout76 (converter from the wiki; licence not seen in search; not fetched)"
+      ],
+      "numbers_found": "None under an open licence.",
+      "blocker": "The only dump repository with Fallout 76 numbers states Bethesda ownership of its contents. Wiki sources (fallout.fandom.com, fallout.wiki) either refused robots.txt or disallow AI agents. No openly licensed perk or weapon table was found.",
+      "tried": [
+        "WebSearch: Fallout 76 weapons perks dataset github json CSV license",
+        "WebSearch: Fallout 76 weapon damage stats csv open license CC0 OR MIT OR CC BY dataset",
+        "WebSearch: Fallout 76 perks json github LICENSE MIT data repository",
+        "get.ts: FWDekker/fo76-dumps README, repo page, LICENSE (404)",
+        "get.ts: robots.txt for fallout.wiki and fallout.fandom.com"
+      ],
+      "next": "Check the licence on the fo76-dumps releases or wiki pages for the dumps only if the owner accepts Bethesda-owned data, which the project rules exclude. Otherwise look for a repo that is MIT, CC0 or CC BY and holds only its own tables."
+    },
+    "defiance": {
+      "state": "Blocked",
+      "source": null,
+      "recipe_written": false,
+      "urls_checked": [
+        "https://defiancedata.com/robots.txt (downloaded; Disallow: / for ClaudeBot, Claude-Web and other AI crawlers; no licence seen)",
+        "https://defiancedata.com/page=1400/defiance-2050-changes-from-defiance-classic (downloaded, 40,226 bytes; no licence or copyright line found by grep; not used for numbers)",
+        "https://camelot.allakhazam.com/robots.txt (downloaded; Disallow: / for ClaudeBot, anthropic-ai, ChatGPT-User and other AI agents; wiki contents not used)",
+        "https://defiance.fandom.com/robots.txt (HTTP 403, rules unreadable; not fetched)",
+        "https://www.wikipedia.org/wiki/Defiance_2050 (background only; no numeric item table)"
+      ],
+      "numbers_found": "None under an open licence.",
+      "blocker": "No GitHub or Kaggle dataset for Defiance 2050 weapons or perks was found. Trion Worlds states trademarks. The fan sites either disallow AI agents in robots.txt or could not be read, and none states a reuse licence.",
+      "tried": [
+        "WebSearch: Defiance 2050 weapons stats data github csv license open",
+        "WebSearch: Defiance Trion game weapons items data github repository license",
+        "WebSearch: Defiance 2050 game data json csv kaggle OR github weapons perks open dataset",
+        "get.ts: defiancedata.com robots.txt and changes page",
+        "get.ts: camelot.allakhazam.com robots.txt"
+      ],
+      "next": "Search GitHub for 'defiance' with 'datamine' or 'Ark Hunter' and read each LICENSE. Do not scrape the fan sites that disallow AI agents."
+    }
+  },
+  "policy_notes": [
+    "No recipe written: neither game has a table with numbers under an accepted licence.",
+    "wiki.gg not used. fallout.wiki, allakhazam and defiancedata.com were checked for robots.txt only and disallow AI agents, so their pages were not fetched for data.",
+    "Robots rules were read from robots.txt only where served; 403 responses were recorded, not bypassed."
+  ]
+}

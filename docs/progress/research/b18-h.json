@@ -1,0 +1,56 @@
+{
+  "scout": "b18-h",
+  "date": "2026-12-22",
+  "games": [
+    {
+      "slug": "dark-and-darker",
+      "state": "Blocked",
+      "review": "Main session, 2026-12-22: the site's Terms of Use (/Term_of_Use) forbid automated scripts and agents from querying it, forbid reproducing the site and say all rights reserved, which conflicts with the CC BY-SA footer link. Do not collect without the site's permission. The downloads in .cache are not used. The 'next' below is superseded.",
+      "source": {
+        "name": "Dark and Darker Wiki (darkanddarker.wiki.spellsandguns.com), page Data:Weapon.json",
+        "url": "https://darkanddarker.wiki.spellsandguns.com/Data:Weapon.json",
+        "api_url": "https://darkanddarker.wiki.spellsandguns.com/api.php?action=query&prop=revisions&titles=Data:Weapon.json&rvprop=content&rvslots=main&format=json",
+        "licence": "CC BY-SA 4.0 (footer 'Copyright Policy' link points to creativecommons.org/licenses/by-sa/4.0/)",
+        "robots_txt": "HTTP 404 (no robots.txt found)",
+        "format": "MediaWiki JSON data page (contentmodel json), 1.49 MB, downloaded to .cache/research/dd-weapon.json",
+        "verified": "Arming Sword physical base weapon damage is a list of seven range strings from '26~29' to '38~41'; sell prices present per rarity."
+      },
+      "recipe_written": false,
+      "tried": [
+        "WebSearch: Dark and Darker items stats dataset json github license (no GitHub dataset with a licence)",
+        "WebFetch darkanddarker.wiki.spellsandguns.com Data:Weapon.json and footer: CC BY-SA 4.0",
+        "Download via scripts/expansion/get.ts api.php query of Data:Weapon.json (ok)",
+        "Camelot Herald item database: Dark Age of Camelot data, unrelated, not used"
+      ],
+      "blocker": "The weapon data gives per-level damage as range strings (e.g. '26~29'), not single numbers, and it covers weapons only. A recipe needs one number per stat and armour, class or build tables; the recipe format cannot read these without a rule for choosing a level, which is a decision for the owner. Armour and class data were not located on this page.",
+      "next": "Check Data:Utility.json and any armour or class Data pages on the same wiki, confirm the licence on the wiki's own licence page, then decide the rule for range values (e.g. store min and max as two stats). wiki.gg was not used."
+    },
+    {
+      "slug": "middle-earth-shadow-of-war",
+      "state": "Blocked",
+      "source": null,
+      "recipe_written": false,
+      "tried": [
+        "WebSearch: Shadow of War gear runes stats data json csv github open license (no open dataset)",
+        "WebFetch shadowofwar.fandom.com/wiki/Shadow_of_War_Wiki: HTTP 402 Payment Required, not collected",
+        "Fextralife weapons and runes pages: commercial wiki, no open licence stated; not collected"
+      ],
+      "blocker": "No openly licensed dataset with numeric weapon, rune or gear stats was found. The Fandom wiki refused access (HTTP 402), so its CC BY-SA status could not be checked and its data was not collected.",
+      "next": "Ask the owner whether a CC BY-SA Fandom wiki may be used if its robots.txt and terms allow it, or leave gear and runes as null with a reason."
+    },
+    {
+      "slug": "dragons-crown",
+      "state": "Blocked",
+      "source": null,
+      "recipe_written": false,
+      "tried": [
+        "WebSearch: Dragon's Crown unit stats data json github license (no dataset)",
+        "WebFetch dragons-crown.fandom.com/wiki/Sorceress: HTTP 402 Payment Required, not collected",
+        "WebFetch dragons-crown.fandom.com/robots.txt: HTTP 403 Forbidden, not collected",
+        "Prima Games and Siliconera class ratings: guide sites with no open licence and conflicting values (Fighter STR S per Siliconera, Amazon STR A per Prima); not collected"
+      ],
+      "blocker": "No openly licensed dataset for Dragon's Crown was found. The Fandom wiki refused access (402 and 403), so its licence and content could not be checked. Guide sites disagree on starting ratings and are not openly licensed.",
+      "next": "Ask the owner whether a CC BY-SA Fandom wiki may be used if its terms allow it; otherwise leave class ratings as null with a reason."
+    }
+  ]
+}

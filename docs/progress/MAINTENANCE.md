@@ -12,3 +12,5 @@
 - Owner to confirm before publishing: the Assassin's Creed Wiki states CC BY-SA 4.0 in its footer and GFDL on its copyright page. Valhalla there lacks a second hand, shields and armor.
 - Batch 17: the scouts were denied Bash again in at least one run, and the main session was denied `node -e`.
 - Batch 16: the scouts were denied Bash again, and the main session was denied a chained shell command (single commands ran).
+- Batch 18: delete `.cache/research/dd-*.json` (not in git): the Dark and Darker wiki's terms forbid automated requests. The scout, and then the main session before reading the terms, queried its API. Owner may ask the site for permission.
+- Batch 18: Bash was again denied to some scouts, and the main session was denied a chained command with `python -I`.
