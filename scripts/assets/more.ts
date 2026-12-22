@@ -1,9 +1,20 @@
+import { execFileSync } from 'node:child_process'
+import { mkdtempSync, rmSync } from 'node:fs'
+import { tmpdir } from 'node:os'
+import { join } from 'node:path'
 /** More picture sources, one function per game family. A URL is only kept if its server answers it. */
 import { byName, json, key, path, table, type Lookup, type Source } from './lib'
 
 type Any = any // eslint-disable-line @typescript-eslint/no-explicit-any
 const raw = 'https://raw.githubusercontent.com'
-const tree = async (repo: string, branch: string): Promise<string[]> => (await json(`https://api.github.com/repos/${repo}/git/trees/${branch}?recursive=1`)).tree.map((t: Any) => t.path)
+/** File names of a repository, read from a bare clone: the listing API allows only 60 calls an hour. */
+const tree = async (repo: string, branch: string): Promise<string[]> => {
+  const dir = mkdtempSync(join(tmpdir(), 'tree-'))
+  try {
+    execFileSync('git', ['clone', '--quiet', '--depth=1', '--filter=blob:none', '--no-checkout', ...(branch === 'HEAD' ? [] : ['--branch', branch]), `https://github.com/${repo}.git`, dir])
+    return execFileSync('git', ['-C', dir, '-c', 'core.quotePath=false', 'ls-tree', '-r', '--name-only', 'HEAD'], { encoding: 'utf8', maxBuffer: 1 << 28 }).split('\n').filter(Boolean)
+  } finally { rmSync(dir, { recursive: true, force: true }) }
+}
 const file = (p: string) => p.split('/').pop()!.replace(/\.\w+$/, '')
 
 const pokemon: Source = async () => {
@@ -156,12 +167,13 @@ const torchlight: Source = async () => {
   const repo = `${raw}/Faust404/Torchlight-2-Database/HEAD`
   // Names are in the CSV next to the icon; fields are quoted, and only the first five are needed.
   const rows = (await (await fetch(`${repo}/data/csv/items.csv`)).text()).split('\n').map((l) => l.split('","'))
-  return byName(table(rows.map((c) => [c[3], c[1] ? `${repo}/data/icons/${c[1].toLowerCase()}.png` : undefined])))
+  const icons = new Map((await tree('Faust404/Torchlight-2-Database', 'HEAD')).filter((p) => /^data\/icons\/.+\.png$/.test(p)).map((p) => [key(file(p)), `${repo}/${path(p)}`]))
+  return byName(table(rows.map((c) => [c[4], icons.get(key(c[1] ?? ''))])))
 }
 
 /** Icons are named class-skill. */
 const borderlands: Source = async () => {
-  const rows = table((await tree('seigler/bl2skills.com', 'HEAD')).filter((p) => /^icons\/.+\.png$/.test(p)).map((p) => [file(p), `${raw}/seigler/bl2skills.com/HEAD/${p}`]))
+  const rows = table((await tree('seigler/bl2skills.com', 'HEAD')).filter((p) => /^icons\/.+\.png$/.test(p)).map((p) => [file(p).replace(/-\d+$/, ''), `${raw}/seigler/bl2skills.com/HEAD/${p}`]))
   return (i) => rows.get(key(((i.data?.classes as string[] | undefined)?.[0] ?? '') + i.name))
 }
 
