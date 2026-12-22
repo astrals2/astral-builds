@@ -268,12 +268,6 @@
   "reason": "No source checked yet."
  },
  {
-  "slug": "arknights",
-  "name": "Arknights",
-  "state": "Source verified",
-  "reason": "PRTS wiki, CC BY-NC-SA 4.0, API allowed by robots.txt. Operator pages carry max stats, modules and English names; skill text is Chinese."
- },
- {
   "slug": "raid-shadow-legends",
   "name": "Raid: Shadow Legends",
   "state": "Pending",

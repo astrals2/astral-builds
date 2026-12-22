@@ -12,6 +12,7 @@ This project is free and non-commercial.
 | `cataclysm-dda` | CleverRaven/Cataclysm-DDA | CC BY-SA 3.0 | Credit the Cataclysm: Dark Days Ahead contributors, link the repository and share adapted data under the same licence. Changed by us: fields selected and converted to JSON by `scripts/ingest/sources/cataclysm-dda.ts`. |
 | `yu-gi-oh-master-duel` | YGOPRODeck API | Free to use (API guide) | Credit and link to https://ygoprodeck.com. Card names and text © Konami; this project is not affiliated. No card images. |
 | `fire-emblem-heroes` | [Fire Emblem Wiki](https://fireemblemwiki.org/wiki/Category:Heroes_stat_pages), its contributors | GFDL 1.3 (`licences/GFDL-1.3.txt`) | Both files stay under GFDL 1.3, with no invariant sections or cover texts. Attribution and a link to each hero's page. Changed by us: fields selected and converted to JSON by `scripts/ingest/sources/fire-emblem-heroes.ts`. Fire Emblem © Nintendo / Intelligent Systems; this project is not affiliated. No images. |
+| `arknights` | [PRTS wiki](https://prts.wiki), its contributors | CC BY-NC-SA 4.0 | Attribution and a link to each operator's page, non-commercial use, adapted data shared under the same licence. Changed by us: fields selected and converted to JSON by `scripts/ingest/sources/arknights.ts`. Arknights © Hypergryph; this project is not affiliated. No images or story text. |
 | `torchlight-ii` | Faust404/Torchlight-2-Database | GPL-3.0 | Same as above, with `scripts/ingest/sources/torchlight-ii.ts`. |
 | `terraria` | Official Terraria Wiki, through Terraria-Dataset | CC BY-NC-SA | Attribution to the wiki, non-commercial use, adapted data shared under the same licence. |
 | `palworld` | PalSphere | PalSphere Data License | Credit and link to https://palsphere.app, non-commercial use. |
@@ -22,4 +23,4 @@ This project is free and non-commercial.
 L2Solo is a fork of an older emulator. Whether its item tables came from a GPL data pack was not established.
 
 ## If the project ever becomes commercial
-`terraria` and `palworld` must be removed or licensed first.
+`terraria`, `palworld` and `arknights` must be removed or licensed first.

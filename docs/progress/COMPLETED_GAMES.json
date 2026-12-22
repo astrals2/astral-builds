@@ -5,6 +5,11 @@
   "builds": 200
  },
  {
+  "slug": "arknights",
+  "state": "Completed",
+  "builds": 959
+ },
+ {
   "slug": "battle-for-wesnoth",
   "state": "Completed",
   "builds": 28

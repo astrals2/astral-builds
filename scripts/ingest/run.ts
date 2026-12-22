@@ -54,6 +54,7 @@ const SOURCES: Record<string, () => Promise<GameDataset>> = {
   'cataclysm-dda': async () => (await import('./sources/cataclysm-dda')).cataclysmDda(),
   'yu-gi-oh-master-duel': async () => (await import('./sources/yu-gi-oh-master-duel')).yuGiOhMasterDuel(),
   'fire-emblem-heroes': async () => (await import('./sources/fire-emblem-heroes')).fireEmblemHeroes(),
+  arknights: async () => (await import('./sources/arknights')).arknights(),
   ...pokemonSources,
   'destiny-2': async () => (await import('./sources/destiny')).destiny2(),
 }

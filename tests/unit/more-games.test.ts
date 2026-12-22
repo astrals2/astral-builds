@@ -601,6 +601,25 @@ describe('Fire Emblem Heroes', () => {
   })
 })
 
+describe('Arknights', () => {
+  const page = `{{CharinfoV2\n|干员名=x\n|干员外文名=Amiya\n|稀有度=4\n|职业=术师\n}}\n{{属性\n|部署费用=18→20\n|阻挡数=1\n|攻击速度=1.6s\n|精英0_满级_攻击=390\n|精英2_满级_生命上限=1480\n|精英2_满级_攻击=612\n|精英2_满级_防御=121\n|精英2_满级_法术抗性=20\n|信赖加成_生命上限=200\n|信赖加成_攻击=70\n|模组1数据=max_hp:150;atk:50\n}}\n{{技能2\n|技能名=甲\n|技能名en=Chimera\n|技能7消耗=130\n|技能专精3初始=15\n|技能专精3消耗=120\n|技能专精3持续=30\n}}\n{{模组\n|名称=badge\n}}\n{{模组\n|名称=m\n|类型=CCR-Y\n}}`
+  it('reads an operator at the highest elite stage, with trust, skills at mastery 3 and modules', async () => {
+    const { arknightsItems } = await import('../../scripts/ingest/sources/arknights')
+    const items = arknightsItems([page])
+    expect(items.map((i) => [i.kind, i.name])).toEqual([['operator', 'Amiya'], ['skill', 'Chimera'], ['module', 'Amiya module CCR-Y']])
+    expect(items[0]!.stats).toMatchObject({ hp: 1680, atk: 682, def: 121, res: 20, cost: 20, block: 1, interval: 1.6, rarity: 5 })
+    expect(items[1]!.stats).toEqual({ sp_initial: 15, sp_cost: 120, duration: 30 })
+    expect(items[2]!.stats).toEqual({ hp: 150, atk: 50 })
+  })
+  it('adds the module to the operator and works out attack per second', () => {
+    const data = dataset('arknights'), part = data.items.find((i) => i.kind === 'module' && i.stats.atk && !i.stats.attack_speed)!
+    const op = data.items.find((i) => i.id === (part.data!.classes as string[])[0])!
+    const m = run('arknights', { class: op.id, module: part.id }).result.metrics
+    expect(m.atk).toBe(op.stats.atk! + part.stats.atk!)
+    expect(m.atk_per_second).toBeCloseTo(m.atk! / op.stats.interval!, 6)
+  })
+})
+
 describe('Cataclysm: Dark Days Ahead', () => {
   it('gives a weapon the styles that accept it, following copy-from', async () => {
     const { cddaItems } = await import('../../scripts/ingest/sources/cataclysm-dda')

@@ -14,8 +14,8 @@
   "reason": "raeneau/DeadCells-DatabaseInfo (MIT, 2023) checked: it has internal ids and French names, not the official English names, and weapon files hold only hit data. Needs a source of the English names. Fandom answers 402/403 to automated reading."
  },
  "arknights": {
-  "state": "Source verified",
-  "reason": "PRTS wiki, CC BY-NC-SA 4.0, API allowed by robots.txt. Operator pages carry max stats, modules and English names; skill text is Chinese."
+  "state": "Completed",
+  "reason": "959 operator and skill builds from PRTS wiki (CC BY-NC-SA 4.0). Skill descriptions are Chinese only and are left out."
  },
  "blue-archive": {
   "state": "Researching",

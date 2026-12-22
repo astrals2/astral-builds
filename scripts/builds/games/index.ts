@@ -43,6 +43,7 @@ import { heroesOfTheStorm } from './heroes-of-the-storm'
 import { cataclysmDda } from './cataclysm-dda'
 import { yuGiOhMasterDuel } from './yu-gi-oh-master-duel'
 import { fireEmblemHeroes } from './fire-emblem-heroes'
+import { arknights } from './arknights'
 import { pokemonBuilds } from './pokemon'
 
 export type Quick = Pick<Spec, 'title' | 'category' | 'objective' | 'equip' | 'summary' | 'when'> & Partial<Pick<Spec, 'avoid' | 'adapt' | 'inputs' | 'slots' | 'pool' | 'allocate' | 'limits'>>
@@ -95,5 +96,6 @@ export const GAMES: Record<string, GameBuilds> = {
   'cataclysm-dda': cataclysmDda,
   'yu-gi-oh-master-duel': yuGiOhMasterDuel,
   'fire-emblem-heroes': fireEmblemHeroes,
+  arknights,
   ...pokemonBuilds,
 }

@@ -1,15 +1,16 @@
 # Progress
 
-- Games with builds: 56
-- Builds: 14311
+- Games with builds: 57
+- Builds: 15270
 - Games in the catalogue: 115
-- Waiting: 492
+- Waiting: 491
 - Blocked: 0
-- Last commit: a084f70
+- Last commit: 2020050
 
 ## Builds per game
 
 - arcane-odyssey: 200
+- arknights: 959
 - battle-for-wesnoth: 28
 - borderlands-2: 136
 - cataclysm-dda: 31
