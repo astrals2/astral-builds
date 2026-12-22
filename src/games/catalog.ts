@@ -63,7 +63,7 @@ export const catalog: CatalogGame[] = [
   g("Looter shooters, co-op and hunting", "helldivers", "Helldivers", []),
   g("Looter shooters, co-op and hunting", "the-first-descendant", "The First Descendant", ["tfd"]),
   g("Looter shooters, co-op and hunting", "tom-clancys-the-division", "Tom Clancy's The Division", []),
-  g("Looter shooters, co-op and hunting", "tom-clancys-the-division-2", "Tom Clancy's The Division 2", ["td2"]),
+  g("Looter shooters, co-op and hunting", "tom-clancys-the-division-2", "Tom Clancy's The Division 2", ["td2"], "available", ""),
   g("Looter shooters, co-op and hunting", "borderlands-2", "Borderlands 2", ["bl2"]),
   g("Looter shooters, co-op and hunting", "borderlands-3", "Borderlands 3", ["bl3"]),
   g("Looter shooters, co-op and hunting", "borderlands-4", "Borderlands 4", ["bl4"]),

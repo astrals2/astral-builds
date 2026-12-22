@@ -24,10 +24,11 @@ import { pathOfExile } from './path-of-exile'
 import { pathOfExile2 } from './path-of-exile-2'
 import { diablo3 } from './diablo-iii'
 import { diablo4 } from './diablo-iv'
+import { division2 } from './tom-clancys-the-division-2'
 import { warframe } from './warframe'
 
 /** The only place that lists adapters. Adding a game means adding a line here. */
 export const adapters: Record<string, GameAdapter> = Object.fromEntries(
-  [eldenRing, monsterHunterWorld, monsterHunterWilds, warframe, genshinImpact, destiny2, helldivers2, leagueOfLegends, dota2, mobileLegends, honkaiStarRail, zenlessZoneZero, summonersWar, epicSeven, darkSouls3, lordsOfTheFallen, dofus, wakfu, monsterHunterRise, monsterHunterGenerationsUltimate, diablo2Resurrected, worldOfWarcraftClassic, pathOfExile, pathOfExile2, diablo3, diablo4].map((a) => [a.slug, a]),
+  [eldenRing, monsterHunterWorld, monsterHunterWilds, warframe, genshinImpact, destiny2, helldivers2, leagueOfLegends, dota2, mobileLegends, honkaiStarRail, zenlessZoneZero, summonersWar, epicSeven, darkSouls3, lordsOfTheFallen, dofus, wakfu, monsterHunterRise, monsterHunterGenerationsUltimate, diablo2Resurrected, worldOfWarcraftClassic, pathOfExile, pathOfExile2, diablo3, diablo4, division2].map((a) => [a.slug, a]),
 )
 export const getAdapter = (slug: string): GameAdapter | undefined => (Object.hasOwn(adapters, slug) ? adapters[slug] : undefined)

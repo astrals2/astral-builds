@@ -309,3 +309,23 @@ describe('Diablo IV', () => {
     expect(errors(run('diablo-iv', { class: 'class-barbarian', skill: 'barbarian-rend', 'weapon-3': weapon.id }))).toEqual([])
   })
 })
+
+describe('The Division 2', () => {
+  const d2 = (slots: Record<string, string>, inputs = {}) => run('tom-clancys-the-division-2', slots, inputs)
+  it('adds attributes, caps the critical chance and multiplies by talents', () => {
+    const m = d2({ 'mask-core': 'core-weapon-damage', 'mask-1': 'attribute-critical-hit-chance', 'mask-2': 'attribute-critical-hit-damage', 'chest-talent': 'chest-talent-perfect-glass-cannon' }, { headshots: 0 }).result.metrics
+    expect(m.weapon_damage).toBeCloseTo(15, 6); expect(m.crit_chance).toBeCloseTo(6, 6)
+    expect(m.weapon_power).toBeCloseTo(1.15 * 1.3 * (1 + 0.06 * 0.12), 6)
+    const six = Object.fromEntries(['mask', 'backpack', 'chest', 'gloves', 'holster', 'kneepads'].flatMap((p) => [[`${p}-1`, 'attribute-critical-hit-chance']]).concat([['mask-mod', 'mod-critical-hit-chance'], ['chest-mod', 'mod-critical-hit-chance'], ['backpack-mod', 'mod-critical-hit-chance'], ['weapon-talent', 'weapon-talent-perfect-finisher']]))
+    expect(d2(six).result.metrics.crit_chance).toBe(60)
+  })
+  it('refuses the same attribute twice on a piece, the same skill twice and the mod of another skill', () => {
+    expect(errors(d2({ 'mask-1': 'attribute-health', 'mask-2': 'attribute-health' }))).toEqual(['mask-1', 'mask-2'])
+    expect(errors(d2({ 'skill-1': 'turret-assault', 'skill-2': 'turret-sniper' }))).toEqual(['skill-2'])
+    const mod = dataset('tom-clancys-the-division-2').items.find((i) => i.kind === 'skill-mod' && i.data!.skill === 'hive')!
+    expect(errors(d2({ 'skill-1': 'turret-assault', 'skill-1-mod-1': mod.id }))).toEqual(['skill-1-mod-1'])
+  })
+  it('keeps talents that only change a gear set out', () => {
+    expect(dataset('tom-clancys-the-division-2').items.some((i) => /Best Buds|Blessed/.test(i.name))).toBe(false)
+  })
+})
