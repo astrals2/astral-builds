@@ -1455,217 +1455,233 @@
   "slug": "heaven-burns-red",
   "name": "Heaven Burns Red",
   "state": "Researching",
-  "reason": "Only fan wikis and guide sites without a data licence. See research/b21-a.json."
+  "reason": "Only fan wikis and guide sites without a data licence. See research/b21-a.json.",
+  "attempts": 1
  },
  {
   "slug": "rage-of-bahamut",
   "name": "Rage of Bahamut",
   "state": "Researching",
-  "reason": "Only encyclopedia and wiki pages without a data licence. See research/b21-a.json."
+  "reason": "Only encyclopedia and wiki pages without a data licence. See research/b21-a.json.",
+  "attempts": 1
  },
  {
   "slug": "octopath-traveler-champions-of-the-continent",
   "name": "Octopath Traveler: Champions of the Continent",
   "state": "Researching",
-  "reason": "Only fan sites and spreadsheets without a licence. See research/b21-b.json."
+  "reason": "Only fan sites and spreadsheets without a licence. See research/b21-b.json.",
+  "attempts": 1
  },
  {
   "slug": "seven-deadly-sins-grand-cross",
   "name": "The Seven Deadly Sins: Grand Cross",
   "state": "Researching",
-  "reason": "No data repository for this game was found. See research/b21-b.json."
+  "reason": "No data repository for this game was found. See research/b21-b.json.",
+  "attempts": 1
  },
  {
   "slug": "destiny-child",
   "name": "Destiny Child",
   "state": "Researching",
-  "reason": "The only data repository has no licence and its JSON returns 404. See research/b21-c.json."
+  "reason": "The only data repository has no licence and its JSON returns 404. See research/b21-c.json.",
+  "attempts": 1
  },
  {
   "slug": "sinoalice",
   "name": "SINoALICE",
   "state": "Researching",
-  "reason": "No licensed repository or datamine found. See research/b21-c.json."
+  "reason": "No licensed repository or datamine found. See research/b21-c.json.",
+  "attempts": 1
  },
  {
   "slug": "magia-record",
   "name": "Magia Record: Puella Magi Madoka Magica Side Story",
   "state": "Researching",
-  "reason": "No open table of characters or equipment found. See research/b21-d.json."
+  "reason": "No open table of characters or equipment found. See research/b21-d.json.",
+  "attempts": 1
  },
  {
   "slug": "princess-connect-re-dive",
   "name": "Princess Connect! Re:Dive",
   "state": "Researching",
-  "reason": "Expugn/priconne-diff has no licence; an MIT scraper does not cover the fan wiki numbers. See research/b21-d.json."
+  "reason": "Expugn/priconne-diff has no licence; an MIT scraper does not cover the fan wiki numbers. See research/b21-d.json.",
+  "attempts": 1
  },
  {
   "slug": "kantai-collection",
   "name": "Kantai Collection",
   "state": "Researching",
-  "reason": "KC3Kai (MIT) ships no ship tables; no other usable dataset. See research/b21-e.json."
+  "reason": "KC3Kai (MIT) ships no ship tables; no other usable dataset. See research/b21-e.json.",
+  "attempts": 1
  },
  {
   "slug": "pokemon-legends-arceus",
   "name": "Pokémon Legends: Arceus",
   "state": "Researching",
-  "reason": "Pokemon Showdown has no Legends: Arceus data, only some Hisui forms under generation 8. See research/b21-e.json."
+  "reason": "Pokemon Showdown has no Legends: Arceus data, only some Hisui forms under generation 8. See research/b21-e.json.",
+  "attempts": 1
  },
  {
   "slug": "pokemon-legends-z-a",
   "name": "Pokémon Legends: Z-A",
   "state": "Researching",
-  "reason": "Showdown gen9legends overrides only three species, so there is no complete list. See research/b21-f.json."
+  "reason": "Showdown gen9legends overrides only three species, so there is no complete list. See research/b21-f.json.",
+  "attempts": 1
  },
  {
   "slug": "baldurs-gate",
   "name": "Baldur's Gate",
   "state": "Researching",
-  "reason": "No open dataset found; Fandom and Nexus refused. See research/b21-f.json."
+  "reason": "No open dataset found; Fandom and Nexus refused. See research/b21-f.json.",
+  "attempts": 1
  },
  {
   "slug": "baldurs-gate-2",
   "name": "Baldur's Gate II: Shadows of Amn",
   "state": "Researching",
-  "reason": "No open dataset found; Fandom refused. See research/b21-g.json."
+  "reason": "No open dataset found; Fandom refused. See research/b21-g.json.",
+  "attempts": 1
  },
  {
   "slug": "baldurs-gate-3",
   "name": "Baldur's Gate 3",
   "state": "Source found",
-  "reason": "bg3.wiki (CC BY-SA / BY-NC-SA) has the numbers, but Larian content falls under its Fan Content Policy and no class build source was found. Owner decision. See research/b21-g.json."
+  "reason": "bg3.wiki (CC BY-SA / BY-NC-SA) has the numbers, but Larian content falls under its Fan Content Policy and no class build source was found. Owner decision. See research/b21-g.json.",
+  "attempts": 1
  },
  {
   "slug": "divinity-original-sin",
   "name": "Divinity: Original Sin",
   "state": "Researching",
-  "reason": "The only licensed repository found is a UI mod without item tables. See research/b21-h.json."
+  "reason": "The only licensed repository found is a UI mod without item tables. See research/b21-h.json.",
+  "attempts": 1
  },
  {
   "slug": "divinity-original-sin-2",
   "name": "Divinity: Original Sin 2",
   "state": "Researching",
-  "reason": "No licensed stat tables found; Fandom refused. See research/b21-h.json."
+  "reason": "No licensed stat tables found; Fandom refused. See research/b21-h.json.",
+  "attempts": 1
  },
  {
   "slug": "pillars-of-eternity",
   "name": "Pillars of Eternity",
-  "state": "Pending",
-  "reason": "No source checked yet."
+  "state": "Researching",
+  "reason": "No licensed table verified; Fandom refused. See research/b22-a.json."
  },
  {
   "slug": "pillars-of-eternity-2-deadfire",
   "name": "Pillars of Eternity II: Deadfire",
-  "state": "Pending",
-  "reason": "No source checked yet."
+  "state": "Researching",
+  "reason": "No licensed table verified; Fandom refused. See research/b22-a.json."
  },
  {
   "slug": "pathfinder-kingmaker",
   "name": "Pathfinder: Kingmaker",
-  "state": "Pending",
-  "reason": "No source checked yet."
+  "state": "Researching",
+  "reason": "Modding tools publish no data; wiki licence and robots.txt unverified. See research/b22-b.json."
  },
  {
   "slug": "pathfinder-wrath-of-the-righteous",
   "name": "Pathfinder: Wrath of the Righteous",
-  "state": "Pending",
-  "reason": "No source checked yet."
+  "state": "Researching",
+  "reason": "The only repository found states no licence; wiki unverified. See research/b22-b.json."
  },
  {
   "slug": "icewind-dale",
   "name": "Icewind Dale",
-  "state": "Pending",
-  "reason": "No source checked yet."
+  "state": "Researching",
+  "reason": "Fandom refused, IESDP is all rights reserved, parsers license code only. See research/b22-c.json."
  },
  {
   "slug": "planescape-torment",
   "name": "Planescape: Torment",
-  "state": "Pending",
-  "reason": "No source checked yet."
+  "state": "Researching",
+  "reason": "Fandom refused, IESDP is all rights reserved, parsers license code only. See research/b22-c.json."
  },
  {
   "slug": "neverwinter-nights",
   "name": "Neverwinter Nights",
-  "state": "Pending",
-  "reason": "No source checked yet."
+  "state": "Researching",
+  "reason": "Only tools and an unlicensed 2DA folder; Fandom refused. See research/b22-d.json."
  },
  {
   "slug": "neverwinter-nights-2",
   "name": "Neverwinter Nights 2",
-  "state": "Pending",
-  "reason": "No source checked yet."
+  "state": "Researching",
+  "reason": "Only tools and an unlicensed 2DA folder; Fandom refused. See research/b22-d.json."
  },
  {
   "slug": "dragon-age-origins",
   "name": "Dragon Age: Origins",
-  "state": "Pending",
-  "reason": "No source checked yet."
+  "state": "Researching",
+  "reason": "Fandom refused and no licensed data repository found. See research/b22-c.json."
  },
  {
   "slug": "star-wars-knights-of-the-old-republic",
   "name": "Star Wars: Knights of the Old Republic",
-  "state": "Pending",
-  "reason": "No source checked yet."
+  "state": "Researching",
+  "reason": "Only code and pages with no data licence; Fandom refused. See research/b22-d.json."
  },
  {
   "slug": "fallout-1",
   "name": "Fallout",
-  "state": "Pending",
-  "reason": "No source checked yet."
+  "state": "Researching",
+  "reason": "fallout.wiki and Fandom refused; repositories license code only. See research/b22-e.json."
  },
  {
   "slug": "fallout-2",
   "name": "Fallout 2",
-  "state": "Pending",
-  "reason": "No source checked yet."
+  "state": "Researching",
+  "reason": "fallout.wiki and Fandom refused; repositories license code only. See research/b22-e.json."
  },
  {
   "slug": "fallout-tactics",
   "name": "Fallout Tactics: Brotherhood of Steel",
-  "state": "Pending",
-  "reason": "No source checked yet."
+  "state": "Researching",
+  "reason": "No open export; fallout.wiki and Fandom refused. See research/b22-e.json."
  },
  {
   "slug": "wasteland-2",
   "name": "Wasteland 2",
-  "state": "Pending",
-  "reason": "No source checked yet."
+  "state": "Researching",
+  "reason": "Fandom refused; repositories have unconfirmed data. See research/b22-f.json."
  },
  {
   "slug": "wasteland-3",
   "name": "Wasteland 3",
-  "state": "Pending",
-  "reason": "No source checked yet."
+  "state": "Researching",
+  "reason": "Fandom refused; repositories have unconfirmed data. See research/b22-f.json."
  },
  {
   "slug": "underrail",
   "name": "Underrail",
-  "state": "Pending",
-  "reason": "No source checked yet."
+  "state": "Source found",
+  "reason": "The developer's wiki has numeric tables but states no licence. Owner decision. See research/b22-g.json."
  },
  {
   "slug": "tyranny",
   "name": "Tyranny",
-  "state": "Pending",
-  "reason": "No source checked yet."
+  "state": "Researching",
+  "reason": "No licensed table verified; Fandom refused. See research/b22-a.json."
  },
  {
   "slug": "disco-elysium",
   "name": "Disco Elysium",
-  "state": "Pending",
-  "reason": "No source checked yet."
+  "state": "Researching",
+  "reason": "Only tools that need the user's own game files. See research/b22-g.json."
  },
  {
   "slug": "torment-tides-of-numenera",
   "name": "Torment: Tides of Numenera",
-  "state": "Pending",
-  "reason": "No source checked yet."
+  "state": "Researching",
+  "reason": "Only a code-licensed tool whose site restricts reuse. See research/b22-b.json."
  },
  {
   "slug": "age-of-wonders-4",
   "name": "Age of Wonders 4",
-  "state": "Pending",
-  "reason": "No source checked yet."
+  "state": "Researching",
+  "reason": "The Paradox wiki answered robots.txt with a bot challenge; licence unverified. See research/b22-h.json."
  },
  {
   "slug": "xcom-enemy-unknown",

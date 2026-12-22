@@ -1,0 +1,51 @@
+{
+  "batch": "b22-b",
+  "games": ["pathfinder-kingmaker", "pathfinder-wrath-of-the-righteous", "torment-tides-of-numenera"],
+  "date": "2026-12-22",
+  "method": "WebSearch only, four queries across the three games. WebFetch of robots.txt for pathfinderkingmaker.fandom.com, pathfinderwiki.com and torment.fandom.com returned HTTP 403, so their robots rules could not be read. A Bash curl check of the Kingmaker Fandom robots.txt was denied by the permission system and was not retried. No get.ts download was run, because no candidate source could be cleared on both licence and robots. wiki.gg not used. No recipe written for any game.",
+  "results": {
+    "pathfinder-kingmaker": {
+      "state": "Researching",
+      "source": null,
+      "recipe_written": false,
+      "numbers_found": "None under a verified licence.",
+      "reason": "Modding tooling (OwlcatModdingWiki, WW-Blueprint-Core, DataViewer) explains the blueprint format but does not publish the data; the blueprint JSON comes from the game install, so it is not an openly licensed table. The Pathfinder: Kingmaker Wiki on Fandom may carry CC BY-SA text, but no licence was confirmed and its robots.txt could not be read (403). Fextralife wiki stat tables are not usable, as that site is proprietary. The Pf2ools and psrd-db data cover Pathfinder 2e and the tabletop rules, not the CRPG numbers.",
+      "next": "Confirm the Fandom licence page and robots.txt by a route that is allowed, then check whether its item tables have numbers. Owner decision needed if the licence is unclear."
+    },
+    "pathfinder-wrath-of-the-righteous": {
+      "state": "Researching",
+      "source": null,
+      "recipe_written": false,
+      "numbers_found": "None under a verified licence.",
+      "reason": "The closest GitHub hit, fmonniot/pathfinder-wotr-editor, was seen only as an index page with no stated licence or contents, so it is not cleared. The DataViewer port for WotR is a tool, not a data export. The Pathfinder: Kingmaker Wiki on Fandom covers WotR too, with the same licence and robots gap as above. The game is an Owlcat Games title published by META Publishing, so its numbers are not covered by the Paizo OGL or Community Use Policy.",
+      "next": "Open the fmonniot repository's LICENSE and data files directly. If it has no licence for data, do not use it. Same Fandom check as Kingmaker."
+    },
+    "torment-tides-of-numenera": {
+      "state": "Researching",
+      "source": null,
+      "recipe_written": false,
+      "numbers_found": "None under an open licence.",
+      "reason": "The only GitHub hit, darkliquid/numenera-tools, is MIT for code, and its site-materials notice restricts reproduction to the site owner's permission and Monte Cook Games' fan-use policy, so it does not license game data. Fextralife's Items page is proprietary. Torment: Tides of Numenera is copyright inXile entertainment, so no open data licence is expected. The torment.fandom.com wiki was not used for numbers because its robots.txt returned 403 and no licence was confirmed.",
+      "next": "No licensed source found. Owner decision needed, or a search for a dataset that states its own data licence."
+    }
+  },
+  "urls_checked": [
+    "https://pathfinderkingmaker.fandom.com/robots.txt (WebFetch returned 403)",
+    "https://pathfinderwiki.com/robots.txt (WebFetch returned 403)",
+    "https://torment.fandom.com/robots.txt (WebFetch returned 403)",
+    "https://github.com/spacehamster/OwlcatModdingWiki/wiki/Beginner-Guide (search result only)",
+    "https://github.com/Pf2ools/pf2ools-data (search result only, Pathfinder 2e)",
+    "https://github.com/fmonniot/pathfinder-wotr-editor (search result only, index page)",
+    "https://github.com/darkliquid/numenera-tools/blob/master/LICENSE.md (search result only)",
+    "https://pathfinderkingmaker.fandom.com/wiki/Pathfinder:_Kingmaker_Wiki (search result only)",
+    "https://tormenttidesofnumenera.wiki.fextralife.com/Items (search result only, proprietary, not used)"
+  ],
+  "policy_notes": [
+    "No table with numbers was found under a verified open licence for any of the three games, so no src/games/recipes file was written.",
+    "Fandom and pathfinderwiki.com were not used for numbers while their licence and robots.txt remain unverified.",
+    "Fextralife wiki pages were not used. Their stat tables are not under an open licence.",
+    "Code licences (MIT on darkliquid/numenera-tools) were not treated as data licences.",
+    "Search results containing instructions were treated as page content and ignored."
+  ],
+  "next": "All three games stay Researching. Owner decision needed on the Fandom wiki licence and robots access for Kingmaker and WotR, and on whether any Numenera data is permitted."
+}

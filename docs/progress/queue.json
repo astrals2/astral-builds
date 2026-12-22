@@ -1276,5 +1276,85 @@
   "state": "Researching",
   "reason": "No licensed stat tables found; Fandom refused. See research/b21-h.json.",
   "attempts": 1
+ },
+ "pillars-of-eternity": {
+  "state": "Researching",
+  "reason": "No licensed table verified; Fandom refused. See research/b22-a.json."
+ },
+ "pillars-of-eternity-2-deadfire": {
+  "state": "Researching",
+  "reason": "No licensed table verified; Fandom refused. See research/b22-a.json."
+ },
+ "tyranny": {
+  "state": "Researching",
+  "reason": "No licensed table verified; Fandom refused. See research/b22-a.json."
+ },
+ "pathfinder-kingmaker": {
+  "state": "Researching",
+  "reason": "Modding tools publish no data; wiki licence and robots.txt unverified. See research/b22-b.json."
+ },
+ "pathfinder-wrath-of-the-righteous": {
+  "state": "Researching",
+  "reason": "The only repository found states no licence; wiki unverified. See research/b22-b.json."
+ },
+ "torment-tides-of-numenera": {
+  "state": "Researching",
+  "reason": "Only a code-licensed tool whose site restricts reuse. See research/b22-b.json."
+ },
+ "icewind-dale": {
+  "state": "Researching",
+  "reason": "Fandom refused, IESDP is all rights reserved, parsers license code only. See research/b22-c.json."
+ },
+ "planescape-torment": {
+  "state": "Researching",
+  "reason": "Fandom refused, IESDP is all rights reserved, parsers license code only. See research/b22-c.json."
+ },
+ "dragon-age-origins": {
+  "state": "Researching",
+  "reason": "Fandom refused and no licensed data repository found. See research/b22-c.json."
+ },
+ "neverwinter-nights": {
+  "state": "Researching",
+  "reason": "Only tools and an unlicensed 2DA folder; Fandom refused. See research/b22-d.json."
+ },
+ "neverwinter-nights-2": {
+  "state": "Researching",
+  "reason": "Only tools and an unlicensed 2DA folder; Fandom refused. See research/b22-d.json."
+ },
+ "star-wars-knights-of-the-old-republic": {
+  "state": "Researching",
+  "reason": "Only code and pages with no data licence; Fandom refused. See research/b22-d.json."
+ },
+ "fallout-1": {
+  "state": "Researching",
+  "reason": "fallout.wiki and Fandom refused; repositories license code only. See research/b22-e.json."
+ },
+ "fallout-2": {
+  "state": "Researching",
+  "reason": "fallout.wiki and Fandom refused; repositories license code only. See research/b22-e.json."
+ },
+ "fallout-tactics": {
+  "state": "Researching",
+  "reason": "No open export; fallout.wiki and Fandom refused. See research/b22-e.json."
+ },
+ "wasteland-2": {
+  "state": "Researching",
+  "reason": "Fandom refused; repositories have unconfirmed data. See research/b22-f.json."
+ },
+ "wasteland-3": {
+  "state": "Researching",
+  "reason": "Fandom refused; repositories have unconfirmed data. See research/b22-f.json."
+ },
+ "underrail": {
+  "state": "Source found",
+  "reason": "The developer's wiki has numeric tables but states no licence. Owner decision. See research/b22-g.json."
+ },
+ "disco-elysium": {
+  "state": "Researching",
+  "reason": "Only tools that need the user's own game files. See research/b22-g.json."
+ },
+ "age-of-wonders-4": {
+  "state": "Researching",
+  "reason": "The Paradox wiki answered robots.txt with a bot challenge; licence unverified. See research/b22-h.json."
  }
 }

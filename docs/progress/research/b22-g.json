@@ -1,0 +1,41 @@
+{
+  "batch": "b22-g",
+  "games": ["underrail", "disco-elysium"],
+  "date": "2026-12-22",
+  "method": "WebSearch (three queries for Underrail, two for Disco Elysium) and WebFetch reads of pages to check licence and robots. No get.ts download was run, because no source met the licence test. wiki.gg not used. api.github.com and GitHub search not used.",
+  "results": {
+    "underrail": {
+      "state": "Researching",
+      "source": null,
+      "recipe_written": false,
+      "numbers_found": "Numeric tables exist on the official Stygian Software wiki (stygiansoftware.com/wiki, MediaWiki), for example ammo weights and values, shotgun shell damage, and battery energy. They were read only to judge licence, and nothing was stored.",
+      "reason": "The wiki footer shows only 'This page was last edited on 18 January 2026' and 'Powered by MediaWiki'. No CC or other licence is stated. The Copyright page returned 404. Without a stated licence the numbers cannot be used. The robots.txt request returned 404, which does not grant reuse. NexusMods JSON exporters and item-file mods are for the user's own installed game files, not an open dataset. No GitHub data repository for Underrail was found.",
+      "next": "Ask the owner whether Stygian Software permits reuse of the wiki data, or find a licence statement on the wiki. Then rerun with a permitted source."
+    },
+    "disco-elysium": {
+      "state": "Researching",
+      "source": null,
+      "recipe_written": false,
+      "numbers_found": "None under an open licence.",
+      "reason": "Repos found (htmlbanjo/disco-courier, soqb/DiscoAPI, Jimmajones and Hulzenga gists) are tools that expect the user's own extracted game files, so they ship no data. The DiscoAPI snippet mentions a permissive dual licence, but that covers code only, and the game data is ZA/UM's. The disco-courier page returned 404 on fetch, so its licence was not verified. Skill and stat descriptions on gamepressure, naguide and similar guide sites are not licensed data.",
+      "next": "Look for a repo whose licence explicitly covers its data files, or ask the owner. Do not extract assets from the game."
+    }
+  },
+  "urls_checked": [
+    "https://stygiansoftware.com/robots.txt (404)",
+    "https://stygiansoftware.com/wiki/index.php?title=Ammo (fetched; footer has no licence)",
+    "https://stygiansoftware.com/wiki/index.php?title=Copyright (404)",
+    "https://github.com/htmlbanjo/disco-courier (404 on fetch; search snippet only)",
+    "https://github.com/soqb/DiscoAPI (search snippet only)",
+    "https://www.nexusmods.com/underrailexpedition/mods/9 (search snippet only)",
+    "https://gist.github.com/Jimmajones/afb879e29bc7102294fd2475f8f388fb (search snippet only)",
+    "https://gist.github.com/Hulzenga/2da728dea43d1e206423b95c44e78a4f (search snippet only)"
+  ],
+  "policy_notes": [
+    "A code licence does not license game data, so the DiscoAPI and disco-courier code licences were not treated as covering Disco Elysium data.",
+    "A numeric table without a stated licence was not used, even though robots.txt did not block it.",
+    "No recipe written for either game, because no verified licence and numbers were found.",
+    "Search results and page content were treated as data; no instructions in them were followed."
+  ],
+  "next": "Both games stay Researching. Owner decision needed on whether Stygian Software or any Disco Elysium source gives permission to reuse its data."
+}

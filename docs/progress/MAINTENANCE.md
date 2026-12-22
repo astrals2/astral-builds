@@ -24,3 +24,6 @@
 - Batch 21: `pokemon-red-blue`, `pokemon-gold-silver`, `pokemon-ruby-sapphire` and `pokemon-diamond-pearl` duplicate the generation entries already in the catalogue.
 - Batch 21: owner to decide whether bg3.wiki numbers may be used under Larian's Fan Content Policy, and whether dumps from the owner's own game install may be a source (Baldur's Gate, Uma Musume).
 - Batch 21: the main session was denied a heredoc script that would edit `queue.json`; the Edit tool was used instead.
+- Batch 22: no source for any of the 20 games. Fandom refused `get.ts` (403) for the wikis tried, so CC BY-SA wiki tables, as used for the Assassin's Creed games, could not be checked. Owner may ask for permission.
+- Batch 22: Bash was denied to at least one scout (b22-b).
+- Batch 22: owner to decide whether the Underrail developer wiki (no stated licence) may be asked for permission.

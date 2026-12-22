@@ -1,0 +1,52 @@
+{
+  "batch": "b22-e",
+  "games": ["fallout-1", "fallout-2", "fallout-tactics"],
+  "date": "2026-12-22",
+  "method": "Two WebSearch rounds per game family plus get.ts downloads of robots.txt and README files. fallout.wiki/robots.txt was downloaded and read: Cloudflare managed signals, User-agent * Allow /, Content-Signal search=yes, ai-train=no, use=reference. Its Codex, Reference Policy and Survival Guide pages were searched, and the policy pages are described as CC BY-SA, but the wiki's Terms of Use and footer licence were not confirmed. get.ts returned 403 for fallout.wiki content pages (Codex, Fallout_2_weapons, Fallout_Tactics_weapons), fallout.fandom.com/robots.txt and fandom.com/Licensing, so no numbers were taken from any wiki. Nothing was written to src/games/recipes.",
+  "results": {
+    "fallout-1": {
+      "state": "Researching",
+      "source": null,
+      "recipe_written": false,
+      "numbers_found": "None under an open licence.",
+      "reason": "The only GitHub lead was rotators/Fo1in2 (Fallout et Tu). Its README ships a mod that runs on the original game files and gives no data licence. No openly licensed weapon or armor table was found. fallout.wiki returned 403 to get.ts, and its licence (CC BY-SA on policy pages) was not confirmed on a Terms page. Game data belongs to Interplay/Bethesda, so a wiki text licence does not cover the numbers without a checked footer.",
+      "next": "Obtain the fallout.wiki Terms of Use and footer licence by a route that is not refused, and check whether a licensed table exists. Otherwise leave null."
+    },
+    "fallout-2": {
+      "state": "Researching",
+      "source": null,
+      "recipe_written": false,
+      "numbers_found": "None under an open licence.",
+      "reason": "darkf/darkfo is Apache-2.0 for code only; its README says nothing about game assets, which are Interplay/Bethesda data. alexbatalov/fallout2-ce uses a Sustainable Use License for code and needs the owned game. Restoration Project and Fallout 2 Editor have no data licence seen. The Fandom and fallout.wiki pages returned 403. No CSV or JSON export of Fallout 2 item PRO data under an open licence was found.",
+      "next": "Look for a repository whose data files state their own licence. Otherwise ask the owner."
+    },
+    "fallout-tactics": {
+      "state": "Researching",
+      "source": null,
+      "recipe_written": false,
+      "numbers_found": "None under an open licence.",
+      "reason": "No GitHub or dataset export for Fallout Tactics was found. The results were Fallout Wiki armor pages (Raider armor, Environmental armor) and IMFDB, which give stat blocks but no licence that covers them, and those pages were not downloadable through get.ts. The Fallout 76 dumps are a different game and were not used.",
+      "next": "Same as fallout-1: a licensed table or owner decision. Do not transcribe wiki stat blocks without a verified licence."
+    }
+  },
+  "urls_checked": [
+    "https://fallout.wiki/robots.txt (downloaded, read: Allow /, search=yes, ai-train=no, use=reference)",
+    "https://fallout.wiki/wiki/FalloutWiki:Codex (get.ts 403)",
+    "https://fallout.wiki/wiki/Fallout_2_weapons (get.ts 403)",
+    "https://fallout.wiki/wiki/Fallout_Tactics_weapons (get.ts 403)",
+    "https://fallout.fandom.com/robots.txt (get.ts 403)",
+    "https://www.fandom.com/Licensing (get.ts 403)",
+    "https://raw.githubusercontent.com/rotators/Fo1in2/master/README.md (read: mod on original game files, no data licence)",
+    "https://raw.githubusercontent.com/darkf/darkfo/master/README.md (read: Apache 2 for code, no asset licence)",
+    "https://falloutmods.fandom.com/wiki/Fallout_2:_Weapons_Redone (search result only)",
+    "https://github.com/alexbatalov/fallout2-ce (search result only; Sustainable Use License for code)",
+    "https://imfdb.org/wiki/Fallout_Tactics (search result only)"
+  ],
+  "policy_notes": [
+    "No licensed JSON, CSV or YAML table with weapon or armor numbers was found for any of the three games, so no src/games/recipes file was written.",
+    "A code licence (Apache 2, Sustainable Use, Unlicense) was not treated as a data licence.",
+    "fallout.wiki page licence (CC BY-SA on policy pages) was not confirmed on the Terms of Use or footer, so no wiki numbers were used.",
+    "wiki.gg was not used. get.ts refusals (403) were not worked around."
+  ],
+  "next": "All three games stay Researching. Owner decision needed on whether a non-wiki source with permission exists for the Fallout titles."
+}

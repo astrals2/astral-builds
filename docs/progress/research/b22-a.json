@@ -1,0 +1,48 @@
+{
+  "batch": "b22-a",
+  "games": ["pillars-of-eternity", "pillars-of-eternity-2-deadfire", "tyranny"],
+  "date": "2026-12-22",
+  "method": "Read the b21-a notes, the recipe format and scripts/expansion/policy.ts. Four WebSearch queries (general GitHub data, Deadfire open CSV or CC-BY, Tyranny extracted tables, GitHub extractor or modding repos). Fandom robots.txt for pillarsofeternity and tyranny returned HTTP 403, so robots compliance could not be confirmed and no Fandom page was downloaded. The Fandom terms page returned HTTP 402 and could not be read. get.ts was not run and nothing was downloaded. wiki.gg not used. No recipe written for any of the three games.",
+  "results": {
+    "pillars-of-eternity": {
+      "state": "Researching",
+      "source": null,
+      "recipe_written": false,
+      "numbers_found": "None under an open licence.",
+      "reason": "No GitHub repository, dataset or API with Pillars of Eternity numeric tables was found. The RePoE hit covers Path of Exile, and ddoapps/data does not cover this game. The Obsidian game-data-formats page describes the Deadfire bundle format, not a data export, and gives no data licence. The only Fandom wiki found (pillarsofeternity.fandom.com) could not be checked because its robots.txt returned 403.",
+      "next": "Find a licensed table on a non-wiki.gg source, or confirm Fandom robots.txt and licence through another route before any download."
+    },
+    "pillars-of-eternity-2-deadfire": {
+      "state": "Researching",
+      "source": null,
+      "recipe_written": false,
+      "numbers_found": "None under an open licence.",
+      "reason": "No open CSV, JSON or CC-BY dataset for Deadfire was found. The Obsidian page says game data is JSON in .gamedatabundle files, with no licence. ObsidianKnapper (github.com/jackburkhardt/ObsidianKnapper) is a dialogue viewer and editor, not a numeric table, and its licence was not shown. A code licence does not license game data, so it was not used. The Deadfire modding-tools Google Doc was not read. Fextralife and Gamepedia pages are wikis without a confirmed data licence.",
+      "next": "Check whether the ObsidianKnapper repository ships any licensed data files, and whether the owner allows a source. Do not use wiki.gg."
+    },
+    "tyranny": {
+      "state": "Researching",
+      "source": null,
+      "recipe_written": false,
+      "numbers_found": "None under an open licence.",
+      "reason": "No GitHub repository, dataset or extracted table for Tyranny was found. The results were storefront and database pages (SteamDB, GOG DB, IsThereAnyDeal, Giant Bomb, TV Tropes, OpenCritic). The Obsidian data-format page may apply, since Tyranny uses the same engine, but this is unconfirmed. The tyranny.fandom.com robots.txt returned 403, so it was not fetched.",
+      "next": "Check the Obsidian data-format lead for Tyranny data files, or find a licensed Tyranny table. Do not use wiki.gg."
+    }
+  },
+  "urls_checked": [
+    "https://eternity.obsidian.net/game-data-formats (search result only, not fetched)",
+    "https://github.com/ddoapps/data (search result only, not fetched)",
+    "https://github.com/lvlvllvlvllvlvl/RePoE (search result only, not fetched)",
+    "https://github.com/jackburkhardt/ObsidianKnapper (search result only, licence not shown)",
+    "https://pillarsofeternity.fandom.com/robots.txt (HTTP 403, not readable)",
+    "https://tyranny.fandom.com/robots.txt (HTTP 403, not readable)",
+    "https://www.fandom.com/terms (HTTP 402, not readable)"
+  ],
+  "policy_notes": [
+    "No licensed table with additive numbers was found for any of the three games, so no src/games/recipes file was written.",
+    "Fandom could not be used: robots.txt and terms were unreadable, so the crawl permission and the data licence were both unconfirmed.",
+    "A code licence (ObsidianKnapper) was not treated as a data licence.",
+    "Storefront, database and guide pages were not treated as data sources."
+  ],
+  "next": "All three games stay Researching. Owner decision needed on whether a permitted source exists for these titles, or whether Fandom robots.txt can be read from another route."
+}

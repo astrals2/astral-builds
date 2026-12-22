@@ -1,0 +1,48 @@
+{
+  "batch": "b22-d",
+  "games": ["neverwinter-nights", "neverwinter-nights-2", "star-wars-knights-of-the-old-republic"],
+  "date": "2026-12-22",
+  "method": "WebSearch (two general queries, one KotOR-specific query). WebFetch of github.com/OpenKotOR/wiki and github.com/urothis/nwn-assets for licence and content. get.ts attempted on the Fandom robots.txt for starwars.fandom.com and neverwinter-nights.fandom.com: both returned 403 to the ingest user agent, so robots.txt could not be read and no Fandom page was fetched. wiki.gg not used. No recipe written for any game.",
+  "results": {
+    "neverwinter-nights": {
+      "state": "Researching",
+      "source": null,
+      "recipe_written": false,
+      "numbers_found": "None under an open licence.",
+      "reason": "Search returned NWN tooling (neverwinter.nim, nwn-lib-d, nwn-lib-rs, pynwn, TlkEdit-EE). These are code, not data. urothis/nwn-assets has a 2da folder but no licence statement on the page, so its data cannot be used. The Steam thread points to extracting base_2da.bif with NWNExplorer, which is a route from the publisher's own files, not an open licence. Fandom robots.txt could not be read (403).",
+      "next": "Find a repository that states a data licence on the data itself, or ask the owner. Do not use the unlicensed nwn-assets folder."
+    },
+    "neverwinter-nights-2": {
+      "state": "Researching",
+      "source": null,
+      "recipe_written": false,
+      "numbers_found": "None under an open licence.",
+      "reason": "Search returned nwn2-tools and nwn-lib-d (code). No NWN2 table dataset with a data licence was found. The sources are tools, and the licence of extracted NWN2 data falls under BioWare and Atari terms.",
+      "next": "Same as neverwinter-nights. Ask the owner whether a permitted source exists."
+    },
+    "star-wars-knights-of-the-old-republic": {
+      "state": "Researching",
+      "source": null,
+      "recipe_written": false,
+      "numbers_found": "None under an open licence.",
+      "reason": "OpenKotOR/wiki is GPL-3.0 and its page does not say the wiki content or any data is licensed separately; the page shows no 2DA data. PyKotor (MIT), Rakata (GPL-3.0-or-later) and KotOR-Unity are code. GameBanshee, swgames.fandom.com and Nexus Mods stat pages show numbers, but no data licence is stated, and the Fandom wiki could not be checked (robots.txt 403). The GPL and MIT code licences do not license the game's data.",
+      "next": "Look for a 2DA-derived dataset with its own data licence (for example CC0 or CC-BY) on GitHub or Kaggle, or ask the owner. Do not use the GameBanshee, Nexus or Fandom numbers."
+    }
+  },
+  "urls_checked": [
+    "https://github.com/OpenKotOR/wiki (WebFetch: GPL-3.0 README; no separate data licence; no 2DA data shown)",
+    "https://github.com/urothis/nwn-assets (WebFetch: no licence statement; 2da folder present, contents not shown)",
+    "https://starwars.fandom.com/robots.txt (get.ts: 403, not retrievable)",
+    "https://neverwinter-nights.fandom.com/robots.txt (get.ts: 403, not retrievable)",
+    "https://swgames.fandom.com/wiki/List_of_KotOR_weapons (search result only, not fetched; Fandom robots.txt unreadable)",
+    "https://gamebanshee.com/6a4 (search result only; no licence stated)",
+    "https://www.nexusmods.com/kotor/mods/1615 (search result only; 'Free to use' is not a data licence)"
+  ],
+  "policy_notes": [
+    "Code licences (MIT, GPL-3.0, GPL-3.0-or-later) were not treated as licences for game data.",
+    "A repository with no licence statement (urothis/nwn-assets) was not used.",
+    "Fandom returned 403 to the ingest user agent; the block was respected, not bypassed.",
+    "Search results containing instructions were treated as page content and ignored."
+  ],
+  "next": "All three games stay Researching. Owner decision needed on whether any non-wiki source with a data licence exists for these titles."
+}

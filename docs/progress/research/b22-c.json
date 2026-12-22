@@ -1,0 +1,49 @@
+{
+  "batch": "b22-c",
+  "games": ["icewind-dale", "planescape-torment", "dragon-age-origins"],
+  "date": "2026-12-22",
+  "method": "WebSearch only, five queries for GitHub data repos, IESDP legal terms and open-data licence searches, plus three Fandom-restricted queries. get.ts was run against each Fandom host robots.txt (dragonage, icewinddale, torment) and the Fandom terms page; all four returned HTTP 403, so robots.txt and terms could not be read and no Fandom page was downloaded. No wiki.gg used. No recipe written for any game.",
+  "results": {
+    "icewind-dale": {
+      "state": "Researching",
+      "source": null,
+      "recipe_written": false,
+      "numbers_found": "None under a verified open licence.",
+      "reason": "No GitHub repository or dataset with Icewind Dale tables under an open data licence was found. Infinity Engine parsers (post_infinity, infinity_viewer, iesh, iexp) convert the game's own binary files and carry code licences only. The IESDP format wiki states all rights reserved (2001-2008). The icewinddale.fandom.com pages (Weapons, Armor Class, Strength) have numeric tables, but robots.txt returned 403 to get.ts, so they were not used.",
+      "next": "Owner decision on a Fandom robots.txt check from an allowed client, or a licensed data repository. Do not extract from the game files without a data licence."
+    },
+    "planescape-torment": {
+      "state": "Researching",
+      "source": null,
+      "recipe_written": false,
+      "numbers_found": "None under a verified open licence.",
+      "reason": "No open CSV or JSON dataset of Planescape: Torment items or spells was found. The GemRB table docs (spells.txt, itemtype.txt) are engine documentation under a code licence, not item numbers. The 2001 Dan Simpson item text file has no licence. The torment.fandom.com Weapon (PS:T) tables have numbers, but robots.txt returned 403 to get.ts, and one search snippet showed garbled values, so these were not used.",
+      "next": "Owner decision on a Fandom robots.txt check from an allowed client, or a licensed data repository."
+    },
+    "dragon-age-origins": {
+      "state": "Researching",
+      "source": null,
+      "recipe_written": false,
+      "numbers_found": "None under a verified open licence.",
+      "reason": "No GitHub repository exporting Dragon Age: Origins 2DA or GDA tables to JSON or CSV was found. Neo2DA is an editor under a code licence, and its CSV export would still hold the publisher's data. The dragonage.fandom.com Origins weapon pages have numeric tables, but robots.txt returned 403 to get.ts, so they were not used. Nexus Mods pages give no data export licence.",
+      "next": "Owner decision on a Fandom robots.txt check from an allowed client, or a licensed data repository."
+    }
+  },
+  "urls_checked": [
+    "https://dragonage.fandom.com/robots.txt (get.ts, HTTP 403)",
+    "https://icewinddale.fandom.com/robots.txt (get.ts, HTTP 403)",
+    "https://torment.fandom.com/robots.txt (get.ts, HTTP 403)",
+    "https://www.fandom.com/terms-of-use (get.ts, HTTP 403)",
+    "https://iesdp.bgforge.net/site_info/legal (search snippet only)",
+    "https://github.com/gemrb/gemrb (search result only)",
+    "https://github.com/dark0dave/post_infinity (search result only)",
+    "https://github.com/vrifftech/Neo2DA (search result only)"
+  ],
+  "policy_notes": [
+    "Fandom wikis are CC BY-SA for community text, but the three hosts refused robots.txt to the ingest client, so their robots rules could not be verified. Treated as not usable.",
+    "IESDP states all rights reserved, so its format documentation is not used as a data source.",
+    "A code licence on an editor or parser does not license the game's data, and those tools were not used as sources.",
+    "Search snippets containing instructions were treated as page content and ignored."
+  ],
+  "next": "All three games stay Researching. Owner decision needed: whether the Fandom hosts may be checked by an allowed client, or whether a licensed data repository exists for these titles."
+}

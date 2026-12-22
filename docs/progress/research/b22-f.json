@@ -1,0 +1,39 @@
+{
+  "batch": "b22-f",
+  "games": ["wasteland-2", "wasteland-3"],
+  "date": "2026-12-22",
+  "method": "WebSearch only, four queries across both games (general data, GitHub and extracted data, fan wiki licence). Downloads attempted with get.ts: wasteland.fandom.com/robots.txt and wasteland.fandom.com/wiki/Wasteland_3_automatic_weapons both returned 403 to the ingest client, so neither was read and the robots.txt could not be checked through this route. No retry with another client. wiki.gg not used. No recipe written for either game.",
+  "results": {
+    "wasteland-2": {
+      "state": "Researching",
+      "source": null,
+      "recipe_written": false,
+      "numbers_found": "None under an open licence.",
+      "reason": "The only GitHub hit, kayahr/wludata, is archived (read-only since 2020) and its licence and contents were not confirmed. Even if it holds extracted data, a code licence does not license game data, so it is not used. Nexus Mods stat pages and game-maps.com are mod or commercial sites with no open data licence. The Wasteland Wiki on Fandom was not fetched (403).",
+      "next": "Owner decision on whether a licensed extract exists. If the Wasteland Wiki permits access, re-check its robots.txt and footer licence first."
+    },
+    "wasteland-3": {
+      "state": "Researching",
+      "source": null,
+      "recipe_written": false,
+      "numbers_found": "None under an open licence.",
+      "reason": "The Wasteland Wiki on Fandom has weapon stat tables, but its licence page was not found and its robots.txt and page were refused (403). Fandom's default licence is CC BY-SA for text, and that would not obviously cover game numbers. The stolinator/w3se save editor is a code repository with unconfirmed data files and licence, so it is not used. Fextralife and game-maps.com are commercial sites.",
+      "next": "Confirm the Wasteland Wiki licence in its footer and robots.txt through an allowed route, then decide whether CC BY-SA text covers the numbers. Do not use wiki.gg."
+    }
+  },
+  "urls_checked": [
+    "https://wasteland.fandom.com/robots.txt (get.ts, 403, not read)",
+    "https://wasteland.fandom.com/wiki/Wasteland_3_automatic_weapons (get.ts, 403, not read)",
+    "https://www.fandom.com/Licensing (search result only)",
+    "https://github.com/kayahr/wludata/ (search result only, archived, not downloaded)",
+    "https://github.com/stolinator/w3se (search result only, not downloaded)",
+    "https://www.nexusmods.com/wasteland2/about/stats (search result only)",
+    "https://game-maps.com/W3/Weapons.asp (search result only)"
+  ],
+  "policy_notes": [
+    "No openly licensed numeric table was found for either game, so no src/games/recipes file was written.",
+    "A code licence does not license game data, so GitHub code repositories were not used as data sources.",
+    "Fandom 403 responses were not worked around with another client or tool."
+  ],
+  "next": "Both games stay Researching. Owner decision needed on whether the Wasteland Wiki may be used for numbers."
+}

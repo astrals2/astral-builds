@@ -1,0 +1,29 @@
+{
+  "batch": "b22-h",
+  "games": ["age-of-wonders-4"],
+  "date": "2026-12-22",
+  "method": "WebSearch only, four queries (general data and JSON, Paradox wiki licence, Fandom units table, GitHub extracted data). One get.ts download of the Paradox AoW4 wiki robots.txt route: the response was a bot 'Client Challenge' HTML page, not robots.txt, so robots.txt could not be read and the wiki was not used for data. wiki.gg not used. No recipe written.",
+  "results": {
+    "age-of-wonders-4": {
+      "state": "Researching",
+      "source": null,
+      "recipe_written": false,
+      "numbers_found": "None under an open licence.",
+      "reason": "No GitHub repository, dataset or API with Age of Wonders 4 numeric tables was found. The aoe4data and AOEMods repositories are for Age of Empires 4, not this game. The Paradox AoW4 wiki (aow4.paradoxwikis.com) returned a client-challenge page for robots.txt, so its robots.txt and licence could not be confirmed and its pages were not used. No Fandom AoW4 wiki was found in results (age-of-wonders-3.fandom.com is the previous game). GamePressure unit guides show stats but carry no open licence. Paradox's official Modding Tools export game data under the publisher's terms, and unpacking game files was not done.",
+      "next": "Owner decision needed on a permitted source. Possible route: confirm the Paradox Wikis licence and robots.txt in a browser, then re-check. Do not use wiki.gg. Do not unpack game files."
+    }
+  },
+  "urls_checked": [
+    "https://aow4.paradoxwikis.com/robots.txt (read via get.ts; returned bot challenge HTML, not robots.txt)",
+    "https://github.com/markus7h/aoe4data (search result only, Age of Empires 4, not used)",
+    "https://github.com/aoemods/attrib (search result only, Age of Empires 4, not used)",
+    "https://www.gamepressure.com/age-of-wonders-4/units/zb10bec (search result only, guide site, no open licence)",
+    "https://forumcontent.paradoxplaza.com/public/1271140/Age%20of%20Wonders%204%20-%20Modding%20Guide%20-%20V1.3.pdf (search result only, modding guide)"
+  ],
+  "policy_notes": [
+    "No licensed JSON, CSV or YAML table with numbers was found for Age of Wonders 4, so no src/games/recipes file was written.",
+    "Guide sites and the Paradox modding export were not treated as open data licences.",
+    "A bot challenge page returned in place of robots.txt was not bypassed."
+  ],
+  "next": "Age of Wonders 4 stays Researching. Owner decision needed on whether a permitted source exists."
+}
