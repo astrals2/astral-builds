@@ -160,6 +160,11 @@
   "builds": 76
  },
  {
+  "slug": "mu-online",
+  "state": "Completed",
+  "builds": 13
+ },
+ {
   "slug": "neverwinter",
   "state": "Completed",
   "builds": 60

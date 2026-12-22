@@ -1,0 +1,84 @@
+{
+  "batch": "b10-a",
+  "date": "2026-12-22",
+  "note": "Bash was denied in this run, so scripts/expansion/get.ts was not run and nothing was downloaded. Sizes are null. Findings come from WebSearch and WebFetch only. No src/games/recipes/<slug>.json was written because no licensed table source was found. wiki.gg was not used. Where robots.txt returned HTTP 403 it was not worked around.",
+  "games": {
+    "rift": {
+      "status": "blocked, no licensed data source found",
+      "candidates": [
+        {
+          "name": "Telara DB (fan database)",
+          "url": "https://www.trionworlds.com/rift/en/?p=4877",
+          "licence": "not found",
+          "format": "browsable website, no bulk export seen",
+          "problem": "Item and stat data is shown on a site, but no licence or terms covering reuse were found. Trion terms could not be read: https://www.trionworlds.com/terms-of-service/ returned HTTP 403."
+        },
+        {
+          "name": "Trion robots.txt",
+          "url": "https://www.trionworlds.com/robots.txt",
+          "robots": "HTTP 403 to WebFetch. Not worked around."
+        },
+        {
+          "name": "GitHub search for RIFT datamine",
+          "url": "https://github.com/search?q=rift+trion+datamine&type=repositories",
+          "result": "0 repositories matched. Nothing to licence."
+        },
+        {
+          "name": "Off-target JSON item zip",
+          "url": "https://camelotherald.com/node/1498",
+          "problem": "The item JSON zip found here is for Dark Age of Camelot or another game, not RIFT. Not used."
+        }
+      ],
+      "next_step": "Ask the owner whether a permission request to Trion Worlds is worth making, or look for a RIFT data project that states a licence."
+    },
+    "age-of-conan": {
+      "status": "blocked, robots.txt unreadable and no machine-readable table found",
+      "candidates": [
+        {
+          "name": "Age of Conan Wiki (aoc.fandom.com)",
+          "url": "https://aoc.fandom.com/wiki/Age_of_Conan_Wiki?oldid=9372",
+          "licence": "Fandom default CC BY-SA 3.0 for wiki text, per https://www.fandom.com/Licensing. The wiki's own licence was not confirmed; the footer was not read.",
+          "format": "wiki pages (prose and infobox markup), not a JSON, CSV or YAML table",
+          "problem": "Text is not a table of items with summable numbers. Fandom terms returned HTTP 402 and could not be read. Fandom robots.txt returned HTTP 403 to WebFetch, so crawling is not permitted under this policy. Not collected."
+        },
+        {
+          "name": "Funcom robots and terms",
+          "url": "https://www.funcom.com/terms-of-service/",
+          "result": "HTTP 404 for the terms page. Funcom forum thread asks for an official API, showing none exists: https://forums.funcom.com/t/we-need-an-official-conan-api-to-pull-item-data-weapons-stations-thralls-etc/247896"
+        },
+        {
+          "name": "Age of Conan datamine on GitHub",
+          "result": "No repository found in search. Nothing to licence."
+        }
+      ],
+      "next_step": "Ask the owner whether the aoc.fandom.com wiki may be used, and whether its robots.txt allows access. Until then nothing is collected."
+    },
+    "vindictus": {
+      "status": "blocked, no licensed data source found; extractor tools are a legal risk",
+      "candidates": [
+        {
+          "name": "HFSExtract",
+          "url": "https://www.github.com/yretenai/HFSExtract",
+          "licence": "a licence section exists but the type was not confirmed from the search snippet. Archived 2023-01-09.",
+          "problem": "It extracts Nexon's game archives. Game assets belong to Nexon and no permission for reuse was found."
+        },
+        {
+          "name": "Nexon DMCA record",
+          "url": "https://git.randommeaninglesscharacters.com/github/dmca/src/branch/master/2019/02/2019-02-08-Nexon.md",
+          "problem": "Nexon Korea's 2019 notice lists Vindictus datamine repositories as infringing. Shows the legal risk."
+        },
+        {
+          "name": "Nexon EULA",
+          "url": "https://www.nexon.com/terms/eula/",
+          "result": "The page returned only the title, so no clause on data use could be quoted."
+        },
+        {
+          "name": "Vindictus fandom wiki",
+          "url": "https://vindictus.fandom.com/wiki/Vindictus_Wiki",
+          "problem": "Fandom robots.txt returned HTTP 403 to WebFetch. Not collected."
+        }
+      ],
+      "next_step": "Do not collect. Any future source needs a licence that names Nexon's content and a readable robots.txt."
+    }
+  }
+}

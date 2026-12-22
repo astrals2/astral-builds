@@ -694,6 +694,39 @@ describe('Punishing: Gray Raven', () => {
   })
 })
 
+describe('MU Online', () => {
+  const classes = `public enum CharacterClasses : long {
+    All = 0xFFFFFFFF, DarkWizard = 0b0000_0001, GrandMaster = 0b0000_0100, DarkKnight = 0b0001_0000, BladeMaster = 0b0100_0000, DuelMaster = 0b0010_0000_0000_0000,
+    AllMGs = DuelMaster, AllKnights = DarkKnight | BladeMaster,
+  }`
+  const n = (k: string) => `LocalizedString.FromResource(() => ItemNames.${k})`
+  const code = [
+    `this.CreateWeapon(0, 0, 0, 0, 1, 2, true, ${n('Kris')}, 6, 6, 11, 50, 20, 0, 0, 40, 40, 0, 0, CharacterClasses.All);`,
+    `this.CreateWeapon(4, 7, 1, 0, 1, 1, false, ${n('Bolt')}, 0, 0, 0, 0, 255, 0, 0, 0, 0, 0, 0, CharacterClasses.All);`,
+    `this.CreateArmor(1, 3, 2, 3, ${n('DragonArmor')}, 59, 37, 68, 120, 30, CharacterClasses.AllKnights);`,
+    `this.CreateGloves(0, ${n('BronzeGloves')}, 13, 4, 4, 34, 0, 80, 20, CharacterClasses.AllKnights);`,
+  ].join('\n')
+  const names = ['Kris', 'Bolt', 'DragonArmor', 'BronzeGloves'].map((k) => `<data name="${k}" xml:space="preserve">\n <value>${k} &amp; co</value>\n </data>`).join('')
+  it('reads item calls, adds magic gladiators where the game does and skips ammunition', async () => {
+    const { muItems } = await import('../../scripts/ingest/sources/mu-online')
+    const items = muItems([code], classes, names, 'u').filter((i) => i.kind !== 'class')
+    expect(items.map((i) => [i.kind, i.name, i.stats, i.data!.classes])).toEqual([
+      ['weapon', 'Kris & co', { damage_min: 6, damage_max: 11, attack_speed: 50 }, ['grand-master', 'blade-master', 'duel-master']],
+      ['armor', 'DragonArmor & co', { defense: 37 }, ['blade-master', 'duel-master']],
+      ['gloves', 'BronzeGloves & co', { defense: 4, attack_speed: 4 }, ['blade-master']],
+    ])
+  })
+  it('keeps a shield away from a weapon two columns wide', () => {
+    const data = dataset('mu-online'), wide = data.items.find((i) => i.kind === 'weapon' && i.data!.wide)!
+    const master = (wide.data!.classes as string[])[0]!, shield = data.items.find((i) => i.kind === 'shield' && (i.data!.classes as string[]).includes(master))!
+    expect(errors(run('mu-online', { class: master, weapon: wide.id, shield: shield.id }))).toContain('shield')
+  })
+  it('publishes builds for all seven class lines', () => {
+    const builds = JSON.parse(readFileSync('data/builds/mu-online.json', 'utf8')) as { config: { slots: Record<string, string> } }[]
+    expect(new Set(builds.map((b) => b.config.slots.class)).size).toBe(7)
+  })
+})
+
 describe('Demon’s Souls', () => {
   it('reads plain tables and script tables', async () => {
     const { tableRows, demonsSoulsItem } = await import('../../scripts/ingest/sources/demons-souls')

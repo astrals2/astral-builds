@@ -1,11 +1,11 @@
 # Progress
 
-- Games with builds: 61
-- Builds: 15523
-- Games in the catalogue: 115
-- Waiting: 485
+- Games with builds: 62
+- Builds: 15536
+- Games in the catalogue: 116
+- Waiting: 484
 - Blocked: 2
-- Last commit: 15341b2
+- Last commit: 89e84cd
 
 ## Builds per game
 
@@ -41,6 +41,7 @@
 - monster-hunter-rise: 88
 - monster-hunter-wilds: 76
 - monster-hunter-world: 76
+- mu-online: 13
 - neverwinter: 60
 - old-school-runescape: 102
 - palworld: 42

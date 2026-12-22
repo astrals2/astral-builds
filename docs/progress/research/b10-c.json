@@ -1,0 +1,75 @@
+{
+  "batch": "10",
+  "group": "c",
+  "date": "2026-12-22",
+  "games": [
+    {
+      "slug": "silkroad-online",
+      "status": "no_usable_source",
+      "recipe": null,
+      "reason": "No licensed source with item, equipment or skill numbers was found. Downloads were not run: Bash was denied in this session, so scripts/expansion/get.ts could not be executed.",
+      "candidates": [
+        {
+          "name": "sokybot/silkroaddoc",
+          "url": "https://github.com/sokybot/silkroaddoc",
+          "licence": "none found on the repository page",
+          "contains_numbers": "unknown; README is prose on file formats and packets (vSRO 1.188). Formats/ and Packets/ not inspected.",
+          "decision": "excluded: no licence"
+        },
+        {
+          "name": "sro_devkit (Gitee)",
+          "url": "https://gitee.com/guoguo1983/sro_devkit",
+          "licence": "DON'T BE A DICK PUBLIC LICENSE (per search snippet, not opened)",
+          "contains_numbers": "unknown; C++ framework, not a data table",
+          "decision": "excluded: code framework, no item table verified"
+        },
+        {
+          "name": "SRO server emulator (SourceForge)",
+          "url": "https://sourceforge.net/p/sro-server-emu/",
+          "licence": "GPLv2 / GPLv3 (per search snippet, not opened)",
+          "contains_numbers": "unknown; server emulator, not checked for data files",
+          "decision": "not opened: next candidate if the owner wants it checked"
+        }
+      ]
+    },
+    {
+      "slug": "cabal-online",
+      "status": "no_usable_source",
+      "recipe": null,
+      "reason": "No licensed source with skill, equipment or stat numbers was found. Downloads were not run: Bash was denied in this session.",
+      "candidates": [
+        {
+          "name": "ubis/Freya (Go server emulator)",
+          "url": "https://github.com/ubis/Freya",
+          "licence": "MIT",
+          "contains_numbers": "data/ holds world1-3/, initial_data.yml, mobs.yml, warp.yml, world.yml. Contents not read. mobs.yml is creature data, not item or skill data.",
+          "decision": "excluded: no item or skill table found in data/"
+        },
+        {
+          "name": "vn2746362/Minerva (C# server emulator)",
+          "url": "https://github.com/vn2746362/Minerva",
+          "licence": "GPL v3 (per repository page)",
+          "contains_numbers": "unknown; game data stored in MariaDB and XML per README, file names not seen. Folders doc/, packages/, src/ not inspected.",
+          "decision": "not opened: next candidate if the owner wants it checked"
+        },
+        {
+          "name": "Cabal Wiki (Fandom)",
+          "url": "https://cabal.fandom.com/wiki/Cabal_Wiki",
+          "licence": "not verified; Fandom content is usually CC BY-SA but the licence page was not reachable",
+          "contains_numbers": "stat and skill guides in prose",
+          "decision": "excluded: robots.txt returned HTTP 403 and fandom.com/terms returned HTTP 402, so robots and terms could not be read. Nothing was collected."
+        }
+      ]
+    }
+  ],
+  "robots_and_terms": {
+    "github.com": "robots.txt disallows /*/tree/ and /*/raw/ for all bots (User-agent: *). Blob paths are not mentioned. A large AI crawler group (including ClaudeBot) lists further rules that were truncated in the fetch. Repository pages were read only through the fetch tool, and no tree or raw URL was used for collection.",
+    "fandom.com": "robots.txt returned 403 and terms returned 402 to the fetch tool; no terms could be confirmed.",
+    "wiki.gg": "not fetched (off limits)."
+  },
+  "next_steps": [
+    "Open Freya data/ files directly, and Minerva data files, to check for numeric item or skill tables (MIT and GPL v3 allow reuse with attribution).",
+    "Open sokybot/silkroaddoc Formats/ and Packets/ and find a licence. Without one it stays out.",
+    "Allow Bash, or run scripts/expansion/get.ts by hand, to download any candidate."
+  ]
+}

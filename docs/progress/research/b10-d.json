@@ -1,0 +1,93 @@
+{
+  "batch": "b10-d",
+  "date": "2026-12-22",
+  "note": "Bash was denied in this session, so scripts/expansion/get.ts was not run. No files were downloaded and no sizes or checksums were measured. Pages were read with WebFetch and WebSearch only. No recipe was written, because no licensed table with summable numbers was found. wiki.gg was not used.",
+  "games": {
+    "wizard101": {
+      "state": "Researching, no usable source",
+      "sources": [
+        {
+          "name": "R-unic/WizWikiAPI (GitHub)",
+          "url": "https://github.com/R-unic/WizWikiAPI",
+          "format": "TypeScript API wrapper; no data files visible in the root listing",
+          "licence": "GPL-3.0 (stated on the repository page; LICENSE text not displayed)",
+          "robots_txt": "not checked (github.com)",
+          "assessment": "Rejected. The README says the API retrieves spells and creatures from the Wizard101 Central wiki (wizard101central.com). The data is third-party wiki content, not a dataset under its own licence. The README also says the API no longer works because of restrictions from that site."
+        },
+        {
+          "name": "cedws/wizlib (GitHub)",
+          "url": "https://github.com/cedws/wizlib",
+          "format": "Go package; fetches item pages from the wiki at runtime",
+          "licence": "BSD-3-Clause (per search index; the repository page did not show the name)",
+          "robots_txt": "not checked (github.com)",
+          "assessment": "Rejected. It is a utility library, not a dataset. Item data is fetched live from the wiki. No JSON, CSV or YAML data file was seen."
+        },
+        {
+          "name": "pet101 (pet101.vercel.app) and its linked repository",
+          "url": "https://pet101.vercel.app",
+          "format": "JSON, linked repository not given as a URL",
+          "licence": "not stated on the site",
+          "robots_txt": "not checked",
+          "assessment": "Rejected. It covers pets, not gear or spells. The author scraped the Wizard101 Central wiki through the Wayback Machine. No licence is stated, so the data cannot be used."
+        },
+        {
+          "name": "Wizard101 Central wiki (wizard101central.com)",
+          "url": "https://wizard101central.com/robots.txt",
+          "format": "wiki pages (HTML)",
+          "licence": "not verified",
+          "robots_txt": "Wildcard rule allows crawling with Content-Signal ai-train=no, use=reference. Disallow: / for ClaudeBot, Claude-User, GPTBot, CCBot and others. Claude-User and ClaudeBot are blocked.",
+          "assessment": "Not fetched. robots.txt blocks Claude-User and ClaudeBot, so this site is off limits for this agent."
+        },
+        {
+          "name": "W101Archives datamining guide (w101archives.github.io)",
+          "url": "https://w101archives.github.io/w101archives/additional/intro",
+          "format": "guide to extracting Root.wad with QuickBMS; no converted data published on the page",
+          "licence": "not stated on the page",
+          "robots_txt": "not checked",
+          "assessment": "Rejected for now. Extracting game archives is Kingsisle's proprietary data and is not permitted without a licence. The guide also says it is incomplete."
+        },
+        {
+          "name": "Daybreak / Kingsisle official data",
+          "url": null,
+          "format": null,
+          "licence": "none found",
+          "robots_txt": null,
+          "assessment": "No public official data export was found."
+        }
+      ],
+      "recipe": null,
+      "reason": "No Wizard101 dataset with a stated licence and a table of items or spells with numbers was found. The only dataset-like results are wiki scrapes or game extractions. Next steps: check the LICENSE of the GitHub projects in a later session where Bash is available, and ask the owner whether wiki-derived data may be used."
+    },
+    "pirate101": {
+      "state": "Researching, no usable source",
+      "sources": [
+        {
+          "name": "ddoapps/data (GitHub)",
+          "url": "https://github.com/ddoapps/data",
+          "format": "JSON, folders packs, quests and sagas",
+          "licence": "LICENSE file present; text not displayed",
+          "robots_txt": "not checked (github.com)",
+          "assessment": "Rejected. The repository is for Dungeons and Dragons Online data, not Pirate101. No Pirate101 content was found."
+        },
+        {
+          "name": "Pirate101 official update notes",
+          "url": "https://www.pirate101.com/free_game/update_notes",
+          "format": "web pages",
+          "licence": "Kingsisle terms; no open licence",
+          "robots_txt": "not checked",
+          "assessment": "Rejected. These are patch notes, not a table of items with numbers, and no licence covers redistribution."
+        },
+        {
+          "name": "101universe Fandom wiki (Pirate101 content)",
+          "url": "https://101universe.fandom.com/wiki/Pirate101",
+          "format": "wiki pages",
+          "licence": "not verified",
+          "robots_txt": "https://101universe.fandom.com/robots.txt returned HTTP 403",
+          "assessment": "Not fetched. The robots.txt request was refused, so this site is off limits."
+        }
+      ],
+      "recipe": null,
+      "reason": "No Pirate101 dataset with a stated licence and numeric gear or spell data was found. The only candidate was for a different game. Next steps: search for a Pirate101 datamine repository with a stated licence, and ask the owner whether the wiki may be used."
+    }
+  }
+}

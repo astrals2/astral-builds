@@ -40,6 +40,7 @@ Game names and game data belong to their publishers. A repository licence covers
 | monster-hunter-rise | [MHR Build Planner](https://github.com/lunafoxfire/mhr-build-planner) | MIT (code and files); game data © Capcom | 2026-12-22 |
 | monster-hunter-wilds | [Monster Hunter Wilds API (mhdb.io)](https://docs.wilds.mhdb.io/) | GPL-3.0 (mhdb-wilds-data repository) | 2026-12-21 |
 | monster-hunter-world | [MHWorldData](https://github.com/gatheringhallstudios/MHWorldData) | MIT (code and spreadsheets); game data © Capcom | 2026-12-22 |
+| mu-online | [OpenMU](https://github.com/MUnique/OpenMU/tree/45f0e430021eb65b311e334a52ded8192f9232f1/src/Persistence/Initialization/VersionSeasonSix/Items) | MIT, Copyright 2017 MUnique. MU Online © Webzen | 2026-12-22 |
 | neverwinter | [Carlos Carlos NW Builder](https://github.com/doublecarlos/carlos-carlos-nw-builder) | MIT (code and files); game data © Cryptic Studios / Wizards of the Coast | 2026-12-22 |
 | old-school-runescape | [OSPulse equipment data](https://github.com/jonathanavis96/ospulse) | BSD-2-Clause (code and files); game data © Jagex | 2026-12-22 |
 | old-school-runescape | [RuneLite item names](https://github.com/runelite/runelite) | BSD-2-Clause | 2026-12-22 |

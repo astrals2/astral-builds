@@ -419,6 +419,17 @@
   "notes": "Community spreadsheets behind the MHWorldDatabase app. Includes Master Rank weapons. Factual values only; images are not copied."
  },
  {
+  "game": "mu-online",
+  "id": "openmu",
+  "name": "OpenMU",
+  "url": "https://github.com/MUnique/OpenMU/tree/45f0e430021eb65b311e334a52ded8192f9232f1/src/Persistence/Initialization/VersionSeasonSix/Items",
+  "type": "public_dataset",
+  "licence": "MIT, Copyright 2017 MUnique. MU Online © Webzen",
+  "reliability": "medium",
+  "verifiedAt": "2026-12-22",
+  "notes": "Item definitions of an open-source server emulator for Season 6, rebuilt by the community. They are not official game files."
+ },
+ {
   "game": "neverwinter",
   "id": "nw-builder",
   "name": "Carlos Carlos NW Builder",

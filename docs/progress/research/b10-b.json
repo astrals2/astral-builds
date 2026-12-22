@@ -1,0 +1,66 @@
+{
+  "batch": "b10-b",
+  "date": "2026-12-22",
+  "status": "no licensed table source found for toram-online, flyff or mu-online; no downloads, no recipes written",
+  "blocker_note": "Bash was denied in this session, so scripts/expansion/get.ts could not be run. Research used WebSearch and WebFetch only. No file was downloaded and no numbers were confirmed from a raw file.",
+  "robots": {
+    "github.com": "User-agent * disallows /*/raw/ (exact line 'Disallow: /*/raw/'); no /*/blob/ line. AI crawler groups and Bytespider (Disallow: /) are listed separately.",
+    "api.flyff.com/robots.txt": "HTTP 404 (no robots.txt found)",
+    "flyff.com/robots.txt": "HTTP 404 (no robots.txt found)",
+    "coryn.club/robots.txt": "User-agent * ; Disallow /admin/, /ajax/, /forum/ucp.php, /forum/search.php ; /api/ not disallowed ; no Crawl-delay"
+  },
+  "games": {
+    "toram-online": {
+      "verdict": "no usable licensed source",
+      "searched": "GitHub-oriented and general web searches for a Toram Online equipment dataset with an open licence (MIT, CC0, CC BY). None found.",
+      "candidates_rejected": [
+        {
+          "name": "Coryn Club (fan site)",
+          "url": "https://www.coryn.club/",
+          "api": "https://www.coryn.club/api/v1/items.php (read-only JSON, item stats present; endpoint not downloaded)",
+          "licence": null,
+          "reason": "No licence or terms on the site or in its API docs. Credits cite mixed community sources (Potumpedia, D.Song's drop list, community lists) and a screenshot contributor, with no permission statement. Unlicensed, so excluded."
+        },
+        {
+          "name": "Camelot Herald item database download",
+          "url": "https://www.camelotherald.com/article/official-item-database-download",
+          "reason": "Concerns Dark Age of Camelot, not Toram. The link redirects to a different domain and was not followed. Excluded."
+        },
+        {
+          "name": "Community Google Sheets equipment lists",
+          "reason": "Sheet-level credit note only, not a licence; game not confirmed from the snippet. Excluded."
+        },
+        {
+          "name": "wikiwiki.jp (Japanese fan wiki)",
+          "reason": "Fan wiki with no licence confirmed; treated like wiki content and not collected. Excluded."
+        }
+      ],
+      "recipe": null,
+      "recipe_reason": "No licensed table source. Coryn Club's JSON API is the only structured option and it has no licence."
+    },
+    "flyff": {
+      "verdict": "excluded: public API terms forbid this use",
+      "api_checked": "https://api.flyff.com (third-party tools reference it; the official API terms were not found; robots.txt returns 404)",
+      "terms": {
+        "url": "https://universe.flyff.com/news/termsofservice",
+        "licence_summary": "Section 2.1: limited licence for personal and non-commercial use only. Section 5.5(i): forbids harvesting or scraping information. Section 5.5(n): forbids automated means or third-party software to play. Section 10.2 and 10.6: forbid copying, distributing or creating derivative works from the Services or Content.",
+        "consequence": "Extracting item or skill data for a public build site falls outside the licence and conflicts with the no-copy and no-scrape clauses. Not collected."
+      },
+      "third_party_note": "A GitHub project for the flyff universe API (flyff-tools, tangled.org) is MIT for its code only, which does not license the game data.",
+      "recipe": null,
+      "recipe_reason": "Terms exclude this use."
+    },
+    "mu-online": {
+      "verdict": "candidate for a future adapter, not a table recipe",
+      "repo": "https://github.com/MUnique/OpenMU",
+      "licence": "MIT (README: 'This project is released under the MIT license (see LICENSE file).')",
+      "data_location": "src/Persistence/Initialization/Items/*.cs (10 files: ItemStatProfiles.cs, BuiltInItemStatProfiles.cs, ItemGroups.cs, ArmorInitializerBase.cs, ExcellentOptions.cs, etc.). Item definitions are C# code, not JSON, XML, CSV or YAML.",
+      "format_note": "src/Persistence/Initialization also holds MasterSkillTree.xml (skill tree). No JSON, CSV or YAML item table seen in the visible listing.",
+      "provenance_caveat": "The MIT licence covers OpenMU's authored code. Item numbers in the code originate from the original MU Online game by Webzen. Whether those numbers are covered by the MIT grant is not established, so the provenance class should be marked as community reverse-engineered, not official.",
+      "not_confirmed": "The contents of the .cs files were not read; the numbers were not confirmed from a raw file.",
+      "recipe": null,
+      "recipe_reason": "The format is C# source, which recipe.ts does not support (json, csv, yaml only). A recipe would need an export step outside this task, which requires Bash."
+    }
+  },
+  "recipes_written": []
+}
