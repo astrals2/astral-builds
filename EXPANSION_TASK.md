@@ -4,7 +4,7 @@ Instruções permanentes do dono do projeto. Só comece quando o dono pedir.
 
 ## Meta
 
-Passar de 51 para 300 jogos com builds, aproveitando a fila de 521 candidatos (`docs/progress/candidates.json`).
+Passar de 51 para 300 jogos com builds (mínimo 200), aproveitando a fila de 521 candidatos (`docs/progress/candidates.json`). Depois de 300, continue com mais jogos e builds mais completas. Não crie novas listas de candidatos.
 
 ## Como trabalhar
 
@@ -21,9 +21,21 @@ Passar de 51 para 300 jogos com builds, aproveitando a fila de 521 candidatos (`
 
 - Respeite licenças, termos e restrições de acesso. Não colete do wiki.gg: o `robots.txt` bloqueia agentes de IA. Isso só muda com permissão do site ou decisão do dono.
 - Não invente informações. Valor desconhecido é `null`, com o motivo.
-- Não apresente build calculada como comprovada pela comunidade.
+- Não apresente build calculada como comprovada pela comunidade, nem chame de meta sem evidência.
+- As builds de Pokémon são sugestões ofensivas, não builds completas.
+- Nada de build vazia, placeholder, combinação aleatória ou redundante. Jogo sem build funcional não conta como concluído.
+- Cada build informa, quando se aplica: personagem, equipamento, habilidades, atributos, sinergias, como usar, pontos fortes e fracos, alternativas, versão, fontes, método e confiança.
 - Registre bloqueios e passe para outros jogos.
 - Não publique em produção, não faça merge na `main`, não exclua dados de usuários e não gere cobranças adicionais.
+
+## Sessões automáticas
+
+`start-expansion.bat` abre o orquestrador, que roda uma sessão por lote; `stop-expansion.bat` encerra. Cada sessão não tem histórico: recupere tudo pelos arquivos.
+
+- Para baixar arquivos use `npx tsx scripts/expansion/get.ts <https url> <nome>`. `curl`, `gh`, `git push` e `.env*` são negados.
+- Jogo com dificuldade: anote em `docs/progress/queue.json` o que foi tentado e passe ao próximo.
+- Melhorias secundárias vão para `docs/progress/MAINTENANCE.md`.
+- Economize: scripts em vez de leitura manual, importadores genéricos para JSON, CSV e YAML, sem relatórios intermediários.
 
 ## Ciclo de um lote
 
@@ -32,7 +44,7 @@ Passar de 51 para 300 jogos com builds, aproveitando a fila de 521 candidatos (`
 3. Para cada jogo com fonte: teste que falha em `tests/unit/more-games.test.ts`, importador em `scripts/ingest/sources/`, adapter em `src/games/`, builds em `scripts/builds/games/`, registro em `src/games/registry.ts`, `scripts/ingest/run.ts`, `scripts/builds/games/index.ts` e `src/games/catalog.ts`.
 4. `npm run -s ingest <slug>` e `npx tsx scripts/derive-builds.ts <slug>`. Licença nova entra em `data/NOTICE.md`.
 5. Anote o resultado de cada jogo em `docs/progress/queue.json`: `{"slug": {"state": "...", "reason": "..."}}`.
-6. `npx tsx scripts/progress.ts`, `npm run check`, commit.
+6. `npx tsx scripts/progress.ts`, testes do que mudou (`npx vitest run`, `npx tsc --noEmit`, `npm run -s lint`), commit. `npm run check` só após mudança estrutural; o orquestrador o roda a cada 50 jogos.
 7. `npm run batch -- --close` e volte ao passo 1.
 
 ## Estados

@@ -32,7 +32,7 @@ const builds: GameBuilds = {
   specs(d) {
     return d.items.filter((i) => i.kind === 'pokemon').map((p): Quick => ({
       title: `${p.name}: attacking moves`, category: 'attacker', objective: 'coverage', equip: { pokemon: p.id }, pool: (i) => (p.data!.moves as string[]).includes(i.id),
-      summary: `Four damaging moves for ${p.name} (${p.tags.join(' and ')}) with the most average damage against every type.`,
+      summary: `Offensive suggestion, not a complete build. Four damaging moves for ${p.name} (${p.tags.join(' and ')}) with the most average damage against every type.`,
       when: `You use ${p.name} as an attacker in the story or in casual battles.`, avoid: 'You need status moves, setup or support.',
       adapt: 'Swap the weakest of the four for a status or setup move that suits your team.',
     }))
