@@ -1,32 +1,53 @@
 {
   "slug": "dragon-quest-builders-2",
-  "held": "One slot and one number give a single build, the strongest weapon. Needs armour or accessory values from a licensed source.",
   "name": "Dragon Quest Builders 2",
   "section": "Survival and crafting",
   "source": {
-    "name": "Dragon Quest Wiki (dragon-quest.org), list of weapons in Dragon Quest Builders 2",
-    "url": "https://dragon-quest.org/wiki/List_of_weapons_in_Dragon_Quest_Builders_2",
-    "licence": "Text content is available under Creative Commons Attribution-ShareAlike License, as the footer of https://dragon-quest.org/wiki/List_of_weapons_in_Dragon_Quest_Builders_2 states (licence link CC BY-SA 3.0, http://creativecommons.org/licenses/by-sa/3.0/). Dragon Quest Builders 2 is the property of Square Enix. Robots.txt of dragon-quest.org disallows only Special pages for all agents.",
+    "name": "Dragon Quest Wiki (dragon-quest.org), list of battle equipment in Dragon Quest Builders 2",
+    "url": "https://dragon-quest.org/wiki/List_of_battle_equipment_in_Dragon_Quest_Builders_2",
+    "licence": "Text content is available under Creative Commons Attribution-ShareAlike License, as the footer of https://dragon-quest.org/wiki/List_of_battle_equipment_in_Dragon_Quest_Builders_2 states (licence link CC BY-SA 3.0, http://creativecommons.org/licenses/by-sa/3.0/). Dragon Quest Builders 2 is the property of Square Enix. Robots.txt of dragon-quest.org disallows only Special pages for all agents.",
     "reliability": "medium",
-    "notes": "Community wiki table, read from the page HTML. The Damage column is the weapon's attack value as the wiki gives it; the page states no game version or platform. Only the name, the damage and the crafting station are read. Starred versions (such as 3* Falcon Blade) are separate rows on the page and are kept as separate items."
+    "notes": "Community wiki tables, read from the page HTML. Only the name, the Attack or Defence number inside the description, and the requirement are read. The page states no game version or platform."
   },
-  "stats": { "damage": "Damage" },
+  "stats": { "attack": "Attack", "defence": "Defence" },
   "tables": [
     {
-      "kind": "weapon", "label": "Weapons", "url": "https://dragon-quest.org/wiki/List_of_weapons_in_Dragon_Quest_Builders_2",
+      "kind": "weapon", "label": "Weapons", "url": "https://dragon-quest.org/wiki/List_of_battle_equipment_in_Dragon_Quest_Builders_2",
       "format": "html", "id": "Name", "name": "Name",
-      "stats": { "damage": "Damage" },
-      "acquisition": "Created in:"
+      "stats": { "attack": "Description~Attack" },
+      "where": { "section": ["Builder's weapons"] },
+      "except": { "Name": ["Sword of ruin"] },
+      "acquisition": "Requirements"
+    },
+    {
+      "kind": "armour", "label": "Armour and clothing", "url": "https://dragon-quest.org/wiki/List_of_battle_equipment_in_Dragon_Quest_Builders_2",
+      "format": "html", "id": "Name", "name": "Name",
+      "stats": { "defence": "Description~Defence|Defense" },
+      "where": { "section": ["Armour", "Clothing"] },
+      "except": { "Name": ["Wailer's mail"] },
+      "acquisition": "Requirements"
+    },
+    {
+      "kind": "shield", "label": "Shields", "url": "https://dragon-quest.org/wiki/List_of_battle_equipment_in_Dragon_Quest_Builders_2",
+      "format": "html", "id": "Name", "name": "Name",
+      "stats": { "defence": "Description~Defence|Defense" },
+      "where": { "section": ["Shields"] },
+      "except": { "Name": ["Thanatos' shield"] },
+      "acquisition": "Requirements"
     }
   ],
   "slots": [
-    { "id": "weapon", "label": "Weapon", "kind": "weapon", "required": true }
+    { "id": "weapon", "label": "Weapon", "kind": "weapon", "required": true },
+    { "id": "armour", "label": "Armour or clothing", "kind": "armour", "required": true },
+    { "id": "shield", "label": "Shield", "kind": "shield", "required": true }
   ],
   "limitations": [
-    "Only the Damage value of each weapon is compared. Armour, shields, accessories, skills, tools and character stats are not in the source table and are not counted.",
-    "The page gives no game version and no platform, so the values are not checked against the game.",
-    "Each weapon is listed with the crafting station it is made at (the Created in column). The crafting station is not a choice made by the build; the build is one weapon.",
-    "Some weapon pages on the wiki are not yet written (red links), but the damage values are still listed on the table.",
-    "Weapon effects, such as status effects or extra damage against dragons, are not counted."
+    "Only the Attack and Defence numbers written in each description are compared. Effects such as agility, resistances, curses and spinning slice damage are not counted.",
+    "Armour and clothing are treated as one slot; the source lists them in separate tables and does not say whether both can be worn.",
+    "Cursed equipment is left out, because the penalty of a curse cannot be counted.",
+    "A build for one number says nothing about the slots that do not carry it: the weapon in the defence build is not a recommendation.",
+    "Malroth's weapons are left out, because the builder does not choose them in the same way.",
+    "Some items come from downloadable content; the requirement is shown with each item.",
+    "The page gives no game version and no platform, so the values are not checked against the game."
   ]
 }

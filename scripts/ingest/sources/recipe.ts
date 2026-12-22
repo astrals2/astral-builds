@@ -25,8 +25,8 @@ function after(row: Row, field: string): unknown {
   const [column, labels] = field.split('~')
   if (labels === undefined) return get(row, field)
   const any = labels.split('|').map((l) => l.replace(/[.*+?^${}()[\]\\]/g, '\\$&')).join('|')
-  // A label preceded by a word is another statistic: "Magical Defence" is not "Defence".
-  return new RegExp(`(?<![A-Za-z.] ?)(?:${any})\\s*\\+?\\s*(-?\\d+)`).exec(String(get(row, column!) ?? ''))?.[1]
+  // A label preceded by a word is another statistic: "Magical Defence" and "Mag. Defence" are not "Defence".
+  return new RegExp(`(?<!(?:[A-Za-z]|\\b[A-Z][a-z]{0,3}\\.) ?)(?:${any})\\s*\\+?\\s*(-?\\d+)`).exec(String(get(row, column!) ?? ''))?.[1]
 }
 
 export function rows(text: string, t: Table, page = ''): Row[] {

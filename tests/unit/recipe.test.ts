@@ -46,6 +46,11 @@ describe('recipes', () => {
     const read = rows(JSON.stringify([{ n: 'A', Stats: 'Defence +11/12/14Charm +5' }, { n: 'B', Stats: 'Charm +3Defense +5' }, { n: 'C', Stats: 'Magical Defence +9' }]), table)
     expect(recipeItems({ ...recipe, tables: [table], subject: undefined }, [read]).map((i) => i.stats)).toEqual([{ defense: 11 }, { defense: 5 }, {}])
   })
+  it('reads a label that starts a sentence, but not one after an abbreviated qualifier', () => {
+    const table: Recipe['tables'][number] = { kind: 'gear', label: 'Gear', url: 'u', format: 'json', id: 'n', name: 'n', stats: { defense: 'Text~Defence' } }
+    const read = rows(JSON.stringify([{ n: 'A', Text: 'A sturdy coat. Defence +16' }, { n: 'B', Text: 'Mag. Defence +9' }]), table)
+    expect(recipeItems({ ...recipe, tables: [table], subject: undefined }, [read]).map((i) => i.stats)).toEqual([{ defense: 16 }, {}])
+  })
   it('leaves an item open to everyone when the source says All', () => {
     const open = rows('id,title,atk,def,who,rarity\ne,Cap,1,1,All,rare\n', recipe.tables[1]!)
     expect(recipeItems(recipe, [classes, open])[1]!.data).not.toHaveProperty('classes')
