@@ -1,5 +1,5 @@
 /** More picture sources, one function per game family. A URL is only kept if its server answers it. */
-import { byName, json, key, path, table, type Item, type Lookup, type Source } from './lib'
+import { byName, json, key, path, table, type Lookup, type Source } from './lib'
 
 type Any = any // eslint-disable-line @typescript-eslint/no-explicit-any
 const raw = 'https://raw.githubusercontent.com'
