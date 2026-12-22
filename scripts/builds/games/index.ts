@@ -44,6 +44,7 @@ import { cataclysmDda } from './cataclysm-dda'
 import { yuGiOhMasterDuel } from './yu-gi-oh-master-duel'
 import { yugiohDuelLinks } from './yugioh-duel-links'
 import { sorceryContestedRealm } from './sorcery-contested-realm'
+import { nethack } from './nethack'
 import { fireEmblemHeroes } from './fire-emblem-heroes'
 import { arknights } from './arknights'
 import { recipeBuilds } from './recipe'
@@ -109,6 +110,7 @@ export const GAMES: Record<string, GameBuilds> = {
   'yu-gi-oh-master-duel': yuGiOhMasterDuel,
   'yugioh-duel-links': yugiohDuelLinks,
   'sorcery-contested-realm': sorceryContestedRealm,
+  nethack,
   'fire-emblem-heroes': fireEmblemHeroes,
   arknights,
   'world-of-warcraft': worldOfWarcraft,

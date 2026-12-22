@@ -898,6 +898,20 @@ describe('Diablo', () => {
   })
 })
 
+describe('NetHack', () => {
+  it('reads weapons and armour from the object table and leaves thrown weapons out', async () => {
+    const { nethackItems } = await import('../../scripts/ingest/sources/nethack')
+    const items = nethackItems('WEAPON("dart", None,\n  1, 1, 0, 60, 1, 2, 3, 2, 0, P, -P_DART, IRON, HI_METAL),\nWEAPON("tsurugi", "long samurai sword",\n  0, 0, 1, 0, 60, 500, 16, 8, 2, S, P_TWO_HANDED_SWORD,\n  METAL, HI_METAL),\n#if 0\nHELM("never", None, 1, 0, 0, 0, 0, 3, 1, 9, 0, CLOTH, C),\n#endif\nHELM("orcish helm", "iron skull cap", /* note */\n  0, 0, 0, 6, 1, 30, 10, 9, 0, IRON, CLR_BLACK),\n')
+    expect(items.map((i) => i.id)).toEqual(['tsurugi', 'orcish-helm'])
+    expect(items[0]!.stats).toMatchObject({ damage_small: 8.5, damage_large: 4.5, to_hit: 2, weight: 60 })
+    expect(items[1]!.stats).toEqual({ protection: 1, cancellation: 0, weight: 30 })
+  })
+  it('does not give a shield to a two-handed weapon', () => {
+    const items = dataset('nethack').items, two = items.find((i) => i.data?.twoHanded)!, shield = items.find((i) => i.kind === 'shield')!
+    expect(errors(run('nethack', { weapon: two.id, shield: shield.id }))).not.toEqual([])
+  })
+})
+
 describe('Pokémon main series', () => {
   it('counts damage against every type, with the bonus for the same type', () => {
     const r = run('pokemon-red-blue-yellow', { pokemon: 'charizard', 'move-1': 'flamethrower' })
