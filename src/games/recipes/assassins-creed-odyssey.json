@@ -1,0 +1,56 @@
+{
+  "slug": "assassins-creed-odyssey",
+  "name": "Assassin's Creed Odyssey",
+  "section": "Action RPGs and Soulslikes",
+  "source": {
+    "name": "Assassin's Creed Wiki, weapon tables",
+    "url": "https://assassinscreedwiki.accesstheanimus.com/wiki/Assassin%27s_Creed_Wiki:CST/Weapons",
+    "licence": "CC BY-SA 4.0 (page footer; the wiki's copyright page also names GFDL 1.2 or later). Assassin's Creed © Ubisoft",
+    "reliability": "medium",
+    "notes": "Tables written by wiki editors, with damage at level 99 and each weapon's default engravings. Not checked against the game."
+  },
+  "stats": {
+    "dps": "Damage per second",
+    "assassin": "Assassin damage",
+    "warrior": "Warrior damage",
+    "hunter": "Hunter damage",
+    "crit_chance": "Critical chance",
+    "crit_damage": "Critical damage",
+    "all": "All damage",
+    "fire": "Fire damage",
+    "poison": "Poison damage",
+    "overpower": "Damage with Overpower abilities",
+    "penetration": "Armor penetration",
+    "adrenaline_hit": "Adrenaline per hit",
+    "adrenaline_crit": "Adrenaline per critical hit"
+  },
+  "tables": [
+    {
+      "kind": "melee", "label": "Melee weapons",
+      "url": "https://assassinscreedwiki.accesstheanimus.com/api.php?action=parse&page=Assassin%27s_Creed_Wiki:CST/Weapons&prop=wikitext&format=json",
+      "format": "wikitable", "id": "Name", "name": "Name",
+      "stats": { "dps": "DPS (Max Level 99)", "assassin": "Assassin Damage", "warrior": "Warrior Damage", "hunter": "Hunter Damage", "crit_chance": "CRIT Chance", "crit_damage": "CRIT Damage", "all": "All Damage", "fire": "Fire Damage", "poison": "Poison Damage", "overpower": "Damage with Overpower Abilities", "penetration": "Armor Penetration", "adrenaline_hit": "Adrenaline per Hit", "adrenaline_crit": "Adrenaline per CRIT" },
+      "effects": ["Default Engravings"], "acquisition": "Availability",
+      "where": { "era": ["Peloponnesian War (5th century BCE)"], "section": ["Sword", "Dagger", "Heavy blunt", "Heavy blades", "Staff", "Spear"] }
+    },
+    {
+      "kind": "bow", "label": "Bows",
+      "url": "https://assassinscreedwiki.accesstheanimus.com/api.php?action=parse&page=Assassin%27s_Creed_Wiki:CST/Weapons&prop=wikitext&format=json",
+      "format": "wikitable", "id": "Name", "name": "Name",
+      "stats": { "dps": "DPS (Max Level 99)", "assassin": "Assassin Damage", "warrior": "Warrior Damage", "hunter": "Hunter Damage", "crit_chance": "CRIT Chance", "crit_damage": "CRIT Damage", "all": "All Damage", "fire": "Fire Damage", "poison": "Poison Damage", "overpower": "Damage with Overpower Abilities", "penetration": "Armor Penetration", "adrenaline_hit": "Adrenaline per Hit", "adrenaline_crit": "Adrenaline per CRIT" },
+      "effects": ["Default Engravings"], "acquisition": "Availability",
+      "where": { "era": ["Peloponnesian War (5th century BCE)"], "section": ["Bow"] }
+    }
+  ],
+  "slots": [
+    { "id": "melee", "label": "Melee weapon", "kind": "melee", "count": 2 },
+    { "id": "bow", "label": "Bow", "kind": "bow" }
+  ],
+  "limitations": [
+    "Weapons only: armor, abilities, ability engravings and mounts are not included.",
+    "Damage per second is the value of the weapon at level 99, added over the three weapons to compare them; only one is in hand at a time.",
+    "Only the default engravings count, not engravings changed at a blacksmith.",
+    "An engraving with a drawback in the same line, such as more critical chance but less critical damage, is not counted.",
+    "Some weapons need the Legacy of the First Blade or The Fate of Atlantis expansions."
+  ]
+}

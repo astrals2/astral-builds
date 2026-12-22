@@ -4,12 +4,14 @@ import type { Recipe } from '../../../src/games/recipe'
 import { recipes } from '../../../src/games/recipes'
 import { getText } from '../http'
 import { clean, parseCsv, slugify, today } from '../util'
+import { wikiRows } from '../wikitable'
 
 type Table = Recipe['tables'][number]
 type Row = Record<string, unknown>
 const get = (o: unknown, path: string): unknown => path.split('.').reduce<unknown>((v, k) => (v && typeof v === 'object' && Object.hasOwn(v, k) ? (v as Row)[k] : undefined), o)
 
 export function rows(text: string, t: Table): Row[] {
+  if (t.format === 'wikitable') return wikiRows(JSON.parse(text).parse.wikitext['*'])
   const parsed: unknown = t.format === 'csv' ? parseCsv(text) : t.format === 'yaml' ? load(text) : JSON.parse(text)
   const list = t.at ? get(parsed, t.at) : parsed
   if (!list || typeof list !== 'object') throw new Error(`Nothing at "${t.at ?? ''}" for ${t.kind}`)
@@ -29,7 +31,9 @@ export function recipeItems(r: Recipe, tables: Row[][]): GameItem[] {
     const stats = Object.fromEntries(Object.entries(t.stats).flatMap(([stat, field]) => { const v = get(row, field), n = Number(v); return v !== '' && v != null && Number.isFinite(n) ? [[stat, n]] : [] }))
     const who = t.classes ? get(row, t.classes) : undefined
     const names = (Array.isArray(who) ? who : String(who ?? '').split(/[,|;]/)).map((v) => String(v).trim()).filter(Boolean)
-    return [{ id, kind: t.kind, name, stats, effects: [], tags: [], sourceUrl: r.source.url, data: { ...(!t.repeat && { unique: `${t.kind}-${slugify(name)}` }), ...(names.length && { classes: names.flatMap((n) => subjects.get(slugify(n)) ?? []) }) } }]
+    const effects = (t.effects ?? []).map((field) => clean(get(row, field))).filter(Boolean)
+    const acquisition = t.acquisition && clean(get(row, t.acquisition))
+    return [{ id, kind: t.kind, name, stats, effects, tags: [], ...(acquisition && { acquisition }), sourceUrl: r.source.url, data: { ...(!t.repeat && { unique: `${t.kind}-${slugify(name)}` }), ...(names.length && { classes: names.flatMap((n) => subjects.get(slugify(n)) ?? []) }) } }]
   }))
 }
 

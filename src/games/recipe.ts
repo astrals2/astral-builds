@@ -10,7 +10,10 @@ export interface Recipe {
   /** Numbers the builds compare: id and label. */
   stats: Record<string, string>
   tables: {
-    kind: string; label: string; url: string; format: 'json' | 'csv' | 'yaml'
+    /** `wikitable`: the tables of a MediaWiki page, from `api.php?action=parse&prop=wikitext&format=json`. See scripts/ingest/wikitable.ts. */
+    kind: string; label: string; url: string; format: 'json' | 'csv' | 'yaml' | 'wikitable'
+    /** Fields whose text is shown as the item's effects, and the field saying how to get it. */
+    effects?: string[]; acquisition?: string
     /** Dotted path to the list, or to the object keyed by id, inside the file. */
     at?: string
     /** Fields, as dotted paths. `key` is the key of a keyed object. */

@@ -24,6 +24,18 @@ describe('recipes', () => {
     expect(items.map((i) => [i.kind, i.name])).toEqual([['class', 'Knight'], ['gear', 'Sword'], ['gear', 'Staff'], ['gear', 'Shield']])
     expect(items[1]).toMatchObject({ stats: { attack: 10 }, data: { classes: ['class-knight'], unique: 'gear-sword' } })
   })
+  it('reads the tables of a MediaWiki page: era, section, percentages, effects and acquisition', () => {
+    const wikitext = [
+      '==Greece==', '===Sword===', '{| class="wikitable"', '! width="5%" |Name', '! width="5%" |Rarity', '!width="5%"|DPS (Max)', '!Engravings', '!Availability',
+      '|-<section begin="x"/>', '![[Blade]]*<section begin="Blade"/>', '|Epic', '|7469', '| +23% Assassin Damage<br>+10.5% All Damage', '|Complete [[Command (quest)|Command]]<section end="Blade"/>',
+      '|-', "![[File:a.png|25px]] ''Old Sword''", '|Rare', '|100', '|[[File:b.png|25px]] Poison', '|{{Cite}}Shop<ref>note</ref>', '|}', '<small>*DLC</small>',
+    ].join('\n')
+    const table: Recipe['tables'][number] = { kind: 'melee', label: 'Melee', url: 'u', format: 'wikitable', id: 'Name', name: 'Name', stats: { dps: 'DPS (Max)', assassin: 'Assassin Damage', all: 'All Damage' }, effects: ['Engravings'], acquisition: 'Availability', where: { era: ['Greece'], section: ['Sword'] } }
+    const read = rows(JSON.stringify({ parse: { wikitext: { '*': wikitext } } }), table)
+    const [blade, old] = recipeItems({ ...recipe, tables: [table], subject: undefined }, [read])
+    expect(blade).toMatchObject({ name: 'Blade', stats: { dps: 7469, assassin: 23, all: 10.5 }, effects: ['+23% Assassin Damage; +10.5% All Damage'], acquisition: 'Complete Command' })
+    expect(old).toMatchObject({ name: 'Old Sword', stats: { dps: 100 }, effects: ['Poison'], acquisition: 'Shop' })
+  })
   it('gives a game that adds the numbers and refuses items of another class', () => {
     const game = recipeGame(recipe), index = indexItems(items)
     const run = (a: string, b: string) => evaluateContext(game, contextFrom({ game: 'demo', slots: { class: 'class-knight', 'gear-1': a, 'gear-2': b }, inputs: {} } as never, index, {}))
