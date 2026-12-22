@@ -130,5 +130,6 @@ export const catalog: CatalogGame[] = [
   g("Roblox", "shindo-life", "Shindo Life", []),
   g("Roblox", "anime-vanguards", "Anime Vanguards", []),
   g("Roblox", "world-zero", "World // Zero", ["world zero"]),
+  g('Shooters', 'rainbow-six-siege', 'Tom Clancy’s Rainbow Six Siege', ['r6'], 'available', ''),
   ...recipes.map((r) => g(r.section, r.slug, r.name, [], 'available', '')),
 ]

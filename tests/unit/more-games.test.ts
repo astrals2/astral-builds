@@ -3,10 +3,25 @@ import { describe, expect, it } from 'vitest'
 import { evaluateContext } from '@/core/engine'
 import type { InputValue } from '@/core/types'
 import { getAdapter } from '@/games/registry'
+import { siegeItems } from '../../scripts/ingest/sources/rainbow-six-siege'
 import { ctx, dataset } from '../helpers'
 
 const run = (slug: string, slots: Record<string, string>, inputs: Record<string, InputValue> = {}) => evaluateContext(getAdapter(slug)!, ctx(getAdapter(slug)!, slots, inputs))
 const errors = (r: ReturnType<typeof run>) => r.issues.filter((i) => i.level === 'error').map((i) => i.slot)
+
+describe('Rainbow Six Siege', () => {
+  const operators = { Ann: { weapons: ['L85A2', 'M590A1'] }, Bo: { weapons: ['L85A2', 'P9'] }, Cy: { weapons: ['P9', 'SIX12'] } }
+  const gun = (name: string, at5: number, pellets: number) => ({ name, class: 'AR', damages: { '5': at5 }, pellets, rpm: 600, capacity: [30, 1] })
+  const items = siegeItems(operators, [gun('L85A2', 47, 1), gun('M590A1', 46, 8), gun('P9', 0, 1), gun('SIX12', 35, 8)])
+  const item = (id: string) => items.find((i) => i.id === id)!
+  it('counts every pellet of a shot and leaves an unmeasured damage out', () => {
+    expect(item('weapon-m590a1').stats).toEqual({ damage: 368, rpm: 600, capacity: 30 })
+    expect(item('weapon-p9').stats).toEqual({ rpm: 600, capacity: 30 })
+  })
+  it('opens a weapon to the operators that carry it', () => {
+    expect(item('weapon-l85a2').data).toMatchObject({ classes: ['operator-ann', 'operator-bo'] })
+  })
+})
 
 describe('League of Legends', () => {
   const lol = (slots: Record<string, string>, inputs = {}) => run('league-of-legends', slots, inputs)
