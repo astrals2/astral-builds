@@ -6,8 +6,7 @@ import type { GameData } from './game-data'
 import { useT } from './i18n'
 
 export function ItemArt({ data, item, className = 'thumbnail' }: { data: GameData; item: GameItem; className?: string }) {
-  const { images } = data as GameData & { images?: Record<string, string> }
-  return <Art kind={item.kind} src={images?.[item.id]} className={className} />
+  return <Art kind={item.kind} src={data.images[item.id]} className={className} />
 }
 
 /** Top layer keeps the inspection panel inside the native dialog's focus scope

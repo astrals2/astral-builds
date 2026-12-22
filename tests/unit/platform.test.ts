@@ -68,6 +68,11 @@ describe('auth', () => {
 })
 
 describe('builds', () => {
+  it('gives each listed build its first equipped items, in the order of the slots', async () => {
+    const { slug } = await saveBuild(db, ana, draft({ title: 'Preview order', config: { slots: { 'mod-1': 'serration', weapon: 'soma-prime' }, inputs: {} } }))
+    const row = (await listBuilds(db, null, { game: 'warframe' })).rows.find((b) => b.slug === slug)!
+    expect(row.preview).toEqual([{ id: 'soma-prime', kind: 'primary', name: 'Soma Prime' }, { id: 'serration', kind: 'mod', name: 'Serration' }])
+  })
   it('recalculates metrics on the server and records the version', async () => {
     const { slug } = await saveBuild(db, ana, { ...draft(), metrics: { burst_dps: 9e9 } } as never)
     const b = (await getBuild(db, null, 'warframe', slug))!

@@ -4,6 +4,7 @@ import { UserError } from '@/core/errors'
 import type { BuildConfig } from '@/core/types'
 import type { Db } from '@/db/client'
 import { getAdapter } from '@/games/registry'
+import { readNames } from './item-store'
 import type { SessionUser } from './auth'
 import { calcData } from './items'
 
@@ -17,6 +18,8 @@ export type BuildInput = z.input<typeof buildInput>
 export interface BuildCard {
   id: string; game: string; gameName: string; slug: string; title: string; summary: string; category: string; origin: 'platform' | 'verified' | 'community'; freshness: string; difficulty: number | null
   authorHandle: string | null; authorName: string | null; ratingAverage: number | null; ratingCount: number; favorites: number; versionLabel: string; updatedAt: Date; metrics: Record<string, number | null>; visibility: string
+  /** First equipped items, for lists. Only `listBuilds` fills it. */
+  preview?: { id: string; name: string; kind: string }[]
 }
 export interface BuildDetail extends BuildCard {
   authorId: string | null; guide: string; config: BuildConfig; freshnessNote: string; adapterVersion: string; revision: number; createdAt: Date; verifiedAt: Date | null
@@ -45,8 +48,11 @@ export async function listBuilds(db: Db, userId: string | null, f: BuildFilter) 
   const order = f.sort === 'rating' ? '(coalesce(r.average, 0) * coalesce(r.count, 0) + 3 * 5) / (coalesce(r.count, 0) + 5) desc, b.updated_at desc' : 'b.updated_at desc, b.id'
   const page = Math.max(1, f.page ?? 1), clause = where.join(' and ')
   return db.as(userId, async (q) => {
-    const rows = await q<BuildCard>(`select ${CARD}, 0 as favorites ${FROM} where ${clause} order by ${order} limit ${PER_PAGE} offset ${(page - 1) * PER_PAGE}`, params)
+    const found = await q<BuildCard & { slots: BuildConfig['slots'] }>(`select ${CARD}, 0 as favorites, b.config->'slots' as slots ${FROM} where ${clause} order by ${order} limit ${PER_PAGE} offset ${(page - 1) * PER_PAGE}`, params)
     const [n] = await q<{ n: number }>(`select count(*)::int as n ${FROM} where ${clause}`, params)
+    const names = new Map<string, Map<string, { id: string; name: string; kind: string }>>()
+    for (const game of new Set(found.map((b) => b.game))) names.set(game, new Map((await readNames(q, game))[0]?.list.map(({ id, name, kind }) => [id, { id, name, kind }])))
+    const rows: BuildCard[] = found.map(({ slots, ...b }) => ({ ...b, preview: (getAdapter(b.game)?.slots ?? []).flatMap((s) => names.get(b.game)!.get(slots?.[s.id] ?? '') ?? []).slice(0, 3) }))
     return { rows, total: n!.n, page, pages: Math.max(1, Math.ceil(n!.n / PER_PAGE)) }
   })
 }
