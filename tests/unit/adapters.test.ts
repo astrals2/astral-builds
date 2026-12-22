@@ -3,6 +3,7 @@ import { describe, expect, it } from 'vitest'
 import { destiny2 } from '@/games/destiny-2'
 import { eldenRing } from '@/games/elden-ring'
 import { genshinImpact } from '@/games/genshin-impact'
+import { FOUR_PIECE } from '@/games/shared/genshin-sets'
 import { helldivers2 } from '@/games/helldivers-2'
 import { evaluate } from '@/core/engine'
 import { adapters } from '@/games/registry'
@@ -238,6 +239,57 @@ describe('Genshin Impact', () => {
     expect(of('hu-tao', 'staff-of-homa', { reaction: 'amp20', damage_type: 'element' })).toBeGreaterThan(plain * 1.9)
     expect(of('hu-tao', 'staff-of-homa', {}, { 'set-1': 'bloodstained-chivalry' }) / plain).toBeCloseTo(1.25, 6)
     expect(of('hu-tao', 'staff-of-homa', { damage_type: 'element' }, { 'set-1': 'bloodstained-chivalry' })).toBeCloseTo(plain, 6)
+  })
+  const calc = (slots: Record<string, string>, inputs = {}) => genshinImpact.calculate(ctx(genshinImpact, slots, { flat_atk: 0, flat_hp: 0, ...inputs })).metrics
+  const TAO = { character: 'hu-tao', weapon: 'staff-of-homa' }, burst = { talent: 'burst-skill-dmg' }
+  it('reads every plain two-piece bonus, however the text words it', () => {
+    const skill = { talent: 'normal-1-hit-dmg', damage_type: 'physical' }, ratio = (set: string, inputs: object) => calc({ ...TAO, 'set-1': set }, inputs).non_crit! / calc(TAO, inputs).non_crit!
+    expect(ratio('pale-flame', skill)).toBeCloseTo(1.25, 6)
+    expect(ratio('martial-artist', skill)).toBeCloseTo(1.15, 6)
+    expect(ratio('martial-artist', burst)).toBeCloseTo(1, 6)
+    expect(ratio('noblesse-oblige', burst)).toBeCloseTo(1.2, 6)
+    expect(calc({ ...TAO, 'set-1': 'emblem-of-severed-fate' }).er).toBeCloseTo(1.2, 6)
+    expect(calc({ ...TAO, 'set-1': 'adventurer' }).hp! - calc(TAO).hp!).toBeCloseTo(1000, 6)
+  })
+  it('adds a four-piece effect only with four pieces, and only while its condition is assumed', () => {
+    const four = { ...TAO, 'set-1': 'noblesse-oblige', 'set-2': 'noblesse-oblige' }, base = 106.43 + 608.07
+    expect(calc(four).atk).toBeCloseTo(base, 1)
+    expect(calc(four, { set_conditions: 'self' }).atk).toBeCloseTo(base * 1.2, 1)
+    expect(calc({ ...TAO, 'set-1': 'noblesse-oblige' }, { set_conditions: 'self' }).atk).toBeCloseTo(base, 1)
+    // The four-piece keeps the two-piece bonus once, not twice.
+    expect(calc(four, burst).non_crit! / calc(TAO, burst).non_crit!).toBeCloseTo(1.2, 6)
+  })
+  it('needs "all" for conditions the character cannot meet alone', () => {
+    const four = { ...TAO, 'set-1': 'marechaussee-hunter', 'set-2': 'marechaussee-hunter' }, rate = (set_conditions: string) => calc(four, { set_conditions }).crit_rate!
+    expect([rate('none'), rate('self')]).toEqual([rate('none'), rate('none')])
+    expect(rate('all') - rate('none')).toBeCloseTo(0.36, 6)
+  })
+  it('turns Energy Recharge into burst damage with four Emblem pieces, up to 75%', () => {
+    const four = { ...TAO, 'set-1': 'emblem-of-severed-fate', 'set-2': 'emblem-of-severed-fate' }
+    expect(calc(four, burst).non_crit! / calc(TAO, burst).non_crit!).toBeCloseTo(1 + 0.25 * 1.2, 6)
+    expect(calc(four, { ...burst, rolls_er: 60 }).non_crit! / calc(TAO, burst).non_crit!).toBeCloseTo(1.75, 6)
+  })
+  it('takes main stats from the pieces and substats from average rolls', () => {
+    const bare = calc(TAO), full = calc({ ...TAO, sands: 'sands-hp-pct', goblet: 'goblet-pyro-dmg', circlet: 'circlet-crit-rate' }, { rolls_crit_dmg: 10, rolls_fixed: 2 })
+    expect(full.crit_rate! - bare.crit_rate!).toBeCloseTo(0.311 + 2 * 0.03305, 6)
+    expect(full.crit_dmg! - bare.crit_dmg!).toBeCloseTo(12 * 0.06605, 3)
+    const base = dataset('genshin-impact').items.find((i) => i.id === 'hu-tao')!.stats.hp!
+    expect(full.hp! - bare.hp!).toBeCloseTo(base * (0.466 + 2 * 0.04955) + 2 * 253.94, 0)
+  })
+  it('allows fewer rolls in a substat that is also a main stat', () => {
+    const plan = genshinImpact.allocation!(ctx(genshinImpact, { ...TAO, circlet: 'circlet-crit-rate' }, { rolls_crit_rate: 8, rolls_crit_dmg: 10, rolls_hp_pct: 2 }))!
+    expect(plan.total).toBe(20)
+    expect(Object.fromEntries(plan.inputs.map((i) => [i.id, i.max]))).toMatchObject({ rolls_crit_rate: 8, rolls_crit_dmg: 10 })
+  })
+  it('quotes every four-piece number from the text in the dataset', () => {
+    const sets = new Map(dataset('genshin-impact').items.filter((i) => i.kind === 'artifact-set').map((i) => [i.id, i.effects.join(' ')]))
+    for (const [id, effects] of Object.entries(FOUR_PIECE)) for (const e of effects) expect(sets.get(id), id).toContain(e.quote)
+  })
+  it('lists charged and aimed shots that the source names without the word DMG', () => {
+    const ids = (id: string) => (dataset('genshin-impact').items.find((i) => i.id === id)!.data!.hits as { id: string }[]).map((h) => h.id)
+    expect(ids('hu-tao')).toContain('normal-charged-attack')
+    expect(ids('ganyu')).toContain('normal-aimed-shot')
+    expect(ids('hu-tao').join()).not.toContain('stamina')
   })
   it('rejects a weapon the character cannot hold', () => {
     const bow = dataset('genshin-impact').items.find((i) => i.kind === 'weapon' && i.type === 'Bow')!

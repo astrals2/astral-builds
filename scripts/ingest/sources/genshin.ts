@@ -2,6 +2,7 @@ import { readFileSync } from 'node:fs'
 // @ts-expect-error -- the package ships a type file that is not a module
 import genshin from 'genshin-db'
 import type { GameDataset, GameItem } from '../../../src/core/types'
+import { getJson } from '../http'
 import { clean, nums, round, slugify, today } from '../util'
 
 /* eslint-disable @typescript-eslint/no-explicit-any -- upstream payloads are untyped; output is validated by datasetSchema */
@@ -21,7 +22,7 @@ function hits(talent: Any, group: string) {
   const out: Any[] = []
   for (const label of (talent?.attributes?.labels ?? []) as string[]) {
     const [name, spec = ''] = label.split('|')
-    if (!name || !/DMG/i.test(name) || /Bonus|Absorption/i.test(name)) continue
+    if (!name || !(/DMG/i.test(name) || /^(Charged Attack|Aimed Shot|Fully-Charged Aimed Shot)( Charge Level \d)?$/.test(name)) || /Bonus|Absorption/i.test(name)) continue
     const params = [...spec.matchAll(/\{(param\d+):[^}]*P\}/g)].map((m) => m[1]!)
     if (params.length !== 1) continue // multi-part hits are left out rather than guessed at
     const values = talent.attributes.parameters[params[0]!] as number[] | undefined
@@ -32,6 +33,13 @@ function hits(talent: Any, group: string) {
   }
   return out
 }
+
+const ARTIFACTS = 'https://raw.githubusercontent.com/frzyc/genshin-optimizer/master/libs/gi/stats/Data/Artifacts'
+/** genshin-optimizer key, our stat id, label. The last three only exist as main stats. */
+const ROLLS = [['atk_', 'atk_pct', 'ATK%'], ['hp_', 'hp_pct', 'HP%'], ['def_', 'def_pct', 'DEF%'], ['eleMas', 'em', 'Elemental Mastery'], ['enerRech_', 'er', 'Energy Recharge'], ['critRate_', 'crit_rate', 'CRIT Rate'], ['critDMG_', 'crit_dmg', 'CRIT DMG'], ['heal_', 'healing', 'Healing Bonus'],
+  ...['physical', 'pyro', 'hydro', 'electro', 'cryo', 'anemo', 'geo', 'dendro'].map((e) => [`${e}_dmg_`, `dmg_${e}`, `${e[0]!.toUpperCase()}${e.slice(1)} DMG`])] as [string, string, string][]
+const PIECES: Record<string, RegExp> = { sands: /^(atk_|hp_|def_|eleMas|enerRech_)$/, goblet: /^(atk_|hp_|def_|eleMas|.*_dmg_)$/, circlet: /^(atk_|hp_|def_|eleMas|critRate_|critDMG_|heal_)$/ }
+const percent = (key: string, v: number) => round(key.endsWith('_') ? v * 100 : v, 4)
 
 export async function genshinImpact(): Promise<GameDataset> {
   const version = JSON.parse(readFileSync('node_modules/genshin-db/package.json', 'utf8')).version as string
@@ -63,8 +71,17 @@ export async function genshinImpact(): Promise<GameDataset> {
     effects: [a.effect1Pc && `1-piece: ${clean(a.effect1Pc)}`, a.effect2Pc && `2-piece: ${clean(a.effect2Pc)}`, a.effect4Pc && `4-piece: ${clean(a.effect4Pc, 900)}`].filter(Boolean), tags: [],
     data: { two: clean(a.effect2Pc ?? '') }, sourceUrl: 'https://github.com/theBowja/genshin-db',
   })
+  const [main, sub5] = await Promise.all(['artifact_main', 'artifact_sub'].map((f) => getJson<Any>(`${ARTIFACTS}/${f}.json`)))
+  for (const [piece, allowed] of Object.entries(PIECES)) for (const [key, id, label] of ROLLS) if (allowed.test(key)) items.push({
+    id: slugify(`${piece} ${label.replace('%', ' pct')}`), kind: piece, name: `${label} ${piece[0]!.toUpperCase()}${piece.slice(1)}`, type: 'Level 20', rarity: '5', stats: { [id]: percent(key, main['5'][key].at(-1)) },
+    effects: [], tags: [], sourceUrl: 'https://github.com/frzyc/genshin-optimizer',
+  })
+  const average = (key: string) => percent(key, sub5['5'][key].reduce((n: number, v: number) => n + v, 0) / sub5['5'][key].length)
   return {
-    game: 'genshin-impact', version: `genshin-db ${version}`, generatedAt: today(), items, aux: {},
-    sources: [{ id: 'genshin-db', name: 'genshin-db', url: 'https://github.com/theBowja/genshin-db', type: 'public_dataset', licence: 'MIT (code); game text © HoYoverse', reliability: 'high', verifiedAt: today(), notes: 'Datamined values. Characters and weapons are at level 90, refinement 1.' }],
+    game: 'genshin-impact', version: `genshin-db ${version}`, generatedAt: today(), items,
+    // Mean of the four equally likely values a 5-star substat can roll.
+    aux: { rolls: { ...Object.fromEntries(ROLLS.filter(([k]) => sub5['5'][k]).map(([k, id]) => [id, average(k)])), flat_atk: average('atk'), flat_hp: average('hp'), flat_def: average('def') } },
+    sources: [{ id: 'genshin-db', name: 'genshin-db', url: 'https://github.com/theBowja/genshin-db', type: 'public_dataset', licence: 'MIT (code); game text © HoYoverse', reliability: 'high', verifiedAt: today(), notes: 'Datamined values. Characters and weapons are at level 90, refinement 1.' },
+      { id: 'genshin-optimizer', name: 'Genshin Optimizer', url: 'https://github.com/frzyc/genshin-optimizer', type: 'public_dataset', licence: 'MIT (code); game data © HoYoverse', reliability: 'high', verifiedAt: today(), notes: 'Used for artifact main-stat and substat values only.' }],
   }
 }
