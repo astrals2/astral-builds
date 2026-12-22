@@ -577,3 +577,15 @@ describe('Lineage II', () => {
     expect(run('lineage-ii', { weapon: id('Short Sword') }).result.metrics.p_atk).toBe(8)
   })
 })
+
+describe('Pokémon main series', () => {
+  it('counts damage against every type, with the bonus for the same type', () => {
+    const r = run('pokemon-red-blue-yellow', { pokemon: 'charizard', 'move-1': 'flamethrower' })
+    expect(errors(r)).toEqual([])
+    expect(r.result.metrics.super_effective).toBe(3)
+  })
+  it('refuses a move the Pokémon cannot learn in that generation', () => {
+    expect(errors(run('pokemon-red-blue-yellow', { pokemon: 'charizard', 'move-1': 'surf' }))).toEqual(['move-1'])
+    expect(errors(run('pokemon-red-blue-yellow', { pokemon: 'charizard', 'move-1': 'flamethrower', 'move-2': 'flamethrower' }))).toEqual(['move-2'])
+  })
+})

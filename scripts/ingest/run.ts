@@ -4,6 +4,7 @@ import { datasetSchema } from '../../src/core/dataset-schema'
 import { diffDatasets } from '../../src/core/diff'
 import type { GameDataset } from '../../src/core/types'
 import { runGames, type GameRun, type Report } from './pipeline'
+import { pokemonSources } from './sources/pokemon'
 import { uniqueIds } from './util'
 
 const SOURCES: Record<string, () => Promise<GameDataset>> = {
@@ -48,6 +49,7 @@ const SOURCES: Record<string, () => Promise<GameDataset>> = {
   'palworld': async () => (await import('./sources/palworld')).palworld(),
   'terraria': async () => (await import('./sources/terraria')).terraria(),
   'lineage-ii': async () => (await import('./sources/lineage-ii')).lineage2(),
+  ...pokemonSources,
   'destiny-2': async () => (await import('./sources/destiny')).destiny2(),
 }
 

@@ -38,6 +38,8 @@ import { palworld } from './palworld'
 import { terraria } from './terraria'
 import { lineage2 } from './lineage-ii'
 
+import { pokemonBuilds } from './pokemon'
+
 export type Quick = Pick<Spec, 'title' | 'category' | 'objective' | 'equip' | 'summary' | 'when'> & Partial<Pick<Spec, 'avoid' | 'adapt' | 'inputs' | 'slots' | 'pool' | 'allocate' | 'limits'>>
 export interface GameBuilds {
   /** One entry for each published build. */
@@ -83,4 +85,5 @@ export const GAMES: Record<string, GameBuilds> = {
   'palworld': palworld,
   'terraria': terraria,
   'lineage-ii': lineage2,
+  ...pokemonBuilds,
 }
