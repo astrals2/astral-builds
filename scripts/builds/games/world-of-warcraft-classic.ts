@@ -1,7 +1,6 @@
 import type { GameItem } from '../../../src/core/types'
 import { HEALERS } from '../../../src/games/world-of-warcraft-classic'
 import type { GameBuilds, Quick } from '.'
-import { climb } from '../climb'
 
 const PHASES = [1, 2, 3, 4, 5, 6], TANKS = ['spec-feral-tank-druid', 'spec-protection-paladin', 'spec-warden-shaman', 'spec-protection-warrior'], TWO = 4, SHIELD = 7
 type Variant = [string, string, ((i: GameItem) => boolean)?]
