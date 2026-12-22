@@ -1,0 +1,57 @@
+{
+  "batch": "b13",
+  "games": [
+    {
+      "slug": "code-vein",
+      "state": "Researching",
+      "result": "no licensed machine-readable source found",
+      "searched": [
+        "web search for Code Vein item data json/github/licence",
+        "github search for Code Vein datamine / extracted item stats"
+      ],
+      "candidates_rejected": [
+        {
+          "url": "https://github.com/HaoJun0823/CODEVEIN-Stat-Changer",
+          "licence": "MIT",
+          "reason": "Licence fits, but the repo is a C# save/stat editor with no item tables, JSON or CSV data files."
+        },
+        {
+          "url": "https://codevein.wiki.fextralife.com/Items",
+          "licence": "none found",
+          "reason": "Wiki page, no reuse licence, and wiki data is not a machine-readable export."
+        }
+      ],
+      "recipe_written": false,
+      "downloads": []
+    },
+    {
+      "slug": "the-surge",
+      "state": "Researching",
+      "result": "no licensed machine-readable source found",
+      "searched": [
+        "web search for The Surge item data json/csv/github open licence",
+        "github search for The Surge weapons/armor/implants extracted json"
+      ],
+      "candidates_rejected": [
+        {
+          "url": "https://github.com/Arnav-Saraf-Official/surge",
+          "licence": "none",
+          "reason": "Unrelated browser FPS named SURGE, not Deck13's The Surge."
+        },
+        {
+          "url": "https://opencritic.com/game/7879/the-surge-2/export",
+          "licence": "requires credit to OpenCritic, terms not verified for item data",
+          "reason": "Review and metadata export, not item stats."
+        },
+        {
+          "url": "https://gist.github.com/eeemptyy/55e240842de6a7158e12d230a61b57ff",
+          "licence": "none",
+          "reason": "Weapon JSON appears to belong to another game (The Division 2 style data), unverified as The Surge."
+        }
+      ],
+      "recipe_written": false,
+      "downloads": []
+    }
+  ],
+  "notes": "No source with an explicit reuse licence and summable item numbers was found for either game. No downloads were made, so no robots.txt check was needed. src/games/recipes/ was not written. Next steps: search for community datamines with an explicit licence (e.g. CC0/MIT) under other names, or mark both games Blocked after the batch closes."
+}

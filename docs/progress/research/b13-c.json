@@ -1,0 +1,21 @@
+{
+  "batch": "b13-c",
+  "date": "2026-12-22",
+  "result": {
+    "sekiro-shadows-die-twice": { "state": "Blocked", "reason": "No licensed machine-readable item table with numeric stats found. alfizari/Sekiro-Save-Editor (LICENSE file is Apache-2.0; README says MIT, a conflict) has weapons.json with only id and name, no stats. Fextralife and PowerPyx are copyrighted guides with no reuse licence. Recipe not written." },
+    "mortal-shell": { "state": "Blocked", "reason": "No Mortal Shell item dataset with a licence found in search. Generic datasets surfaced (stalcraft-database, stiletto-web, ddoapps/data, erdb) are for other games. Recipe not written." },
+    "black-myth-wukong": { "state": "Blocked", "reason": "unacro/games-static-data (GPL-3.0) has data/games/black-myth-wukong/ with a single file, achievements.json (18,281 bytes, no stats). Gamer Guides, Game8, Gamewitted and the Fandom wiki are copyrighted sites with no export licence. Recipe not written." }
+  },
+  "sources_checked": [
+    "https://raw.githubusercontent.com/alfizari/Sekiro-Save-Editor/main/LICENSE (Apache-2.0 text, downloaded)",
+    "https://raw.githubusercontent.com/alfizari/Sekiro-Save-Editor/main/weapons.json (id and name only)",
+    "https://raw.githubusercontent.com/unacro/games-static-data/main/data/games/black-myth-wukong/achievements.json (downloaded, achievements only)",
+    "https://api.github.com/repos/unacro/games-static-data/contents/data/games/black-myth-wukong (one file)",
+    "https://github.com/robots.txt (wildcard Disallow for /*/tree/, /*/raw/, /*/blame/, /*/archive/; not blanket-blocked for AI crawlers)"
+  ],
+  "notes": [
+    "No file written to src/games/recipes/ because no source has numeric item stats.",
+    "wiki.gg was not accessed.",
+    "The Sekiro repo licence conflict (MIT in README, Apache-2.0 in LICENSE) needs owner review before any use."
+  ]
+}

@@ -1,0 +1,68 @@
+{
+  "batch": "b13-a",
+  "games": ["the-elder-scrolls-v-skyrim", "starfield"],
+  "result": "no-source-found",
+  "recipes_written": [],
+  "candidates": [
+    {
+      "game": "the-elder-scrolls-v-skyrim",
+      "url": "https://en.uesp.net/wiki/UESPWiki:CSList",
+      "kind": "wiki CSV export (UESP, CC BY-SA)",
+      "status": "rejected",
+      "reason": "en.uesp.net/robots.txt fully disallows ClaudeBot, anthropic-ai and Claude-Web (Disallow: /). Copyright page returned 403. Not fetched."
+    },
+    {
+      "game": "the-elder-scrolls-v-skyrim",
+      "url": "https://www.kaggle.com/datasets/elmartini/skyrim-weapons-dataset",
+      "kind": "community CSV, about 293 weapons, 9 columns",
+      "status": "rejected",
+      "reason": "Dataset page fetched but licence, columns and original source not shown. No explicit reuse licence confirmed."
+    },
+    {
+      "game": "the-elder-scrolls-v-skyrim",
+      "url": "https://gitlab.com/public-dev-projects-1/dataset-armor-the-elder-scroll-skyrim",
+      "kind": "scraped armour dataset (Kaggle upload script)",
+      "status": "rejected",
+      "reason": "No licence stated, no files or source website named."
+    },
+    {
+      "game": "the-elder-scrolls-v-skyrim",
+      "url": "https://elderscrolls.fandom.com/robots.txt",
+      "kind": "Fandom wiki (CC BY-SA), Cargo/API",
+      "status": "unverified",
+      "reason": "robots.txt returned 403 to the fetcher, so AI-bot rules could not be checked. Not fetched."
+    },
+    {
+      "game": "starfield",
+      "url": "https://starfield.fandom.com/robots.txt",
+      "kind": "Fandom wiki (CC BY-SA)",
+      "status": "unverified",
+      "reason": "robots.txt returned 403 to the fetcher, so AI-bot rules could not be checked. Not fetched."
+    },
+    {
+      "game": "starfield",
+      "url": "https://github.com/tktech/starhopper",
+      "kind": "MIT parser tool for Bethesda files",
+      "status": "rejected",
+      "reason": "A parsing library and GUI, not a data dump. Licence covers code only, not Bethesda game data."
+    },
+    {
+      "game": "starfield",
+      "url": "https://starfieldportal.com/db/page/62",
+      "kind": "fan database, no licence or export",
+      "status": "rejected",
+      "reason": "No licence or download terms in search results. Not fetched."
+    }
+  ],
+  "blockers": [
+    "No licensed, machine-readable Skyrim or Starfield item table found.",
+    "UESP (CC BY-SA, CSV export) blocks AI bots in robots.txt.",
+    "Fandom robots.txt unreadable (403), so its terms cannot be confirmed.",
+    "Starfield: no open-licence dataset found in search."
+  ],
+  "next_steps": [
+    "Ask the owner whether the UESP or Fandom robots.txt can be reviewed by a human, or whether they grant permission.",
+    "Search for a Skyrim or Starfield data project whose LICENSE file states CC0 or MIT and covers data, not just code."
+  ],
+  "checked_on": "2026-12-22"
+}

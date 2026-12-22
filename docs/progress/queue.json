@@ -633,5 +633,55 @@
   "state": "Researching",
   "reason": "No repository with a licensed item table found; Fandom robots.txt answered 403.",
   "attempts": 2
+ },
+ "the-elder-scrolls-v-skyrim": {
+  "state": "Researching",
+  "reason": "UESP (CC BY-SA, CSV) refuses AI agents in robots.txt; Fandom robots.txt answered 403; datasets on Kaggle and GitLab state no licence. See research/b13-a.json.",
+  "attempts": 1
+ },
+ "fallout-3": {
+  "state": "Researching",
+  "reason": "fallout.wiki refuses AI agents in robots.txt; Fandom robots.txt answered 403; no licensed record dump found. See research/b13-b.json.",
+  "attempts": 1
+ },
+ "fallout-new-vegas": {
+  "state": "Researching",
+  "reason": "fallout.wiki refuses AI agents in robots.txt; Fandom robots.txt answered 403; no licensed record dump found. See research/b13-b.json.",
+  "attempts": 1
+ },
+ "fallout-4": {
+  "state": "Researching",
+  "reason": "fallout.wiki refuses AI agents in robots.txt; Fandom robots.txt answered 403; no licensed record dump found. See research/b13-b.json.",
+  "attempts": 1
+ },
+ "starfield": {
+  "state": "Researching",
+  "reason": "Starhopper (MIT) is a parser without data; Fandom robots.txt answered 403. See research/b13-a.json.",
+  "attempts": 1
+ },
+ "sekiro-shadows-die-twice": {
+  "state": "Researching",
+  "reason": "Sekiro-Save-Editor lists weapon names without stats and its licence is contradictory. See research/b13-c.json.",
+  "attempts": 1
+ },
+ "mortal-shell": {
+  "state": "Researching",
+  "reason": "No licensed item dataset found. See research/b13-c.json.",
+  "attempts": 1
+ },
+ "black-myth-wukong": {
+  "state": "Researching",
+  "reason": "unacro/games-static-data (GPL-3.0) has only achievements for this game. See research/b13-c.json.",
+  "attempts": 1
+ },
+ "code-vein": {
+  "state": "Researching",
+  "reason": "The only licensed repository found (MIT stat editor) has no item tables. See research/b13-d.json.",
+  "attempts": 1
+ },
+ "the-surge": {
+  "state": "Researching",
+  "reason": "No licensed item dataset found. See research/b13-d.json.",
+  "attempts": 1
  }
 }

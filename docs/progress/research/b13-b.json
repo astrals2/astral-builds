@@ -1,0 +1,56 @@
+{
+  "batch": "b13-b",
+  "games": ["fallout-3", "fallout-new-vegas", "fallout-4"],
+  "result": "no-source",
+  "recipe_written": false,
+  "downloads": [],
+  "candidates": [
+    {
+      "name": "Fallout Wiki (fallout.fandom.com)",
+      "url": "https://fallout.fandom.com",
+      "licence": "CC BY-SA 3.0 for text per Fandom licensing page (media files need separate checking)",
+      "format": "HTML wiki pages, no machine-readable item table",
+      "verdict": "rejected",
+      "reason": "robots.txt returned HTTP 403 to the fetch tool, so the rules could not be read; Fandom terms reportedly forbid bots and scrapers extracting content (quoted secondhand, not verified on Fandom's own terms page). Fails the robots/terms requirement."
+    },
+    {
+      "name": "Fallout Wiki independent (fallout.wiki)",
+      "url": "https://fallout.wiki",
+      "licence": "not verified (Copyrights page returned HTTP 403)",
+      "format": "HTML wiki pages, no machine-readable item table",
+      "verdict": "rejected",
+      "reason": "robots.txt disallows every AI and training crawler, including ClaudeBot, Claude-User, anthropic-ai and GPTBot, with Disallow: /. Scraping is off limits for this project."
+    },
+    {
+      "name": "FWDekker fo76-dumps (github.com/FWDekker/fo76-dumps)",
+      "url": "https://www.github.com/FWDekker/fo76-dumps",
+      "licence": "not shown in search results",
+      "format": "CSV and JSON data dumps",
+      "verdict": "out of scope",
+      "reason": "covers Fallout 76 only, not Fallout 3, New Vegas or Fallout 4. Licence not confirmed."
+    },
+    {
+      "name": "Nexus Mods xEdit export scripts (Alaszka_ExportGuns and similar)",
+      "url": "https://forums.nexusmods.com/topic/3104200-exporting-weapon-data-from-geckfnvedit-or-any-other-tool",
+      "licence": "not confirmed",
+      "format": "scripts that export xEdit records to CSV from a local copy of the game",
+      "verdict": "rejected",
+      "reason": "output would be derived from copyrighted Bethesda game files and the mod licences were not confirmed. No open licence permitting reuse found."
+    }
+  ],
+  "blockers": [
+    "No openly licensed, machine-readable item table found for Fallout 3, New Vegas or Fallout 4.",
+    "Both Fallout wikis found have robots or terms restrictions (Fandom 403 and scraping terms; fallout.wiki blocks AI crawlers).",
+    "Game data files are owned by Bethesda; no public-domain or open-licence dump was found."
+  ],
+  "next_steps": [
+    "Ask the owner whether a Fallout wiki permits a data export, or grant permission for a specific site.",
+    "Search GitHub for a Fallout 3/NV/4 record dump with an explicit MIT, Apache or CC0 licence."
+  ],
+  "sources_checked": [
+    "https://fallout.fandom.com/robots.txt (HTTP 403)",
+    "https://fallout.wiki/robots.txt",
+    "https://www.github.com/FWDekker/fo76-dumps",
+    "https://forums.nexusmods.com/topic/3104200-exporting-weapon-data-from-geckfnvedit-or-any-other-tool"
+  ]
+}

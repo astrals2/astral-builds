@@ -631,93 +631,98 @@
   "name": "Crowfall",
   "state": "Researching",
   "reason": "Crowcaine/crowfall-data (MIT) has one JavaScript file per power and no item table. Needs a reader for those files. See research/b12-c.json.",
-  "attempts": 1
+  "attempts": 2
  },
  {
   "slug": "shroud-of-the-avatar",
   "name": "Shroud of the Avatar",
   "state": "Researching",
   "reason": "sotawiki.org is CC BY 3.0, but its pages are prose, not tables. See research/b12-c.json.",
-  "attempts": 1
+  "attempts": 2
  },
  {
   "slug": "mir4",
   "name": "MIR4",
   "state": "Researching",
   "reason": "No licensed data found. See research/b12-c.json.",
-  "attempts": 1
+  "attempts": 2
  },
  {
   "slug": "night-crows",
   "name": "Night Crows",
   "state": "Researching",
   "reason": "No data found. See research/b12-c.json.",
-  "attempts": 1
+  "attempts": 2
  },
  {
   "slug": "diablo-ii",
   "name": "Diablo II",
   "state": "Researching",
-  "reason": "MephisTools/node-diablo2-data (MIT) has LoD 1.13d txt tables in data/pod_1.13d/, but its README does not say the licence covers the data. blizzhackers/d2data is Resurrected, already used. See research/b12-a.json.",
-  "attempts": 1
+  "reason": "No classic data found. blizzhackers/d2data is Resurrected, already used. MephisTools/node-diablo2-data (MIT) only has data/pod_1.13d/, whose name points to the Path of Diablo mod, not the original game; not imported. See research/b12-a.json.",
+  "attempts": 2
  },
  {
   "slug": "diablo-immortal",
   "name": "Diablo Immortal",
   "state": "Researching",
   "reason": "No licensed data found. See research/b12-d.json.",
-  "attempts": 1
+  "attempts": 2
  },
  {
   "slug": "torchlight-iii",
   "name": "Torchlight III",
   "state": "Researching",
   "reason": "No licensed data found; the Fandom wiki refuses automated reading. See research/b12-d.json.",
-  "attempts": 1
+  "attempts": 2
  },
  {
   "slug": "the-elder-scrolls-iii-morrowind",
   "name": "The Elder Scrolls III: Morrowind",
   "state": "Researching",
   "reason": "No licensed item table found; UESP's robots.txt refuses AI agents. See research/b12-b.json.",
-  "attempts": 1
+  "attempts": 2
  },
  {
   "slug": "the-elder-scrolls-iv-oblivion",
   "name": "The Elder Scrolls IV: Oblivion",
   "state": "Researching",
   "reason": "No licensed item table found; UESP's robots.txt refuses AI agents. See research/b12-b.json.",
-  "attempts": 1
+  "attempts": 2
  },
  {
   "slug": "the-elder-scrolls-v-skyrim",
   "name": "The Elder Scrolls V: Skyrim",
-  "state": "Pending",
-  "reason": "No source checked yet."
+  "state": "Researching",
+  "reason": "UESP (CC BY-SA, CSV) refuses AI agents in robots.txt; Fandom robots.txt answered 403; datasets on Kaggle and GitLab state no licence. See research/b13-a.json.",
+  "attempts": 1
  },
  {
   "slug": "fallout-3",
   "name": "Fallout 3",
-  "state": "Pending",
-  "reason": "No source checked yet."
+  "state": "Researching",
+  "reason": "fallout.wiki refuses AI agents in robots.txt; Fandom robots.txt answered 403; no licensed record dump found. See research/b13-b.json.",
+  "attempts": 1
  },
  {
   "slug": "fallout-new-vegas",
   "name": "Fallout: New Vegas",
-  "state": "Pending",
-  "reason": "No source checked yet."
+  "state": "Researching",
+  "reason": "fallout.wiki refuses AI agents in robots.txt; Fandom robots.txt answered 403; no licensed record dump found. See research/b13-b.json.",
+  "attempts": 1
  },
  {
   "slug": "fallout-4",
   "name": "Fallout 4",
-  "state": "Pending",
-  "reason": "No source checked yet."
+  "state": "Researching",
+  "reason": "fallout.wiki refuses AI agents in robots.txt; Fandom robots.txt answered 403; no licensed record dump found. See research/b13-b.json.",
+  "attempts": 1
  },
  {
   "slug": "starfield",
   "name": "Starfield",
-  "state": "Pending",
-  "reason": "No source checked yet."
+  "state": "Researching",
+  "reason": "Starhopper (MIT) is a parser without data; Fandom robots.txt answered 403. See research/b13-a.json.",
+  "attempts": 1
  },
  {
   "slug": "elden-ring-nightreign",
@@ -728,32 +733,37 @@
  {
   "slug": "sekiro-shadows-die-twice",
   "name": "Sekiro: Shadows Die Twice",
-  "state": "Pending",
-  "reason": "No source checked yet."
+  "state": "Researching",
+  "reason": "Sekiro-Save-Editor lists weapon names without stats and its licence is contradictory. See research/b13-c.json.",
+  "attempts": 1
  },
  {
   "slug": "mortal-shell",
   "name": "Mortal Shell",
-  "state": "Pending",
-  "reason": "No source checked yet."
+  "state": "Researching",
+  "reason": "No licensed item dataset found. See research/b13-c.json.",
+  "attempts": 1
  },
  {
   "slug": "black-myth-wukong",
   "name": "Black Myth: Wukong",
-  "state": "Pending",
-  "reason": "No source checked yet."
+  "state": "Researching",
+  "reason": "unacro/games-static-data (GPL-3.0) has only achievements for this game. See research/b13-c.json.",
+  "attempts": 1
  },
  {
   "slug": "code-vein",
   "name": "Code Vein",
-  "state": "Pending",
-  "reason": "No source checked yet."
+  "state": "Researching",
+  "reason": "The only licensed repository found (MIT stat editor) has no item tables. See research/b13-d.json.",
+  "attempts": 1
  },
  {
   "slug": "the-surge",
   "name": "The Surge",
-  "state": "Pending",
-  "reason": "No source checked yet."
+  "state": "Researching",
+  "reason": "No licensed item dataset found. See research/b13-d.json.",
+  "attempts": 1
  },
  {
   "slug": "the-surge-2",

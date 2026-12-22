@@ -1,15 +1,15 @@
 {
- "number": 13,
+ "number": 14,
  "games": [
-  "the-elder-scrolls-v-skyrim",
-  "fallout-3",
-  "fallout-new-vegas",
-  "fallout-4",
-  "starfield",
-  "sekiro-shadows-die-twice",
-  "mortal-shell",
-  "black-myth-wukong",
-  "code-vein",
-  "the-surge"
+  "the-surge-2",
+  "salt-and-sanctuary",
+  "hollow-knight",
+  "nier-automata",
+  "nier-replicant",
+  "kingdom-hearts-iii",
+  "final-fantasy-vii",
+  "final-fantasy-vii-remake",
+  "final-fantasy-vii-rebirth",
+  "final-fantasy-xv"
  ]
 }
