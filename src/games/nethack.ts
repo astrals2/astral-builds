@@ -9,7 +9,7 @@ export const nethack = statGame({
     { id: 'damage_large', label: 'Average base damage (large)', group: 'offense' },
     { id: 'to_hit', label: 'Hit bonus', group: 'offense', digits: 0 },
     { id: 'protection', label: 'Armor class bonus', group: 'defense', digits: 0 },
-    { id: 'cancellation', label: 'Magic cancellation', group: 'defense', digits: 0 },
+    { id: 'cancellation', label: 'Magic cancellation', group: 'defence', digits: 0 },
     { id: 'weight', label: 'Weight', group: 'utility', digits: 0, lowerIsBetter: true },
   ],
   slots: SLOTS.map(([id, label]) => ({ id, label, kinds: [id], group: label, required: false })),
