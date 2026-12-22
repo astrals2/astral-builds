@@ -1,15 +1,15 @@
 {
- "number": 3,
+ "number": 4,
  "games": [
-  "world-of-warcraft",
-  "the-elder-scrolls-online",
-  "black-desert-online",
-  "lost-ark",
-  "runescape-3",
-  "new-world-aeternum",
-  "throne-and-liberty",
-  "star-wars-the-old-republic",
-  "maplestory",
-  "blade-soul"
+  "aion",
+  "the-lord-of-the-rings-online",
+  "adventurequest-worlds",
+  "mabinogi",
+  "grim-dawn",
+  "torchlight-infinite",
+  "titan-quest-ii",
+  "undecember",
+  "wolcen-lords-of-mayhem",
+  "bloodborne"
  ]
 }
