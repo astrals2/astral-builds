@@ -1,6 +1,11 @@
 /** What each published build is for. Titles, limits and starting points; no numbers that come from a game. */
 import { readFileSync } from 'node:fs'
 import type { GameDataset, GameItem, InputValue } from '../../src/core/types'
+import { getAdapter } from '../../src/games/registry'
+import { GAMES } from './games'
+
+/** Games named on the command line. None means all of them. */
+export const wanted = process.argv.slice(2).filter((a, i, all) => !a.startsWith('--') && all[i - 1] !== '--only')
 
 export const load = (s: string) => JSON.parse(readFileSync(`data/games/${s}.json`, 'utf8')) as GameDataset
 export const range = (p: string, n: number) => Array.from({ length: n }, (_, i) => `${p}${i + 1}`)
@@ -85,3 +90,12 @@ for (const [game, rank] of [['monster-hunter-world', /Master/], ['monster-hunter
 for (const cls of ['Titan', 'Hunter', 'Warlock']) for (const sub of ['Prismatic', 'Solar', 'Arc', 'Void', 'Stasis', 'Strand']) for (const stat of ['grenade', 'super', 'melee'])
   bulk({ game: 'destiny-2', title: `${cls}, ${sub}: ${stat} stat`, category: 'ability', objective: `stat_${stat}`, equip: {}, slots: ['aspect-1', 'aspect-2', ...range('fragment-', 5)], inputs: { class: cls, subclass: sub },
     summary: `Aspects, fragments and mods that raise the ${stat} stat the most. Stats only; no damage claim.`, when: 'You want the stat without changing armour.' })
+
+/* ---------- games with a file of their own ---------- */
+for (const [game, g] of Object.entries(GAMES)) {
+  if (wanted.length && !wanted.includes(game)) continue
+  const d = load(game), slots = getAdapter(game)!.slots.map((x) => x.id)
+  for (const q of g.specs(d)) SPECS.push({
+    avoid: 'Treating it as proven best: check what the calculation leaves out.', adapt: 'Open it in the builder and swap what you do not own.', slots: slots.filter((id) => !q.equip[id]),
+    ...q, game, summary: `${q.summary} Found by search, not play-tested.`, slug: slugify(q.title), difficulty: null, bulk: true })
+}

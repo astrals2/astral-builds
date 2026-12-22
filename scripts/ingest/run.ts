@@ -11,6 +11,9 @@ const SOURCES: Record<string, () => Promise<GameDataset>> = {
   'elden-ring': async () => (await import('./sources/elden-ring')).eldenRing(),
   'genshin-impact': async () => (await import('./sources/genshin')).genshinImpact(),
   'helldivers-2': async () => (await import('./sources/helldivers')).helldivers2(),
+  'league-of-legends': async () => (await import('./sources/league-of-legends')).leagueOfLegends(),
+  'dota-2': async () => (await import('./sources/dota-2')).dota2(),
+  'mobile-legends-bang-bang': async () => (await import('./sources/mobile-legends-bang-bang')).mobileLegends(),
   'destiny-2': async () => (await import('./sources/destiny')).destiny2(),
 }
 

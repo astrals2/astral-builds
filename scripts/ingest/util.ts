@@ -1,4 +1,5 @@
 import { inflateRawSync } from 'node:zlib'
+import { getJson } from './http'
 import type { GameItem } from '../../src/core/types'
 
 export const slugify = (s: string) =>
@@ -60,3 +61,7 @@ export function unzip(zip: Buffer, names: string[], maxBytes = 200 * 1024 * 1024
   for (const n of names) if (!out.has(n)) throw new Error(`${n} is not in the archive`)
   return out
 }
+
+export const raw = (repo: string, ref: string, path: string) => `https://raw.githubusercontent.com/${repo}/${ref}/${path.split('/').map(encodeURIComponent).join('/')}`
+/** Latest commit of a branch: a dataset's version when the source has none of its own. */
+export const commit = async (repo: string, ref: string) => { const c = await getJson<{ sha: string; commit: { committer: { date: string } } }>(`https://api.github.com/repos/${repo}/commits/${ref}`); return { sha: c.sha, date: c.commit.committer.date.slice(0, 10), label: `${repo.split('/')[1]} of ${c.commit.committer.date.slice(0, 10)}` } }

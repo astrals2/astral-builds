@@ -5,14 +5,15 @@ import { contextFrom, defaultConfig, evaluate, evaluateContext, indexItems } fro
 import { optimize } from '../../src/core/optimizer'
 import type { BuildConfig, GameAdapter, GameDataset, GameItem } from '../../src/core/types'
 import { getAdapter } from '../../src/games/registry'
+import { GAMES } from './games'
 import { load, MODS, range, type Spec } from './specs'
 
 const FREE = 'No number in the data separates the options, so this is the first by name. Choose what you like'
 const datasets = new Map<string, GameDataset>()
 export const datasetOf = (game: string) => { if (!datasets.has(game)) datasets.set(game, load(game)); return datasets.get(game)! }
 
-interface Work { spec: Spec; adapter: GameAdapter; items: GameItem[]; all: GameItem[]; aux: Record<string, unknown>; label: string }
-interface Plan {
+export interface Work { spec: Spec; adapter: GameAdapter; items: GameItem[]; all: GameItem[]; aux: Record<string, unknown>; label: string }
+export interface Plan {
   /** Inputs every build of this game starts from. */
   inputs?: BuildConfig['inputs']
   /** Items no build of this game may use. */
@@ -34,7 +35,7 @@ interface Plan {
   finish?: (w: Work, config: BuildConfig) => BuildConfig
   steps: string[]
 }
-const goal = (w: Work, slots: string[]): FillStage => ({ objective: w.spec.objective, slots, why: `Raises the goal of this build: ${w.label}` })
+export const goal = (w: Work, slots: string[]): FillStage => ({ objective: w.spec.objective, slots, why: `Raises the goal of this build: ${w.label}` })
 
 /* ---------- Warframe: the frame does not depend on the weapon, so it is worked out once for each item pool ---------- */
 const FRAME = ['warframe', ...range('frame-mod-', 8), 'frame-exilus', 'frame-arcane-1', 'frame-arcane-2']
@@ -135,6 +136,13 @@ const monsterHunter: Plan = {
   steps: ['Armour that does not change the goal was chosen by defence.'],
 }
 
+/** Most games need no special order: more of the goal, then whatever else the game can measure. */
+function planOf(game: string): Plan {
+  const own = PLANS[game], g = GAMES[game]
+  if (own) return own
+  if (!g) throw new Error(`${game} has no plan`)
+  return { stages: (w) => { const every = w.adapter.slots.map((s) => s.id); return [goal(w, every), ...(g.fill ?? []).map(([objective, why]) => ({ objective, slots: every, why }))] }, steps: [], ...g.plan }
+}
 const PLANS: Record<string, Plan> = {
   warframe: {
     polish: withFrame,
@@ -208,7 +216,7 @@ export function slotList(labels: string[]): string {
 
 export interface Derived { build?: Record<string, unknown>; skipped?: string; log: string }
 export function derive(s: Spec): Derived {
-  const d = datasetOf(s.game), adapter = getAdapter(s.game)!, plan = PLANS[s.game]!, index = indexItems(d.items), key = `${s.game}/${s.slug}`, t = Date.now()
+  const d = datasetOf(s.game), adapter = getAdapter(s.game)!, plan = planOf(s.game), index = indexItems(d.items), key = `${s.game}/${s.slug}`, t = Date.now()
   for (const id of Object.values(s.equip)) if (!index.has(id)) throw new Error(`${key}: ${id} is not in the data`)
   plan.check?.(s, index)
   const base = defaultConfig(adapter), chosen = Object.values(s.equip)

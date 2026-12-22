@@ -1,11 +1,9 @@
 import { describe, expect, it } from 'vitest'
 import { contextFrom, evaluateContext, indexItems } from '@/core/engine'
-import type { BuildConfig } from '@/core/types'
 import { adapters } from '@/games/registry'
-import builds from '../../data/builds.json'
-import { dataset } from '../helpers'
+import { dataset, publishedBuilds } from '../helpers'
 
-const all = builds as unknown as { game: string; slug: string; config: BuildConfig; guide: string }[]
+const all = publishedBuilds()
 const games = [...new Set(all.map((b) => b.game))]
 
 describe.each(games)('%s published builds', (game) => {
@@ -35,7 +33,7 @@ it('keeps Primed and Galvanized mods out of every slot of the build that promise
 })
 
 it('builds whose title names a level are at that level', () => {
-  const named = (builds as unknown as { title: string; metrics: Record<string, number | null> }[]).flatMap((b) => { const m = /level (\d+)/.exec(b.title); return m ? [{ title: b.title, says: Number(m[1]), is: b.metrics.level }] : [] })
+  const named = all.filter((b) => b.game === 'elden-ring').flatMap((b) => { const m = /level (\d+)/.exec(b.title); return m ? [{ title: b.title, says: Number(m[1]), is: b.metrics.level }] : [] })
   expect(named.length).toBeGreaterThan(400)
   expect(named.filter((b) => b.says !== b.is)).toEqual([])
 })

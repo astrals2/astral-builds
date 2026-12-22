@@ -1,0 +1,20 @@
+import type { GameDataset } from '../../../src/core/types'
+import type { Plan } from '../derive'
+import type { Spec } from '../specs'
+import { leagueOfLegends } from './league-of-legends'
+import { dota2 } from './dota-2'
+import { mobileLegends } from './mobile-legends-bang-bang'
+
+export type Quick = Pick<Spec, 'title' | 'category' | 'objective' | 'equip' | 'summary' | 'when'> & Partial<Pick<Spec, 'avoid' | 'adapt' | 'inputs' | 'slots' | 'pool' | 'allocate' | 'limits'>>
+export interface GameBuilds {
+  /** One entry for each published build. */
+  specs(d: GameDataset): Quick[]
+  /** What to raise in slots the goal leaves empty: [metric, reason]. */
+  fill?: [string, string][]
+  plan?: Partial<Plan>
+}
+export const GAMES: Record<string, GameBuilds> = {
+  'league-of-legends': leagueOfLegends,
+  'dota-2': dota2,
+  'mobile-legends-bang-bang': mobileLegends,
+}

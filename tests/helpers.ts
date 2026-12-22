@@ -1,6 +1,6 @@
-import { readFileSync } from 'node:fs'
+import { readdirSync, readFileSync } from 'node:fs'
 import { buildContext, defaultConfig } from '@/core/engine'
-import type { GameAdapter, GameDataset, InputValue } from '@/core/types'
+import type { BuildConfig, GameAdapter, GameDataset, InputValue } from '@/core/types'
 
 const cache = new Map<string, GameDataset>()
 export function dataset(slug: string): GameDataset {
@@ -13,3 +13,5 @@ export function ctx(adapter: GameAdapter, slots: Record<string, string>, inputs:
   for (const id of Object.values(slots)) if (!data.items.some((i) => i.id === id)) throw new Error(`fixture item ${id} is not in ${adapter.slug}`)
   return buildContext({ slots: { ...base.slots, ...slots }, inputs: { ...base.inputs, ...inputs } }, data.items, data.aux)
 }
+export interface PublishedBuild { game: string; slug: string; title: string; config: BuildConfig; guide: string; metrics: Record<string, number | null>; method: { steps: string[] } }
+export const publishedBuilds = () => readdirSync('data/builds').flatMap((f) => JSON.parse(readFileSync(`data/builds/${f}`, 'utf8')) as PublishedBuild[])

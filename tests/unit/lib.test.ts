@@ -7,7 +7,9 @@ import { tierSpecs } from '@/games/tier-specs'
 import { localePath, splitLocale, translate } from '@/lib/i18n'
 import { parseMarkdown } from '@/lib/markdown'
 import { safeNext } from '@/lib/url'
-import builds from '../../data/builds.json'
+import { publishedBuilds } from '../helpers'
+
+const builds = publishedBuilds()
 import { dataset } from '../helpers'
 
 describe('languages', () => {

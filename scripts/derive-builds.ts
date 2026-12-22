@@ -1,9 +1,10 @@
 /**
- * Produces data/builds.json and data/guides.json. Every number in them comes out of the engine, so re-running reproduces them.
- * The builds do not depend on each other, so child processes share the work. `--only <text>` prints matching builds and writes nothing.
+ * Produces data/builds/<game>.json and data/guides.json. Every number in them comes out of the engine, so re-running reproduces them.
+ * The builds do not depend on each other, so child processes share the work. Name games to redo only those.
+ * `--only <text>` prints matching builds and writes nothing.
  */
 import { fork } from 'node:child_process'
-import { writeFileSync } from 'node:fs'
+import { readFileSync, writeFileSync } from 'node:fs'
 import { availableParallelism } from 'node:os'
 import { fileURLToPath } from 'node:url'
 import { evaluate, formatValue, indexItems } from '../src/core/engine'
@@ -11,10 +12,11 @@ import type { BuildConfig } from '../src/core/types'
 import { growth } from '../src/games/elden-ring'
 import { getAdapter } from '../src/games/registry'
 import { datasetOf, derive, type Derived } from './builds/derive'
-import { MODS, SPECS } from './builds/specs'
+import { MODS, SPECS, wanted } from './builds/specs'
 
 // Written by hand first, so they win over a generated build with the same address.
-const specs = [...SPECS.filter((s) => s.bulk), ...SPECS.filter((s) => !s.bulk)].filter((s, i, all) => all.findIndex((x) => x.game === s.game && x.slug === s.slug) === i)
+const seen = new Set<string>()
+const specs = [...SPECS.filter((s) => s.bulk), ...SPECS.filter((s) => !s.bulk)].filter((s) => (!wanted.length || wanted.includes(s.game)) && !seen.has(`${s.game}/${s.slug}`) && !!seen.add(`${s.game}/${s.slug}`))
 
 if (process.send) {
   process.on('message', (i: number) => {
@@ -28,7 +30,7 @@ const only = process.argv[process.argv.indexOf('--only') + 1], picked = process.
 const results: Derived[] = []
 let next = 0, failed: string | undefined
 await Promise.all(Array.from({ length: Math.min(picked.length, Math.max(1, Math.floor(availableParallelism() / 2))) }, () => new Promise<void>((done) => {
-  const child = fork(fileURLToPath(import.meta.url), [], { execArgv: ['--import', 'tsx'] })
+  const child = fork(fileURLToPath(import.meta.url), wanted, { execArgv: ['--import', 'tsx'] })
   child.on('message', (m: Derived & { i?: number; error?: string }) => {
     if (m.error) failed ??= m.error
     else if (m.i != null) results[m.i] = m
@@ -40,16 +42,20 @@ await Promise.all(Array.from({ length: Math.min(picked.length, Math.max(1, Math.
 if (failed) throw new Error(failed)
 const builds = results.flatMap((r) => (r?.build ? [r.build] : [])), skipped = results.flatMap((r) => (r?.skipped ? [r.skipped] : []))
 if (only && process.argv.includes('--only')) { for (const r of results) if (r?.log) console.log(r.log, '\n', String(r.build?.guide).split('## How each slot was chosen')[1]); console.log('skipped:', skipped.join(', ')); return }
-for (const s of SPECS.filter((x) => !x.bulk)) console.log(results[specs.indexOf(s)]?.log)
-writeFileSync('data/builds.json', JSON.stringify(builds))
-console.log(`${builds.length} builds, ${skipped.length} skipped: ${skipped.join(', ')}`)
+for (const game of new Set(specs.map((s) => s.game))) {
+  const mine = builds.filter((b) => b.game === game), shown = results.filter((r) => r?.build?.game === game)
+  writeFileSync(`data/builds/${game}.json`, JSON.stringify(mine))
+  console.log(`${game}: ${mine.length} builds`); for (const r of shown.filter((_, i) => i % Math.ceil(shown.length / 3) === 0)) console.log('  ', r.log.slice(0, 600))
+}
+if (skipped.length) console.log(`${skipped.length} skipped: ${skipped.join(', ').slice(0, 1500)}`)
+if (wanted.length && !wanted.includes('warframe') && !wanted.includes('elden-ring')) return
 
 /* ---------- guides ---------- */
 const pct = (n: number) => `${(n * 100).toFixed(1)}%`
 const er = datasetOf('elden-ring'), graph = (er.aux.graphs as Record<string, Parameters<typeof growth>[0]>)['0']!
 const softcaps = [10, 20, 40, 60, 80, 99].map((v) => `- ${v}: ${pct(growth(graph, v))} of the weapon's scaling, ${pct((growth(graph, v) - growth(graph, v - 5)) / 5)} per point over the last five points`)
 const wfa = getAdapter('warframe')!, wf = datasetOf('warframe'), wfIndex = indexItems(wf.items)
-const soma = builds.find((b) => b.slug === 'soma-prime-starter-mods') as unknown as { config: BuildConfig }
+const soma = (JSON.parse(readFileSync('data/builds/warframe.json', 'utf8')) as { slug: string; config: BuildConfig }[]).find((b) => b.slug === 'soma-prime-starter-mods')!
 const order: string[] = []
 { // Greedy order: at each step, add the mod that helps most right now.
   let c: BuildConfig = { ...soma.config, slots: { ...soma.config.slots, ...Object.fromEntries(MODS.map((m) => [m, null])) } }
