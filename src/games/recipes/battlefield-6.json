@@ -1,0 +1,61 @@
+{
+  "slug": "battlefield-6",
+  "name": "Battlefield 6",
+  "section": "Shooters",
+  "source": {
+    "name": "BF6 guns: weapon data (data.csv), bdeland/bf6_guns",
+    "url": "https://github.com/bdeland/bf6_guns",
+    "licence": "MIT, from the LICENSE file of https://github.com/bdeland/bf6_guns (its copyright line names no holder). The README credits the numbers to a community spreadsheet, the 'BF6 Gun Analysis Spreadsheet' by u/Mastahamma, which states no licence in the repository. Battlefield 6 is the property of Electronic Arts and DICE.",
+    "reliability": "medium",
+    "notes": "Community firing-range tests in a CSV file in the repository root, read from the raw file. The weapon classes are written in this recipe (AR, LMG, SMG, CRB), as they are the values of the 'Weapon Class' column. Only rate of fire, velocity, burst hits and burst accuracy are compared. Not checked against the game."
+  },
+  "stats": {
+    "rpm": "Rate of fire (RPM)",
+    "velocity": "Muzzle velocity (m/s)",
+    "burst_hits": "Average burst hits (20 m)",
+    "burst_accuracy": "Burst accuracy coefficient"
+  },
+  "tables": [
+    {
+      "kind": "class",
+      "label": "Weapon classes",
+      "url": [],
+      "format": "json",
+      "rows": [
+        { "Class": "AR" },
+        { "Class": "LMG" },
+        { "Class": "SMG" },
+        { "Class": "CRB" }
+      ],
+      "id": "Class",
+      "name": "Class",
+      "stats": {}
+    },
+    {
+      "kind": "weapon",
+      "label": "Weapons",
+      "url": "https://raw.githubusercontent.com/bdeland/bf6_guns/main/data.csv",
+      "format": "csv",
+      "id": "Weapon",
+      "name": "Weapon",
+      "classes": "Weapon Class",
+      "stats": {
+        "rpm": "RPM",
+        "velocity": "Velocity, ms",
+        "burst_hits": "Burst Hits",
+        "burst_accuracy": "Burst Accuracy Coefficient"
+      }
+    }
+  ],
+  "slots": [
+    { "id": "class", "label": "Weapon class", "kind": "class", "required": true },
+    { "id": "weapon", "label": "Weapon", "kind": "weapon", "required": true }
+  ],
+  "subject": "class",
+  "limitations": [
+    "A build is one weapon from one weapon class, with no attachments, sidearm or gadgets: the source does not list them.",
+    "Only rate of fire, muzzle velocity, average burst hits and burst accuracy are compared, all where higher is better. Bullets to kill and time to kill are lower-is-better and are left out, as are the other accuracy coefficients (rescalings of burst accuracy) and the author's arbitrary power scores. Burst hits are capped at the bullets needed to kill.",
+    "Recoil, damage per shot and damage falloff are not in the source, so they are not compared.",
+    "Numbers are from a community firing-range test by one author and are not checked against the current game patch. A higher number is not proof that a weapon is better in play."
+  ]
+}

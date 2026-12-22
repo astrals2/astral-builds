@@ -1,0 +1,47 @@
+{
+  "slug": "pubg-battlegrounds",
+  "held": "The repository states no origin for its numbers, some are out of date, shotgun damage mixes per-pellet and total values, and the builds only pair the two largest numbers. Needs weapon and attachment data with a stated origin.",
+  "name": "PUBG: Battlegrounds",
+  "section": "Shooters",
+  "source": {
+    "name": "pubgapi/v2 weapon data, file 'all' (one entry per weapon, with a 'details' object of numbers) and 'single' folder",
+    "url": "https://github.com/pubgapi/v2",
+    "licence": "Apache License 2.0, as stated in the LICENSE file and the sidebar of https://github.com/pubgapi/v2 (raw LICENSE read from https://raw.githubusercontent.com/pubgapi/v2/main/LICENSE). This is a third-party repository, not PUBG Corporation. PUBG: Battlegrounds and its weapon names are trademarks and copyright of PUBG Corporation; only the weapon names and numbers are used. The official pubg/api-assets repository was checked first, but it holds art and name mappings only, with no combat numbers.",
+    "reliability": "low",
+    "notes": "Read from the raw file https://raw.githubusercontent.com/pubgapi/v2/main/all. Only the name, the base damage per bullet and the magazine sizes are used. The repository does not state where its numbers come from, and the values are not checked against the current game version."
+  },
+  "stats": {
+    "damage": "Base damage",
+    "magazine": "Magazine (standard)",
+    "extended_magazine": "Magazine (extended)"
+  },
+  "tables": [
+    {
+      "kind": "weapon",
+      "label": "Weapons",
+      "url": "https://raw.githubusercontent.com/pubgapi/v2/main/all",
+      "format": "json",
+      "id": "name",
+      "name": "name",
+      "stats": {
+        "damage": "details.damage",
+        "magazine": "without_mag",
+        "extended_magazine": "with_mag"
+      },
+      "except": {
+        "name": ["MK47-Mutant", "Flare Gun"]
+      }
+    }
+  ],
+  "slots": [
+    { "id": "primary", "label": "Primary weapon", "kind": "weapon", "required": true },
+    { "id": "secondary", "label": "Secondary weapon", "kind": "weapon", "required": true }
+  ],
+  "limitations": [
+    "A build is two weapons. Only the listed numbers are added together: base damage per bullet and the standard and extended magazine sizes. Fire rate, recoil, range, bullet speed, reload times and attachments are not in the source table and are not scored.",
+    "Base damage is the value per bullet before body-part multipliers, armour and distance, so it is not a kill time or a DPS figure.",
+    "MK47-Mutant is removed because it is a limited-event weapon, and Flare Gun is removed because it is not a combat weapon. Flare Gun also has no damage number in the source.",
+    "The source states no origin for its numbers and is not checked against the current game version, so values may differ from what the game shows today.",
+    "Weapons, not character or class builds: PUBG has no character classes in the source, and the builds do not reflect how players actually perform with each weapon."
+  ]
+}
