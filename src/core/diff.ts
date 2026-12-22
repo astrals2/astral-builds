@@ -4,7 +4,7 @@ export interface ItemChange { id: string; name: string; fields: { field: string;
 export interface DatasetDiff { added: string[]; removed: string[]; changed: ItemChange[] }
 
 function fieldsOf(item: GameItem): Record<string, unknown> {
-  return { ...Object.fromEntries(Object.entries(item.stats).map(([k, v]) => [`stats.${k}`, v])), effects: item.effects.join('\n'), data: JSON.stringify(item.data ?? {}) }
+  return { kind: item.kind, name: item.name, type: item.type ?? '', ...Object.fromEntries(Object.entries(item.stats).map(([k, v]) => [`stats.${k}`, v])), effects: item.effects.join('\n'), data: JSON.stringify(item.data ?? {}) }
 }
 
 /** What changed between two versions of a game's data. Drives buff/nerf notes and stale-build detection. */

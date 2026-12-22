@@ -93,6 +93,10 @@ describe('optimizer', () => {
 })
 
 describe('diffDatasets', () => {
+  it('reports an item that moved to another kind or got another name', () => {
+    const base = { id: 'a', kind: 'head', name: 'A', stats: {}, effects: [], tags: [] }
+    expect(diffDatasets({ items: [base] }, { items: [{ ...base, kind: 'legs', name: 'B' }] }).changed[0]!.fields.map((f) => f.field)).toEqual(['kind', 'name'])
+  })
   const item = (id: string, raw: number) => ({ id, kind: 'weapon', name: id, stats: { raw }, effects: [], tags: [] })
   it('finds added, removed and changed items', () => {
     const d = diffDatasets({ items: [item('a', 1), item('b', 1)] }, { items: [item('b', 2), item('c', 1)] })
