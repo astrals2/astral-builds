@@ -225,3 +225,22 @@ describe('Diablo II: Resurrected', () => {
     expect(errors(d2({ weapon: two.id, shield: shield.id }))).toContain('shield')
   })
 })
+
+describe('World of Warcraft Classic', () => {
+  const wow = (slots: Record<string, string>, inputs = {}) => run('world-of-warcraft-classic', slots, inputs), id = (n: string) => dataset('world-of-warcraft-classic').items.find((i) => i.name === n)!.id
+  it('scores an item with the weights of the specialization', () => {
+    // Fury and arms: 229-344 at 3.5 speed, 86 attack power and 33 stamina, which has no weight.
+    const m = wow({ spec: 'spec-warrior', 'main-hand': id('Ashkandi, Greatsword of the Brotherhood') }, { phase: 3 }).result.metrics
+    expect(m.score).toBeCloseTo(86 + 11.92 * (229 + 344) / 2 / 3.5, 2)
+  })
+  it('stops counting hit at the cap', () => {
+    const w = (dataset('world-of-warcraft-classic').items.find((i) => i.id === 'spec-mage')!.data!.weights as Record<string, number>)
+    expect(w.spell_hit).toBe(18.59); expect(w.res_fire).toBeUndefined()
+  })
+  it('keeps armour, weapons and phases to the rules', () => {
+    expect(errors(wow({ spec: 'spec-mage', head: id('Judgement Crown') }))).toEqual(['head'])
+    expect(errors(wow({ spec: 'spec-warrior', 'main-hand': id('Ashkandi, Greatsword of the Brotherhood') }, { phase: 1 }))).toEqual(['main-hand'])
+    expect(errors(wow({ spec: 'spec-retribution-paladin', head: id('Judgement Crown') }))).toEqual([])
+    expect(errors(wow({ spec: 'spec-feral-druid', head: id("Field Marshal's Dragonhide Helmet") }, { faction: 'horde' }))).toEqual(['head'])
+  })
+})

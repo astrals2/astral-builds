@@ -25,6 +25,7 @@ const SOURCES: Record<string, () => Promise<GameDataset>> = {
   'monster-hunter-rise': async () => (await import('./sources/monster-hunter-rise')).monsterHunterRise(),
   'monster-hunter-generations-ultimate': async () => (await import('./sources/monster-hunter-generations-ultimate')).monsterHunterGenerationsUltimate(),
   'diablo-ii-resurrected': async () => (await import('./sources/diablo-ii-resurrected')).diablo2Resurrected(),
+  'world-of-warcraft-classic': async () => (await import('./sources/world-of-warcraft-classic')).worldOfWarcraftClassic(),
   'destiny-2': async () => (await import('./sources/destiny')).destiny2(),
 }
 
