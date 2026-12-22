@@ -14,7 +14,10 @@ export async function syncCatalog(db: Db) {
     `insert into games (slug, name, section, position, status, status_note, aliases)
      select x.slug, x.name, x.section, x.position, x.status::game_status, x.note, array(select jsonb_array_elements_text(x.aliases))
      from jsonb_to_recordset($1::text::jsonb) as x(slug text, name text, section text, position int, status text, note text, aliases jsonb)
-     on conflict (slug) do update set name = excluded.name, section = excluded.section, position = excluded.position, aliases = excluded.aliases`,
+     on conflict (slug) do update set name = excluded.name, section = excluded.section, position = excluded.position, aliases = excluded.aliases,
+     -- A game that has data now stops waiting. Any other status was chosen by someone and stays.
+     status = case when games.status in ('awaiting_data', 'in_development') and excluded.status = 'available' then excluded.status else games.status end,
+     status_note = case when games.status in ('awaiting_data', 'in_development') and excluded.status = 'available' then excluded.status_note else games.status_note end`,
     [JSON.stringify(catalog.map((g, i) => ({ ...g, position: i + 1 })))])
 }
 
