@@ -294,3 +294,18 @@ describe('Diablo III', () => {
     expect(errors(d3({ 'main-hand': id("Serpent's Sparker"), 'cube-weapon': id("Serpent's Sparker") }))).toEqual(['cube-weapon'])
   })
 })
+
+describe('Diablo IV', () => {
+  const d4 = (slots: Record<string, string>) => run('diablo-iv', { class: 'class-sorcerer', skill: 'sorcerer-hydra', ...slots }), items = () => dataset('diablo-iv').items, about = (s: string, kind: string, slot?: string) => items().filter((i) => i.kind === kind && (!slot || (i.data!.slots as string[]).includes(slot)) && (i.data!.powers as { s: string[] }[] | undefined)?.some((p) => p.s.includes(s)))
+  it('counts powers that name the skill', () => {
+    const a = about('sorcerer-pyromancy-skills', 'aspect', 'ring')[0]!
+    expect(d4({ amulet: about('sorcerer-hydra', 'amulet')[0]!.id }).result.metrics).toMatchObject({ matches: 1, boosts: 1 })
+    expect(d4({ skill: 'sorcerer-pyromancy-skills', 'ring-1': a.id }).result.metrics.matches).toBe(1); expect(d4({ skill: 'sorcerer-meteor', 'ring-1': a.id }).result.metrics.matches).toBe(0)
+    expect(errors(d4({ 'ring-1': a.id, 'ring-2': a.id }))).toEqual(['ring-2'])
+  })
+  it('keeps an aspect to its slots and extra weapons to the classes that carry them', () => {
+    const boots = items().find((i) => i.kind === 'aspect' && !i.data!.classes && !(i.data!.slots as string[]).includes('helm'))!, weapon = items().find((i) => i.kind === 'aspect' && !i.data!.classes && (i.data!.slots as string[]).includes('weapon'))!
+    expect(errors(d4({ helm: boots.id }))).toEqual(['helm']); expect(errors(d4({ 'weapon-3': weapon.id }))).toEqual(['weapon-3'])
+    expect(errors(run('diablo-iv', { class: 'class-barbarian', skill: 'barbarian-rend', 'weapon-3': weapon.id }))).toEqual([])
+  })
+})

@@ -35,7 +35,7 @@ export const catalog: CatalogGame[] = [
   g("Action RPGs and Soulslikes", "path-of-exile-2", "Path of Exile 2", ["poe2","poe 2"], "available", ""),
   g("Action RPGs and Soulslikes", "diablo-ii-resurrected", "Diablo II: Resurrected", ["d2r"], "available", ""),
   g("Action RPGs and Soulslikes", "diablo-iii", "Diablo III", ["d3"], "available", ""),
-  g("Action RPGs and Soulslikes", "diablo-iv", "Diablo IV", ["d4","diablo 4"]),
+  g("Action RPGs and Soulslikes", "diablo-iv", "Diablo IV", ["d4","diablo 4"], "available", ""),
   g("Action RPGs and Soulslikes", "last-epoch", "Last Epoch", ["le"]),
   g("Action RPGs and Soulslikes", "grim-dawn", "Grim Dawn", []),
   g("Action RPGs and Soulslikes", "torchlight-ii", "Torchlight II", []),

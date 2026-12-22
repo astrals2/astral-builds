@@ -29,6 +29,7 @@ const SOURCES: Record<string, () => Promise<GameDataset>> = {
   'path-of-exile': async () => (await import('./sources/path-of-exile')).pathOfExile(),
   'path-of-exile-2': async () => (await import('./sources/path-of-exile-2')).pathOfExile2(),
   'diablo-iii': async () => (await import('./sources/diablo-iii')).diablo3(),
+  'diablo-iv': async () => (await import('./sources/diablo-iv')).diablo4(),
   'destiny-2': async () => (await import('./sources/destiny')).destiny2(),
 }
 

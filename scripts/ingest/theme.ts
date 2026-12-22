@@ -17,7 +17,12 @@ export function mentions(names: [string, string][]) {
   return (text: string) => [...new Set([...text.matchAll(all)].map((m) => byName.get(m[1]!)!))]
 }
 /** What an item says, for the calculator: skills it names (none: it speaks of any skill) and its damage bonus. */
-export interface Power { s: string[]; m: number }
+export interface Power { s: string[]; m: number; /** Raises damage by an amount the source does not give. */ b?: 1 }
 export function powers(texts: string[], find: (t: string) => string[], skip?: RegExp): Power[] {
   return texts.flatMap((t) => { const s = find(t), m = skip?.test(t) ? 0 : damageBonus(t); return s.length || m ? [{ s, m }] : [] })
 }
+/** The same for texts whose numbers were replaced by #. */
+export function wordPowers(texts: string[], find: (t: string) => string[], skip?: RegExp): Power[] {
+  return texts.flatMap((t) => { const s = find(t), b = (s.length > 0 || !skip?.test(t)) && damageBonus(t.replace(/#/g, '1')) > 0; return s.length || b ? [{ s, m: 0, ...(b && { b: 1 as const }) }] : [] })
+}
+export const protects = (t: string) => /damage reduction|reduced damage|less damage|damage taken|Barrier|Fortif|maximum (?:life|resist)|\bHeal|Armor|Resistance|Unstoppable|Immune/i.test(t)
