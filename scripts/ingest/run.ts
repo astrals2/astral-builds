@@ -14,6 +14,8 @@ const SOURCES: Record<string, () => Promise<GameDataset>> = {
   'league-of-legends': async () => (await import('./sources/league-of-legends')).leagueOfLegends(),
   'dota-2': async () => (await import('./sources/dota-2')).dota2(),
   'mobile-legends-bang-bang': async () => (await import('./sources/mobile-legends-bang-bang')).mobileLegends(),
+  'honkai-star-rail': async () => (await import('./sources/honkai-star-rail')).honkaiStarRail(),
+  'zenless-zone-zero': async () => (await import('./sources/zenless-zone-zero')).zenlessZoneZero(),
   'destiny-2': async () => (await import('./sources/destiny')).destiny2(),
 }
 

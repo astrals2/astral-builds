@@ -52,3 +52,38 @@ describe('Mobile Legends', () => {
   it('refuses the same piece twice', () => expect(errors(run('mobile-legends-bang-bang', { 'item-1': 'malefic-roar', 'item-2': 'malefic-roar' }))).toEqual(['item-2']))
   it('has no placeholder heroes', () => expect(dataset('mobile-legends-bang-bang').items.filter((i) => /^(none|null)$/i.test(i.name))).toEqual([]))
 })
+
+describe('Honkai: Star Rail', () => {
+  const hsr = (slots: Record<string, string>, inputs = {}) => run('honkai-star-rail', slots, inputs)
+  const stat = (id: string) => dataset('honkai-star-rail').items.find((i) => i.id === id)!.stats
+  it('applies percentages to character and light cone together', () => {
+    const c = stat('seele'), l = stat('in-the-night'), m = hsr({ character: 'seele', 'light-cone': 'in-the-night', body: 'body-crit-dmg' }).result.metrics
+    expect(m.atk).toBeCloseTo((c.base_atk! + l.base_atk!) * (1 + (c.atk_pct ?? 0) / 100) + 352.8, 1)
+    expect(m.crit_dmg).toBeCloseTo(50 + (c.crit_dmg! - 50) + (l.crit_dmg ?? 0) + 64.8, 1)
+  })
+  it('refuses a light cone of another path', () => expect(errors(hsr({ character: 'seele', 'light-cone': 'amber' }))).toEqual(['light-cone']))
+  it('counts four pieces only when both set slots match, and leaves out conditions', () => {
+    const one = hsr({ character: 'seele', 'set-1': 'musketeer-of-wild-wheat' }).result.metrics, both = hsr({ character: 'seele', 'set-1': 'musketeer-of-wild-wheat', 'set-2': 'musketeer-of-wild-wheat' }).result.metrics
+    expect(both.atk).toBeCloseTo(one.atk!, 6); expect(both.spd! / one.spd!).toBeCloseTo(1.06, 6)
+    expect(dataset('honkai-star-rail').items.find((i) => i.id === 'hunter-of-glacial-forest')!.data!.four).toEqual({})
+  })
+  it('keeps a substat off the piece that has it as main stat', () => {
+    const a = getAdapter('honkai-star-rail')!, cap = (slots: Record<string, string>) => a.allocation!(ctx(a, slots))!.inputs.find((i) => i.id === 'rolls_crit_dmg')!.max
+    expect(cap({}) - cap({ body: 'body-crit-dmg' })).toBe(2)
+  })
+})
+
+describe('Zenless Zone Zero', () => {
+  const zzz = (slots: Record<string, string>, inputs = {}) => run('zenless-zone-zero', slots, inputs)
+  it('matches the in-game level 60 values', () => {
+    // Soldier 11 at level 60 with every core skill: 7,673 HP and 888 ATK. The Brimstone at level 60: 684 ATK.
+    const m = zzz({ agent: 'soldier-11' }).result.metrics
+    expect(Math.floor(m.hp! - 2200)).toBe(7673); expect(Math.floor(m.atk! - 316)).toBe(888)
+    expect(Math.floor(dataset('zenless-zone-zero').items.find((i) => i.id === 'the-brimstone')!.stats.base_atk!)).toBe(684)
+  })
+  it('gives the two-piece stat for each set, and needs two different sets', () => {
+    const none = zzz({ agent: 'soldier-11' }).result.metrics, two = zzz({ agent: 'soldier-11', 'set-4': 'woodpecker-electro' }).result.metrics
+    expect(two.crit_rate! - none.crit_rate!).toBeCloseTo(8, 6)
+    expect(errors(zzz({ 'set-4': 'woodpecker-electro', 'set-2': 'woodpecker-electro' }))).toHaveLength(1)
+  })
+})

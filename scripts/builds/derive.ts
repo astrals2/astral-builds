@@ -6,6 +6,7 @@ import { optimize } from '../../src/core/optimizer'
 import type { BuildConfig, GameAdapter, GameDataset, GameItem } from '../../src/core/types'
 import { getAdapter } from '../../src/games/registry'
 import { GAMES } from './games'
+import { rolling } from './rolling'
 import { load, MODS, range, type Spec } from './specs'
 
 const FREE = 'No number in the data separates the options, so this is the first by name. Choose what you like'
@@ -62,29 +63,7 @@ function withFrame(w: Work, found: BuildConfig) {
   return { config: { ...found, slots: { ...found.slots, ...frame } }, reasons: Object.fromEntries(slots.map((id) => [id, id === 'warframe' ? 'The Warframe with the highest effective health once modded' : 'Raises effective health'])) }
 }
 
-/* ---------- Genshin: main stats and substats depend on each other, so search and allocation take turns ---------- */
-const CIRCLETS = ['circlet-crit-rate', 'circlet-crit-dmg', null]
-function artifacts(w: Work, start: BuildConfig) {
-  let best: { config: BuildConfig; score: number } | undefined, evaluations = 0
-  const rest = w.spec.slots!.filter((s) => s !== 'circlet'), index = indexItems(w.items)
-  for (const circlet of CIRCLETS) {
-    let config: BuildConfig = { ...start, slots: { ...start.slots, circlet }, inputs: { ...start.inputs, rolls_crit_rate: 8, rolls_crit_dmg: 8, rolls_atk_pct: 4 } }, score = -Infinity
-    for (let round = 0; round < 6; round++) {
-      const picked = optimize(w.adapter, config, w.items, w.aux, { objective: w.spec.objective, slots: circlet ? rest : [...rest, 'circlet'], maxEvaluations: 40_000 })
-      // New main stats may lower a limit. Move what no longer fits before placing the rolls again.
-      const inputs = { ...picked.config.inputs }, plan = w.adapter.allocation!(contextFrom(picked.config, index, w.aux))!
-      let extra = 0
-      for (const i of plan.inputs) { const over = Math.max(0, Number(inputs[i.id]) - i.max); inputs[i.id] = Number(inputs[i.id]) - over; extra += over }
-      for (const i of plan.inputs) { const add = Math.min(extra, i.max - Number(inputs[i.id])); inputs[i.id] = Number(inputs[i.id]) + add; extra -= add }
-      const placed = optimize(w.adapter, { ...picked.config, inputs }, w.items, w.aux, { objective: w.spec.objective, slots: [], allocate: true })
-      evaluations += picked.evaluations + placed.evaluations
-      if (!placed.feasible || placed.score == null || placed.score <= score + 1e-9) break
-      score = placed.score; config = placed.config
-      if (!best || score > best.score + 1e-9) best = { config, score }
-    }
-  }
-  return { config: best?.config ?? start, evaluations, exhaustive: false }
-}
+const artifacts = rolling([{ rolls_crit_rate: 8, rolls_crit_dmg: 8, rolls_atk_pct: 4 }], { slot: 'circlet', options: ['circlet-crit-rate', 'circlet-crit-dmg', null] })
 
 const ARMOUR = ['head', 'chest', 'gloves', 'waist', 'legs'], LIGHT = [{ metric: 'load', max: 0.6999 }]
 const TALISMANS = range('talisman-', 4), ER_ARMOUR = ['head', 'chest', 'arms', 'legs'], FRAGMENTS = range('fragment-', 5)
