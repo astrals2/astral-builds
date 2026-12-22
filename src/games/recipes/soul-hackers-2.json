@@ -1,0 +1,71 @@
+{
+  "slug": "soul-hackers-2",
+  "name": "Soul Hackers 2",
+  "section": "Tactics and CRPGs",
+  "source": {
+    "name": "megaten-fusion-tool, Soul Hackers 2 demon data (src/app/sh2/data/demon-data.json)",
+    "url": "https://github.com/aqiu384/megaten-fusion-tool",
+    "licence": "The Unlicense, public domain dedication (https://github.com/aqiu384/megaten-fusion-tool/blob/master/LICENSE.md). Soul Hackers 2 is the property of Atlus and SEGA.",
+    "reliability": "medium",
+    "notes": "Data file of a community fusion tool, read from the raw repository file. The order of the five stats was checked against one demon (Ai-ho, level 16: 6 strength, 9 magic, 6 endurance, 8 agility, 8 luck) in the MIT-licensed Squiddleton/Megaten data. Not checked against the game. The file does not state the game version."
+  },
+  "stats": {
+    "strength": "Strength",
+    "magic": "Magic",
+    "endurance": "Endurance",
+    "agility": "Agility",
+    "luck": "Luck"
+  },
+  "tables": [
+    {
+      "kind": "race",
+      "label": "Race",
+      "url": "https://raw.githubusercontent.com/aqiu384/megaten-fusion-tool/master/src/app/sh2/data/demon-data.json",
+      "format": "json",
+      "id": "race",
+      "name": "race",
+      "stats": {}
+    },
+    {
+      "kind": "demon",
+      "label": "Demons",
+      "url": "https://raw.githubusercontent.com/aqiu384/megaten-fusion-tool/master/src/app/sh2/data/demon-data.json",
+      "format": "json",
+      "id": "key",
+      "name": "key",
+      "stats": {
+        "strength": "stats.0",
+        "magic": "stats.1",
+        "endurance": "stats.2",
+        "agility": "stats.3",
+        "luck": "stats.4"
+      },
+      "classes": "race",
+      "effects": [
+        "skills"
+      ]
+    }
+  ],
+  "slots": [
+    {
+      "id": "race",
+      "label": "Race",
+      "kind": "race",
+      "required": true
+    },
+    {
+      "id": "demon",
+      "label": "Demon",
+      "kind": "demon",
+      "required": true
+    }
+  ],
+  "subject": "race",
+  "limitations": [
+    "A build is one demon of one race, with the skills it learns on its own. It is not a party or a stock of demons.",
+    "Only the five base stats are compared. Skills, inherited skills, resistances, fusion recipes and drops are not scored.",
+    "Base stats differ with level, so a higher-level demon usually ranks first. Level is not adjusted for.",
+    "Story, request, downloadable (Demon DLC Pack, Lost Numbers) and Deluxe Edition demons are not marked or removed, because the demon data does not say how each one is obtained. The source lists them in a separate unlock file that this recipe does not read.",
+    "The source does not state the game version and was not checked against the game."
+  ]
+}
