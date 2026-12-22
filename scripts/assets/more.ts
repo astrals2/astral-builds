@@ -171,15 +171,9 @@ const torchlight: Source = async () => {
   return byName(table(rows.map((c) => [c[4], icons.get(key(c[1] ?? ''))])))
 }
 
-/** Icons are named class-skill. */
-const borderlands: Source = async () => {
-  const rows = table((await tree('seigler/bl2skills.com', 'HEAD')).filter((p) => /^icons\/.+\.png$/.test(p)).map((p) => [file(p).replace(/-\d+$/, ''), `${raw}/seigler/bl2skills.com/HEAD/${p}`]))
-  return (i) => rows.get(key(((i.data?.classes as string[] | undefined)?.[0] ?? '') + i.name))
-}
-
 export const MORE: Record<string, Source> = {
   'stardew-valley': ICONS('chiefpansancolt/stardew-valley-data'), 'titan-quest': ICONS('ByteSquire/TitanQuestCalculator'), 'epic-seven': ICONS('dandancow874/epic7-calc-mobile'),
-  'helldivers-2': ICONS('damiascus/helldivers-hub-loadout-data'), 'last-epoch': ICONS('Musholic/LastEpochPlanner'), 'lineage-ii': lineage, 'torchlight-ii': torchlight, 'borderlands-2': borderlands,
+  'helldivers-2': ICONS('damiascus/helldivers-hub-loadout-data'), 'last-epoch': ICONS('Musholic/LastEpochPlanner'), 'lineage-ii': lineage, 'torchlight-ii': torchlight,
   ...Object.fromEntries(['red-blue-yellow', 'gold-silver-crystal', 'ruby-sapphire-emerald', 'diamond-pearl-platinum', 'black-white', 'x-y', 'sun-moon', 'sword-shield', 'scarlet-violet', 'unite'].map((g) => [`pokemon-${g}`, pokemon])),
   'old-school-runescape': runescape, 'ragnarok-online': ragnarok, 'honkai-star-rail': starRail, 'zenless-zone-zero': zenless, 'destiny-2': destiny,
   'elden-ring': eldenRing, 'heroes-of-the-storm': storm, 'the-binding-of-isaac-rebirth': isaac, 'the-binding-of-isaac-repentance': isaac,

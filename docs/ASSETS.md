@@ -10,7 +10,7 @@ No picture is stored in this repository or re-hosted. Pages link to these server
 | raw.githubusercontent.com/wfcd/warframe-items | Warframe weapons, frames, mods, arcanes | Digital Extremes' art from the community WFCD repository; DE allows non-commercial fan sites |
 | enka.network | Genshin Impact and Zenless Zone Zero | HoYoverse's art through a community service; no written licence |
 | static-cdn.jtvnw.net | Covers of games not sold on Steam | Twitch's box art; no written licence for third parties |
-| raw.githubusercontent.com | Warframe (WFCD), Pokémon (PokeAPI sprites), Heroes of the Storm (heroes-talents), Isaac (RebirthItemTracker), Crawl, Wesnoth, Honkai: Star Rail (StarRailRes), Arknights | Each repository's licence covers its code and files, not the publisher's rights in the art |
+| raw.githubusercontent.com | Warframe (WFCD), Pokémon (PokeAPI sprites), Heroes of the Storm (heroes-talents), Isaac (RebirthItemTracker), Crawl, Wesnoth, Honkai: Star Rail (StarRailRes), Arknights, Stardew Valley, Titan Quest, Epic Seven, Helldivers 2, Last Epoch, Lineage II and Torchlight II (their source repositories) | Each repository's licence covers its code and files, not the publisher's rights in the art |
 | static.runelite.net, static.divine-pride.net, api.dofusdb.fr, swarfarm.com, palsphere.app, eldenring.fanapis.com, repoe-fork.github.io, akmweb.youngjoygame.com | Old School RuneScape, Ragnarok Online, Dofus, Summoners War, Palworld, Elden Ring, Path of Exile 1 and 2, Mobile Legends | Publishers' art through community services; no written licence |
 | wow.zamimg.com, www.bungie.net | World of Warcraft icons; Destiny 2 icons | Blizzard art served by Wowhead; Bungie's own public files |
 
