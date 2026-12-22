@@ -1,11 +1,11 @@
 # Progress
 
-- Games with builds: 67
-- Builds: 15600
-- Games in the catalogue: 121
-- Waiting: 472
+- Games with builds: 77
+- Builds: 15728
+- Games in the catalogue: 131
+- Waiting: 462
 - Blocked: 9
-- Last commit: d94ad9d
+- Last commit: 8075359
 
 ## Builds per game
 
@@ -28,9 +28,13 @@
 - diablo: 15
 - dofus: 100
 - dota-2: 356
+- dragon-quest-iii-hd-2d: 20
+- dragon-quest-ix: 12
+- dragon-quest-xi: 10
 - elden-ring: 429
 - epic-seven: 788
 - fire-emblem-heroes: 1162
+- fire-emblem-three-houses: 15
 - genshin-impact: 126
 - helldivers-2: 156
 - heroes-of-the-storm: 79
@@ -50,6 +54,12 @@
 - palworld: 42
 - path-of-exile-2: 286
 - path-of-exile: 560
+- persona-3-reload: 11
+- persona-3: 9
+- persona-4-golden: 13
+- persona-4: 13
+- persona-5-royal: 12
+- persona-5: 13
 - pokemon-black-white: 343
 - pokemon-diamond-pearl-platinum: 260
 - pokemon-gold-silver-crystal: 134

@@ -30,3 +30,6 @@
 - Batch 23: no source for any of the 20 games. StrategyWiki disallows AI agents in `robots.txt`; do not fetch it without permission.
 - Batch 23: owner decisions on meowdb.com (asks for permission by email, Octopath), GPL-licensed tools that embed game data (FFTPatcher) and Data Crystal's `ai-train=no` (Final Fantasy X).
 - Batch 23: Bash was denied to at least one scout (b23-a).
+- Batch 26: owner to decide whether a single weapon counts as a build. Four Fire Emblem recipes are `held` in `src/games/recipes/` until then.
+- Batch 26: several scouts were denied Bash again. The main session was denied a `for` loop and `mv`.
+- Batch 26: delete the scratch scripts `.cache/probe.ts` and `.cache/probe2.ts` (not in git).

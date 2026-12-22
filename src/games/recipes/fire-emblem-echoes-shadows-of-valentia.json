@@ -1,0 +1,40 @@
+{
+  "slug": "fire-emblem-echoes-shadows-of-valentia",
+  "held": "One weapon alone is a ranking, not a build. Needs a second choice with numbers.",
+  "name": "Fire Emblem Echoes: Shadows of Valentia",
+  "section": "Strategy",
+  "source": {
+    "name": "Fire Emblem Wiki, List of weapons in Fire Emblem Echoes: Shadows of Valentia",
+    "url": "https://fireemblemwiki.org/wiki/List_of_weapons_in_Fire_Emblem_Echoes:_Shadows_of_Valentia",
+    "licence": "GNU Free Documentation License 1.3 (https://fireemblemwiki.org/wiki/Fire_Emblem_Wiki:Copyrights). The wiki says official Fire Emblem material is not covered by the FDL; Fire Emblem is a copyright of Nintendo and Intelligent Systems.",
+    "reliability": "medium",
+    "notes": "Community wiki table, read from the page HTML. Might, Hit and Crit are read as the page lists them. The page does not state the game version. Star ranks of the same weapon are separate rows."
+  },
+  "stats": {
+    "might": "Might",
+    "hit": "Hit",
+    "crit": "Crit"
+  },
+  "tables": [
+    {
+      "kind": "weapon-type", "label": "Weapon types", "url": [], "format": "json", "id": "name", "name": "name", "stats": {},
+      "rows": [{ "name": "Sword" }, { "name": "Lance" }, { "name": "Axe" }, { "name": "Bow" }, { "name": "Black Magic" }, { "name": "White Magic" }]
+    },
+    {
+      "kind": "weapon", "label": "Weapons", "url": "https://fireemblemwiki.org/wiki/List_of_weapons_in_Fire_Emblem_Echoes:_Shadows_of_Valentia", "format": "html",
+      "id": "Weapon", "name": "Weapon", "stats": { "might": "Might", "hit": "Hit", "crit": "Crit" },
+      "effects": ["Combat arts", "Other effects and notes"], "classes": "Type"
+    }
+  ],
+  "slots": [
+    { "id": "weapon-type", "label": "Weapon type", "kind": "weapon-type", "required": true },
+    { "id": "weapon", "label": "Weapon", "kind": "weapon" }
+  ],
+  "subject": "weapon-type",
+  "limitations": [
+    "Only Might, Hit and Crit are added together. Weight, range, HP cost, combat arts and other effects are not counted.",
+    "A build is one weapon of one weapon type. Which classes may use each type, and character growth, are not modelled.",
+    "The page does not mark enemy-only or unobtainable weapons, so they are not removed. One row marked 'Unused' has zero numbers and is only chosen if nothing else has that number.",
+    "The page does not state the game version of its values, and it was not checked against the game."
+  ]
+}

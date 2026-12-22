@@ -1,0 +1,49 @@
+{
+  "slug": "fire-emblem-shadow-dragon",
+  "held": "One weapon alone is a ranking, not a build. Needs a second choice with numbers.",
+  "name": "Fire Emblem: Shadow Dragon",
+  "section": "Strategy",
+  "source": {
+    "name": "Fire Emblem Wiki, List of weapons in Fire Emblem: Shadow Dragon",
+    "url": "https://fireemblemwiki.org/wiki/List_of_weapons_in_Fire_Emblem:_Shadow_Dragon",
+    "licence": "GNU Free Documentation License 1.3 (https://www.gnu.org/licenses/fdl-1.3.html), as the wiki footer states on https://fireemblemwiki.org/wiki/Fire_Emblem:_Shadow_Dragon. Fire Emblem is the property of Nintendo and Intelligent Systems. robots.txt allows all agents except named crawlers, with a crawl delay of 10 seconds.",
+    "reliability": "medium",
+    "notes": "Community wiki weapons table, read from the page HTML by its column headings (Weapon, Type, Might, Hit, Crit, Other effects and notes). The page is a single revision; values may differ from the current game version and were not checked against the game."
+  },
+  "stats": {
+    "might": "Might",
+    "hit": "Hit",
+    "crit": "Crit"
+  },
+  "tables": [
+    {
+      "kind": "weapon-type", "label": "Weapon types", "url": [], "format": "json", "id": "name", "name": "name", "stats": {},
+      "rows": [{ "name": "Sword" }, { "name": "Lance" }, { "name": "Axe" }, { "name": "Bow" }, { "name": "Tome" }]
+    },
+    {
+      "kind": "weapon", "label": "Weapons", "url": "https://fireemblemwiki.org/wiki/List_of_weapons_in_Fire_Emblem:_Shadow_Dragon",
+      "format": "html", "id": "Weapon", "name": "Weapon", "stats": { "might": "Might", "hit": "Hit", "crit": "Crit" },
+      "effects": ["Other effects and notes"], "classes": "Type",
+      "where": {
+        "Weapon": [
+          "Iron Sword", "Steel Sword", "Silver Sword", "Killing Edge", "Levin Sword", "Devil Sword", "Wyrmslayer", "Armorslayer", "Mercurius", "Wo Dao", "Brave Sword",
+          "Iron Lance", "Steel Lance", "Silver Lance", "Javelin", "Killer Lance", "Ridersbane", "Dragonpike", "Brave Lance", "Gradivus",
+          "Iron Axe", "Steel Axe", "Silver Axe", "Hand Axe", "Killer Axe", "Hammer", "Devil Axe", "Brave Axe", "Hauteclere",
+          "Iron Bow", "Steel Bow", "Silver Bow", "Killer Bow", "Brave Bow", "Parthia",
+          "Fire", "Thunder", "Blizzard", "Elfire", "Bolganone", "Thoron", "Swarm", "Imhullu", "Starlight"
+        ]
+      }
+    }
+  ],
+  "slots": [
+    { "id": "weapon-type", "label": "Weapon type", "kind": "weapon-type", "required": true },
+    { "id": "weapon", "label": "Weapon", "kind": "weapon" }
+  ],
+  "subject": "weapon-type",
+  "limitations": [
+    "Only Might, Hit and Crit are added together. Weight, range, uses, effects described in text, and bonus damage are not counted.",
+    "Units are not modelled: the subject is the weapon type, not the class or character, so the table does not say which class reaches which weapon rank.",
+    "Personal, unit-locked and story weapons are excluded from the choice (for example Falchion, Earthstone, Divinestone, Aura, Excalibur, Rapier, Wing Spear, Longbow). Dragonstones, ballistae and staves are left out too, since they are not swords, lances, axes, bows or tomes.",
+    "Some weapons may still be unobtainable or limited in the game; the page does not say which ones were sold, dropped, or given by chests, and the list was not checked against the game."
+  ]
+}

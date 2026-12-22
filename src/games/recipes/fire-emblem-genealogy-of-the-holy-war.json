@@ -1,0 +1,40 @@
+{
+  "slug": "fire-emblem-genealogy-of-the-holy-war",
+  "held": "One weapon alone is a ranking, not a build. Needs a second choice with numbers.",
+  "name": "Fire Emblem: Genealogy of the Holy War",
+  "section": "Strategy",
+  "source": {
+    "name": "Fire Emblem Wiki, List of weapons in Fire Emblem: Genealogy of the Holy War",
+    "url": "https://fireemblemwiki.org/wiki/List_of_weapons_in_Fire_Emblem:_Genealogy_of_the_Holy_War",
+    "licence": "GNU Free Documentation License 1.3 (https://fireemblemwiki.org/wiki/Fire_Emblem_Wiki:Copyrights). The wiki says official Fire Emblem material is not covered by the FDL; Fire Emblem is a copyright of Nintendo and Intelligent Systems.",
+    "reliability": "medium",
+    "notes": "Community wiki table, read from the page HTML. Might and Hit are read as the page lists them. The page does not state the game version. Variable might values are left out."
+  },
+  "stats": {
+    "might": "Might",
+    "hit": "Hit"
+  },
+  "tables": [
+    {
+      "kind": "weapon-type", "label": "Weapon types", "url": [], "format": "json", "id": "name", "name": "name", "stats": {},
+      "rows": [{ "name": "Sword" }, { "name": "Lance" }, { "name": "Axe" }, { "name": "Bow" }, { "name": "Tome" }, { "name": "Staff" }]
+    },
+    {
+      "kind": "weapon", "label": "Weapons", "url": "https://fireemblemwiki.org/wiki/List_of_weapons_in_Fire_Emblem:_Genealogy_of_the_Holy_War", "format": "html",
+      "id": "Weapon", "name": "Weapon", "stats": { "might": "Might", "hit": "Hit" },
+      "effects": ["Other effects and notes"], "classes": "Type"
+    }
+  ],
+  "slots": [
+    { "id": "weapon-type", "label": "Weapon type", "kind": "weapon-type", "required": true },
+    { "id": "weapon", "label": "Weapon", "kind": "weapon" }
+  ],
+  "subject": "weapon-type",
+  "limitations": [
+    "Only Might and Hit are added together. Weight, range, uses, level and other effects are not counted.",
+    "A build is one weapon of one weapon type. Which units may use each type, and the Holy Blood rules, are not modelled.",
+    "Rows marked 'Unused' on the page are kept, but they have no Might or Hit so they are not chosen for those statistics. The page does not mark enemy-only or unobtainable weapons, so they are not removed.",
+    "Broken crusader weapons cannot be sold; the page does not say whether they can be obtained in play, so they are kept.",
+    "The page does not state the game version of its values, and it was not checked against the game."
+  ]
+}

@@ -95,6 +95,21 @@
   "builds": 356
  },
  {
+  "slug": "dragon-quest-iii-hd-2d",
+  "state": "Completed",
+  "builds": 20
+ },
+ {
+  "slug": "dragon-quest-ix",
+  "state": "Completed",
+  "builds": 12
+ },
+ {
+  "slug": "dragon-quest-xi",
+  "state": "Completed",
+  "builds": 10
+ },
+ {
   "slug": "elden-ring",
   "state": "Completed",
   "builds": 429
@@ -108,6 +123,11 @@
   "slug": "fire-emblem-heroes",
   "state": "Completed",
   "builds": 1162
+ },
+ {
+  "slug": "fire-emblem-three-houses",
+  "state": "Completed",
+  "builds": 15
  },
  {
   "slug": "genshin-impact",
@@ -203,6 +223,36 @@
   "slug": "path-of-exile",
   "state": "Completed",
   "builds": 560
+ },
+ {
+  "slug": "persona-3-reload",
+  "state": "Completed",
+  "builds": 11
+ },
+ {
+  "slug": "persona-3",
+  "state": "Completed",
+  "builds": 9
+ },
+ {
+  "slug": "persona-4-golden",
+  "state": "Completed",
+  "builds": 13
+ },
+ {
+  "slug": "persona-4",
+  "state": "Completed",
+  "builds": 13
+ },
+ {
+  "slug": "persona-5-royal",
+  "state": "Completed",
+  "builds": 12
+ },
+ {
+  "slug": "persona-5",
+  "state": "Completed",
+  "builds": 13
  },
  {
   "slug": "pokemon-black-white",

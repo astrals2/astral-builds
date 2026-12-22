@@ -221,6 +221,39 @@
   "notes": "Built from the game files. Items the patch notes list as removed or cycled out are left out."
  },
  {
+  "game": "dragon-quest-iii-hd-2d",
+  "id": "recipe",
+  "name": "Dragon Quest Wiki (dragon-quest.org), HD-2D Remake weapon, armour and shield lists",
+  "url": "https://dragon-quest.org/wiki/List_of_weapons_in_Dragon_Quest_III_HD-2D_Remake",
+  "type": "public_dataset",
+  "licence": "CC BY-SA 3.0 (wiki footer: 'Text content is available under Creative Commons Attribution-ShareAlike License', linking to https://creativecommons.org/licenses/by-sa/3.0/). Dragon Quest is the property of its publisher and developer.",
+  "reliability": "medium",
+  "verifiedAt": "2026-12-22",
+  "notes": "Community wiki tables, read from the page HTML. Robots.txt checked: only Special pages are disallowed for all other bots. Values are base numbers as listed; revision dates not checked and values not checked against the game."
+ },
+ {
+  "game": "dragon-quest-ix",
+  "id": "recipe",
+  "name": "Dragon Quest Wiki (dragon-quest.org), weapon, armour and shield lists of Dragon Quest IX",
+  "url": "https://dragon-quest.org/wiki/List_of_weapons_in_Dragon_Quest_IX",
+  "type": "public_dataset",
+  "licence": "CC BY-SA 3.0 (Dragon Quest Wiki Copyrights page, https://dragon-quest.org/wiki/Dragon_Quest_Wiki:Copyrights). Dragon Quest is the property of Square Enix.",
+  "reliability": "medium",
+  "verifiedAt": "2026-12-22",
+  "notes": "Community wiki tables, read from the page HTML. Vocation codes and their names are the legend printed on the pages; the vocations that start with shields are those the shield page names. The pages state no game version; values not checked against the game."
+ },
+ {
+  "game": "dragon-quest-xi",
+  "id": "recipe",
+  "name": "Dragon Quest Wiki (dragon-quest.org), weapon and armour lists of Dragon Quest XI",
+  "url": "https://dragon-quest.org/wiki/List_of_weapons_in_Dragon_Quest_XI",
+  "type": "public_dataset",
+  "licence": "CC BY-SA 3.0 (Dragon Quest Wiki Copyrights page, https://dragon-quest.org/wiki/Dragon_Quest_Wiki:Copyrights). Dragon Quest is the property of Square Enix.",
+  "reliability": "medium",
+  "verifiedAt": "2026-12-22",
+  "notes": "Community wiki tables, read from the page HTML. Where a cell lists one value per upgrade level, the first (not upgraded) is read. The pages state no game version; values not checked against the game."
+ },
+ {
   "game": "elden-ring",
   "id": "er-calc",
   "name": "elden-ring-weapon-calculator regulation data",
@@ -275,6 +308,17 @@
   "reliability": "medium",
   "verifiedAt": "2026-12-22",
   "notes": "Level 1 stats and growth rates as the hero pages list them. Skill effects and level 40 stats are not included."
+ },
+ {
+  "game": "fire-emblem-three-houses",
+  "id": "recipe",
+  "name": "Fire Emblem Wiki, weapon and equipment lists of Fire Emblem: Three Houses",
+  "url": "https://fireemblemwiki.org/wiki/List_of_weapons_in_Fire_Emblem:_Three_Houses",
+  "type": "public_dataset",
+  "licence": "GNU Free Documentation License 1.3 (https://fireemblemwiki.org/wiki/Fire_Emblem_Wiki:Copyrights). Fire Emblem is the property of Nintendo and Intelligent Systems.",
+  "reliability": "medium",
+  "verifiedAt": "2026-12-22",
+  "notes": "Community wiki tables, read from the page HTML. The pages state no game version; values not checked against the game."
  },
  {
   "game": "genshin-impact",
@@ -532,6 +576,72 @@
   "publishedAt": "2026-12-18",
   "verifiedAt": "2026-12-22",
   "notes": "Skill gems at level 20, support gems at their highest normal level, and unique items at the middle of their ranges. 292 gems without direct hits are not listed."
+ },
+ {
+  "game": "persona-3-reload",
+  "id": "recipe",
+  "name": "megaten-fusion-tool, Persona 3 Reload demon data (src/app/p3r/data/demon-data.json)",
+  "url": "https://github.com/aqiu384/megaten-fusion-tool",
+  "type": "public_dataset",
+  "licence": "The Unlicense, public domain dedication (https://github.com/aqiu384/megaten-fusion-tool/blob/master/LICENSE.md). Persona 3 Reload is the property of Atlus and SEGA.",
+  "reliability": "medium",
+  "verifiedAt": "2026-12-22",
+  "notes": "Data file of a community fusion tool, read from the raw repository file. Not checked against the game. The file does not state the game version."
+ },
+ {
+  "game": "persona-3",
+  "id": "recipe",
+  "name": "megaten-fusion-tool, Persona 3 demon data (src/app/p3/data/van-demon-data.json)",
+  "url": "https://github.com/aqiu384/megaten-fusion-tool",
+  "type": "public_dataset",
+  "licence": "The Unlicense, public domain dedication (https://github.com/aqiu384/megaten-fusion-tool/blob/master/LICENSE.md). Persona 3 is the property of Atlus and SEGA.",
+  "reliability": "medium",
+  "verifiedAt": "2026-12-22",
+  "notes": "Data file of a community fusion tool, read from the raw repository file. Not checked against the game. The file does not state the game version."
+ },
+ {
+  "game": "persona-4-golden",
+  "id": "recipe",
+  "name": "megaten-fusion-tool, Persona 4 Golden demon data (src/app/p4/data/golden-demon-data.json)",
+  "url": "https://github.com/aqiu384/megaten-fusion-tool",
+  "type": "public_dataset",
+  "licence": "The Unlicense, public domain dedication (https://github.com/aqiu384/megaten-fusion-tool/blob/master/LICENSE.md). Persona 4 Golden is the property of Atlus and SEGA.",
+  "reliability": "medium",
+  "verifiedAt": "2026-12-22",
+  "notes": "Data file of a community fusion tool, read from the raw repository file. Not checked against the game. The file does not state the game version."
+ },
+ {
+  "game": "persona-4",
+  "id": "recipe",
+  "name": "megaten-fusion-tool, Persona 4 demon data (src/app/p4/data/demon-data.json)",
+  "url": "https://github.com/aqiu384/megaten-fusion-tool",
+  "type": "public_dataset",
+  "licence": "The Unlicense, public domain dedication (https://github.com/aqiu384/megaten-fusion-tool/blob/master/LICENSE.md). Persona 4 is the property of Atlus and SEGA.",
+  "reliability": "medium",
+  "verifiedAt": "2026-12-22",
+  "notes": "Data file of a community fusion tool, read from the raw repository file. Not checked against the game. The file does not state the game version."
+ },
+ {
+  "game": "persona-5-royal",
+  "id": "recipe",
+  "name": "megaten-fusion-tool, Persona 5 Royal demon data (src/app/p5/data/roy-demon-data.json)",
+  "url": "https://github.com/aqiu384/megaten-fusion-tool",
+  "type": "public_dataset",
+  "licence": "The Unlicense, public domain dedication (https://github.com/aqiu384/megaten-fusion-tool/blob/master/LICENSE.md). Persona 5 Royal is the property of Atlus and SEGA.",
+  "reliability": "medium",
+  "verifiedAt": "2026-12-22",
+  "notes": "Data file of a community fusion tool, read from the raw repository file. Not checked against the game. The file does not state the game version."
+ },
+ {
+  "game": "persona-5",
+  "id": "recipe",
+  "name": "megaten-fusion-tool, Persona 5 demon data (src/app/p5/data/demon-data.json)",
+  "url": "https://github.com/aqiu384/megaten-fusion-tool",
+  "type": "public_dataset",
+  "licence": "The Unlicense, public domain dedication (https://github.com/aqiu384/megaten-fusion-tool/blob/master/LICENSE.md). Persona 5 is the property of Atlus and SEGA.",
+  "reliability": "medium",
+  "verifiedAt": "2026-12-22",
+  "notes": "Data file of a community fusion tool, read from the raw repository file. Not checked against the game. The file does not state the game version."
  },
  {
   "game": "pokemon-black-white",

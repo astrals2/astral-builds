@@ -1477,43 +1477,93 @@
   "attempts": 1
  },
  "fire-emblem-shadow-dragon": {
-  "state": "Source verified",
-  "reason": "fireemblemwiki.org, already licensed and imported for Fire Emblem Heroes. Its tables for this game are not checked yet; one recipe pattern may serve the whole series."
+  "state": "Researching",
+  "reason": "Recipe written and passing, held: fireemblemwiki (GFDL) gives only weapon numbers, and one weapon is not a build. Needs a second choice with numbers, or an owner decision.",
+  "attempts": 1
  },
  "fire-emblem-the-sacred-stones": {
-  "state": "Source verified",
-  "reason": "fireemblemwiki.org, already licensed and imported for Fire Emblem Heroes. Its tables for this game are not checked yet; one recipe pattern may serve the whole series."
+  "state": "Researching",
+  "reason": "Recipe written and passing, held: fireemblemwiki (GFDL) gives only weapon numbers, and one weapon is not a build. Needs a second choice with numbers, or an owner decision.",
+  "attempts": 1
  },
  "fire-emblem-path-of-radiance": {
-  "state": "Source verified",
-  "reason": "fireemblemwiki.org, already licensed and imported for Fire Emblem Heroes. Its tables for this game are not checked yet; one recipe pattern may serve the whole series."
+  "state": "Researching",
+  "reason": "fireemblemwiki (GFDL) has a weapon table only; one weapon is not a build. No recipe yet.",
+  "attempts": 1
  },
  "fire-emblem-radiant-dawn": {
-  "state": "Source verified",
-  "reason": "fireemblemwiki.org, already licensed and imported for Fire Emblem Heroes. Its tables for this game are not checked yet; one recipe pattern may serve the whole series."
+  "state": "Researching",
+  "reason": "fireemblemwiki (GFDL) item list has no numbers to pair with weapons; one weapon is not a build. No recipe yet.",
+  "attempts": 1
  },
  "fire-emblem-awakening": {
-  "state": "Source verified",
-  "reason": "fireemblemwiki.org, already licensed and imported for Fire Emblem Heroes. Its tables for this game are not checked yet; one recipe pattern may serve the whole series."
+  "state": "Researching",
+  "reason": "fireemblemwiki (GFDL) has a weapon table only; one weapon is not a build. A character and class pair needs who may use each class. No recipe yet.",
+  "attempts": 1
  },
  "fire-emblem-fates": {
-  "state": "Source verified",
-  "reason": "fireemblemwiki.org, already licensed and imported for Fire Emblem Heroes. Its tables for this game are not checked yet; one recipe pattern may serve the whole series."
+  "state": "Researching",
+  "reason": "fireemblemwiki (GFDL) has a weapon table only; one weapon is not a build. A character and class pair needs who may use each class. No recipe yet.",
+  "attempts": 1
  },
  "fire-emblem-three-houses": {
-  "state": "Source verified",
-  "reason": "fireemblemwiki.org, already licensed and imported for Fire Emblem Heroes. Its tables for this game are not checked yet; one recipe pattern may serve the whole series."
+  "state": "Completed",
+  "reason": "Weapon and equipment builds by weapon type from Fire Emblem Wiki (GFDL 1.3). Battalions are not included."
  },
  "fire-emblem-engage": {
-  "state": "Source verified",
-  "reason": "fireemblemwiki.org, already licensed and imported for Fire Emblem Heroes. Its tables for this game are not checked yet; one recipe pattern may serve the whole series."
+  "state": "Researching",
+  "reason": "fireemblemwiki (GFDL) weapon tables only so far; needs stat bonuses of Emblems or rings as a second choice. Enemy-only rows are marked in the notes.",
+  "attempts": 1
  },
  "fire-emblem-echoes-shadows-of-valentia": {
-  "state": "Source verified",
-  "reason": "fireemblemwiki.org, already licensed and imported for Fire Emblem Heroes. Its tables for this game are not checked yet; one recipe pattern may serve the whole series."
+  "state": "Researching",
+  "reason": "Recipe written and passing, held: the item list has no numbers, and one weapon is not a build.",
+  "attempts": 1
  },
  "fire-emblem-genealogy-of-the-holy-war": {
-  "state": "Source verified",
-  "reason": "fireemblemwiki.org, already licensed and imported for Fire Emblem Heroes. Its tables for this game are not checked yet; one recipe pattern may serve the whole series."
+  "state": "Researching",
+  "reason": "Recipe written and passing, held: ring bonuses are only in text, and one weapon is not a build.",
+  "attempts": 1
+ },
+ "octopath-traveler-0": {
+  "state": "Researching",
+  "reason": "Only guide sites without a reuse licence; Fandom refuses and meowdb needs permission.",
+  "attempts": 1
+ },
+ "dragon-quest-ix": {
+  "state": "Completed",
+  "reason": "Vocation builds from Dragon Quest Wiki (CC BY-SA 3.0)."
+ },
+ "dragon-quest-xi": {
+  "state": "Completed",
+  "reason": "Weapon and armour builds by weapon type from Dragon Quest Wiki (CC BY-SA 3.0)."
+ },
+ "dragon-quest-iii-hd-2d": {
+  "state": "Completed",
+  "reason": "Vocation builds from Dragon Quest Wiki (CC BY-SA 3.0)."
+ },
+ "persona-3": {
+  "state": "Completed",
+  "reason": "Builds by arcana from megaten-fusion-tool (Unlicense)."
+ },
+ "persona-3-reload": {
+  "state": "Completed",
+  "reason": "Builds by arcana from megaten-fusion-tool (Unlicense)."
+ },
+ "persona-4": {
+  "state": "Completed",
+  "reason": "Builds by arcana from megaten-fusion-tool (Unlicense)."
+ },
+ "persona-4-golden": {
+  "state": "Completed",
+  "reason": "Builds by arcana from megaten-fusion-tool (Unlicense)."
+ },
+ "persona-5": {
+  "state": "Completed",
+  "reason": "Builds by arcana from megaten-fusion-tool (Unlicense)."
+ },
+ "persona-5-royal": {
+  "state": "Completed",
+  "reason": "Builds by arcana from megaten-fusion-tool (Unlicense)."
  }
 }

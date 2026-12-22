@@ -151,35 +151,35 @@
   "name": "Bloodborne",
   "state": "Researching",
   "reason": "No dataset with a data licence found; datamine sheet and Paramdex have none; Fandom terms could not be read (402/403). Batch 25: no openly licensed table on Miraheze, Wikidot or GitHub; Fextralife blocks AI agents.",
-  "attempts": 1
+  "attempts": 2
  },
  {
   "slug": "nioh",
   "name": "Nioh",
   "state": "Researching",
   "reason": "No dataset or openly licensed table found; guides, wikis and sheets state no licence. Batch 25: nothing new.",
-  "attempts": 1
+  "attempts": 2
  },
  {
   "slug": "nioh-2",
   "name": "Nioh 2",
   "state": "Researching",
   "reason": "No dataset or openly licensed table found. Kenja-mc/nioh4p is a mod with no item data. Batch 25: alfizari/Nioh-2-Save-Editor (Apache-2.0) has item names and types but no item numbers.",
-  "attempts": 1
+  "attempts": 2
  },
  {
   "slug": "wo-long-fallen-dynasty",
   "name": "Wo Long: Fallen Dynasty",
   "state": "Researching",
   "reason": "No dataset or openly licensed table found. Batch 25: nothing new on Miraheze, Wikidot or GitHub.",
-  "attempts": 1
+  "attempts": 2
  },
  {
   "slug": "lies-of-p",
   "name": "Lies of P",
   "state": "Researching",
   "reason": "No data repository found; the tables on Fextralife and Samurai Gamers are not openly licensed. Batch 25: nothing new.",
-  "attempts": 1
+  "attempts": 2
  },
  {
   "slug": "remnant-ii",
@@ -192,7 +192,7 @@
   "name": "Destiny",
   "state": "Researching",
   "reason": "No open Destiny 1 equipment table; Bungie API terms apply and community data found is for Destiny 2 or has no licence. Batch 25: destinypedia.com (CC BY-SA 4.0) has D1 weapon infoboxes, but the bars are relative to each weapon type and exotic effects are text, so adding them across slots gives no useful build.",
-  "attempts": 1
+  "attempts": 2
  },
  {
   "slug": "helldivers",
@@ -205,42 +205,42 @@
   "name": "The First Descendant",
   "state": "Researching",
   "reason": "Nexon's static files are the only structured source and its API terms forbid storage and redistribution. Batch 25: other sites answer 403 or are all rights reserved.",
-  "attempts": 1
+  "attempts": 2
  },
  {
   "slug": "tom-clancys-the-division",
   "name": "Tom Clancy's The Division",
   "state": "Researching",
   "reason": "The scraped data of the builds project has no licence; Fandom robots.txt answered 403. Batch 25: Fextralife and Gamepressure forbid copying.",
-  "attempts": 1
+  "attempts": 2
  },
  {
   "slug": "borderlands-3",
   "name": "Borderlands 3",
   "state": "Researching",
   "reason": "Data repositories license code only or have no licence; Fandom robots.txt answered 403. Batch 25: nothing licensed on Miraheze, gists or sheets.",
-  "attempts": 1
+  "attempts": 2
  },
  {
   "slug": "borderlands-4",
   "name": "Borderlands 4",
   "state": "Researching",
   "reason": "monokrome/bl4 (BSD-2 for code) was not opened past share/manifest; the owner should decide whether game-derived data in such repositories is acceptable. Batch 25: no other source found.",
-  "attempts": 1
+  "attempts": 2
  },
  {
   "slug": "tiny-tinas-wonderlands",
   "name": "Tiny Tina's Wonderlands",
   "state": "Researching",
   "reason": "No licensed item or build table found; the GitHub tools found are extraction code. Fandom not read. Batch 25: nothing new.",
-  "attempts": 1
+  "attempts": 2
  },
  {
   "slug": "outriders",
   "name": "Outriders",
   "state": "Researching",
   "reason": "No repository found; Fandom robots.txt answered 403. Batch 25: Fextralife has weapon tables but its terms forbid scraping.",
-  "attempts": 1
+  "attempts": 2
  },
  {
   "slug": "deep-rock-galactic",
@@ -253,35 +253,35 @@
   "name": "Warhammer 40,000: Darktide",
   "state": "Researching",
   "reason": "Data repositories are decompiled scripts without a licence; hadrons-blessing (MIT) takes builds from Games Lantern, which has no licence. Batch 25: nothing new.",
-  "attempts": 1
+  "attempts": 2
  },
  {
   "slug": "warhammer-vermintide-2",
   "name": "Warhammer: Vermintide 2",
   "state": "Researching",
   "reason": "Fandom answered 403; no data repository with a clear licence found. Batch 25: nothing new.",
-  "attempts": 1
+  "attempts": 2
  },
  {
   "slug": "wuthering-waves",
   "name": "Wuthering Waves",
   "state": "Researching",
   "reason": "Data repositories have no licence; Fandom answers 402/403; Moegirlpedia refuses unauthorised API calls. Batch 25: wutheringwaves.miraheze.org (CC BY-SA) has names only in icon tabs; BWIKI forbids scraping.",
-  "attempts": 1
+  "attempts": 2
  },
  {
   "slug": "honkai-impact-3rd",
   "name": "Honkai Impact 3rd",
   "state": "Researching",
   "reason": "No data repository found; Fandom licence and robots.txt could not be read (403/402). Batch 25: hoyodex.miraheze.org has no numbers; BWIKI is all rights reserved.",
-  "attempts": 1
+  "attempts": 2
  },
  {
   "slug": "raid-shadow-legends",
   "name": "Raid: Shadow Legends",
   "state": "Researching",
   "reason": "raid-data (npm) answered 403 and Da-Teach/RaidStaticData 404; licences unknown, and the data appears to come from the game. Batch 25: Plarium terms forbid reproduction; guide sites are all rights reserved.",
-  "attempts": 1
+  "attempts": 2
  },
  {
   "slug": "smite",
@@ -295,21 +295,21 @@
   "name": "SMITE 2",
   "state": "Researching",
   "reason": "wiki.smite2.com robots.txt blocks AI agents (ClaudeBot); no other licensed item table found. Batch 25: nothing new.",
-  "attempts": 1
+  "attempts": 2
  },
  {
   "slug": "honor-of-kings",
   "name": "Honor of Kings",
   "state": "Researching",
   "reason": "No licensed item data found; MLBB-API is another game and hok_env is a training environment. Batch 25: guide sites state no licence; namu.wiki refuses the English pages.",
-  "attempts": 1
+  "attempts": 2
  },
  {
   "slug": "league-of-legends-wild-rift",
   "name": "League of Legends: Wild Rift",
   "state": "Researching",
   "reason": "Riot wiki robots.txt blocks AI agents; Fandom robots.txt answered 403; repositories found have no item stats; Data Dragon does not cover Wild Rift. Batch 25: Liquipedia blocks ClaudeBot; whether Riot's fan policy covers item numbers from its site is the owner's decision.",
-  "attempts": 1
+  "attempts": 2
  },
  {
   "slug": "blox-fruits",
@@ -1832,62 +1832,9 @@
  {
   "slug": "octopath-traveler-0",
   "name": "Octopath Traveler 0",
-  "state": "Pending",
-  "reason": "No source checked yet."
- },
- {
-  "slug": "dragon-quest-ix",
-  "name": "Dragon Quest IX: Sentinels of the Starry Skies",
-  "state": "Pending",
-  "reason": "No source checked yet."
- },
- {
-  "slug": "dragon-quest-xi",
-  "name": "Dragon Quest XI: Echoes of an Elusive Age",
-  "state": "Pending",
-  "reason": "No source checked yet."
- },
- {
-  "slug": "dragon-quest-iii-hd-2d",
-  "name": "Dragon Quest III HD-2D Remake",
-  "state": "Pending",
-  "reason": "No source checked yet."
- },
- {
-  "slug": "persona-3",
-  "name": "Persona 3",
-  "state": "Pending",
-  "reason": "No source checked yet."
- },
- {
-  "slug": "persona-3-reload",
-  "name": "Persona 3 Reload",
-  "state": "Pending",
-  "reason": "No source checked yet."
- },
- {
-  "slug": "persona-4",
-  "name": "Persona 4",
-  "state": "Pending",
-  "reason": "No source checked yet."
- },
- {
-  "slug": "persona-4-golden",
-  "name": "Persona 4 Golden",
-  "state": "Pending",
-  "reason": "No source checked yet."
- },
- {
-  "slug": "persona-5",
-  "name": "Persona 5",
-  "state": "Pending",
-  "reason": "No source checked yet."
- },
- {
-  "slug": "persona-5-royal",
-  "name": "Persona 5 Royal",
-  "state": "Pending",
-  "reason": "No source checked yet."
+  "state": "Researching",
+  "reason": "Only guide sites without a reuse licence; Fandom refuses and meowdb needs permission.",
+  "attempts": 1
  },
  {
   "slug": "shin-megami-tensei-iii-nocturne",
@@ -2060,62 +2007,65 @@
  {
   "slug": "fire-emblem-shadow-dragon",
   "name": "Fire Emblem: Shadow Dragon",
-  "state": "Source verified",
-  "reason": "fireemblemwiki.org, already licensed and imported for Fire Emblem Heroes. Its tables for this game are not checked yet; one recipe pattern may serve the whole series."
+  "state": "Researching",
+  "reason": "Recipe written and passing, held: fireemblemwiki (GFDL) gives only weapon numbers, and one weapon is not a build. Needs a second choice with numbers, or an owner decision.",
+  "attempts": 1
  },
  {
   "slug": "fire-emblem-the-sacred-stones",
   "name": "Fire Emblem: The Sacred Stones",
-  "state": "Source verified",
-  "reason": "fireemblemwiki.org, already licensed and imported for Fire Emblem Heroes. Its tables for this game are not checked yet; one recipe pattern may serve the whole series."
+  "state": "Researching",
+  "reason": "Recipe written and passing, held: fireemblemwiki (GFDL) gives only weapon numbers, and one weapon is not a build. Needs a second choice with numbers, or an owner decision.",
+  "attempts": 1
  },
  {
   "slug": "fire-emblem-path-of-radiance",
   "name": "Fire Emblem: Path of Radiance",
-  "state": "Source verified",
-  "reason": "fireemblemwiki.org, already licensed and imported for Fire Emblem Heroes. Its tables for this game are not checked yet; one recipe pattern may serve the whole series."
+  "state": "Researching",
+  "reason": "fireemblemwiki (GFDL) has a weapon table only; one weapon is not a build. No recipe yet.",
+  "attempts": 1
  },
  {
   "slug": "fire-emblem-radiant-dawn",
   "name": "Fire Emblem: Radiant Dawn",
-  "state": "Source verified",
-  "reason": "fireemblemwiki.org, already licensed and imported for Fire Emblem Heroes. Its tables for this game are not checked yet; one recipe pattern may serve the whole series."
+  "state": "Researching",
+  "reason": "fireemblemwiki (GFDL) item list has no numbers to pair with weapons; one weapon is not a build. No recipe yet.",
+  "attempts": 1
  },
  {
   "slug": "fire-emblem-awakening",
   "name": "Fire Emblem Awakening",
-  "state": "Source verified",
-  "reason": "fireemblemwiki.org, already licensed and imported for Fire Emblem Heroes. Its tables for this game are not checked yet; one recipe pattern may serve the whole series."
+  "state": "Researching",
+  "reason": "fireemblemwiki (GFDL) has a weapon table only; one weapon is not a build. A character and class pair needs who may use each class. No recipe yet.",
+  "attempts": 1
  },
  {
   "slug": "fire-emblem-fates",
   "name": "Fire Emblem Fates",
-  "state": "Source verified",
-  "reason": "fireemblemwiki.org, already licensed and imported for Fire Emblem Heroes. Its tables for this game are not checked yet; one recipe pattern may serve the whole series."
- },
- {
-  "slug": "fire-emblem-three-houses",
-  "name": "Fire Emblem: Three Houses",
-  "state": "Source verified",
-  "reason": "fireemblemwiki.org, already licensed and imported for Fire Emblem Heroes. Its tables for this game are not checked yet; one recipe pattern may serve the whole series."
+  "state": "Researching",
+  "reason": "fireemblemwiki (GFDL) has a weapon table only; one weapon is not a build. A character and class pair needs who may use each class. No recipe yet.",
+  "attempts": 1
  },
  {
   "slug": "fire-emblem-engage",
   "name": "Fire Emblem Engage",
-  "state": "Source verified",
-  "reason": "fireemblemwiki.org, already licensed and imported for Fire Emblem Heroes. Its tables for this game are not checked yet; one recipe pattern may serve the whole series."
+  "state": "Researching",
+  "reason": "fireemblemwiki (GFDL) weapon tables only so far; needs stat bonuses of Emblems or rings as a second choice. Enemy-only rows are marked in the notes.",
+  "attempts": 1
  },
  {
   "slug": "fire-emblem-echoes-shadows-of-valentia",
   "name": "Fire Emblem Echoes: Shadows of Valentia",
-  "state": "Source verified",
-  "reason": "fireemblemwiki.org, already licensed and imported for Fire Emblem Heroes. Its tables for this game are not checked yet; one recipe pattern may serve the whole series."
+  "state": "Researching",
+  "reason": "Recipe written and passing, held: the item list has no numbers, and one weapon is not a build.",
+  "attempts": 1
  },
  {
   "slug": "fire-emblem-genealogy-of-the-holy-war",
   "name": "Fire Emblem: Genealogy of the Holy War",
-  "state": "Source verified",
-  "reason": "fireemblemwiki.org, already licensed and imported for Fire Emblem Heroes. Its tables for this game are not checked yet; one recipe pattern may serve the whole series."
+  "state": "Researching",
+  "reason": "Recipe written and passing, held: ring bonuses are only in text, and one weapon is not a build.",
+  "attempts": 1
  },
  {
   "slug": "slay-the-spire",
