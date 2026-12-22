@@ -36,6 +36,29 @@ describe('recipes', () => {
     expect(blade).toMatchObject({ name: 'Blade', stats: { dps: 7469, assassin: 23, all: 10.5 }, effects: ['+23% Assassin Damage; +10.5% All Damage'], acquisition: 'Complete Command' })
     expect(old).toMatchObject({ name: 'Old Sword', stats: { dps: 100 }, effects: ['Poison'], acquisition: 'Shop' })
   })
+  it('lists a keyed object of levels as text, showing levels from 1 up', () => {
+    const table: Recipe['tables'][number] = { kind: 'gear', label: 'Gear', url: 'u', format: 'json', id: 'key', name: 'key', stats: {}, effects: ['skills'] }
+    const [one] = recipeItems({ ...recipe, tables: [table], subject: undefined }, [rows(JSON.stringify({ Abe: { skills: { Dia: 0.1, Zio: 7 } } }), table)])
+    expect(one!.effects).toEqual(['Dia; Zio (level 7)'])
+  })
+  it('reads the number after a label in a cell that holds several, taking the first of an upgrade series', () => {
+    const table: Recipe['tables'][number] = { kind: 'gear', label: 'Gear', url: 'u', format: 'json', id: 'n', name: 'n', stats: { defense: 'Stats~Defence|Defense' } }
+    const read = rows(JSON.stringify([{ n: 'A', Stats: 'Defence +11/12/14Charm +5' }, { n: 'B', Stats: 'Charm +3Defense +5' }, { n: 'C', Stats: 'Magical Defence +9' }]), table)
+    expect(recipeItems({ ...recipe, tables: [table], subject: undefined }, [read]).map((i) => i.stats)).toEqual([{ defense: 11 }, { defense: 5 }, {}])
+  })
+  it('leaves an item open to everyone when the source says All', () => {
+    const open = rows('id,title,atk,def,who,rarity\ne,Cap,1,1,All,rare\n', recipe.tables[1]!)
+    expect(recipeItems(recipe, [classes, open])[1]!.data).not.toHaveProperty('classes')
+  })
+  it('drops the rows that "except" names', () => {
+    const table = { ...recipe.tables[1]!, except: { who: ['mage'] } }
+    expect(recipeItems({ ...recipe, tables: [recipe.tables[0]!, table] }, [classes, gear]).map((i) => i.name)).toEqual(['Knight', 'Sword', 'Shield'])
+  })
+  it('names an icon that only links to something by the title of the link', () => {
+    const table: Recipe['tables'][number] = { kind: 'gear', label: 'Gear', url: 'u', format: 'html', id: 'Name', name: 'Name', stats: {} }
+    const html = '<table><tr><th>Name</th><th>Equip</th></tr><tr><td><a title="Club">Club</a></td><td><a title="Hero"><img src="h.png"></a> <a title="Sage"><img src="s.png"></a></td></tr></table>'
+    expect(rows(html, table, 'p')[0]).toMatchObject({ Name: 'Club', Equip: 'Hero, Sage,' })
+  })
   it('gives a game that adds the numbers and refuses items of another class', () => {
     const game = recipeGame(recipe), index = indexItems(items)
     const run = (a: string, b: string) => evaluateContext(game, contextFrom({ game: 'demo', slots: { class: 'class-knight', 'gear-1': a, 'gear-2': b }, inputs: {} } as never, index, {}))

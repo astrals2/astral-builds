@@ -16,8 +16,21 @@ const get = (o: unknown, path: string): unknown => o && typeof o === 'object' &&
 /** "+1,200" and "15%" are numbers. "10/12" is two, so it is left out. */
 const number = (v: unknown) => typeof v === 'string' && /^(?=.*\d)[+-]?(\d{1,3}(,\d{3})+|\d+)?(\.\d+)?\s*%?$/.test(v.trim()) ? Number(v.replace(/[,%\s]/g, '')) : typeof v === 'string' ? Number.NaN : Number(v)
 
+/** An object of name to level, such as the skills a character learns, reads as a list. A level below 1 means from the start. */
+const listed = (v: unknown) => v && typeof v === 'object' && !Array.isArray(v) && Object.values(v).every((n) => typeof n === 'number')
+  ? Object.entries(v as Record<string, number>).map(([name, level]) => level >= 1 ? `${name} (level ${level})` : name).join('; ') : v
+
+/** `Column~Label` reads the number after that label inside a cell; `A|B` are spellings. "+7/9/11" is an upgrade series and gives 7. */
+function after(row: Row, field: string): unknown {
+  const [column, labels] = field.split('~')
+  if (labels === undefined) return get(row, field)
+  const any = labels.split('|').map((l) => l.replace(/[.*+?^${}()[\]\\]/g, '\\$&')).join('|')
+  // A label preceded by a word is another statistic: "Magical Defence" is not "Defence".
+  return new RegExp(`(?<![A-Za-z.] ?)(?:${any})\\s*\\+?\\s*(-?\\d+)`).exec(String(get(row, column!) ?? ''))?.[1]
+}
+
 export function rows(text: string, t: Table, page = ''): Row[] {
-  if (t.format === 'html') return tableRows(text, page, [...new Set([t.name, t.id, ...Object.values(t.stats)])])
+  if (t.format === 'html') return tableRows(text, page, [...new Set([t.name, t.id, ...Object.values(t.stats).map((f) => f.split('~')[0]!)])].filter((f) => f !== 'section'))
   if (t.format === 'page') return [pageRow(text, page)]
   if (t.format === 'wikitable') return wikiRows(JSON.parse(text).parse.wikitext['*'])
   const parsed: unknown = t.format === 'csv' ? parseCsv(text) : t.format === 'yaml' ? load(text) : JSON.parse(text)
@@ -27,7 +40,7 @@ export function rows(text: string, t: Table, page = ''): Row[] {
 }
 
 export function recipeItems(r: Recipe, tables: Row[][]): GameItem[] {
-  const kept = r.tables.map((t, i) => tables[i]!.map((row) => ({ ...row, ...t.set })).filter((row) => Object.entries(t.where ?? {}).every(([f, allowed]) => allowed.map(String).includes(String(get(row, f))))))
+  const kept = r.tables.map((t, i) => tables[i]!.map((row) => ({ ...row, ...t.set })).filter((row) => Object.entries(t.where ?? {}).every(([f, allowed]) => allowed.map(String).includes(String(get(row, f)))) && !Object.entries(t.except ?? {}).some(([f, refused]) => refused.map(String).includes(String(get(row, f))))))
   const idOf = (t: Table, row: Row) => `${t.kind}-${slugify(String(get(row, t.id) ?? ''))}`
   const subjects = new Map<string, string>()
   r.tables.forEach((t, i) => { if (t.kind === r.subject) for (const row of kept[i]!) for (const key of [get(row, t.id), get(row, t.name)]) subjects.set(slugify(String(key)), idOf(t, row)) })
@@ -36,12 +49,12 @@ export function recipeItems(r: Recipe, tables: Row[][]): GameItem[] {
     const id = idOf(t, row), name = clean(get(row, t.name), 80)
     if (!name || id === `${t.kind}-` || seen.has(id)) return []
     seen.add(id)
-    const stats = Object.fromEntries(Object.entries(t.stats).flatMap(([stat, field]) => { const v = get(row, field), n = number(v); return v !== '' && v != null && Number.isFinite(n) ? [[stat, n]] : [] }))
+    const stats = Object.fromEntries(Object.entries(t.stats).flatMap(([stat, field]) => { const v = after(row, field), n = number(v); return v !== '' && v != null && Number.isFinite(n) ? [[stat, n]] : [] }))
     const who = t.classes ? get(row, t.classes) : undefined
     const names = (Array.isArray(who) ? who : String(who ?? '').split(/[,|;]/)).map((v) => String(v).trim()).filter(Boolean)
-    const effects = (t.effects ?? []).map((field) => clean(get(row, field))).filter(Boolean)
+    const effects = (t.effects ?? []).map((field) => clean(listed(get(row, field)))).filter(Boolean)
     const acquisition = t.acquisition && clean(get(row, t.acquisition))
-    return [{ id, kind: t.kind, name, stats, effects, tags: [], ...(acquisition && { acquisition }), sourceUrl: typeof row.page === 'string' ? row.page : r.source.url, data: { ...(!t.repeat && { unique: `${t.kind}-${slugify(name)}` }), ...(names.length && { classes: names.flatMap((n) => subjects.get(slugify(n)) ?? []) }) } }]
+    return [{ id, kind: t.kind, name, stats, effects, tags: [], ...(acquisition && { acquisition }), sourceUrl: typeof row.page === 'string' ? row.page : r.source.url, data: { ...(!t.repeat && { unique: `${t.kind}-${slugify(name)}` }), ...(names.length && !names.some((n) => /^(all|everyone)$/i.test(n)) && { classes: names.flatMap((n) => subjects.get(slugify(n)) ?? []) }) } }]
   }))
 }
 

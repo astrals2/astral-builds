@@ -2,7 +2,7 @@
 import { load, type Cheerio, type CheerioAPI } from 'cheerio'
 
 export type HtmlRow = Record<string, string>
-const text = ($: CheerioAPI, cell: Cheerio<never>) => { const c = cell.clone(); c.find('script,style,sup,noscript').remove(); c.find('br').replaceWith('; '); return $(c).text().replace(/\s+/g, ' ').trim() }
+const text = ($: CheerioAPI, cell: Cheerio<never>) => { const c = cell.clone(); c.find('script,style,sup,noscript').remove(); c.find('br').replaceWith('; '); c.find('a[title]').each((_, a) => { const link = $(a); if (!link.text().trim() && link.find('img').length) link.replaceWith(`${link.attr('title')!.replace(/[<>&]/g, '')}, `) }); return $(c).text().replace(/\s+/g, ' ').trim() }
 
 /** Rows of every table that has all the wanted headings. */
 export function tableRows(html: string, page: string, wanted: string[]): HtmlRow[] {
