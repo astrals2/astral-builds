@@ -1841,153 +1841,161 @@
   "name": "Digital Devil Saga",
   "state": "Researching",
   "reason": "No data in megaten-fusion-tool or Squiddleton/Megaten; megatenwiki and StrategyWiki refuse AI agents. See research/digital-devil-saga.json.",
-  "attempts": 1
+  "attempts": 2
  },
  {
   "slug": "chrono-trigger",
   "name": "Chrono Trigger",
   "state": "Researching",
   "reason": "No reusable source: robots.txt refusals or all rights reserved. See research/chrono-trigger-chrono-cross.json.",
-  "attempts": 1
+  "attempts": 2
  },
  {
   "slug": "chrono-cross",
   "name": "Chrono Cross",
   "state": "Researching",
   "reason": "No reusable source found. See research/chrono-trigger-chrono-cross.json.",
-  "attempts": 1
+  "attempts": 2
  },
  {
   "slug": "xenoblade-chronicles",
   "name": "Xenoblade Chronicles",
   "state": "Researching",
   "reason": "No weapon table with numbers found; Xeno Series Wiki blocks GPTBot. See research/xenoblade-chronicles.json.",
-  "attempts": 1
+  "attempts": 2
  },
  {
   "slug": "xenoblade-chronicles-2",
   "name": "Xenoblade Chronicles 2",
   "state": "Researching",
   "reason": "No full numeric table found; Xeno Series Wiki blocks GPTBot. See research/xenoblade-chronicles-2-3.json.",
-  "attempts": 1
+  "attempts": 2
  },
  {
   "slug": "xenoblade-chronicles-3",
   "name": "Xenoblade Chronicles 3",
   "state": "Researching",
   "reason": "Untried draft recipe is held: Xeno Series Wiki (CC BY-SA 4.0) blocks GPTBot. Needs permission or the owner's decision.",
-  "attempts": 1
+  "attempts": 2
  },
  {
   "slug": "xenoblade-chronicles-x",
   "name": "Xenoblade Chronicles X",
   "state": "Researching",
   "reason": "No weapon or Skell list found. See research/xenoblade-chronicles-x.json.",
-  "attempts": 1
+  "attempts": 2
  },
  {
   "slug": "tales-of-berseria",
   "name": "Tales of Berseria",
   "state": "Researching",
   "reason": "No licensed source; Fandom answers 403 to robots.txt.",
-  "attempts": 1
+  "attempts": 2
  },
  {
   "slug": "tales-of-arise",
   "name": "Tales of Arise",
   "state": "Researching",
   "reason": "No licensed source; Fandom answers 403 to robots.txt.",
-  "attempts": 1
+  "attempts": 2
  },
  {
   "slug": "tales-of-vesperia",
   "name": "Tales of Vesperia",
   "state": "Researching",
   "reason": "No licensed source. See research/tales-of-vesperia-zestiria.json.",
-  "attempts": 1
+  "attempts": 2
  },
  {
   "slug": "tales-of-zestiria",
   "name": "Tales of Zestiria",
   "state": "Researching",
   "reason": "No licensed source. See research/tales-of-vesperia-zestiria.json.",
-  "attempts": 1
+  "attempts": 2
  },
  {
   "slug": "star-ocean-the-second-story-r",
   "name": "Star Ocean: The Second Story R",
   "state": "Researching",
   "reason": "Sites found refuse access or reuse. See research/star-ocean-2r-eiyuden-notes.json.",
-  "attempts": 1
+  "attempts": 2
  },
  {
   "slug": "eiyuden-chronicle-hundred-heroes",
   "name": "Eiyuden Chronicle: Hundred Heroes",
   "state": "Researching",
   "reason": "Only wiki.gg and sites that refuse access or reuse. See research/star-ocean-2r-eiyuden-notes.json.",
-  "attempts": 1
+  "attempts": 2
  },
  {
   "slug": "lost-odyssey",
   "name": "Lost Odyssey",
   "state": "Researching",
   "reason": "Fandom refuses automated reading; no other table found.",
-  "attempts": 1
+  "attempts": 2
  },
  {
   "slug": "xenogears",
   "name": "Xenogears",
   "state": "Researching",
   "reason": "Recipe passes try.ts but is held: Xeno Series Wiki (CC BY-SA) blocks GPTBot. Needs permission or the owner's decision.",
-  "attempts": 1
+  "attempts": 2
  },
  {
   "slug": "trails-of-cold-steel",
   "name": "The Legend of Heroes: Trails of Cold Steel",
-  "state": "Pending",
-  "reason": "No source checked yet."
+  "state": "Researching",
+  "reason": "The only numeric table found requires permission from Falcom; no licensed source. See research/trails-of-cold-steel.json.",
+  "attempts": 1
  },
  {
   "slug": "trails-of-cold-steel-iv",
   "name": "The Legend of Heroes: Trails of Cold Steel IV",
-  "state": "Pending",
-  "reason": "No source checked yet."
+  "state": "Researching",
+  "reason": "Same as Trails of Cold Steel: no licensed source. See research/trails-of-cold-steel.json.",
+  "attempts": 1
  },
  {
   "slug": "bravely-default",
   "name": "Bravely Default",
-  "state": "Pending",
-  "reason": "No source checked yet."
+  "state": "Researching",
+  "reason": "Sources give letter grades only, not numbers; Fandom robots.txt answers 403; no dataset found.",
+  "attempts": 1
  },
  {
   "slug": "bravely-default-ii",
   "name": "Bravely Default II",
-  "state": "Pending",
-  "reason": "No source checked yet."
+  "state": "Researching",
+  "reason": "Sources give letter grades only, not numbers; no licensed dataset found.",
+  "attempts": 1
  },
  {
   "slug": "sea-of-stars",
   "name": "Sea of Stars",
-  "state": "Pending",
-  "reason": "No source checked yet."
+  "state": "Researching",
+  "reason": "Fandom robots.txt answers 403; no licensed table. See research/sea-of-stars.json.",
+  "attempts": 1
  },
  {
   "slug": "chained-echoes",
   "name": "Chained Echoes",
-  "state": "Pending",
-  "reason": "No source checked yet."
+  "state": "Researching",
+  "reason": "Fandom robots.txt answers 403; no licensed table. See research/chained-echoes.json.",
+  "attempts": 1
  },
  {
   "slug": "live-a-live",
   "name": "Live A Live",
-  "state": "Pending",
-  "reason": "No source checked yet."
+  "state": "Researching",
+  "reason": "Tables found reserve all rights; wiki.gg excluded. See research/live-a-live.json.",
+  "attempts": 1
  },
  {
   "slug": "yakuza-like-a-dragon",
   "name": "Yakuza: Like a Dragon",
-  "state": "Pending",
-  "reason": "No source checked yet."
+  "state": "Researching",
+  "reason": "Fandom robots.txt answers 403; other tables have no reuse terms. See research/yakuza-like-a-dragon.json.",
+  "attempts": 1
  },
  {
   "slug": "fire-emblem-shadow-dragon",
@@ -2067,20 +2075,9 @@
  {
   "slug": "hades-2",
   "name": "Hades II",
-  "state": "Pending",
-  "reason": "No source checked yet."
- },
- {
-  "slug": "the-binding-of-isaac-rebirth",
-  "name": "The Binding of Isaac: Rebirth",
-  "state": "Pending",
-  "reason": "No source checked yet."
- },
- {
-  "slug": "the-binding-of-isaac-repentance",
-  "name": "The Binding of Isaac: Repentance",
-  "state": "Pending",
-  "reason": "No source checked yet."
+  "state": "Researching",
+  "reason": "Fandom robots.txt answers 403; no licensed table. See research/batch28-hades-2-inscryption.json.",
+  "attempts": 1
  },
  {
   "slug": "dead-cells",
@@ -2092,56 +2089,65 @@
  {
   "slug": "rogue-legacy",
   "name": "Rogue Legacy",
-  "state": "Pending",
-  "reason": "No source checked yet."
+  "state": "Researching",
+  "reason": "No licensed table found. See research/rogue-legacy.json.",
+  "attempts": 1
  },
  {
   "slug": "rogue-legacy-2",
   "name": "Rogue Legacy 2",
-  "state": "Pending",
-  "reason": "No source checked yet."
+  "state": "Researching",
+  "reason": "Only unlicensed prose guides found. See research/rogue-legacy-2.json.",
+  "attempts": 1
  },
  {
   "slug": "enter-the-gungeon",
   "name": "Enter the Gungeon",
-  "state": "Pending",
-  "reason": "No source checked yet."
+  "state": "Researching",
+  "reason": "Fandom robots.txt answers 403; repositories unlicensed or built on wiki.gg. See research/enter-the-gungeon.json.",
+  "attempts": 1
  },
  {
   "slug": "nuclear-throne",
   "name": "Nuclear Throne",
-  "state": "Pending",
-  "reason": "No source checked yet."
+  "state": "Researching",
+  "reason": "Fandom robots.txt answers 403; no licensed table. See research/nuclear-throne.json.",
+  "attempts": 1
  },
  {
   "slug": "spelunky-2",
   "name": "Spelunky 2",
-  "state": "Pending",
-  "reason": "No source checked yet."
+  "state": "Researching",
+  "reason": "Fandom robots.txt answers 403; spelunky-fyi/s2-data has only leaderboards and saves.",
+  "attempts": 1
  },
  {
   "slug": "darkest-dungeon",
   "name": "Darkest Dungeon",
-  "state": "Pending",
-  "reason": "No source checked yet."
+  "state": "Researching",
+  "reason": "Fandom robots.txt answers 403; other sources forbid reuse or have no licence. See research/darkest-dungeon.json.",
+  "attempts": 1
  },
  {
   "slug": "darkest-dungeon-2",
   "name": "Darkest Dungeon II",
-  "state": "Pending",
-  "reason": "No source checked yet."
+  "state": "Researching",
+  "reason": "Sources forbid reuse or have no licence. See research/darkest-dungeon-2.json.",
+  "attempts": 1
  },
  {
   "slug": "monster-train",
   "name": "Monster Train",
-  "state": "Pending",
-  "reason": "No source checked yet."
+  "state": "Researching",
+  "reason": "Fandom robots.txt answers 403; no card dataset found on GitHub or the official site.",
+  "attempts": 1
  },
  {
   "slug": "inscryption",
   "name": "Inscryption",
-  "state": "Pending",
-  "reason": "No source checked yet."
+  "state": "Researching",
+  "reason": "Fandom robots.txt answers 403; no licensed table. See research/batch28-hades-2-inscryption.json.",
+  "attempts": 1
  },
  {
   "slug": "balatro",

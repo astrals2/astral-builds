@@ -1,0 +1,24 @@
+{
+  "slug": "rogue-legacy-2",
+  "name": "Rogue Legacy 2",
+  "state": "Researching",
+  "outcome": "no usable source found",
+  "searches": [
+    "Rogue Legacy 2 wiki equipment stats table fandom (no wiki or table found)"
+  ],
+  "candidate_sources": [
+    {
+      "name": "Slashing Creeps complete guide (slashingcreeps.com/en/rogue-legacy-2/complete-guide/)",
+      "licence": "none found; a guide's text is copyrighted and only numbers could be reused, after checking its terms",
+      "blocker": "not fetched; guides are prose, not a table"
+    },
+    {
+      "name": "Primagames equipment guides (primagames.com)",
+      "licence": "none found",
+      "blocker": "prose guides, not a licensed data table"
+    }
+  ],
+  "rejected": ["wiki.gg (never fetched, robots.txt blocks AI agents)"],
+  "recipe": null,
+  "limitations": ["Build tooling could not run: Bash was denied in this session, so get.ts and try.ts were not executed."]
+}

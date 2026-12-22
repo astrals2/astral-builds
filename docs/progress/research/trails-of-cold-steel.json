@@ -1,0 +1,22 @@
+{
+  "batch": 28,
+  "games": {
+    "trails-of-cold-steel": {
+      "state": "Researching",
+      "reason": "No source with a licence or terms that allow reuse of the data was found. Candidates checked: trails-game.com (Cold Steel III data page has a level 99 table with columns wdt_ID, character, grade, HP, STR, DEF, ATS, ADF, DEX, AGL, MOV, SPD, RNG, Cut/Sudden/Shoot/Just, but the copyright page says the multimedia is Falcom's and reuse needs permission or a Falcom guide; no data licence; not used). Kiseki Fandom wiki (kiseki.fandom.com): HTTP 402 to the fetch tool, and the host is not on ALLOWED_HOSTS; not used. Official site thelegendofheroes.com/tocs4: robots.txt has an empty Disallow (nothing blocked), but the footer says only copyright and trademark notices, with no reuse licence; the character page has no stat tables; not used. samurai-gamers.com: connection timed out. No GitHub dataset with a licence was found."
+    },
+    "trails-of-cold-steel-iv": {
+      "state": "Researching",
+      "reason": "Same result as trails-of-cold-steel: no licensed table source for Cold Steel IV stats. Official site and trails-game.com are copyright-only, the Fandom wiki returned HTTP 402. Recipe not written."
+    }
+  },
+  "sources_checked": [
+    "https://trails-game.com/en/data/coldsteel3-data",
+    "https://kiseki.fandom.com/robots.txt",
+    "https://kiseki.fandom.com/wiki/Rean_Schwarzer",
+    "https://thelegendofheroes.com/tocs4/character/kurt.php",
+    "https://www.thelegendofheroes.com/robots.txt",
+    "https://samurai-gamers.com/?p=195874"
+  ],
+  "new_hosts_needed": []
+}

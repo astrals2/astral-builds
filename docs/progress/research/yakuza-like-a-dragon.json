@@ -1,0 +1,27 @@
+{
+  "slug": "yakuza-like-a-dragon",
+  "name": "Yakuza: Like a Dragon",
+  "batch": 28,
+  "result": "no usable source found",
+  "recipe": null,
+  "tried": [
+    {
+      "source": "yakuza.fandom.com List of weapons in Yakuza: Like a Dragon",
+      "outcome": "Blocked. robots.txt answers HTTP 403, so the project's robots check refuses it. The page was not used, and the check was not bypassed. The Fandom wiki's copyright page also refused automated fetch (HTTP 402)."
+    },
+    {
+      "source": "kamigame.jp weapons page for Ryu ga Gotoku 7 (the Japanese title of Yakuza: Like a Dragon)",
+      "outcome": "Rejected. The terms (kamigame.jp/terms.html, article 14) reserve intellectual property to the company and its licensors. The only reuse grant covers user-submitted posts, not the site's own tables. The page was downloaded but not used."
+    },
+    {
+      "source": "game8.jp and altema.jp Japanese weapon lists",
+      "outcome": "Not used. Commercial guide sites with no reuse licence found. altema.jp returns HTTP 403 to automated fetch."
+    },
+    {
+      "source": "progameguides.com, samurai-gamers.com, gamepur, rpgsite (English guides)",
+      "outcome": "Not used. Commercial guides with no reuse licence. The original-game figures in search snippets conflict between versions, so they could not be checked."
+    }
+  ],
+  "tool_calls_used": "about 20 of 25",
+  "next_step": "Need a licence-permitting wiki or data page with an HTML table of weapon attack and defence values for the 2020 game. Fandom (robots 403) and wiki.gg are not options."
+}

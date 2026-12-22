@@ -1660,5 +1660,103 @@
   "state": "Researching",
   "reason": "Recipe passes try.ts but is held: Xeno Series Wiki (CC BY-SA) blocks GPTBot. Needs permission or the owner's decision.",
   "attempts": 2
+ },
+ "trails-of-cold-steel": {
+  "state": "Researching",
+  "reason": "The only numeric table found requires permission from Falcom; no licensed source. See research/trails-of-cold-steel.json.",
+  "attempts": 2
+ },
+ "trails-of-cold-steel-iv": {
+  "state": "Researching",
+  "reason": "Same as Trails of Cold Steel: no licensed source. See research/trails-of-cold-steel.json.",
+  "attempts": 2
+ },
+ "bravely-default": {
+  "state": "Researching",
+  "reason": "Sources give letter grades only, not numbers; Fandom robots.txt answers 403; no dataset found.",
+  "attempts": 2
+ },
+ "bravely-default-ii": {
+  "state": "Researching",
+  "reason": "Sources give letter grades only, not numbers; no licensed dataset found.",
+  "attempts": 2
+ },
+ "sea-of-stars": {
+  "state": "Researching",
+  "reason": "Fandom robots.txt answers 403; no licensed table. See research/sea-of-stars.json.",
+  "attempts": 2
+ },
+ "chained-echoes": {
+  "state": "Researching",
+  "reason": "Fandom robots.txt answers 403; no licensed table. See research/chained-echoes.json.",
+  "attempts": 2
+ },
+ "live-a-live": {
+  "state": "Researching",
+  "reason": "Tables found reserve all rights; wiki.gg excluded. See research/live-a-live.json.",
+  "attempts": 2
+ },
+ "yakuza-like-a-dragon": {
+  "state": "Researching",
+  "reason": "Fandom robots.txt answers 403; other tables have no reuse terms. See research/yakuza-like-a-dragon.json.",
+  "attempts": 2
+ },
+ "hades-2": {
+  "state": "Researching",
+  "reason": "Fandom robots.txt answers 403; no licensed table. See research/batch28-hades-2-inscryption.json.",
+  "attempts": 2
+ },
+ "inscryption": {
+  "state": "Researching",
+  "reason": "Fandom robots.txt answers 403; no licensed table. See research/batch28-hades-2-inscryption.json.",
+  "attempts": 2
+ },
+ "the-binding-of-isaac-rebirth": {
+  "state": "Completed",
+  "reason": "Item builds from RebirthItemTracker items.json (BSD-2-Clause). Trinkets and multipliers not counted."
+ },
+ "the-binding-of-isaac-repentance": {
+  "state": "Completed",
+  "reason": "Item builds from RebirthItemTracker items.json (BSD-2-Clause). Trinkets and multipliers not counted."
+ },
+ "rogue-legacy": {
+  "state": "Researching",
+  "reason": "No licensed table found. See research/rogue-legacy.json.",
+  "attempts": 2
+ },
+ "rogue-legacy-2": {
+  "state": "Researching",
+  "reason": "Only unlicensed prose guides found. See research/rogue-legacy-2.json.",
+  "attempts": 2
+ },
+ "enter-the-gungeon": {
+  "state": "Researching",
+  "reason": "Fandom robots.txt answers 403; repositories unlicensed or built on wiki.gg. See research/enter-the-gungeon.json.",
+  "attempts": 2
+ },
+ "nuclear-throne": {
+  "state": "Researching",
+  "reason": "Fandom robots.txt answers 403; no licensed table. See research/nuclear-throne.json.",
+  "attempts": 2
+ },
+ "spelunky-2": {
+  "state": "Researching",
+  "reason": "Fandom robots.txt answers 403; spelunky-fyi/s2-data has only leaderboards and saves.",
+  "attempts": 2
+ },
+ "darkest-dungeon": {
+  "state": "Researching",
+  "reason": "Fandom robots.txt answers 403; other sources forbid reuse or have no licence. See research/darkest-dungeon.json.",
+  "attempts": 2
+ },
+ "darkest-dungeon-2": {
+  "state": "Researching",
+  "reason": "Sources forbid reuse or have no licence. See research/darkest-dungeon-2.json.",
+  "attempts": 2
+ },
+ "monster-train": {
+  "state": "Researching",
+  "reason": "Fandom robots.txt answers 403; no card dataset found on GitHub or the official site.",
+  "attempts": 2
  }
 }

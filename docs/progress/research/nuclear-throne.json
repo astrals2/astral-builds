@@ -1,0 +1,41 @@
+{
+  "slug": "nuclear-throne",
+  "name": "Nuclear Throne",
+  "batch": 28,
+  "state": "Researching",
+  "result": "No usable source found. No recipe written.",
+  "tried": [
+    {
+      "source": "nuclear-throne.fandom.com (Weapons table: damage per shot, reload time, ammo, spread)",
+      "outcome": "Blocked. robots.txt answers 403 to the ingest downloader, so the download is refused (fails closed). Not bypassed. This is the best source found: it has the full weapon table in HTML."
+    },
+    {
+      "source": "wikiwiki.jp/throne (weapons page)",
+      "outcome": "Downloaded, but not used. robots.txt allows the page, yet the site's community wikis state that copying text and data is not allowed, and no licence is published."
+    },
+    {
+      "source": "github.com/Yokinman/gunlocker (Unlicense)",
+      "outcome": "Rejected. A Nuclear Throne Together mod that adds extra weapons, not the base game. Its numbers are in GameMaker (GML) code, not a table."
+    },
+    {
+      "source": "github.com/wowselim/NTWeaponCheat",
+      "outcome": "Not inspected. Cheat tool, unlikely to hold a weapon table."
+    },
+    {
+      "source": "itch.io weapon mods (Gunbucket, Weapons Overhaul, IDPD, Downwell)",
+      "outcome": "Not used. Mods, not the base game; no licence seen on the search results."
+    },
+    {
+      "source": "nuclearthronetogether (bitbucket.org wiki)",
+      "outcome": "Not used. Mod documentation with GML scripting examples; not a data table."
+    }
+  ],
+  "next_steps": [
+    "Find a source with a stated open licence that publishes base-game weapon stats as HTML or CSV.",
+    "Alternatively, the owner may decide whether the Fandom wiki may be read (its robots.txt currently returns 403 to the downloader)."
+  ],
+  "limitations": [
+    "Fandom sources are blocked by a 403 on robots.txt, so the tool refuses them.",
+    "Mod data is not the base game and is in code, not a table."
+  ]
+}

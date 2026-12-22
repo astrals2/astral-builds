@@ -1,0 +1,31 @@
+{
+  "slug": "live-a-live",
+  "name": "Live A Live",
+  "batch": 28,
+  "result": "no usable source found",
+  "recipe": null,
+  "tried": [
+    {
+      "source": "livealive.wiki.gg (Live A Live Wiki, Weapons and Battle System pages)",
+      "outcome": "Not used. wiki.gg is off limits for this project."
+    },
+    {
+      "source": "breezewiki.discard.no mirror of the wiki.gg Weapons page",
+      "outcome": "Not used. It mirrors wiki.gg content, so it is off limits too."
+    },
+    {
+      "source": "shrines.rpgclassics.com (Live A Live: Arms, chapter pages, HTML tables with ATK+ stats)",
+      "outcome": "Rejected. The site footer states (c)2006 RPGClassics.com, all materials copyrighted by their respective authors, all rights reserved. No licence permits reuse. Stats are in the chapter tables, but the terms do not cover them."
+    },
+    {
+      "source": "altema.jp/livealive/sobiichiran (Japanese equipment list, remake)",
+      "outcome": "Not usable. Server answered HTTP 403 to automated fetch. No terms page found in search."
+    },
+    {
+      "source": "samurai-gamers.com Live A Live Remake guides (crafting, item lists)",
+      "outcome": "Rejected. Commercial guide site; no licence or reuse terms found. Fetch timed out, so the footer could not be read."
+    }
+  ],
+  "tool_calls_used": "about 20 of 25",
+  "next_step": "Need a licence-permitting wiki or data page that lists weapon attack values in an HTML table, or permission from the site owner."
+}

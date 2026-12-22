@@ -1,0 +1,18 @@
+{
+  "slugs": ["darkest-dungeon-2"],
+  "state": "Researching",
+  "recipe": null,
+  "source": null,
+  "attempts": [
+    "darkestdungeon.wiki.gg (Heroes, Paths, HeroStats2 pages): not used, wiki.gg is off limits for this project.",
+    "darkestdungeon2.wiki.fextralife.com: robots.txt blocks AI crawlers by name and disallows /wiki/* for everyone, and its header prohibits scraping and text/data mining without written permission. Rejected.",
+    "gamepressure.com Darkest Dungeon II list of heroes: the site states that copying any text or info is not permitted. Rejected.",
+    "Nexus mods for Darkest Dungeon II (CSV edits): mod pages, no licence for the game data. Not used.",
+    "Game CSV files in StreamingAssets/Excel: owned by Red Hook Studios, no reuse licence. Not used.",
+    "No GitHub repository with Darkest Dungeon II hero data and a licence was found in two searches."
+  ],
+  "limitations": [
+    "No source with a licence or terms that cover reuse of the numbers was found.",
+    "Nothing was downloaded into a recipe, and no hosts were added."
+  ]
+}

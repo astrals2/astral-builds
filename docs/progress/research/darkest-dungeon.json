@@ -1,0 +1,21 @@
+{
+  "slugs": ["darkest-dungeon"],
+  "state": "Researching",
+  "recipe": null,
+  "source": null,
+  "attempts": [
+    "darkestdungeon.wiki.gg: not used (wiki.gg is off limits for this project).",
+    "darkestdungeon.fandom.com: robots.txt answers HTTP 403, so scripts/ingest/robots.ts refuses every page. No usable licence statement was found.",
+    "darkestdungeon.gamepedia.com: legacy domain of the same wiki, not checked further; it is not a live source with a licence statement.",
+    "gamepressure.com Darkest Dungeon list pages: the site states that copying any text or info is not permitted. Rejected.",
+    "github.com/ddoapps/data: a JSON data repository for other games (packs, quests, sagas), not Darkest Dungeon. Rejected.",
+    "github.com/Vindexus/DungeonWorldData: Dungeon World data, MIT, not Darkest Dungeon. Rejected.",
+    "robojumper and Tormak9970 save editors (GitHub): save-file tools, not game data. Tools reject as a data source.",
+    "Game files (trinkets/base.entries.trinkets.json and similar): owned by Red Hook Studios, no reuse licence. Not used.",
+    "Red Hook Official Design Spreadsheets (Steam pinned link, Google Doc PDF): no licence stated, and the developer redacts unreleased data. Not used."
+  ],
+  "limitations": [
+    "No source with a licence or terms that cover reuse of the numbers was found.",
+    "Nothing was downloaded into a recipe, and no hosts were added."
+  ]
+}

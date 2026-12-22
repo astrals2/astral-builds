@@ -1,11 +1,11 @@
 # Progress
 
-- Games with builds: 82
-- Builds: 15789
-- Games in the catalogue: 136
-- Waiting: 457
+- Games with builds: 84
+- Builds: 15799
+- Games in the catalogue: 138
+- Waiting: 455
 - Blocked: 9
-- Last commit: aa664af
+- Last commit: 0ee9f4e
 
 ## Builds per game
 
@@ -79,6 +79,8 @@
 - soul-hackers-2: 14
 - summoners-war-sky-arena: 1648
 - terraria: 12
+- the-binding-of-isaac-rebirth: 5
+- the-binding-of-isaac-repentance: 5
 - titan-quest: 308
 - tom-clancys-the-division-2: 91
 - torchlight-ii: 93

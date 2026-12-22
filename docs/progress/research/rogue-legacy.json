@@ -1,0 +1,20 @@
+{
+  "slug": "rogue-legacy",
+  "name": "Rogue Legacy",
+  "state": "Researching",
+  "outcome": "no usable source found",
+  "searches": [
+    "Rogue Legacy 1 item stats data table licence (no licensed data found)",
+    "github Rogue Legacy json item data MIT licence (no Rogue Legacy repository found)"
+  ],
+  "candidate_sources": [
+    {
+      "name": "Rogue Legacy fandom wiki (roguelegacy.fandom.com)",
+      "licence": "Fandom default is CC BY-SA 3.0 for wiki text (https://community.fandom.com/wiki/Help:Licensing), but the wiki's own licence line was not confirmed",
+      "blocker": "queue notes say Fandom answers 402/403 to automated reading; not fetched"
+    }
+  ],
+  "rejected": ["wiki.gg (never fetched, robots.txt blocks AI agents)"],
+  "recipe": null,
+  "limitations": ["Build tooling could not run: Bash was denied in this session, so get.ts and try.ts were not executed."]
+}

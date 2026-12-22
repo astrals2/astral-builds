@@ -1,0 +1,49 @@
+{
+  "slug": "enter-the-gungeon",
+  "name": "Enter the Gungeon",
+  "batch": 28,
+  "state": "Researching",
+  "result": "No usable source found. No recipe written.",
+  "tried": [
+    {
+      "source": "enterthegungeon.wiki.gg (Guns, Stats, per-gun pages)",
+      "outcome": "Not used. wiki.gg is off limits for this project (robots.txt blocks AI agents)."
+    },
+    {
+      "source": "enterthegungeon.fandom.com (Guns, Stats)",
+      "outcome": "Blocked. robots.txt answers 403 to the ingest downloader, so the download is refused (fails closed). Not bypassed."
+    },
+    {
+      "source": "github.com/NearHuscarl/guncyclopedia (JSON of guns, sourced from wiki.gg)",
+      "outcome": "Rejected. No LICENSE file in the repository. README says material comes from enterthegungeon.wiki.gg, which is off limits."
+    },
+    {
+      "source": "github.com/ModTheGungeon/ModTheGungeon.github.io",
+      "outcome": "Rejected. Website repository with a mod zip; no licence (API licence endpoint 404); no structured gun table."
+    },
+    {
+      "source": "github.com/alevine/gungeon_search",
+      "outcome": "Rejected. No licence detected (API licence endpoint 404). Not inspected further."
+    },
+    {
+      "source": "github.com/airmanh/enter_the_gungeon",
+      "outcome": "Rejected. A game reproduction in Cocos2d-x code, not a data table."
+    },
+    {
+      "source": "wikiwiki.jp/etgjpwiki",
+      "outcome": "Not used. Japanese community wiki pages say copying text and data is not allowed (no licence published), so reuse is prohibited."
+    },
+    {
+      "source": "bloxodes.com/wiki/enter-the-gungeon/guns",
+      "outcome": "Not inspected. Search result only; no licence seen. Would need its terms first."
+    }
+  ],
+  "next_steps": [
+    "Find a source with a stated open licence (CC BY-SA, CC0, MIT with data) that publishes the gun table as HTML or CSV.",
+    "Alternatively, the owner may decide whether a site's permission is available (for enterthegungeon.wiki.gg or the Fandom wiki)."
+  ],
+  "limitations": [
+    "Fandom and wiki.gg sources cannot be used under the current rules.",
+    "No repository found with both a licence and gun numbers."
+  ]
+}

@@ -1,0 +1,12 @@
+{
+  "slug": "chained-echoes",
+  "name": "Chained Echoes",
+  "state": "Blocked",
+  "reason": "No usable source found. chainedechoes.fandom.com robots.txt answered 403 to the project fetcher, so it is refused. Searches returned guides and rankings with no per-character stat table, no wiki page with numbers, and no GitHub or open data file for the game. The game uses an automatic progression system, so a per-level table may not exist.",
+  "tried": [
+    "chainedechoes.fandom.com/robots.txt via get.ts: 403, refused",
+    "web search for stat tables and per-level numbers: guides only, no numbers",
+    "web search for GitHub or open data: none for this game"
+  ],
+  "next": "Needs a licensed table or a wiki whose robots.txt allows the fetcher. Not a candidate for html or page formats until a permitted page is found."
+}

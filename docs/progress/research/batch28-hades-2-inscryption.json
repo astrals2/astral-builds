@@ -1,0 +1,66 @@
+{
+  "batch": 28,
+  "date": "2026-12-22",
+  "games": [
+    {
+      "slug": "hades-2",
+      "name": "Hades II",
+      "verdict": "no usable source",
+      "recipe": null,
+      "attempts": [
+        {
+          "source": "hades.fandom.com (Hades Wiki, Gameplay mechanics/Hades_II)",
+          "result": "robots.txt answered 403 to the download check (scripts/ingest/robots.ts); not fetched. Fandom licence is CC BY-SA per a secondary site only, not verified on the wiki."
+        },
+        {
+          "source": "github.com/saschb2b/game-mechanics (fan site, footer says MIT)",
+          "result": "Rejected. Its pages are prose and descriptive tables with no numeric boon or weapon columns; the numbers would sit in code, not a table the recipe format reads."
+        },
+        {
+          "source": "github.com/sgg-modding/Hades2ModWiki (modding documentation, GitHub Pages)",
+          "result": "Rejected. Documents data structures and file locations; no weapon or boon stat tables found. Licence line not confirmed on the repository page."
+        },
+        {
+          "source": "Fextralife, Mobalytics, Game8, Maxroll, PCGamesN and similar guide sites",
+          "result": "Rejected. Commercial guide sites with no licence covering reuse of their data."
+        },
+        {
+          "source": "Supergiant Games official data",
+          "result": "None published. Game .sjson files are Supergiant copyright with no licence; not used."
+        }
+      ],
+      "blocked_by": "No licensed numeric source found. Fandom blocked by robots.txt (403). Next step if the owner allows: ask the owner whether a Fandom wiki may be read despite its robots.txt, or find a CC-licensed table."
+    },
+    {
+      "slug": "inscryption",
+      "name": "Inscryption",
+      "verdict": "no usable source",
+      "recipe": null,
+      "attempts": [
+        {
+          "source": "inscryption.fandom.com (Sigils and card pages)",
+          "result": "robots.txt answered 403 to the download check; not fetched. Fandom licence not verified."
+        },
+        {
+          "source": "progameguides.com, steamah.com, gamepur.com, pcinvasion, primagames (Act 1 card lists)",
+          "result": "Rejected. Commercial guide sites with no licence; Act 1 only, no Act 2 or 3 card tables found."
+        },
+        {
+          "source": "inscryption-pvp-wiki.notion.site (Format Sheets)",
+          "result": "Rejected. Unlicensed community page; not fetched."
+        },
+        {
+          "source": "Thunderstore mods (JSONCardLoader, Saxby_Fam, Dauntless Mod, Nevernamed Sigilarium)",
+          "result": "Rejected. Unofficial mod content, not base-game data. Mod code is not a licence over the base game's card values."
+        },
+        {
+          "source": "github.com MADH95/JSONLoader, splorg/card-generator-api",
+          "result": "Rejected. Modding tool and generator, no base-game card data file with a licence."
+        }
+      ],
+      "blocked_by": "No licensed table of base-game card stats (power, health, blood cost, sigils) found. Fandom blocked by robots.txt (403)."
+    }
+  ],
+  "new_hosts_needed": [],
+  "recipes_written": []
+}

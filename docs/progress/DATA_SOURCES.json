@@ -877,6 +877,28 @@
   "notes": "Scraped in early 2022: later game updates are missing. This data file stays under CC BY-NC-SA."
  },
  {
+  "game": "the-binding-of-isaac-rebirth",
+  "id": "recipe",
+  "name": "RebirthItemTracker items.json (Hyphen-ated), the item effect table of the Rebirth item tracker",
+  "url": "https://raw.githubusercontent.com/Hyphen-ated/RebirthItemTracker/master/items.json",
+  "type": "public_dataset",
+  "licence": "BSD 2-Clause 'Simplified' License of the RebirthItemTracker repository, see https://github.com/Hyphen-ated/RebirthItemTracker/blob/master/LICENSE.txt (SPDX BSD-2-Clause, via https://api.github.com/repos/Hyphen-ated/RebirthItemTracker/license). The Binding of Isaac belongs to Edmund McMillen and Nicalis; only item names and numbers are used.",
+  "reliability": "medium",
+  "verifiedAt": "2026-12-22",
+  "notes": "Community tracker data, one entry per item keyed by item id, with stat changes such as tears and dmg. Values are the tracker author's transcription, not checked against the game. The file states no game version. Items tagged Rebirth only are kept."
+ },
+ {
+  "game": "the-binding-of-isaac-repentance",
+  "id": "recipe",
+  "name": "RebirthItemTracker items.json (Hyphen-ated), the item effect table of the Rebirth item tracker, which covers Repentance items",
+  "url": "https://raw.githubusercontent.com/Hyphen-ated/RebirthItemTracker/master/items.json",
+  "type": "public_dataset",
+  "licence": "BSD 2-Clause 'Simplified' License of the RebirthItemTracker repository, see https://github.com/Hyphen-ated/RebirthItemTracker/blob/master/LICENSE.txt (SPDX BSD-2-Clause, via https://api.github.com/repos/Hyphen-ated/RebirthItemTracker/license). The Binding of Isaac belongs to Edmund McMillen and Nicalis; only item names and numbers are used.",
+  "reliability": "medium",
+  "verifiedAt": "2026-12-22",
+  "notes": "Community tracker data, one entry per item keyed by item id, with stat changes such as tears and dmg. Values are the tracker author's transcription, not checked against the game. The file states no game version. All items of the file are kept, Rebirth, Afterbirth and Repentance."
+ },
+ {
   "game": "titan-quest",
   "id": "tq-calculator",
   "name": "Titan Quest Calculator by ByteSquire",

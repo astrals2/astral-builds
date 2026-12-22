@@ -1,0 +1,12 @@
+{
+  "slug": "sea-of-stars",
+  "name": "Sea of Stars",
+  "state": "Blocked",
+  "reason": "No usable source found. The only wiki with character stats is seaofstars.fandom.com; its robots.txt answered 403 to the project fetcher, so scripts/ingest/robots.ts refuses it. No other page found has per-character base stats with a licence that covers reuse (guide sites such as commonsensegamer, gamerguides and progameguides have no reuse licence). No GitHub datamine or open data file found in two searches.",
+  "tried": [
+    "seaofstars.fandom.com/robots.txt via get.ts: 403, refused",
+    "web search for character stat tables and per-level data: guides only, qualitative",
+    "web search for GitHub datamine or JSON/CSV data: none for this game"
+  ],
+  "next": "Needs a licensed table (CSV/JSON/YAML) or a wiki whose robots.txt allows the fetcher, or the owner's permission for seaofstars.fandom.com."
+}
