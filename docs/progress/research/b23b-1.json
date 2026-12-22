@@ -1,0 +1,22 @@
+{
+  "batch": "b23-b",
+  "date": "2026-12-22",
+  "games": ["xcom-enemy-unknown", "xcom-2"],
+  "results": {
+    "xcom-enemy-unknown": {
+      "state": "Researching",
+      "source": null,
+      "recipe_written": false,
+      "reason": "No open-licence table found. Nexus Mods CSV post (gearstactics/mods/12) has no licence. writeups.org returns 403 to WebFetch and refuses robots.txt. xcom.fandom.com robots.txt answers 403, so it is not used."
+    },
+    "xcom-2": {
+      "state": "Researching",
+      "source": null,
+      "recipe_written": false,
+      "reason": "new.ufopaedia.org (Weapons_(XCOM2)) has the right tables, but robots.txt refuses /robots.txt for the get.ts check, so it is blocked. ufopaedia.org also refuses. xcom.fandom.com returns 403. Fextralife has no reuse terms. No GitHub repo with a stated open licence found."
+    }
+  },
+  "blocked_by_policy": ["new.ufopaedia.org", "ufopaedia.org", "xcom.fandom.com", "www.writeups.org"],
+  "tool_notes": "get.ts downloads were run for ufopaedia, fandom and writeups robots.txt; none succeeded. No code was written and no ingest was run.",
+  "next": "Owner decision: ask whether ufopaedia (robots refuses) can be checked by a permitted route. Otherwise look for an XCOM data repo with a stated licence in a later batch."
+}

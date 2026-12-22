@@ -1,0 +1,30 @@
+{
+  "batch": "b23b-7",
+  "games": ["disgaea-5", "disgaea-6"],
+  "date": "2026-12-22",
+  "results": {
+    "disgaea-5": {
+      "state": "Researching",
+      "source": null,
+      "recipe_written": false,
+      "reason": "Candidate pages refused by robots.txt (get.ts): www.gamerguides.com weapons page, www.ludo.guide equipment page, strategywiki.org Disgaea 5 page. The peace.gamerguides.com host did not resolve. The Disgaea Fandom wiki was blocked earlier (HTTP 402) and was not bypassed. A BreezeWiki mirror of the Fandom wiki was seen in search and not used, since it would route around that block. Disgaea 5 Netherwiki (Reddit wiki, third-party mirror host) not used: no licence stated for data and not checked.",
+      "next": "Find a source whose robots.txt allows fetching and whose licence covers the tables, or an owner decision on the Fandom wiki."
+    },
+    "disgaea-6": {
+      "state": "Researching",
+      "source": null,
+      "recipe_written": false,
+      "reason": "No usable Disgaea 6 weapon or item table found. Only HybridEidolon/makaikit (GPL-3.0 code, no data files) and BTAxis/D5tools (Disgaea 5 tool, licence null) turned up. The Disgaea Fandom 'List of Disgaea 6 Weapons' page was not reachable (402 earlier), and no mirror was used.",
+      "next": "Same as Disgaea 5: a source with robots.txt that allows fetching and an explicit data licence."
+    }
+  },
+  "urls_checked": [
+    "https://peace.gamerguides.com/disgaea-5-alliance-of-vengeance/guide/extras/equipment/weapons (host does not resolve)",
+    "https://www.gamerguides.com/disgaea-5-alliance-of-vengeance/guide/extras/equipment/weapons (robots.txt refuses)",
+    "https://www.ludo.guide/guide/disgaea-5-alliance-of-vengeance/equipment (robots.txt refuses)",
+    "https://strategywiki.org/wiki/Disgaea_5:_Alliance_of_Vengeance (robots.txt refuses)",
+    "https://nisamerica.com (search only; no Disgaea 6 weapon page found)"
+  ],
+  "tool_denials": [],
+  "next": "Both games stay Researching. No recipe written."
+}

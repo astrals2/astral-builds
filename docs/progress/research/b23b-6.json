@@ -1,0 +1,35 @@
+{
+  "batch": "b23b-6",
+  "date": "2026-12-22",
+  "games": {
+    "disgaea-1": {
+      "state": "Researching",
+      "recipe_written": false,
+      "source": null,
+      "checked": [
+        "disgaea.fandom.com/robots.txt via get.ts: 403, not bypassed. Fandom 'List of Disgaea 1 Weapons' (the page the mirror points to) not downloaded for that reason.",
+        "breezewiki.discard.no mirror of Fandom: no robots.txt (404); the weapons page returned 'Access Denied' to WebFetch.",
+        "Miraheze search: no Disgaea 1 weapon table found.",
+        "GameFAQs Draken70 guides: Disgaea 5 only; GameFAQs FAQs are copyrighted, no reuse licence."
+      ],
+      "blocker": "No openly licensed or robots-permitted source with numeric columns found."
+    },
+    "disgaea-2": {
+      "state": "Researching",
+      "recipe_written": false,
+      "source": null,
+      "checked": [
+        "Same Fandom 403 and BreezeWiki access denial as disgaea-1.",
+        "Prima Games eGuides: 'Disgaea D2: A Brighter Darkness', a different game; all rights reserved, no reuse licence.",
+        "NIS America weapon.html: lists weapon types only, no numbers.",
+        "Google Sheets weapon table: informal permission note, not a licence."
+      ],
+      "blocker": "No openly licensed or robots-permitted source with numeric columns found."
+    }
+  },
+  "notes": [
+    "StrategyWiki remains blocked (robots.txt disallows AI agents; 403), per b23-f.json.",
+    "Two get.ts calls were refused by robots.txt checks; no fallback client used.",
+    "Owner decision needed: an openly licensed Disgaea 1 or 2 weapon dataset, or permission to use a source that names AI agents."
+  ]
+}

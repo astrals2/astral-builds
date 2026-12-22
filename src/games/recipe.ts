@@ -26,6 +26,10 @@ export interface Recipe {
     /** Field naming who can use the item: names or ids of the `subject` kind. */
     classes?: string
     where?: Record<string, (string | number | boolean)[]>
+    /** Rows written in the recipe itself, such as the list of weapon types. Names only, never numbers. */
+    rows?: Record<string, string>[]
+    /** Fixed fields added to every row, such as the type of all items on one page. */
+    set?: Record<string, string>
     /** True when the game lets one item fill several slots. */
     repeat?: boolean
   }[]

@@ -1,0 +1,37 @@
+{
+  "batch": "b23b-4",
+  "games": ["final-fantasy-tactics", "final-fantasy-tactics-the-war-of-the-lions"],
+  "date": "2026-12-22",
+  "results": {
+    "final-fantasy-tactics": {
+      "state": "Researching",
+      "recipe_written": false,
+      "source": null,
+      "notes": [
+        "StrategyWiki (strategywiki.org/wiki/Final_Fantasy_Tactics/Weapons, GFDL): robots.txt refuses ingest on both www and bare host. Not bypassed.",
+        "Caves of Narshe (ftp.cavesofnarshe.com/fft/weapons.php): downloaded; robots passed, but the stat cells are divs, not HTML tables with column headings, and the site states copyright (c) 1997-2026 Josh Alvies with no reuse licence. Not usable.",
+        "en.wikipedia.org Final_Fantasy_Tactics via api.php: robots.txt refuses /w/api.php. Not bypassed.",
+        "Previous batch: ffhacktics.com has no licence text; Data Crystal ai-train=no and 403; FFTPatcher is GPL-3.0 code.",
+        "Searches for an open data set (CC0/CC BY/MIT) for FFT items found none.",
+        "Fandom wikis are outside the allowed sources for this batch."
+      ]
+    },
+    "final-fantasy-tactics-the-war-of-the-lions": {
+      "state": "Researching",
+      "recipe_written": false,
+      "source": null,
+      "notes": [
+        "Same blockers as final-fantasy-tactics: StrategyWiki and Wikipedia robots refuse; Caves of Narshe has no reuse licence; Data Crystal ai-train=no.",
+        "No PSP-specific open data source found. Game8 and Fandom are not usable under the rules of this batch."
+      ]
+    }
+  },
+  "urls_checked": [
+    "https://www.strategywiki.org/robots.txt (refused)",
+    "https://strategywiki.org/wiki/Final_Fantasy_Tactics/Weapons (robots refused)",
+    "https://ftp.cavesofnarshe.com/fft/weapons.php (fetched; no table headings in th/table form; no licence)",
+    "https://www.cavesofnarshe.com/fft/terms-glossary.php (copyright only, no reuse licence)",
+    "https://en.wikipedia.org/w/api.php (robots refused)"
+  ],
+  "next": "Owner to decide whether an unlicensed or GPL source is acceptable. Otherwise look for an FFT data set with an explicit open data licence."
+}

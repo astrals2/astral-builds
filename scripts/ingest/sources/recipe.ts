@@ -6,6 +6,7 @@ import { getText } from '../http'
 import { clean, parseCsv, slugify, today } from '../util'
 import { pageRow, tableRows } from '../html'
 import { assertRobots } from '../robots'
+import { assertNoTypedNumbers } from '../typed'
 import { wikiRows } from '../wikitable'
 
 type Table = Recipe['tables'][number]
@@ -26,7 +27,7 @@ export function rows(text: string, t: Table, page = ''): Row[] {
 }
 
 export function recipeItems(r: Recipe, tables: Row[][]): GameItem[] {
-  const kept = r.tables.map((t, i) => tables[i]!.filter((row) => Object.entries(t.where ?? {}).every(([f, allowed]) => allowed.map(String).includes(String(get(row, f))))))
+  const kept = r.tables.map((t, i) => tables[i]!.map((row) => ({ ...row, ...t.set })).filter((row) => Object.entries(t.where ?? {}).every(([f, allowed]) => allowed.map(String).includes(String(get(row, f))))))
   const idOf = (t: Table, row: Row) => `${t.kind}-${slugify(String(get(row, t.id) ?? ''))}`
   const subjects = new Map<string, string>()
   r.tables.forEach((t, i) => { if (t.kind === r.subject) for (const row of kept[i]!) for (const key of [get(row, t.id), get(row, t.name)]) subjects.set(slugify(String(key)), idOf(t, row)) })
@@ -54,9 +55,10 @@ export function enough(r: Recipe, items: GameItem[]) {
 }
 
 export const recipeSources = Object.fromEntries(recipes.map((r) => [r.slug, async (): Promise<GameDataset> => {
+  assertNoTypedNumbers(r)
   const tables: Row[][] = []
   for (const t of r.tables) {
-    const list: Row[] = []
+    const list: Row[] = [...t.rows ?? []]
     for (const url of [t.url].flat()) { await assertRobots(url); list.push(...rows(await getText(url), t, url)) }
     tables.push(list)
   }

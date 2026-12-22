@@ -6,7 +6,7 @@ import { reserve, retryable } from './pipeline'
 /** Only these hosts may ever be contacted. Redirects are re-checked, so a source cannot steer us inward (SSRF). */
 export const ALLOWED_HOSTS = new Set([
   'wilds.mhdb.io', 'raw.githubusercontent.com', 'api.github.com', 'www.bungie.net',
-  'ddragon.leagueoflegends.com', 'db.ygoprodeck.com', 'fireemblemwiki.org', 'prts.wiki', 'aqwwiki.wikidot.com', 'demonssouls.wikidot.com', 'demonssouls.wdfiles.com', 'grayravens.com', 'assassinscreedwiki.accesstheanimus.com',
+  'ddragon.leagueoflegends.com', 'db.ygoprodeck.com', 'fireemblemwiki.org', 'prts.wiki', 'aqwwiki.wikidot.com', 'demonssouls.wikidot.com', 'demonssouls.wdfiles.com', 'grayravens.com', 'assassinscreedwiki.accesstheanimus.com', 'unilord.miraheze.org',
 ])
 const CACHE = process.env.INGEST_CACHE ?? join(process.cwd(), '.cache', 'ingest')
 const MAX_BYTES = 260 * 1024 * 1024

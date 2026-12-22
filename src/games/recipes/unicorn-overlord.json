@@ -1,0 +1,42 @@
+{
+  "slug": "unicorn-overlord",
+  "name": "Unicorn Overlord",
+  "section": "Strategy",
+  "source": {
+    "name": "Unicorn Overlord Wiki (Miraheze), weapon and accessory pages",
+    "url": "https://unilord.miraheze.org/wiki/Swords",
+    "licence": "CC BY-SA 4.0 (wiki footer: 'Content is available under Creative Commons Attribution-ShareAlike 4.0 International unless otherwise noted'). Unicorn Overlord is the property of its publisher and developer.",
+    "reliability": "medium",
+    "notes": "Community wiki tables, read from the page HTML. Page revision dates not checked; values may lag the current game version. Not checked against the game."
+  },
+  "stats": {
+    "physical": "Physical attack",
+    "magic": "Magic attack",
+    "pdef": "Physical defense",
+    "mdef": "Magic defense"
+  },
+  "tables": [
+    {
+      "kind": "weapon-type", "label": "Weapon types", "url": [], "format": "json", "id": "name", "name": "name", "stats": {},
+      "rows": [{ "name": "Sword" }, { "name": "Spear" }, { "name": "Axe" }, { "name": "Bow" }, { "name": "Staff" }]
+    },
+    { "kind": "weapon", "label": "Weapons", "url": "https://unilord.miraheze.org/wiki/Swords", "format": "html", "id": "Name", "name": "Name", "stats": { "physical": "P.Atk", "magic": "M.Atk" }, "effects": ["Skill", "Substats"], "acquisition": "How to Obtain", "set": { "type": "Sword" }, "classes": "type" },
+    { "kind": "weapon", "label": "Weapons", "url": "https://unilord.miraheze.org/wiki/Spears", "format": "html", "id": "Name", "name": "Name", "stats": { "physical": "P.Atk", "magic": "M.Atk" }, "effects": ["Skill", "Substats"], "acquisition": "How to Obtain", "set": { "type": "Spear" }, "classes": "type" },
+    { "kind": "weapon", "label": "Weapons", "url": "https://unilord.miraheze.org/wiki/Axes", "format": "html", "id": "Name", "name": "Name", "stats": { "physical": "P.Atk", "magic": "M.Atk" }, "effects": ["Skill", "Substats"], "acquisition": "How to Obtain", "set": { "type": "Axe" }, "classes": "type" },
+    { "kind": "weapon", "label": "Weapons", "url": "https://unilord.miraheze.org/wiki/Bows", "format": "html", "id": "Name", "name": "Name", "stats": { "physical": "P.Atk", "magic": "M.Atk" }, "effects": ["Skill", "Substats"], "acquisition": "How to Obtain", "set": { "type": "Bow" }, "classes": "type" },
+    { "kind": "weapon", "label": "Weapons", "url": "https://unilord.miraheze.org/wiki/Staves", "format": "html", "id": "Name", "name": "Name", "stats": { "magic": "M.Atk" }, "effects": ["Skill", "Substats"], "acquisition": "How to Obtain", "set": { "type": "Staff" }, "classes": "type" },
+    { "kind": "accessory", "label": "Accessories", "url": "https://unilord.miraheze.org/wiki/Accessories", "format": "html", "id": "Name", "name": "Name", "stats": { "pdef": "P.Def", "mdef": "M.Def" }, "effects": ["Skill", "Stat 1", "Stat 2", "Stat 3"] }
+  ],
+  "slots": [
+    { "id": "weapon-type", "label": "Weapon type", "kind": "weapon-type", "required": true },
+    { "id": "weapon", "label": "Weapon", "kind": "weapon" },
+    { "id": "accessory", "label": "Accessory", "kind": "accessory", "count": 2 }
+  ],
+  "subject": "weapon-type",
+  "limitations": [
+    "Only physical and magic attack and defense are added. Skills, other stats, and upgrades at the blacksmith are not counted.",
+    "Shields are not included, and neither is which class can use each weapon type.",
+    "The second accessory slot may not be open to a unit before it is promoted.",
+    "The source does not state the game version of its values."
+  ]
+}

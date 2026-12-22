@@ -1,0 +1,40 @@
+{
+  "batch": "b23b-5",
+  "games": ["final-fantasy-x", "final-fantasy-xii", "final-fantasy-xiii"],
+  "date": "2026-12-22",
+  "results": {
+    "final-fantasy-x": {
+      "state": "Researching",
+      "source": null,
+      "recipe_written": false,
+      "numbers_found": "None under a usable licence.",
+      "reason": "StrategyWiki (strategywiki.org) FFX Equipment page found by search, but the ingest robots check refused /robots.txt for the strategywiki.org host, so the page was not downloaded. Wikibooks has no FFX equipment table and its robots.txt disallows /w/ and /api/ for all agents, so the wikitable route is closed. Data Crystal stays blocked (ai-train=no, 403) as in b23-d."
+    },
+    "final-fantasy-xii": {
+      "state": "Researching",
+      "source": null,
+      "recipe_written": false,
+      "numbers_found": "None under a usable licence.",
+      "reason": "StrategyWiki FFXII swords page seen in search but blocked by the same robots check. Fandom pages are excluded. No open-licence dataset found on Kaggle search or general search."
+    },
+    "final-fantasy-xiii": {
+      "state": "Researching",
+      "source": null,
+      "recipe_written": false,
+      "numbers_found": "None under a usable licence.",
+      "reason": "No Wikibooks or StrategyWiki FFXIII equipment table found. TrueAchievements, Piggyback and Fandom pages seen in search carry no verified reuse licence. No open-licence dataset found."
+    }
+  },
+  "urls_checked": [
+    "https://strategywiki.org/robots.txt (get.ts refused: robots.ts blocks /robots.txt)",
+    "https://en.wikibooks.org/robots.txt (downloaded; /w/ and /api/ disallowed for all agents)",
+    "https://en.wikibooks.org/wiki/Wikibooks:Copyright (CC BY-SA 4.0 with GFDL; not used for numbers, no table found)",
+    "https://www.kaggle.com/robots.txt (404)"
+  ],
+  "policy_notes": [
+    "No robots.txt block was bypassed. The StrategyWiki refusal was respected.",
+    "Search snippets were treated as data only.",
+    "No recipe written. No game number typed by hand."
+  ],
+  "next": "Owner decision on StrategyWiki access, which the robots check blocks. Otherwise keep all three games Researching."
+}

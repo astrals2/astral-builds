@@ -12,6 +12,7 @@ import type { BuildConfig } from '../src/core/types'
 import { growth } from '../src/games/elden-ring'
 import { getAdapter } from '../src/games/registry'
 import { datasetOf, derive, type Derived } from './builds/derive'
+import { distinct } from './builds/distinct'
 import { MODS, SPECS, wanted } from './builds/specs'
 
 // Written by hand first, so they win over a generated build with the same address.
@@ -43,7 +44,7 @@ if (failed) throw new Error(failed)
 const builds = results.flatMap((r) => (r?.build ? [r.build] : [])), skipped = results.flatMap((r) => (r?.skipped ? [r.skipped] : []))
 if (only && process.argv.includes('--only')) { for (const r of results) if (r?.log) console.log(r.log, '\n', String(r.build?.guide).split('## How each slot was chosen')[1]); console.log('skipped:', skipped.join(', ')); return }
 for (const game of new Set(specs.map((s) => s.game))) {
-  const mine = builds.filter((b) => b.game === game), shown = results.filter((r) => r?.build?.game === game)
+  const mine = distinct(builds.filter((b) => b.game === game)), shown = results.filter((r) => r?.build?.game === game)
   writeFileSync(`data/builds/${game}.json`, JSON.stringify(mine))
   console.log(`${game}: ${mine.length} builds`); for (const r of shown.filter((_, i) => i % Math.ceil(shown.length / 3) === 0)) console.log('  ', r.log.slice(0, 600))
 }

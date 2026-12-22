@@ -1,11 +1,11 @@
 # Progress
 
-- Games with builds: 66
-- Builds: 15584
-- Games in the catalogue: 120
-- Waiting: 473
+- Games with builds: 67
+- Builds: 15600
+- Games in the catalogue: 121
+- Waiting: 472
 - Blocked: 9
-- Last commit: 8204c6f
+- Last commit: 594d1af
 
 ## Builds per game
 
@@ -69,6 +69,7 @@
 - torchlight-ii: 93
 - tower-of-fantasy: 240
 - ultima-online: 15
+- unicorn-overlord: 16
 - wakfu: 150
 - warframe: 577
 - world-of-warcraft-classic: 240

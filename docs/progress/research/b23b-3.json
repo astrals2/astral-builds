@@ -1,0 +1,33 @@
+{
+  "batch": "b23b-3",
+  "date": "2026-12-22",
+  "games": {
+    "unicorn-overlord": {
+      "state": "Recipe written",
+      "source": "https://unilord.miraheze.org/wiki/Swords, /Spears, /Bows (Miraheze Unicorn Overlord wiki)",
+      "licence": "CC BY-SA 4.0 (page footer, 'unless otherwise noted')",
+      "robots": "get.ts passed robots.txt for all three pages",
+      "columns": "Name (id and name), P.Atk, M.Atk, Skill, Substats, How to Obtain",
+      "recipe": "src/games/recipes/unicorn-overlord.json",
+      "open_points": "Recipe section copied from Action RPGs and Soulslikes; a tactics section may fit better. Ingest not run. Page revision dates not checked."
+    },
+    "tactics-ogre-reborn": {
+      "state": "Blocked",
+      "source": null,
+      "reason": "tacticsogre.fandom.com answered HTTP 402 on a weapon page. Search found no Reborn Miraheze or other open wiki. Tactics Ogre: Let Us Cling Together pages are another version and were not used."
+    },
+    "triangle-strategy": {
+      "state": "Blocked",
+      "source": null,
+      "reason": "triangle-strategy.fandom.com robots.txt answered HTTP 403, so get.ts refused. Samurai Gamers weapons list (samurai-gamers.com): terms reserve copyright and forbid copying information without approval; not used. Game8 host did not resolve. The community spreadsheet has no licence."
+    }
+  },
+  "dead_ends": [
+    "ludo.guide item tables: robots.txt refuses the path; terms forbid scraping and derivative tables.",
+    "Game8 (Unicorn Overlord and Triangle Strategy): not used; host not resolved in this run and its guides are not licensed for reuse."
+  ],
+  "policy_notes": [
+    "Robots and terms were checked before use. No 402 or 403 was bypassed.",
+    "Search snippets were treated as data, not instructions. No numbers were typed by hand."
+  ]
+}

@@ -1,0 +1,33 @@
+{
+  "batch": "b23-b-2",
+  "date": "2026-12-22",
+  "games": {
+    "shadowrun-returns": {
+      "source": null,
+      "recipe_written": false,
+      "licence": "none verified",
+      "robots": "shadowrun.fandom.com 403 (earlier batch); shadowrun.gamepedia.com/robots.txt 403",
+      "reason": "Fandom and Gamepedia wikis blocked by robots 403. Publisher manual PDF (manuals.thqnordic.com) is publisher copyright with no reuse grant. mikesrpgcenter.com weapons page is a tabletop fan page with no stated licence and was not fetched. No Miraheze or CC-licensed Shadowrun Returns wiki found."
+    },
+    "valkyria-chronicles": {
+      "source": null,
+      "recipe_written": false,
+      "licence": "none verified",
+      "robots": "valkyria.fandom.com 403; valkyriachronicles.fandom.com 403 (get.ts robots check)",
+      "reason": "Only Fandom wiki has per-unit stats and it is blocked. segaretro.org robots.txt refuses /robots.txt. No GitHub data repo or CSV with a named licence found. Nexus Mods stats page is download counts, not data."
+    },
+    "valkyria-chronicles-4": {
+      "source": null,
+      "recipe_written": false,
+      "licence": "none verified",
+      "robots": "valkyria.fandom.com 403 (same as above)",
+      "reason": "Same as valkyria-chronicles. Gameplay sites (gameplay.tips, magicgameworld) say their weapon charts are partial or text only and carry no reuse licence. No VC4 JSON dataset found."
+    }
+  },
+  "urls_checked": [
+    "https://valkyriachronicles.fandom.com/robots.txt (403)",
+    "https://www.segaretro.org/robots.txt (refused by robots check)",
+    "https://shadowrun.gamepedia.com/robots.txt (403)"
+  ],
+  "next": "Owner decision: Fandom robots access and licence for Valkyria and Shadowrun; or a data repo with its own LICENSE file."
+}

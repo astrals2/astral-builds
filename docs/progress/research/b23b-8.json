@@ -1,0 +1,30 @@
+{
+  "batch": "b23b-8",
+  "games": ["octopath-traveler", "octopath-traveler-2"],
+  "date": "2026-12-22",
+  "results": {
+    "octopath-traveler": {
+      "recipe_written": false,
+      "notes": [
+        "Fandom wiki: blocked earlier (robots.txt 403), not retried.",
+        "meowdb.com: asks for permission by email first, blocks ClaudeBot (b23-h).",
+        "StrategyWiki (strategywiki.org): robots.txt blocks ClaudeBot with Disallow: /. Not used.",
+        "altema.jp (Japanese weapon list): robots.txt returned 403. Not bypassed.",
+        "Game8, Samurai Gamers, TheGamer, Gameranx: commercial guide sites with no reuse licence stated. Not used."
+      ]
+    },
+    "octopath-traveler-2": {
+      "recipe_written": false,
+      "notes": [
+        "StrategyWiki: no game page surfaced in search; robots.txt blocks ClaudeBot. Not used.",
+        "altema.jp: robots.txt 403. Not bypassed.",
+        "Samurai Gamers weapon lists (attack columns exist): no licence stated. Not used.",
+        "Game8: commercial guide site, terms not checked. Not used.",
+        "No independent MediaWiki or open-licence dataset found in search."
+      ]
+    }
+  },
+  "result": "No usable licensed source for either game. No recipe written.",
+  "tool_calls_used": 9,
+  "denied_tools": []
+}

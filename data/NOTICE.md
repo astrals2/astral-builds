@@ -26,6 +26,7 @@ This project is free and non-commercial.
 | `pokemon-*` | Pokémon Showdown | MIT | Copyright (c) 2011-2026 Guangcong Luo and other contributors. MIT permission notice applies. |
 | `lineage-ii` | pmbstyle/L2Solo | Apache-2.0 | Attribution. Changed by us: fields selected and converted to JSON. |
 | `assassins-creed-odyssey`, `assassins-creed-valhalla` | [Assassin's Creed Wiki](https://assassinscreedwiki.accesstheanimus.com/wiki/Assassin%27s_Creed_Wiki:CST/Weapons), its contributors | CC BY-SA 4.0 (the wiki's copyright page also names GFDL 1.2+) | Credit and link, adapted data shared under the same licence. Changed by us: table rows converted to JSON by `scripts/ingest/wikitable.ts`. Assassin's Creed © Ubisoft; this project is not affiliated. No images. |
+| `unicorn-overlord` | [Unicorn Overlord Wiki](https://unilord.miraheze.org), its contributors | CC BY-SA 4.0 | Credit and link, adapted data shared under the same licence. Changed by us: table rows converted to JSON by `scripts/ingest/html.ts`. Unicorn Overlord © ATLUS / Vanillaware; this project is not affiliated. No images. |
 
 ## Open point
 L2Solo is a fork of an older emulator. Whether its item tables came from a GPL data pack was not established.

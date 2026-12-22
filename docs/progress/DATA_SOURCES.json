@@ -771,6 +771,17 @@
   "notes": "Item classes of an open-source server emulator at commit d76bf4443c. They are not official game files."
  },
  {
+  "game": "unicorn-overlord",
+  "id": "recipe",
+  "name": "Unicorn Overlord Wiki (Miraheze), weapon and accessory pages",
+  "url": "https://unilord.miraheze.org/wiki/Swords",
+  "type": "public_dataset",
+  "licence": "CC BY-SA 4.0 (wiki footer: 'Content is available under Creative Commons Attribution-ShareAlike 4.0 International unless otherwise noted'). Unicorn Overlord is the property of its publisher and developer.",
+  "reliability": "medium",
+  "verifiedAt": "2026-12-22",
+  "notes": "Community wiki tables, read from the page HTML. Page revision dates not checked; values may lag the current game version. Not checked against the game."
+ },
+ {
   "game": "wakfu",
   "id": "wakforge",
   "name": "WakForge",

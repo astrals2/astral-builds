@@ -1474,115 +1474,109 @@
   "slug": "xcom-enemy-unknown",
   "name": "XCOM: Enemy Unknown",
   "state": "Researching",
-  "reason": "Only fan stat pages and extraction tools without a data licence. See research/b23-a.json."
+  "reason": "Web tables tried too: ufopaedia, Fandom and writeups.org refuse through robots.txt. See research/b23-a.json and b23b-1.json."
  },
  {
   "slug": "xcom-2",
   "name": "XCOM 2",
   "state": "Researching",
-  "reason": "Mod tools and forum threads only; no licence and no numeric export. See research/b23-a.json."
+  "reason": "ufopaedia has the tables but its robots.txt refuses; no data repository with a licence. See research/b23b-1.json."
  },
  {
   "slug": "shadowrun-returns",
   "name": "Shadowrun Returns",
   "state": "Researching",
-  "reason": "Publisher data is under commercial terms; the Fandom wiki answered robots.txt with 403. See research/b23-b.json."
+  "reason": "Fandom and Gamepedia refuse robots.txt (403); the manual and fan weapon page grant no reuse. See research/b23b-2.json."
  },
  {
   "slug": "valkyria-chronicles",
   "name": "Valkyria Chronicles",
   "state": "Researching",
-  "reason": "No licensed table; the Fandom wiki answered robots.txt with 403. See research/b23-b.json."
+  "reason": "Fandom refuses (403) and Sega Retro's robots.txt refuses; no licensed repository. See research/b23b-2.json."
  },
  {
   "slug": "valkyria-chronicles-4",
   "name": "Valkyria Chronicles 4",
   "state": "Researching",
-  "reason": "No licensed table; the Fandom wiki answered robots.txt with 403. See research/b23-b.json."
+  "reason": "Fandom refuses (403); gameplay sites have partial charts with no reuse licence. See research/b23b-2.json."
  },
  {
   "slug": "triangle-strategy",
   "name": "Triangle Strategy",
   "state": "Researching",
-  "reason": "No open dataset found. See research/b23-c.json."
+  "reason": "Fandom refuses (403); guide sites reserve copyright or refuse scraping. See research/b23b-3.json."
  },
  {
   "slug": "tactics-ogre-reborn",
   "name": "Tactics Ogre: Reborn",
   "state": "Researching",
-  "reason": "No licensed dataset; the data is in the game's binary files. See research/b23-c.json."
+  "reason": "Fandom answered 402; no open wiki for the Reborn version found. See research/b23b-3.json."
  },
  {
   "slug": "final-fantasy-tactics",
   "name": "Final Fantasy Tactics",
   "state": "Researching",
-  "reason": "FFTPatcher is GPL-3.0, but a code licence does not cover the game data in it. Owner decision. See research/b23-d.json."
+  "reason": "Only unlicensed sites or GPL code; StrategyWiki refuses. Owner decision. See research/b23-d.json and b23b-4.json."
  },
  {
   "slug": "final-fantasy-tactics-the-war-of-the-lions",
   "name": "Final Fantasy Tactics: The War of the Lions",
   "state": "Researching",
-  "reason": "FFTPatcher is GPL-3.0, but a code licence does not cover the game data in it. Owner decision. See research/b23-d.json."
+  "reason": "Only unlicensed sites or GPL code; StrategyWiki refuses. Owner decision. See research/b23-d.json and b23b-4.json."
  },
  {
   "slug": "final-fantasy-x",
   "name": "Final Fantasy X",
   "state": "Researching",
-  "reason": "FFXDataParser (MIT) holds no data; Data Crystal (GFDL) sets ai-train=no and refused the page with 403. See research/b23-d.json."
+  "reason": "StrategyWiki refuses through robots.txt; Wikibooks has no table; Data Crystal refused. See research/b23b-5.json."
  },
  {
   "slug": "final-fantasy-xii",
   "name": "Final Fantasy XII",
   "state": "Researching",
-  "reason": "Only format documentation and fan pages without a licence. See research/b23-e.json."
+  "reason": "StrategyWiki refuses through robots.txt; Wikibooks has no table. See research/b23b-5.json."
  },
  {
   "slug": "final-fantasy-xiii",
   "name": "Final Fantasy XIII",
   "state": "Researching",
-  "reason": "No licensed stat table found. See research/b23-e.json."
+  "reason": "Wikibooks has no table and no open dataset was found. See research/b23b-5.json."
  },
  {
   "slug": "disgaea-1",
   "name": "Disgaea: Hour of Darkness",
   "state": "Researching",
-  "reason": "StrategyWiki disallows AI agents in robots.txt; other tables have no licence. See research/b23-f.json."
+  "reason": "StrategyWiki refuses AI agents, Fandom answers 403; no open table elsewhere. See research/b23b-6.json."
  },
  {
   "slug": "disgaea-2",
   "name": "Disgaea 2: Cursed Memories",
   "state": "Researching",
-  "reason": "StrategyWiki disallows AI agents in robots.txt; other tables have no licence. See research/b23-f.json."
+  "reason": "StrategyWiki refuses AI agents, Fandom answers 403; no open table elsewhere. See research/b23b-6.json."
  },
  {
   "slug": "disgaea-5",
   "name": "Disgaea 5: Alliance of Vengeance",
   "state": "Researching",
-  "reason": "D5tools has no licence; the Fandom wiki answered with HTTP 402. See research/b23-g.json."
+  "reason": "Guide sites and StrategyWiki refuse through robots.txt; Fandom answered 402. See research/b23b-7.json."
  },
  {
   "slug": "disgaea-6",
   "name": "Disgaea 6: Defiance of Destiny",
   "state": "Researching",
-  "reason": "makaikit (GPL-3.0) holds no data; the Fandom wiki answered with HTTP 402. See research/b23-g.json."
- },
- {
-  "slug": "unicorn-overlord",
-  "name": "Unicorn Overlord",
-  "state": "Researching",
-  "reason": "No dataset found; publisher terms not located. See research/b23-c.json."
+  "reason": "No item table under a data licence; Fandom answered 402. See research/b23b-7.json."
  },
  {
   "slug": "octopath-traveler",
   "name": "Octopath Traveler",
   "state": "Researching",
-  "reason": "meowdb blocks ClaudeBot and requires permission; the modding wiki repository has no licence. Owner decision. See research/b23-h.json."
+  "reason": "meowdb and StrategyWiki block ClaudeBot, altema answered 403, Fandom refuses. Owner decision. See research/b23b-8.json."
  },
  {
   "slug": "octopath-traveler-2",
   "name": "Octopath Traveler II",
   "state": "Researching",
-  "reason": "Only guide sites without a reuse licence. See research/b23-h.json."
+  "reason": "Only guide sites without a reuse licence; other wikis refuse. See research/b23b-8.json."
  },
  {
   "slug": "octopath-traveler-0",

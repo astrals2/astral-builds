@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'vitest'
+import { distinct } from '../../scripts/builds/distinct'
 import { pageRow, tableRows } from '../../scripts/ingest/html'
 import { allows } from '../../scripts/ingest/robots'
 import { enough, recipeItems } from '../../scripts/ingest/sources/recipe'
@@ -27,6 +28,24 @@ describe('numbers read from web pages', () => {
     const items = recipeItems(recipe, [tableRows(html, 'https://e.org/a', ['Name', 'Atk.'])])
     expect(items.map((i) => [i.stats, i.sourceUrl])).toEqual([[{ atk: 1200, weight: 3.5 }, 'https://e.org/a'], [{ weight: 3.5 }, 'https://e.org/a']])
     expect(() => enough(recipe, items)).toThrow(/at least/)
+  })
+})
+
+describe('tables split by item type', () => {
+  it('lets the recipe name the types and mark each table with one of them', () => {
+    const recipe = { slug: 'x', name: 'X', section: 's', source: { url: 'https://e.org' }, stats: { atk: 'Attack' }, subject: 'type', slots: [], limitations: [], tables: [
+      { kind: 'type', label: 'Types', url: [], format: 'json', id: 'name', name: 'name', stats: {}, rows: [{ name: 'Sword' }] },
+      { kind: 'weapon', label: 'Weapons', url: 'u', format: 'csv', id: 'name', name: 'name', stats: { atk: 'atk' }, set: { type: 'Sword' }, classes: 'type' },
+    ] } as unknown as Recipe
+    const items = recipeItems(recipe, [recipe.tables[0]!.rows!, [{ name: 'Blade', atk: '3' }]])
+    expect(items[1]).toMatchObject({ name: 'Blade', data: { classes: ['type-sword'] } })
+  })
+})
+
+describe('redundant builds', () => {
+  it('keeps the first of the builds that equip the same things', () => {
+    const build = (slug: string, slots: Record<string, string>) => ({ slug, config: { slots, inputs: {} } })
+    expect(distinct([build('a', { weapon: 'x', 'ring-1': 'g', 'ring-2': 's' }), build('b', { 'ring-1': 's', 'ring-2': 'g', weapon: 'x' }), build('c', { weapon: 'y' })]).map((b) => b.slug)).toEqual(['a', 'c'])
   })
 })
 
