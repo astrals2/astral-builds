@@ -1,15 +1,15 @@
 {
- "number": 14,
+ "number": 15,
  "games": [
-  "the-surge-2",
-  "salt-and-sanctuary",
-  "hollow-knight",
-  "nier-automata",
-  "nier-replicant",
-  "kingdom-hearts-iii",
-  "final-fantasy-vii",
-  "final-fantasy-vii-remake",
-  "final-fantasy-vii-rebirth",
-  "final-fantasy-xv"
+  "final-fantasy-xvi",
+  "dragons-dogma",
+  "dragons-dogma-2",
+  "the-witcher-2",
+  "the-witcher-3",
+  "cyberpunk-2077",
+  "mass-effect",
+  "mass-effect-2",
+  "mass-effect-3",
+  "mass-effect-andromeda"
  ]
 }

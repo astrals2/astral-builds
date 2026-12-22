@@ -1,0 +1,57 @@
+{
+  "batch": "b14-b",
+  "games": ["nier-automata", "nier-replicant", "kingdom-hearts-iii"],
+  "result": "no-source",
+  "recipe_written": false,
+  "downloads": [],
+  "candidates": [
+    {
+      "name": "Replicant Gadget (github.com/Asiern/replicantgadget)",
+      "url": "https://github.com/Asiern/replicantgadget",
+      "licence": "MIT (covers the tool's code; game data not covered)",
+      "format": "tool repo; no weapon or chip data files named on the page",
+      "verdict": "rejected",
+      "reason": "The licence covers the code, not the game data the tool works with. No data file with weapon or chip tables was identified, and no statement that the data is redistributable."
+    },
+    {
+      "name": "NAWA NieR Automata Weapon Assembler (github.com/EM4Volts/NAWA)",
+      "url": "https://github.com/EM4Volts/NAWA",
+      "licence": "GPL-3.0 (covers the code; game data not covered)",
+      "format": "folders configs, dat_files, nawa_data present; contents not visible",
+      "verdict": "rejected",
+      "reason": "Folders may hold data extracted from the game. The GPL covers the code, and the publisher's copyright in the game data is not licensed. Contents not inspected."
+    },
+    {
+      "name": "Kingdom Hearts Wiki (khwiki.com)",
+      "url": "https://khwiki.com",
+      "licence": "not verified",
+      "format": "HTML wiki pages; no machine-readable keyblade table found",
+      "verdict": "rejected",
+      "reason": "Wiki pages only, with no structured export found. Scraping a wiki is not an approved source for this project."
+    },
+    {
+      "name": "Guide sites (samurai-gamers, gameskinny, rpgsite, fextralife)",
+      "url": "https://samurai-gamers.com/kingdom-hearts-3/kingdom-key-stats/",
+      "licence": "all rights reserved (guide text)",
+      "format": "HTML guides",
+      "verdict": "rejected",
+      "reason": "No open licence. The guides also disagree on Kingdom Key stats (starting versus upgraded values not stated), so they are not usable as data."
+    }
+  ],
+  "blockers": [
+    "No openly licensed, machine-readable weapon or chip data found for NieR Automata or NieR Replicant.",
+    "No openly licensed keyblade table found for Kingdom Hearts III.",
+    "Software licences on modding tools do not extend to the publishers' game data.",
+    "wiki.gg was not used, per project policy."
+  ],
+  "next_steps": [
+    "Ask the owner whether any NieR or Kingdom Hearts wiki grants permission for a data export.",
+    "Look for a dataset whose own LICENSE explicitly covers the extracted data (CC0 or CC BY), not only the code."
+  ],
+  "sources_checked": [
+    "https://github.com/Asiern/replicantgadget",
+    "https://github.com/EM4Volts/NAWA",
+    "https://khwiki.com/Forum:Notes_54_(KHIII,_mechanics_%2B_backups_from_Pastebin)_-_Ultima_Spark",
+    "https://samurai-gamers.com/kingdom-hearts-3/kingdom-key-stats/"
+  ]
+}

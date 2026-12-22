@@ -1,0 +1,50 @@
+{
+  "batch": "14a",
+  "date": "2026-12-22",
+  "method": "Web search and page inspection only. Bash was denied in this session, so scripts/expansion/get.ts was not run and no file was downloaded to .cache/research. No recipe written.",
+  "games": {
+    "hollow-knight": {
+      "status": "not qualified",
+      "leads": [
+        {
+          "url": "https://github.com/zaechus/hk-charm-calc",
+          "licence": "MIT (per repository listing)",
+          "finding": "Rust calculator. Only src/main.rs in src/. No JSON, CSV or YAML data file. Charm data, if any, is embedded in Rust code and the README names no data source."
+        },
+        {
+          "url": "https://pindrop.gg/hollow-knight/charms",
+          "licence": "none stated",
+          "finding": "Names games/hollow-knight/data/charms.json as its source, which says the data comes from game files (Team Cherry). Not published as a download. Terms (https://pindrop.gg/terms) forbid systematic retrieval or bulk collection for republishing without written permission, and grant no open reuse licence."
+        },
+        {
+          "url": "https://hollowknight.wiki/w/Charms",
+          "licence": "not read",
+          "finding": "Returned HTTP 403 to the fetch tool. Not retried, not circumvented. Wiki pages are prose/wikitext, not a licensed machine-readable table."
+        }
+      ]
+    },
+    "salt-and-sanctuary": {
+      "status": "not qualified",
+      "leads": [
+        {
+          "url": "https://github.com/viktorcpp/Salt-and-Sanctuary",
+          "licence": "GPL-3.0 (per search listing)",
+          "finding": "Cheat Engine table for version 1.0.0.6, not item data."
+        }
+      ],
+      "finding": "No open-licensed item, weapon or charm dataset found. Search results were storefront, mod and guide pages with no reuse licence."
+    },
+    "the-surge-2": {
+      "status": "not qualified",
+      "leads": [
+        {
+          "url": "https://thesurge.fandom.com/wiki/Weapons",
+          "licence": "not verified in this session (Fandom wikis are usually CC BY-SA; check the page footer before any use)",
+          "finding": "Community wiki weapon table, HTML only, not a machine-readable file. Not fetched."
+        }
+      ],
+      "finding": "No GitHub or open dataset for items, implants or weapons found. Implant stats are described as removed in the sequel per TV Tropes, so no implant table is expected."
+    }
+  },
+  "recipes_written": []
+}

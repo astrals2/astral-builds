@@ -768,62 +768,72 @@
  {
   "slug": "the-surge-2",
   "name": "The Surge 2",
-  "state": "Pending",
-  "reason": "No source checked yet."
+  "state": "Researching",
+  "reason": "No licensed item table found; the Fandom weapon table is HTML and its licence was not checked. See research/b14-a.json.",
+  "attempts": 1
  },
  {
   "slug": "salt-and-sanctuary",
   "name": "Salt and Sanctuary",
-  "state": "Pending",
-  "reason": "No source checked yet."
+  "state": "Researching",
+  "reason": "Only a GPL-3.0 Cheat Engine table found, no item data. See research/b14-a.json.",
+  "attempts": 1
  },
  {
   "slug": "hollow-knight",
   "name": "Hollow Knight",
-  "state": "Pending",
-  "reason": "No source checked yet."
+  "state": "Researching",
+  "reason": "zaechus/hk-charm-calc (MIT) has no data file; pindrop.gg states no licence and forbids bulk collection; hollowknight.wiki answered 403. See research/b14-a.json.",
+  "attempts": 1
  },
  {
   "slug": "nier-automata",
   "name": "NieR:Automata",
-  "state": "Pending",
-  "reason": "No source checked yet."
+  "state": "Researching",
+  "reason": "NAWA (GPL-3.0) licenses its code, not the game data in its folders. See research/b14-b.json.",
+  "attempts": 1
  },
  {
   "slug": "nier-replicant",
   "name": "NieR Replicant",
-  "state": "Pending",
-  "reason": "No source checked yet."
+  "state": "Researching",
+  "reason": "Replicant Gadget (MIT) covers code only and names no weapon data. See research/b14-b.json.",
+  "attempts": 1
  },
  {
   "slug": "kingdom-hearts-iii",
   "name": "Kingdom Hearts III",
-  "state": "Pending",
-  "reason": "No source checked yet."
+  "state": "Researching",
+  "reason": "No openly licensed or machine-readable keyblade table found. See research/b14-b.json.",
+  "attempts": 1
  },
  {
   "slug": "final-fantasy-vii",
   "name": "Final Fantasy VII",
-  "state": "Pending",
-  "reason": "No source checked yet."
+  "state": "Researching",
+  "reason": "ff7tk (LGPL-3.0) shows no stat data files; Drahsid/ffvii has no licence and reads the user's own disc. See research/b14-c.json.",
+  "attempts": 1
  },
  {
   "slug": "final-fantasy-vii-remake",
   "name": "Final Fantasy VII Remake",
-  "state": "Pending",
-  "reason": "No source checked yet."
+  "state": "Researching",
+  "reason": "ff7r-data-editor (MIT) ships no data; ff7-flat-wiki states no licence. See research/b14-c.json.",
+  "attempts": 1
  },
  {
   "slug": "final-fantasy-vii-rebirth",
   "name": "Final Fantasy VII Rebirth",
-  "state": "Pending",
-  "reason": "No source checked yet."
+  "state": "Researching",
+  "reason": "No licensed item table found. See research/b14-d.json.",
+  "attempts": 1
  },
  {
   "slug": "final-fantasy-xv",
   "name": "Final Fantasy XV",
-  "state": "Pending",
-  "reason": "No source checked yet."
+  "state": "Researching",
+  "reason": "No licensed dataset found; wiki and guide pages state no licence. See research/b14-d.json.",
+  "attempts": 1
  },
  {
   "slug": "final-fantasy-xvi",

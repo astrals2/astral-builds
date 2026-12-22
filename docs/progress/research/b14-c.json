@@ -1,0 +1,22 @@
+{
+  "batch": "b14-c",
+  "date": "2026-12-22",
+  "result": {
+    "final-fantasy-vii": { "state": "Blocked", "reason": "No licensed machine-readable weapon, armor, accessory or materia table found. ff7tk (sithlord48/ff7tk, LGPL-3.0+) is a parsing toolkit whose visible files are code, with no stat data files shown. Drahsid/ffvii is a decompilation of the original PSX release with no licence stated on the page, and it extracts assets from the user's own disc, so it holds no reusable data. Recipe not written." },
+    "final-fantasy-vii-remake": { "state": "Blocked", "reason": "No licensed dataset found. jordanbtucker/ff7r-data-editor (MIT) is an editor for binary Unreal .uasset/.uexp files extracted from the user's own game; it contains no data files. ff7-mods/ff7-flat-wiki has no licence stated and is a Markdown mirror of a wiki. Datamine coverage is news articles, which carry no reuse licence. Recipe not written." }
+  },
+  "sources_checked": [
+    "https://github.com/jordanbtucker/ff7r-data-editor (MIT, no game data files)",
+    "https://github.com/ff7-mods/ff7-flat-wiki (no licence stated, Markdown mirror)",
+    "https://github.com/TurBoss/libremateria (GPL-3.0, editor code only, no data files)",
+    "https://github.com/sithlord48/ff7tk (LGPL-3.0+, toolkit, no stat data files visible)",
+    "https://github.com/Drahsid/ffvii (no licence stated, decompilation, assets from user's own disc)",
+    "https://andrewdimola.github.io/2019/03/15/A-JSON-model-for-materia-in-final-fantasy-vii.html (schema only, no data, licence not stated)"
+  ],
+  "notes": [
+    "No file written to src/games/recipes/ because no source has licensed numeric item stats.",
+    "Bash was denied in this session, so scripts/expansion/get.ts was not run. Checks used WebSearch and WebFetch on repository pages only, not downloaded files, so the numbers were not confirmed by download.",
+    "wiki.gg was not accessed. Game8, Fextralife, RPG Site and the Fandom wiki were seen in search results only and are copyrighted guides with no reuse licence.",
+    "A follow-up could check the ff7tk src/ tree for embedded item tables, and a GitHub code search for ff7r DataTable JSON exports with a licence file."
+  ]
+}

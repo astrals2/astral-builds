@@ -683,5 +683,55 @@
   "state": "Researching",
   "reason": "No licensed item dataset found. See research/b13-d.json.",
   "attempts": 1
+ },
+ "the-surge-2": {
+  "state": "Researching",
+  "reason": "No licensed item table found; the Fandom weapon table is HTML and its licence was not checked. See research/b14-a.json.",
+  "attempts": 2
+ },
+ "salt-and-sanctuary": {
+  "state": "Researching",
+  "reason": "Only a GPL-3.0 Cheat Engine table found, no item data. See research/b14-a.json.",
+  "attempts": 2
+ },
+ "hollow-knight": {
+  "state": "Researching",
+  "reason": "zaechus/hk-charm-calc (MIT) has no data file; pindrop.gg states no licence and forbids bulk collection; hollowknight.wiki answered 403. See research/b14-a.json.",
+  "attempts": 2
+ },
+ "nier-automata": {
+  "state": "Researching",
+  "reason": "NAWA (GPL-3.0) licenses its code, not the game data in its folders. See research/b14-b.json.",
+  "attempts": 2
+ },
+ "nier-replicant": {
+  "state": "Researching",
+  "reason": "Replicant Gadget (MIT) covers code only and names no weapon data. See research/b14-b.json.",
+  "attempts": 2
+ },
+ "kingdom-hearts-iii": {
+  "state": "Researching",
+  "reason": "No openly licensed or machine-readable keyblade table found. See research/b14-b.json.",
+  "attempts": 2
+ },
+ "final-fantasy-vii": {
+  "state": "Researching",
+  "reason": "ff7tk (LGPL-3.0) shows no stat data files; Drahsid/ffvii has no licence and reads the user's own disc. See research/b14-c.json.",
+  "attempts": 2
+ },
+ "final-fantasy-vii-remake": {
+  "state": "Researching",
+  "reason": "ff7r-data-editor (MIT) ships no data; ff7-flat-wiki states no licence. See research/b14-c.json.",
+  "attempts": 2
+ },
+ "final-fantasy-vii-rebirth": {
+  "state": "Researching",
+  "reason": "No licensed item table found. See research/b14-d.json.",
+  "attempts": 2
+ },
+ "final-fantasy-xv": {
+  "state": "Researching",
+  "reason": "No licensed dataset found; wiki and guide pages state no licence. See research/b14-d.json.",
+  "attempts": 2
  }
 }

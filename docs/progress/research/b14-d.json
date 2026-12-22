@@ -1,0 +1,24 @@
+{
+  "batch": "14-d",
+  "date": "2026-12-22",
+  "games": {
+    "final-fantasy-vii-rebirth": {
+      "qualifies": false,
+      "checked": [
+        { "url": "https://github.com/jordanbtucker/ff7r-data-editor", "licence": "MIT", "result": "Editor code only; no item, weapon, armour or accessory data shipped. Users unpack their own game files." },
+        { "url": "https://github.com/rushfive/ffdb.data", "licence": "none stated", "result": "Not FF7 data; README says the repo was disabled for legal reasons." }
+      ],
+      "reason": "No machine-readable item table with an explicit reuse licence found. Guide sites (game8.co, samurai-gamers.com, gamerguides.com) are web pages without a reuse licence and were not scraped.",
+      "recipe": null
+    },
+    "final-fantasy-xv": {
+      "qualifies": false,
+      "checked": [
+        { "url": "https://www.camelotherald.com/article/official-item-database-download", "licence": "none stated", "result": "Redirects to a Dark Age of Camelot page; not FFXV." }
+      ],
+      "reason": "No FFXV datamine or item dataset with a licence found. Gamer Guides and the FFXV fandom wiki are web pages without a reuse licence; the fandom wiki is not an allowed source here.",
+      "recipe": null
+    }
+  },
+  "notes": "Bash was denied in this run, so no download via scripts/expansion/get.ts was made. Findings come from search and WebFetch only. No recipe written."
+}
