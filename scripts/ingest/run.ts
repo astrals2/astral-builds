@@ -33,6 +33,7 @@ const SOURCES: Record<string, () => Promise<GameDataset>> = {
   'tom-clancys-the-division-2': async () => (await import('./sources/tom-clancys-the-division-2')).division2(),
   'dark-souls': async () => (await import('./sources/souls-armour')).darkSouls(),
   'dark-souls-ii': async () => (await import('./sources/souls-armour')).darkSouls2(),
+  'arcane-odyssey': async () => (await import('./sources/arcane-odyssey')).arcaneOdyssey(),
   'destiny-2': async () => (await import('./sources/destiny')).destiny2(),
 }
 

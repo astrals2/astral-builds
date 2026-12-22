@@ -98,7 +98,7 @@ export const catalog: CatalogGame[] = [
   g("Competitive and MOBAs", "league-of-legends-wild-rift", "League of Legends: Wild Rift", ["wild rift"]),
   g("Roblox", "blox-fruits", "Blox Fruits", [], "awaiting_data", "Only free-text wiki pages exist. They need a dedicated parser and human review."),
   g("Roblox", "deepwoken", "Deepwoken", [], "awaiting_data", "The community API needs a key, which has not been requested."),
-  g("Roblox", "arcane-odyssey", "Arcane Odyssey", []),
+  g("Roblox", "arcane-odyssey", "Arcane Odyssey", [], "available", ""),
   g("Roblox", "type-soul", "Type Soul", []),
   g("Roblox", "peroxide", "Peroxide", []),
   g("Roblox", "jujutsu-infinite", "Jujutsu Infinite", []),

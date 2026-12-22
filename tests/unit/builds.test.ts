@@ -58,3 +58,11 @@ describe('armour within a weight budget', () => {
     }
   })
 })
+
+it('never gives a magic a worse Arcane Odyssey build than the pieces every magic can use', () => {
+  const mine = publishedBuilds().filter((b) => b.game === 'arcane-odyssey'), index = indexItems(dataset('arcane-odyssey').items)
+  for (const [goal, metric] of [['haste', 'haste'], ['size', 'size'], ['range', 'range'], ['pierce', 'pierce'], ['dexterity', 'dexterity'], ['power-with-1000-defence', 'power']] as const) {
+    const all = mine.filter((b) => b.slug.endsWith(`-magic-${goal}`)), common = Math.max(...all.filter((b) => !Object.values(b.config.slots).some((id) => id && index.get(id)!.kind !== 'magic' && index.get(id)!.data?.classes)).map((b) => b.metrics[metric]!))
+    expect(all).toHaveLength(20); for (const b of all) expect(b.metrics[metric], b.slug).toBeGreaterThanOrEqual(common)
+  }
+})

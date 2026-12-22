@@ -342,3 +342,20 @@ describe('Dark Souls and Dark Souls II', () => {
     expect(dataset('dark-souls-ii').items.find((i) => i.name === 'Minotaur Helm')!.stats).toMatchObject({ physical: 122, strike: 128, weight: 9.8, poise: 30 })
   })
 })
+
+describe('Arcane Odyssey', () => {
+  const ao = (slots: Record<string, string>) => run('arcane-odyssey', { magic: 'magic-fire', ...slots })
+  it('gives an Atlantean piece the first bonus it does not have yet', () => {
+    const m = ao({ leggings: 'sunken-iron-greaves', 'leggings-modifier': 'modifier-atlantean' }).result.metrics
+    expect(m).toMatchObject({ defense: 247, size: 28, power: 13, insanity: 1 })
+    expect(ao({ leggings: 'sunken-iron-greaves', 'leggings-modifier': 'modifier-atlantean', 'leggings-enchantment': 'enchantment-powerful' }).result.metrics).toMatchObject({ power: 14, dexterity: 38 })
+  })
+  it('counts sockets, helmets and pieces that can only be Atlantean', () => {
+    expect(errors(ao({ leggings: 'sunken-iron-greaves', 'leggings-gem-1': 'gem-agate', 'leggings-gem-2': 'gem-agate', 'leggings-gem-3': 'gem-agate' }))).toEqual(['leggings-gem-3'])
+    expect(errors(ao({ 'accessory-1': 'sunken-iron-helmet', 'accessory-2': 'sunken-warrior-helmet' }))).toEqual(['accessory-2'])
+    expect(errors(ao({ leggings: 'sunken-iron-greaves', 'leggings-modifier': 'modifier-frozen' }))).toEqual(['leggings-modifier'])
+    expect(errors(ao({ leggings: 'sunken-iron-greaves', 'leggings-modifier': 'modifier-atlantean', 'leggings-enchantment': 'enchantment-virtuous' }))).toEqual(['leggings-modifier'])
+  })
+  it('refuses the same accessory twice', () => { expect(errors(ao({ 'accessory-1': 'vatrachos-cape', 'accessory-2': 'vatrachos-cape' }))).toEqual(['accessory-2']) })
+  it('reads the Arcsphere of the chosen magic', () => { expect(ao({ 'accessory-1': 'arcsphere-fire' }).result.metrics.power).toBe(14); expect(errors(ao({ 'accessory-1': 'arcsphere-glass' }))).toEqual(['accessory-1']) })
+})
