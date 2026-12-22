@@ -44,6 +44,7 @@ import { cataclysmDda } from './cataclysm-dda'
 import { yuGiOhMasterDuel } from './yu-gi-oh-master-duel'
 import { fireEmblemHeroes } from './fire-emblem-heroes'
 import { arknights } from './arknights'
+import { recipeBuilds } from './recipe'
 import { pokemonBuilds } from './pokemon'
 import { worldOfWarcraft } from './world-of-warcraft'
 import { adventureQuestWorlds } from './adventurequest-worlds'
@@ -104,4 +105,5 @@ export const GAMES: Record<string, GameBuilds> = {
   'world-of-warcraft': worldOfWarcraft,
   'adventurequest-worlds': adventureQuestWorlds,
   ...pokemonBuilds,
+  ...recipeBuilds,
 }

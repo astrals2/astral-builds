@@ -1,4 +1,5 @@
 import type { GameStatus } from '@/core/types'
+import { recipes } from './recipes'
 
 export interface CatalogGame { slug: string; name: string; section: string; status: GameStatus; note: string; aliases: string[] }
 const waiting = 'No verified dataset yet. Server status has not been checked.'
@@ -121,4 +122,5 @@ export const catalog: CatalogGame[] = [
   g("Roblox", "shindo-life", "Shindo Life", []),
   g("Roblox", "anime-vanguards", "Anime Vanguards", []),
   g("Roblox", "world-zero", "World // Zero", ["world zero"]),
+  ...recipes.map((r) => g(r.section, r.slug, r.name, [], 'available', '')),
 ]

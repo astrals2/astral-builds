@@ -4,6 +4,7 @@ import { datasetSchema } from '../../src/core/dataset-schema'
 import { diffDatasets } from '../../src/core/diff'
 import type { GameDataset } from '../../src/core/types'
 import { runGames, type GameRun, type Report } from './pipeline'
+import { recipeSources } from './sources/recipe'
 import { pokemonSources } from './sources/pokemon'
 import { uniqueIds } from './util'
 
@@ -58,6 +59,7 @@ const SOURCES: Record<string, () => Promise<GameDataset>> = {
   'world-of-warcraft': async () => (await import('./sources/world-of-warcraft')).worldOfWarcraft(),
   'adventurequest-worlds': async () => (await import('./sources/adventurequest-worlds')).adventureQuestWorlds(),
   ...pokemonSources,
+  ...recipeSources,
   'destiny-2': async () => (await import('./sources/destiny')).destiny2(),
 }
 

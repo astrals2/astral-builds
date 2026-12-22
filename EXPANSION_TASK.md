@@ -37,6 +37,16 @@ Passar de 51 para 300 jogos com builds (mínimo 200), aproveitando a fila de 521
 - Melhorias secundárias vão para `docs/progress/MAINTENANCE.md`.
 - Economize: scripts em vez de leitura manual, importadores genéricos para JSON, CSV e YAML, sem relatórios intermediários.
 
+## Receitas: o caminho preferido
+
+Se a fonte é uma tabela (JSON, CSV ou YAML) com números que se somam, **não escreva código**. Crie `src/games/recipes/<slug>.json`, rode `npm run recipes`, `npm run -s ingest <slug>` e `npx tsx scripts/derive-builds.ts <slug>`. O formato está em `src/games/recipe.ts` e um exemplo em `tests/unit/recipe.test.ts`. A receita já registra o jogo no catálogo, no importador e nas builds.
+
+- Cada `scout` pode escrever a receita dos jogos que pesquisou; só a sessão principal roda os comandos e faz commit.
+- Host novo entra em `ALLOWED_HOSTS` (`scripts/ingest/http.ts`) pela sessão principal, depois de conferir licença e `robots.txt`.
+- Abra as builds geradas antes do commit. Descarte o jogo se vierem itens de teste, impossíveis de obter ou builds iguais.
+- Prefira fontes e séries que cobrem vários jogos de uma vez.
+- Código próprio só quando as regras do jogo não cabem na receita.
+
 ## Ciclo de um lote
 
 1. `npm run batch` mostra o lote aberto ou abre um novo (`docs/progress/BATCH.json`). Fontes já verificadas vêm primeiro.
