@@ -1,0 +1,71 @@
+{
+  "slug": "shin-megami-tensei-iii-nocturne",
+  "name": "Shin Megami Tensei III: Nocturne",
+  "section": "Tactics and CRPGs",
+  "source": {
+    "name": "megaten-fusion-tool, Shin Megami Tensei III demon data (src/app/smt3/data/demon-data.json)",
+    "url": "https://github.com/aqiu384/megaten-fusion-tool",
+    "licence": "The Unlicense, public domain dedication (https://github.com/aqiu384/megaten-fusion-tool/blob/master/LICENSE.md). Shin Megami Tensei III: Nocturne is the property of Atlus and SEGA.",
+    "reliability": "medium",
+    "notes": "Data file of a community fusion tool, read from the raw repository file. Stats are read in the order of the tool's comp-config (HP, MP, St, Ma, Vi, Ag, Lu); the file holds seven values per demon. Not checked against the game. The file does not state the game version, and the folder name is the only sign of which release it covers."
+  },
+  "stats": {
+    "strength": "Strength",
+    "magic": "Magic",
+    "endurance": "Vitality",
+    "agility": "Agility",
+    "luck": "Luck"
+  },
+  "tables": [
+    {
+      "kind": "race",
+      "label": "Race",
+      "url": "https://raw.githubusercontent.com/aqiu384/megaten-fusion-tool/master/src/app/smt3/data/demon-data.json",
+      "format": "json",
+      "id": "race",
+      "name": "race",
+      "stats": {}
+    },
+    {
+      "kind": "demon",
+      "label": "Demons",
+      "url": "https://raw.githubusercontent.com/aqiu384/megaten-fusion-tool/master/src/app/smt3/data/demon-data.json",
+      "format": "json",
+      "id": "key",
+      "name": "key",
+      "stats": {
+        "strength": "stats.2",
+        "magic": "stats.3",
+        "endurance": "stats.4",
+        "agility": "stats.5",
+        "luck": "stats.6"
+      },
+      "classes": "race",
+      "effects": [
+        "skills"
+      ]
+    }
+  ],
+  "slots": [
+    {
+      "id": "race",
+      "label": "Race",
+      "kind": "race",
+      "required": true
+    },
+    {
+      "id": "demon",
+      "label": "Demon",
+      "kind": "demon",
+      "required": true
+    }
+  ],
+  "subject": "race",
+  "limitations": [
+    "A build is one demon of one race, with the skills it knows at the stated level. It is not a party, a Magatama set or a stock of demons.",
+    "Only the five base stats are compared. HP and MP, skills, resistances, fusion recipes, Magatama and alignment are not scored.",
+    "Base stats differ with level, so a higher-level demon usually ranks first. Level is not adjusted for.",
+    "Story, boss and fusion-only demons are not marked or removed, so some builds cannot be obtained by a normal player.",
+    "The source does not state the game version."
+  ]
+}

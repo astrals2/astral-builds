@@ -12,8 +12,11 @@ import r8 from './persona-4-golden.json'
 import r9 from './persona-4.json'
 import r10 from './persona-5-royal.json'
 import r11 from './persona-5.json'
-import r12 from './shin-megami-tensei-v-vengeance.json'
-import r13 from './shin-megami-tensei-v.json'
-import r14 from './unicorn-overlord.json'
+import r12 from './shin-megami-tensei-iii-nocturne.json'
+import r13 from './shin-megami-tensei-iv.json'
+import r14 from './shin-megami-tensei-v-vengeance.json'
+import r15 from './shin-megami-tensei-v.json'
+import r16 from './soul-hackers-2.json'
+import r17 from './unicorn-overlord.json'
 
-export const recipes = [r0, r1, r2, r3, r4, r5, r6, r7, r8, r9, r10, r11, r12, r13, r14] as unknown as Recipe[]
+export const recipes = [r0, r1, r2, r3, r4, r5, r6, r7, r8, r9, r10, r11, r12, r13, r14, r15, r16, r17] as unknown as Recipe[]
