@@ -1,0 +1,81 @@
+{
+  "task": "Licensed build data: tree-of-savior, archeage, wildstar",
+  "date": "2026-12-22",
+  "notes": "Bash was denied (don't-ask mode), so scripts/expansion/get.ts was not run and no source file was downloaded. Findings come from WebSearch and WebFetch summaries only, not full files. wiki.gg was not used. No recipe file was written because no table source with a licence covering game data and readable numbers was found. Licences checked were for code or for repo files, not for the game data itself.",
+  "robots": {
+    "github.com/robots.txt": "User-agent * disallows /*/raw/. No API path is disallowed. Bytespider is fully blocked. AI bot group has Crawl-delay 1. raw.githubusercontent.com not checked separately."
+  },
+  "games": {
+    "tree-of-savior": {
+      "status": "no_licensed_source_found",
+      "candidate_sources_seen": [
+        {
+          "name": "vyne1/tos-mechanics",
+          "url": "https://github.com/vyne1/tos-mechanics",
+          "licence_for_data": "CC0-1.0 per repo sidebar; LICENSE text not read",
+          "status": "rejected",
+          "reason": "Mechanics guide: README, PDF, TXT only. No JSON, CSV or YAML data table."
+        },
+        {
+          "name": "cotodama/tostools (fork rioru/tostools)",
+          "url": "https://github.com/cotodama/tostools",
+          "licence_for_data": "not read",
+          "status": "rejected",
+          "reason": "Extraction tool for IPF and IES files. Output would be extracted client data, owned by IMC Games; no licence for that data found."
+        },
+        {
+          "name": "Doddler/ies2csv",
+          "url": "https://github.com/Doddler/ies2csv",
+          "licence_for_data": "not read",
+          "status": "rejected",
+          "reason": "Converter tool only. Same data-ownership problem."
+        }
+      ],
+      "build_fields_possible": "None confirmed."
+    },
+    "archeage": {
+      "status": "no_licensed_source_found",
+      "candidate_sources_seen": [
+        {
+          "name": "Ingramz/archeage",
+          "url": "https://github.com/Ingramz/archeage",
+          "licence_for_data": "Unlicense for the repo (LICENSE.md, text not read). README says game info is effectively public domain, with a credit request.",
+          "status": "rejected",
+          "reason": "Tools and notes (sniffer, patcher, extractors). No JSON, CSV or YAML data files in the top-level listing. Author cannot license Kakao/XL Games game content, and the service ended 2024-06-27."
+        },
+        {
+          "name": "Coyenn/AAEmu",
+          "url": "https://github.com/Coyenn/AAEmu",
+          "licence_for_data": "LGPL-3.0-or-later for code",
+          "status": "rejected",
+          "reason": "Server emulator code, not a data table."
+        }
+      ],
+      "build_fields_possible": "None confirmed."
+    },
+    "wildstar": {
+      "status": "no_licensed_source_found",
+      "candidate_sources_seen": [
+        {
+          "name": "codemasher/wildstar-database",
+          "url": "https://awesome.ecosyste.ms/projects/github.com%2Fcodemasher%2Fwildstar-database",
+          "licence_for_data": "MIT for code (per listing). Data is extracted from the client.",
+          "status": "rejected",
+          "reason": "Client-file extraction tool, last pushed 2020-07. No published JSON export of items or spells."
+        },
+        {
+          "name": "NexusForever/NexusForever.SpellWorks",
+          "url": "https://www.github.com/NexusForever/NexusForever.SpellWorks",
+          "licence_for_data": "not confirmed",
+          "status": "rejected",
+          "reason": "Spell viewer tool. Licence and data status unconfirmed."
+        }
+      ],
+      "build_fields_possible": "None confirmed."
+    }
+  },
+  "unresolved": [
+    "https://github.com/Ecmelt/game-data was returned by search for ArcheAge and WildStar, but WebFetch returned 404. Not verified."
+  ],
+  "recommendation": "Leave all three as Researching in queue.json. Retry only if a repo with an explicit data licence (CC0, CC BY or public domain) and JSON/CSV tables appears, or if the publisher grants permission."
+}

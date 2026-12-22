@@ -440,5 +440,55 @@
   "state": "Researching",
   "reason": "Neople API policy bars storing or distributing result data beyond the permitted scope.",
   "attempts": 1
+ },
+ "dark-age-of-camelot": {
+  "state": "Source found",
+  "reason": "OpenDAoC/OpenDAoC-Database declares GPL-3.0 and has itemtemplate, style and specialization SQL tables (checked 2026-12-22). It is an emulator's copy of a proprietary game's data: the owner should decide whether that is acceptable. Needs a custom SQL importer.",
+  "attempts": 2
+ },
+ "everquest": {
+  "state": "Source found",
+  "reason": "EQEmu/EQEmu (GPL-3.0) points to the ProjectEQ database; no separate data licence found and the item tables were not opened. Emulator copy of a proprietary game's data: needs the owner's decision.",
+  "attempts": 2
+ },
+ "everquest-2": {
+  "state": "Researching",
+  "reason": "No data source with a stated licence found; the tools found are server or asset code.",
+  "attempts": 2
+ },
+ "archeage": {
+  "state": "Researching",
+  "reason": "Ingramz/archeage (Unlicense) holds tools, not data tables; AAEmu is LGPL code. No licensed data found.",
+  "attempts": 2
+ },
+ "wildstar": {
+  "state": "Researching",
+  "reason": "codemasher/wildstar-database is MIT code for client extraction, not licensed data.",
+  "attempts": 2
+ },
+ "tree-of-savior": {
+  "state": "Researching",
+  "reason": "vyne1/tos-mechanics is CC0 but has no data tables; IES extraction tools give client data with no licence.",
+  "attempts": 2
+ },
+ "city-of-heroes": {
+  "state": "Researching",
+  "reason": "Mids Reborn is GPL-3.0 code; n15g/coh-content-db-homecoming is Unlicense but states no data origin and its bundle.json was not found.",
+  "attempts": 2
+ },
+ "star-trek-online": {
+  "state": "Researching",
+  "reason": "STOCD/SETS-Data is a backup of stowiki.net content with no licence; stowiki.net/robots.txt answered 403.",
+  "attempts": 2
+ },
+ "dc-universe-online": {
+  "state": "Researching",
+  "reason": "The Daybreak Census API has characters and items owned, not an ability catalogue, and grants no licence to redistribute game data.",
+  "attempts": 2
+ },
+ "warhammer-online": {
+  "state": "Researching",
+  "reason": "dalen/rorbuilder shows no data file or licence; ask the Return of Reckoning team about their data.",
+  "attempts": 2
  }
 }

@@ -5,7 +5,7 @@
 - Games in the catalogue: 115
 - Waiting: 485
 - Blocked: 2
-- Last commit: f5b9771
+- Last commit: 15341b2
 
 ## Builds per game
 

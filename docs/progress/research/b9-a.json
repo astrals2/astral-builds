@@ -1,0 +1,61 @@
+{
+  "batch": "b9-a",
+  "date": "2026-12-22",
+  "note": "Bash was denied in this run, so scripts/expansion/get.ts was not run and nothing was downloaded. Sizes are null. Findings come from WebSearch and WebFetch reads. No src/games/recipes/<slug>.json was written. wiki.gg was not used.",
+  "games": {
+    "city-of-heroes": {
+      "status": "blocked, no data licence found",
+      "code_licence": {
+        "repo": "https://github.com/LoadedCamel/MidsReborn",
+        "licence": "GPL-3.0 (LICENSE.txt at repo root, per GitHub page)",
+        "covers_data": false
+      },
+      "candidates": [
+        {
+          "name": "coh-content-db (Homecoming data bundle)",
+          "url": "https://github.com/n15g/coh-content-db-homecoming",
+          "licence": "Unlicense (repo licence shown on GitHub; LICENSE text not read)",
+          "format": "JSON bundle described in README as coh-content-db-homecoming/bundle.json and bundle.head.json. Neither file was found in the top-level listing; the README blob URL returned 404 to WebFetch.",
+          "size": null,
+          "problem": "README does not say where the data comes from and makes no mention of NCSoft or Homecoming terms. A repo licence on a tool does not clearly cover game content extracted from NCSoft's game."
+        },
+        {
+          "name": "PowersAPI (Mids parser)",
+          "url": "https://github.com/LoadedCamel/PowersAPI",
+          "licence": "MIT (README and LICENSE.md)",
+          "format": "Rust parser. It turns the game's .bin files into JSON when run locally. The .bin files are not in the repo.",
+          "problem": "No data in the repo. The parser output comes from NCSoft's game files."
+        }
+      ],
+      "context": "NCSoft granted Homecoming Servers, LLC an official licence to host the game in January 2024 (PC Gamer, Gamesradar reports). That licence is for the fan server, not a statement that the data is open. Next step: ask the owner or Homecoming whether their data may be used for a non-commercial build site."
+    },
+    "star-trek-online": {
+      "status": "blocked, no data licence found",
+      "candidates": [
+        {
+          "name": "SETS-Data (STOCD)",
+          "url": "https://github.com/STOCD/SETS-Data",
+          "licence": "none shown (no LICENSE file on the page, no licence in README)",
+          "format": "JSON. The cargo/ folder holds 7 files: boff_abilities.json, doffs.json, equipment.json, modifiers.json, ship_list.json, starship_traits.json, traits.json. The listing may be incomplete.",
+          "size": null,
+          "commits": 35,
+          "problem": "README says the repo is a backup of data from the stowiki.net wiki that SETS uses when the wiki is down. Wiki content is not licensed here, so the data cannot be used under the rules."
+        },
+        {
+          "name": "STOWiki (stowiki.net)",
+          "url": "https://stowiki.net/robots.txt",
+          "robots": "HTTP 403 to WebFetch. Not worked around.",
+          "licence": "not verified. Older Fandom copy is CC BY-SA; the wiki left Fandom in 2023, so that may not apply.",
+          "problem": "robots.txt could not be read. Access is blocked for now."
+        },
+        {
+          "name": "STOCD code repos (OSCR, SETS, VGER)",
+          "url": "https://github.com/STOCD",
+          "licence": "GPL-3.0 for OSCR, OSCR-UI, OSCR-server, SETS, VGER",
+          "covers_data": false,
+          "problem": "Code only. No game data in the repos that was checked."
+        }
+      ]
+    }
+  }
+}

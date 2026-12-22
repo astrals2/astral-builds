@@ -1,15 +1,15 @@
 {
- "number": 9,
+ "number": 10,
  "games": [
-  "archeage",
-  "wildstar",
-  "everquest",
-  "everquest-2",
-  "dark-age-of-camelot",
-  "city-of-heroes",
-  "dc-universe-online",
-  "star-trek-online",
-  "warhammer-online",
-  "tree-of-savior"
+  "rift",
+  "age-of-conan",
+  "vindictus",
+  "toram-online",
+  "flyff",
+  "mu-online",
+  "silkroad-online",
+  "cabal-online",
+  "wizard101",
+  "pirate101"
  ]
 }

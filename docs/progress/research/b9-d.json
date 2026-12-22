@@ -1,0 +1,39 @@
+{
+  "batch": "b9-d",
+  "date": "2026-12-22",
+  "note": "Bash was denied in this session, so scripts/expansion/get.ts was not run. No files were downloaded and no sizes or checksums were measured. No recipe was written.",
+  "games": {
+    "dc-universe-online": {
+      "state": "Researching",
+      "sources": [
+        {
+          "name": "Daybreak Census API (dcuo:v1)",
+          "url": "https://census.daybreakgames.com/get/dcuo:v1/",
+          "format": "JSON (Census API)",
+          "collections_seen": ["auth_character", "auth_characters_house_item", "auth_characters_item", "char_id_mapping", "character", "characters_active_feat", "characters_completed_feat", "characters_item", "guild", "guild_id_mapping", "guild_roster"],
+          "count": "unknown (every entry reports count '?')",
+          "licence": "No open licence. Daybreak Game Company 'reserves all rights and title to its games, game data, and intellectual property'. Use must follow the policy and Terms of Service. No explicit permission to store or redistribute game data was found.",
+          "terms_summary": "Monetisation allowed. No endorsement implied. Service ID not to be shared. Limit 10 requests per minute for s:example. Daybreak may revoke access without notice. Reverse engineering to reach more data is prohibited.",
+          "robots_txt": "https://census.daybreakgames.com/robots.txt returned HTTP 404, so no robots rules were found.",
+          "assessment": "Rejected for builds. The collections are character, item-owned, feat and guild records, which are player data, not a static catalogue of abilities or talents. No static build data was identified. The rights reservation also means no licence covers redistributing the data."
+        }
+      ],
+      "recipe": null,
+      "reason": "No legitimately licensed static DCUO build data found. Census collections hold player characters and guilds, which are personal data and must not be collected. Other searches found only unrelated games (DDO, PlanetSide 2, WoW, Guild Wars 2, FFXIV). Next step: search community DCUO datamine projects for a stated open licence."
+    },
+    "warhammer-online": {
+      "state": "Researching",
+      "sources": [
+        {
+          "name": "dalen/rorbuilder (GitHub)",
+          "url": "https://github.com/dalen/rorbuilder",
+          "format": "unknown; repository page showed package.json, package-lock.json and tsconfig.json only, no talent or career data file",
+          "licence": "not found on the repository page; LICENSE file not visible",
+          "assessment": "Rejected for now. It is a React and JavaScript career builder for Return of Reckoning, a reboot run privately. Data origin is not stated, so it may be reverse-engineered from the client, which the owner's rules do not allow without a licence."
+        }
+      ],
+      "recipe": null,
+      "reason": "No Return of Reckoning dataset with a stated licence was found. Next steps: check the LICENSE file in the repo's src or public folders, and ask the Return of Reckoning forum whether its data can be shared under a licence."
+    }
+  }
+}

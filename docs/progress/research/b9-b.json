@@ -1,0 +1,48 @@
+{
+  "batch": "b9-b",
+  "date": "2026-12-22",
+  "status": "partial: sources identified, no files downloaded, no recipe written",
+  "blocker_note": "Bash was denied in this session, so scripts/expansion/get.ts could not be run and no file sizes or contents were confirmed.",
+  "robots": {
+    "github.com": "User-agent * disallows /*/tree/, /*/raw/, /*/blob/ is not listed; /OpenDAoC and /EQEmu are not disallowed. AI crawler groups have path disallows and crawl-delay 1. Tree and raw github.com pages are disallowed for generic agents, so use raw.githubusercontent.com for file downloads only if its own robots.txt allows it (not checked).",
+    "projecteq.net": "DNS lookup failed in this session (getaddrinfo ENOTFOUND). robots.txt not checked."
+  },
+  "games": {
+    "dark-age-of-camelot": {
+      "verdict": "candidate, data not yet fetched",
+      "repo": "https://github.com/OpenDAoC/OpenDAoC-Database",
+      "licence": {
+        "database": "GNU GPL v3.0. README of the repo states: \"This databases dump is provided under the GNU General Public License v3.0.\"",
+        "core_code": "GNU GPL v3 (OpenDAoC-Core README: \"Licensed under the GNU GPL v3 to serve the DAoC community and promote open-source development.\")"
+      },
+      "format": "SQL, one file per table, inside opendaoc-db-core/",
+      "readme_quote": "This repository contains the latest cleaned up databases dump for use with OpenDAoC-Core.",
+      "file_urls": "not listed: the tree page for opendaoc-db-core/ was not retrievable (tree URLs are disallowed in robots.txt for generic agents)",
+      "sizes": null,
+      "item_table_confirmed": false,
+      "next_step": "Identify the item/weapon/armour table file names and download via get.ts once Bash is allowed; check raw.githubusercontent.com robots.txt first."
+    },
+    "everquest": {
+      "verdict": "candidate, data not yet fetched",
+      "repo": "https://github.com/EQEmu/EQEmu",
+      "licence": {
+        "repo": "GPL-3.0 (sidebar and README of EQEmu/EQEmu)",
+        "database": "No separate licence stated for the content database. The README says the database \"Includes ProjectEQ’s world data up through Dragons of Norrath\". PEQ on SourceForge lists GPL v2.0 (listing dated 2007, may be outdated)."
+      },
+      "format": "SQL (utils/sql/ with peq-dump/, git/, svn/ folders and bootstrap files)",
+      "file_urls": "https://github.com/EQEmu/EQEmu/tree/master/utils/sql (listing only; tree page disallowed for generic agents)",
+      "sizes": null,
+      "item_table_confirmed": false,
+      "next_step": "Confirm a LICENSE file for the database content; locate the items table dump in peq-dump/ and fetch it. Pending a robots.txt check of the host used for download."
+    },
+    "everquest-2": {
+      "verdict": "no usable source found",
+      "searched": "EQ2Emulator (GPL v3, server code, not data); EQ2 Utilities (GPL v2, SourceForge, asset tool); libeq (MIT, Rust, EQ original data, EQ2 coverage unconfirmed)",
+      "json_source": null,
+      "reason": "No current GitHub or other repository with EQ2 item data in a table format and a stated data licence was found. A 2010 post mentions official data feeds in XML, YML and JSON; availability today is unconfirmed.",
+      "next_step": "Search for an EQ2 item export with a stated licence, or mark null."
+    }
+  },
+  "recipe": null,
+  "recipe_reason": "No table file was fetched or its numbers confirmed, so src/games/recipes/<slug>.json was not written."
+}
