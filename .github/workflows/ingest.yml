@@ -8,7 +8,7 @@ concurrency: ingest
 jobs:
   propose:
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    timeout-minutes: 60
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -17,18 +17,18 @@ jobs:
       # bash is named so that a failed source fails the job, not only the last command of the pipe.
       - shell: bash
         env: { GITHUB_TOKEN: '${{ github.token }}' }
-        run: npm run ingest 2>&1 | tee /tmp/summary.txt
+        run: npm run update-data 2>&1 | tee /tmp/summary.txt
       # Pull requests opened with the default token do not start other workflows, so the tests run here.
       - run: npm test
       - name: Open a pull request
         env: { GH_TOKEN: '${{ github.token }}' }
         run: |
-          if git diff --quiet -- data/games; then echo "No changes"; exit 0; fi
+          if git diff --quiet -- data; then echo "No changes"; exit 0; fi
           branch="data/$(date -u +%Y-%m-%d)-${GITHUB_RUN_ID}"
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git switch -c "$branch"
-          git add data/games
+          git add data/games data/builds data/guides.json
           git commit -m "data: update game datasets"
           git push origin "$branch"
           gh pr create --title "Update game datasets" --body-file /tmp/summary.txt --base "${{ github.event.repository.default_branch }}" --head "$branch"

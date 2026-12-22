@@ -1,13 +1,14 @@
 import { createHash } from 'node:crypto'
 import { mkdir, readFile, stat, writeFile } from 'node:fs/promises'
 import { join } from 'node:path'
+import { reserve, retryable } from './pipeline'
 
 /** Only these hosts may ever be contacted. Redirects are re-checked, so a source cannot steer us inward (SSRF). */
 export const ALLOWED_HOSTS = new Set([
   'wilds.mhdb.io', 'raw.githubusercontent.com', 'api.github.com', 'www.bungie.net',
   'ddragon.leagueoflegends.com',
 ])
-const CACHE = join(process.cwd(), '.cache', 'ingest')
+const CACHE = process.env.INGEST_CACHE ?? join(process.cwd(), '.cache', 'ingest')
 const MAX_BYTES = 260 * 1024 * 1024
 const DAY = 86_400_000
 const lastHit = new Map<string, number>()
@@ -22,9 +23,8 @@ export function assertAllowed(raw: string): URL {
 async function request(raw: string): Promise<Buffer> {
   let url = assertAllowed(raw)
   for (let hop = 0; hop < 4; hop++) {
-    const wait = (lastHit.get(url.hostname) ?? 0) + 500 - Date.now()
+    const wait = reserve(lastHit, url.hostname)
     if (wait > 0) await new Promise((r) => setTimeout(r, wait))
-    lastHit.set(url.hostname, Date.now())
     const res = await fetch(url, {
       redirect: 'manual', signal: AbortSignal.timeout(90_000),
       // The workflow's own token raises GitHub's hourly limit. No other host ever sees it.
@@ -53,8 +53,7 @@ async function get<T>(url: string, maxAge: number, extension: string, parse: (bo
       await writeFile(file, body)
       return parsed
     } catch (error) {
-      const retry = (error as { retry?: boolean }).retry ?? (error as Error).name === 'TypeError'
-      if (!retry || attempt >= 3) throw error
+      if (!retryable(error) || attempt >= 3) throw error
       await new Promise((r) => setTimeout(r, 1000 * 2 ** attempt))
     }
   }

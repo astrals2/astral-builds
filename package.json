@@ -18,6 +18,7 @@
     "db:seed": "tsx scripts/db-seed.ts",
     "user:role": "tsx scripts/user-role.ts",
     "ingest": "tsx scripts/ingest/run.ts",
+    "update-data": "tsx scripts/update.ts",
     "derive:builds": "tsx scripts/derive-builds.ts",
     "check": "npm run lint && npm run typecheck && npm test && npm run build && npm run test:e2e"
   },

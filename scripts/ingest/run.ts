@@ -1,7 +1,9 @@
+import { writeFileSync } from 'node:fs'
 import { mkdir, readFile, writeFile } from 'node:fs/promises'
 import { datasetSchema } from '../../src/core/dataset-schema'
 import { diffDatasets } from '../../src/core/diff'
 import type { GameDataset } from '../../src/core/types'
+import { runGames, type GameRun, type Report } from './pipeline'
 import { uniqueIds } from './util'
 
 const SOURCES: Record<string, () => Promise<GameDataset>> = {
@@ -48,7 +50,11 @@ const only = process.argv.slice(2)
 const unknown = only.filter((s) => !SOURCES[s])
 if (unknown.length) throw new Error(`Unknown game: ${unknown.join(', ')}. Known: ${Object.keys(SOURCES).join(', ')}`)
 await mkdir('data/games', { recursive: true })
-const results = await Promise.allSettled((only.length ? only : Object.keys(SOURCES)).map(async (slug) => {
+const REPORT = '.cache/ingest-report.json'
+await mkdir('.cache', { recursive: true })
+const report = await readFile(REPORT, 'utf8').then((t) => JSON.parse(t) as Report, (): Report => ({ games: {}, pending: [] }))
+
+async function fetchGame(slug: string): Promise<GameRun> {
   const raw = await SOURCES[slug]!()
   const next = datasetSchema.parse({ ...raw, items: uniqueIds(raw.items) }) as GameDataset
   const file = `data/games/${slug}.json`
@@ -58,9 +64,15 @@ const results = await Promise.allSettled((only.length ? only : Object.keys(SOURC
   const diff = previous ? diffDatasets(previous, next) : null
   // Some sources only have a date for a version. A new date with the same facts is not an update.
   const same = previous && diff && !diff.added.length && !diff.removed.length && !diff.changed.length && JSON.stringify(previous.aux) === JSON.stringify(next.aux)
-  if (same) return `${slug} [${previous.version}] unchanged`
+  const kept = same ? previous : next
+  const facts = { version: kept.version, items: kept.items.length, sources: kept.sources.map(({ name, url, licence, reliability, verifiedAt }) => ({ name, url, licence, reliability, verifiedAt })) }
+  if (same) return { ...facts, changed: false, summary: `${slug} [${previous.version}] unchanged` }
   await writeFile(file, JSON.stringify(next))
   const kinds = Object.entries(Object.groupBy(next.items, (i) => i.kind)).map(([k, v]) => `${k} ${v!.length}`).join(', ')
-  return `${slug} [${next.version}] ${next.items.length} items (${kinds})${diff ? ` | +${diff.added.length} -${diff.removed.length} ~${diff.changed.length}` : ''}`
-}))
-for (const r of results) if (r.status === 'fulfilled') console.log(r.value); else { console.error('FAILED', r.reason); process.exitCode = 1 }
+  return { ...facts, changed: true, summary: `${slug} [${next.version}] ${next.items.length} items (${kinds})${diff ? ` | +${diff.added.length} -${diff.removed.length} ~${diff.changed.length}` : ''}` }
+}
+
+const slugs = only.length ? only : Object.keys(SOURCES), start = Date.now()
+await runGames(slugs, fetchGame, report, (r) => writeFileSync(REPORT, JSON.stringify(r, null, 1)))
+for (const slug of slugs) { const e = report.games[slug]!; if (e.ok) console.log(`${e.summary} | ${e.ms} ms`); else { console.error(`FAILED ${slug}: ${e.error}`); process.exitCode = 1 } }
+console.log(`${slugs.length} games in ${Date.now() - start} ms, ${slugs.filter((g) => !report.games[g]!.ok).length} failed`)
