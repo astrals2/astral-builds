@@ -1,4 +1,5 @@
 import 'server-only'
 import type { Choice } from '@/components/compare'
-import { pub } from './db'
-export const configs = (ids: string[]): Promise<Choice[]> => ids.length ? pub((q) => q<Choice>(`select slug, title, config from builds where id::text in (select jsonb_array_elements_text($1::text::jsonb)) order by title`, [JSON.stringify(ids)])) : Promise.resolve([])
+import { getDb } from './db'
+/** Every published build of a game, plus the visitor's own drafts. Hand-written builds (the rated-difficulty ones) come first. */
+export const choices = async (userId: string | null, game: string): Promise<Choice[]> => (await getDb()).as(userId, (q) => q<Choice>(`select slug, title, config from builds where game_slug = $1 and (visibility = 'published' or author_id = app_uid()) order by difficulty nulls last, title`, [game]))

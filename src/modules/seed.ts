@@ -3,7 +3,7 @@ import type { BuildConfig, GameDataset } from '@/core/types'
 import type { Db } from '@/db/client'
 import { getAdapter } from '@/games/registry'
 
-export interface SeedBuild { game: string; slug: string; title: string; category: string; difficulty: number; summary: string; guide: string; config: BuildConfig; method: object }
+export interface SeedBuild { game: string; slug: string; title: string; category: string; difficulty: number | null; summary: string; guide: string; config: BuildConfig; method: object }
 export interface SeedGuide { game: string; slug: string; title: string; summary: string; stage: string; body: string }
 /**
  * Publish the derived builds. An existing one becomes current again only when the search was

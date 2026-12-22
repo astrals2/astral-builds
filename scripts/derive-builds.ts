@@ -10,7 +10,7 @@ import { getAdapter } from '../src/games/registry'
 const load = (s: string) => JSON.parse(readFileSync(`data/games/${s}.json`, 'utf8')) as GameDataset
 const range = (p: string, n: number) => Array.from({ length: n }, (_, i) => `${p}${i + 1}`)
 interface Spec {
-  game: string; slug: string; title: string; category: string; objective: string; difficulty: number; summary: string; when: string; avoid: string; adapt: string
+  game: string; slug: string; title: string; category: string; objective: string; difficulty: number | null; bulk?: boolean; summary: string; when: string; avoid: string; adapt: string
   equip: Record<string, string>; inputs?: Record<string, InputValue>; slots?: string[]; pool?: (i: GameItem) => boolean; allocate?: boolean; limits?: { metric: string; max?: number; min?: number }[]
 }
 const MODS = range('mod-', 8), ARMOUR = ['head', 'chest', 'gloves', 'waist', 'legs', 'charm']
@@ -48,15 +48,61 @@ const SPECS: Spec[] = [
     summary: 'Aspects and fragments that raise the Grenade stat the most. Stats only; no damage claim.', when: 'You want the stat without changing armour.', avoid: 'Judging fragments by stats alone: read their effects first.', adapt: 'Replace any fragment whose effect you need more than its stat.' },
 ]
 
-const builds = [], cache = new Map<string, GameDataset>()
-for (const s of SPECS) {
+/* ---------- one build per weapon, character or subclass ---------- */
+// No difficulty: nobody has played these, so there is nothing to base a rating on.
+const data = (g: string) => load(g).items
+const slugify = (t: string) => t.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '')
+const bulk = (s: Pick<Spec, 'game' | 'title' | 'category' | 'objective' | 'equip' | 'summary' | 'when'> & Partial<Spec>) =>
+  SPECS.push({ avoid: 'Treating it as proven best: check what the calculation leaves out.', adapt: 'Open it in the builder and swap what you do not own.', ...s, summary: `${s.summary} Found by search, not play-tested.`, slug: slugify(`auto-${s.title}`), difficulty: null, bulk: true })
+
+for (const w of data('warframe').filter((i) => ['primary', 'secondary', 'melee'].includes(i.kind)))
+  bulk({ game: 'warframe', title: `${w.name}: ${w.kind === 'melee' ? 'damage' : 'sustained damage'}`, category: w.kind, objective: w.kind === 'melee' ? 'burst_dps' : 'sustained_dps', equip: { weapon: w.id }, slots: MODS,
+    summary: 'Mods chosen for the highest calculated damage per second.', when: 'General use, as a starting point for your own setup.' })
+
+for (const w of data('elden-ring').filter((i) => i.kind === 'weapon' && !/Shield$|^Torch$/.test(i.type ?? ''))) {
+  const caster = /Staff|Seal/.test(w.type ?? '')
+  bulk({ game: 'elden-ring', title: `${w.name}: level 125`, category: 'pve', objective: caster ? 'spell_scaling' : 'ar_total', equip: { weapon: w.id }, allocate: true,
+    inputs: { class: 'Wretch', vigor: 50, mind: 15, endurance: 25, str: 23, dex: 23, int: 23, fai: 23, arc: 22, upgrade: 25 },
+    summary: `Attribute points placed for the highest ${caster ? 'spell scaling' : 'attack rating'} at level 125.`, when: 'Planning a level 125 character around this weapon.' })
+}
+
+for (const c of data('genshin-impact').filter((i) => i.kind === 'character')) {
+  const all = (c.data?.hits ?? []) as { id: string; group: string; label: string; times: number; values: number[] }[]
+  const group = ['Burst', 'Skill', 'Normal'].find((g) => all.some((h) => h.group === g))
+  const hit = all.filter((h) => h.group === group).sort((a, b) => b.values[9]! * b.times - a.values[9]! * a.times)[0]
+  if (hit) bulk({ game: 'genshin-impact', title: `${c.name}: ${group === 'Normal' ? 'attack' : group!.toLowerCase()} damage`, category: 'main-dps', objective: 'average', equip: { character: c.id }, slots: ['weapon', 'set-1', 'set-2'], inputs: { talent: hit.id },
+    summary: `Weapon and 2+2 sets compared on "${hit.label}". Weapon passives are not counted.`, when: 'Comparing base stats and simple set bonuses for this hit.' })
+}
+
+for (const [game, rank] of [['monster-hunter-world', /Master/], ['monster-hunter-wilds', /High/]] as const) {
+  const slots = ['weapon', ...ARMOUR, ...(game === 'monster-hunter-world' ? range('deco-', 12) : [...range('weapon-deco-', 3), ...range('armor-deco-', 10)])]
+  const all = data(game)
+  for (const type of [...new Set(all.filter((i) => i.kind === 'weapon').map((i) => i.type!))]) {
+    const category = slugify(type === 'Sword Shield' ? 'Sword and Shield' : type), pool = mhPool(type, rank, 12)
+    bulk({ game, title: `${type}: raw without conditions`, category, objective: 'efr', equip: {}, slots, pool, summary: 'Effective raw from skills that are always active.', when: 'A set whose number does not depend on play.' })
+    for (const el of ['fire', 'water', 'thunder', 'ice', 'dragon']) {
+      const has = (i: GameItem) => pool(i) && (i.kind !== 'weapon' || !!i.stats[`element_${el}`])
+      if (all.some((i) => i.kind === 'weapon' && has(i))) bulk({ game, title: `${type}: ${el} element`, category, objective: 'element', equip: {}, slots, pool: has, summary: `Highest calculated ${el} element per hit.`, when: `Monsters weak to ${el}.` })
+    }
+  }
+}
+
+for (const cls of ['Titan', 'Hunter', 'Warlock']) for (const sub of ['Prismatic', 'Solar', 'Arc', 'Void', 'Stasis', 'Strand']) for (const stat of ['grenade', 'super', 'melee'])
+  bulk({ game: 'destiny-2', title: `${cls}, ${sub}: ${stat} stat`, category: 'ability', objective: `stat_${stat}`, equip: {}, slots: ['aspect-1', 'aspect-2', ...range('fragment-', 5)], inputs: { class: cls, subclass: sub },
+    summary: `Aspects and fragments that raise the ${stat} stat the most. Stats only; no damage claim.`, when: 'You want the stat without changing armour.' })
+
+const builds: Record<string, unknown>[] = [], cache = new Map<string, GameDataset>(), skipped: string[] = []
+for (const s of [...SPECS.filter((x) => x.bulk), ...SPECS.filter((x) => !x.bulk)]) {
+  if (builds.some((b) => b.game === s.game && b.slug === s.slug)) continue
   const d = cache.get(s.game) ?? load(s.game), adapter = getAdapter(s.game)! as GameAdapter
   cache.set(s.game, d)
   const index = indexItems(d.items)
   for (const id of Object.values(s.equip)) if (!index.has(id)) throw new Error(`${s.slug}: ${id} is not in the data`)
   const base = defaultConfig(adapter), start: BuildConfig = { slots: { ...base.slots, ...s.equip }, inputs: { ...base.inputs, ...s.inputs } }
   const items = s.pool ? d.items.filter((i) => s.pool!(i) || Object.values(s.equip).includes(i.id)) : d.items
-  if (s.slots?.includes('weapon') && !start.slots.weapon) start.slots.weapon = items.filter((i) => i.kind === 'weapon' && (!adapter.accepts || adapter.accepts({ config: start, equipped: { character: index.get(start.slots.character ?? '')! }, aux: d.aux }, adapter.slots[0]!, i))).sort((a, b) => (b.stats.raw ?? b.stats.base_atk ?? 0) - (a.stats.raw ?? a.stats.base_atk ?? 0))[0]!.id
+  const needsWeapon = !!s.slots?.includes('weapon') && !start.slots.weapon
+  if (needsWeapon && s.bulk && !items.some((i) => i.kind === 'weapon')) { skipped.push(`${s.game}/${s.slug}`); continue }
+  if (needsWeapon) start.slots.weapon = items.filter((i) => i.kind === 'weapon' && (!adapter.accepts || adapter.accepts({ config: start, equipped: { character: index.get(start.slots.character ?? '')! }, aux: d.aux }, adapter.slots[0]!, i))).sort((a, b) => (b.stats.raw ?? b.stats.base_atk ?? 0) - (a.stats.raw ?? a.stats.base_atk ?? 0))[0]!.id
   const t = Date.now(), r = optimize(adapter, start, items, d.aux, { objective: s.objective, slots: s.slots ?? [], allocate: s.allocate, limits: s.limits, maxEvaluations: 80_000 })
   // Drop anything that adds nothing: an item is only recommended if removing it costs something.
   if (s.slots) for (const c of contributions(adapter, r.config, index, d.aux, s.objective)) if (c.loss <= 1e-9 && s.slots.includes(c.slot)) {
@@ -66,22 +112,24 @@ for (const s of SPECS) {
   }
   const { issues, result } = evaluate(adapter, r.config, d.items, d.aux)
   const error = issues.find((i) => i.level === 'error')
+  if (s.bulk && (error || !r.score || !r.feasible)) { skipped.push(`${s.game}/${s.slug}`); continue }
   if (error || r.score == null || !r.feasible) throw new Error(`${s.slug}: ${error?.message ?? 'no score'}`)
   const metric = adapter.metrics.find((m) => m.id === s.objective)!
   const names = Object.entries(r.config.slots).filter(([, v]) => v).map(([, v]) => index.get(v!)!.name)
   builds.push({ game: s.game, slug: s.slug, title: s.title, category: s.category, difficulty: s.difficulty, summary: s.summary, config: r.config, metrics: result.metrics,
     guide: `## When to use it\n${s.when}\n\n## When to avoid it\n${s.avoid}\n\n## Adapting it\n${s.adapt}`,
     method: { dataset: d.version, adapter: adapter.adapterVersion, objective: s.objective, exhaustive: r.exhaustive, evaluations: r.evaluations, steps: [s.pool ? 'The search was limited to part of the item list; see the summary.' : 'All items in the dataset were candidates.', 'Items that did not change the result were removed.'] } })
-  console.log(`${s.game}/${s.slug}: ${metric.label} ${formatValue(r.initialScore, metric.format)} -> ${formatValue(r.score, metric.format)} | ${r.evaluations} evals ${Date.now() - t}ms${r.exhaustive ? ' exhaustive' : ''} | ${names.join(', ')}`)
+  if (!s.bulk) console.log(`${s.game}/${s.slug}: ${metric.label} ${formatValue(r.initialScore, metric.format)} -> ${formatValue(r.score, metric.format)} | ${r.evaluations} evals ${Date.now() - t}ms${r.exhaustive ? ' exhaustive' : ''} | ${names.join(', ')}`)
 }
-writeFileSync('data/builds.json', JSON.stringify(builds, null, 1))
+writeFileSync('data/builds.json', JSON.stringify(builds))
+console.log(`${builds.length} builds, ${skipped.length} skipped: ${skipped.join(', ').slice(0, 1500)}`)
 
 /* ---------- guides ---------- */
 const pct = (n: number) => `${(n * 100).toFixed(1)}%`
 const er = cache.get('elden-ring')!, graph = (er.aux.graphs as Record<string, Parameters<typeof growth>[0]>)['0']!
 const softcaps = [10, 20, 40, 60, 80, 99].map((v) => `- ${v}: ${pct(growth(graph, v))} of the weapon's scaling, ${pct((growth(graph, v) - growth(graph, v - 5)) / 5)} per point over the last five points`)
 const wfa = getAdapter('warframe')!, wf = cache.get('warframe')!, wfIndex = indexItems(wf.items)
-const soma = builds.find((b) => b.slug === 'soma-prime-starter-mods')!
+const soma = builds.find((b) => b.slug === 'soma-prime-starter-mods') as unknown as { config: BuildConfig }
 const order: string[] = []
 { // Greedy order: at each step, add the mod that helps most right now.
   let c: BuildConfig = { ...soma.config, slots: { ...soma.config.slots, ...Object.fromEntries(MODS.map((m) => [m, null])) } }
