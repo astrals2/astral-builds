@@ -41,7 +41,8 @@
  },
  "guild-wars-2": {
   "state": "Researching",
-  "reason": "Official API works without a key, but ArenaNet's current terms could not be read (empty page, 403). Needs a reading of them before import."
+  "reason": "Official API works without a key, but ArenaNet's current terms could not be read (empty page, 403). Needs a reading of them before import. Retried 2026-12-22: official terms and wiki still 403/404. See research/b24-2.json.",
+  "attempts": 1
  },
  "eve-online": {
   "state": "Source verified",
@@ -70,11 +71,13 @@
  },
  "albion-online": {
   "state": "Researching",
-  "reason": "ao-bin-dumps and albiondata-bin-dumper have no licence. OpenAlbion/api claims MIT but its LICENSE file answers 404 and the data is from the wiki and game dumps."
+  "reason": "ao-bin-dumps and albiondata-bin-dumper have no licence. OpenAlbion/api claims MIT but its LICENSE file answers 404 and the data is from the wiki and game dumps. wiki.albiononline.com robots.txt blocks ClaudeBot (2026-12-22). See research/b24-3.json.",
+  "attempts": 1
  },
  "final-fantasy-xiv": {
   "state": "Researching",
-  "reason": "No reuse grant for the data on XIVAPI, ffxiv-datamining or EXDSchema; their licences cover code."
+  "reason": "No reuse grant for the data on XIVAPI, ffxiv-datamining or EXDSchema; their licences cover code. Square Enix's Materials Usage Policy never mentions game data (2026-12-22). See research/b24-1.json.",
+  "attempts": 1
  },
  "wuthering-waves": {
   "state": "Researching",
@@ -178,71 +181,88 @@
  },
  "the-elder-scrolls-online": {
   "state": "Researching",
-  "reason": "UESP text is reported as CC BY-SA 2.5 (search snippets only); its copyright page and esoapi.uesp.net answered 403, and game-extracted data belongs to ZeniMax."
+  "reason": "UESP text is reported as CC BY-SA 2.5 (search snippets only); its copyright page and esoapi.uesp.net answered 403, and game-extracted data belongs to ZeniMax. ESO-Hub answered 403, AlcastHQ forbids republishing (2026-12-22). See research/b24-1.json.",
+  "attempts": 1
  },
  "black-desert-online": {
   "state": "Researching",
-  "reason": "BDO-REST-API (MIT) covers code only and bdo-data-extractor has no data licence."
+  "reason": "BDO-REST-API (MIT) covers code only and bdo-data-extractor has no data licence. Pearl Abyss terms bar distributing game data. See research/b24-2.json.",
+  "attempts": 1
  },
  "lost-ark": {
   "state": "Researching",
-  "reason": "Official developer API exists (developer-lostark.game.onstove.com), but its terms page was not read and it needs a key. Engraving simulators found have no licence."
+  "reason": "Official developer API exists (developer-lostark.game.onstove.com), but its terms page was not read and it needs a key. Engraving simulators found have no licence. Read 2026-12-22: the API agreement forbids storing data and passing it on. See research/b24-3.json.",
+  "attempts": 1
  },
  "runescape-3": {
   "state": "Researching",
-  "reason": "runescape.wiki robots.txt blocks AI agents and disallows api.php. No other licensed RS3 data found."
+  "reason": "runescape.wiki robots.txt blocks AI agents and disallows api.php. No other licensed RS3 data found. Jagex item database is disallowed by robots.txt and has no combat stats. See research/b24-4.json.",
+  "attempts": 1
  },
  "new-world-aeternum": {
   "state": "Researching",
-  "reason": "No open data project found. The game's closure was announced in 2025."
+  "reason": "No open data project found. The game's closure was announced in 2025. Amazon's content policy does not name data. See research/b24-4.json.",
+  "attempts": 1
  },
  "throne-and-liberty": {
   "state": "Researching",
-  "reason": "Official terms answered 403, no API found, and the repositories found hold no reusable item data."
+  "reason": "Official terms answered 403, no API found, and the repositories found hold no reusable item data. StrategyWiki blocks ClaudeBot. See research/b24-5.json.",
+  "attempts": 1
  },
  "star-wars-the-old-republic": {
   "state": "Researching",
-  "reason": "Data repositories found have no licence; publisher legal pages answered 404."
+  "reason": "Data repositories found have no licence; publisher legal pages answered 404. Fandom robots.txt answered 403. See research/b24-5.json.",
+  "attempts": 1
  },
  "maplestory": {
   "state": "Researching",
-  "reason": "Nexon Open API terms limit retention to 30 days and bar redistribution; maplestory.io states no data licence."
+  "reason": "Nexon Open API terms limit retention to 30 days and bar redistribution; maplestory.io states no data licence. StrategyWiki, maplestorywiki.net and MeowDB refuse agents. See research/b24-6.json.",
+  "attempts": 1
  },
  "blade-soul": {
   "state": "Researching",
-  "reason": "No official data API; BladeSoulTool (GPL-2.0, 2016) says nothing about game data."
+  "reason": "No official data API; BladeSoulTool (GPL-2.0, 2016) says nothing about game data. Fandom and namu.wiki refused. See research/b24-6.json.",
+  "attempts": 1
  },
  "aion": {
   "state": "Researching",
-  "reason": "No licence or permission for reuse of Aion data found; the official legal page was not read (redirect). Ask NCSoft/PLAYNC."
+  "reason": "No licence or permission for reuse of Aion data found; the official legal page was not read (redirect). Ask NCSoft/PLAYNC. No other source on 2026-12-22. See research/b24-7.json.",
+  "attempts": 1
  },
  "the-lord-of-the-rings-online": {
   "state": "Researching",
-  "reason": "LotroCompanion repositories show no data licence (SourceForge lists Apache-2.0, for code); lotro-wiki licence unread behind a bot check."
+  "reason": "LotroCompanion repositories show no data licence (SourceForge lists Apache-2.0, for code); lotro-wiki licence unread behind a bot check. Other item databases found have no licence. See research/b24-7.json.",
+  "attempts": 1
  },
  "mabinogi": {
   "state": "Researching",
-  "reason": "Nexon Open API terms bar transfer of derived data and it has no build data; Mabinogi World Wiki robots.txt blocks AI agents."
+  "reason": "Nexon Open API terms bar transfer of derived data and it has no build data; Mabinogi World Wiki robots.txt blocks AI agents. No other source on 2026-12-22. See research/b24-8.json.",
+  "attempts": 1
  },
  "grim-dawn": {
   "state": "Researching",
-  "reason": "No Crate licence or policy for game data; community item dumps and repositories state no licence."
+  "reason": "No Crate licence or policy for game data; community item dumps and repositories state no licence. No other source on 2026-12-22. See research/b24-8.json.",
+  "attempts": 1
  },
  "torchlight-infinite": {
   "state": "Researching",
-  "reason": "XD EULA bars copying and redistribution (not confirmed to cover this game); the TLI Builder data licence bars rehosting."
+  "reason": "XD EULA bars copying and redistribution (not confirmed to cover this game); the TLI Builder data licence bars rehosting. No other source on 2026-12-22. See research/b24-9.json.",
+  "attempts": 1
  },
  "titan-quest-ii": {
   "state": "Researching",
-  "reason": "No open dataset found, only press and commercial guide sites. fonsleenaars/tqdb (MIT) covers Titan Quest Anniversary Edition, not this game."
+  "reason": "No open dataset found, only press and commercial guide sites. fonsleenaars/tqdb (MIT) covers Titan Quest Anniversary Edition, not this game. See research/b24-9.json.",
+  "attempts": 1
  },
  "undecember": {
   "state": "Researching",
-  "reason": "No data repository found; the Fandom wiki licence and robots.txt could not be read (402/403)."
+  "reason": "No data repository found; the Fandom wiki licence and robots.txt could not be read (402/403). Nexon's IP guide requires written consent. See research/b24-10.json.",
+  "attempts": 1
  },
  "wolcen-lords-of-mayhem": {
   "state": "Researching",
-  "reason": "Wolcen EULA art. 13.2(b) forbids copying or exporting game components; no licensed dataset found."
+  "reason": "Wolcen EULA art. 13.2(b) forbids copying or exporting game components; no licensed dataset found. Fextralife robots.txt blocks ClaudeBot. See research/b24-10.json.",
+  "attempts": 1
  },
  "bloodborne": {
   "state": "Researching",

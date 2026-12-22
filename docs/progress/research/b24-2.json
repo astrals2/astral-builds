@@ -1,0 +1,37 @@
+{
+  "batch": "b24-2",
+  "date": "2026-12-22",
+  "games": {
+    "guild-wars-2": {
+      "state": "Blocked",
+      "reason": "No readable licence covers the API data. ArenaNet terms pages (help.guildwars2.com policy 360013625034, guildwars2.com content terms, arena.net/legal/content-terms-of-use) and wiki.guildwars2.com (robots.txt, API:Terms_of_Use) returned 403 or 404, or an empty page. Secondary copies (tosdr, forum backup, Blish HUD legal page) are not the official terms and are not enough. The API itself answers without a key, but no terms were read, so no recipe was written.",
+      "tried": [
+        "help.guildwars2.com Policy: Third-Party Programs (403)",
+        "wiki.guildwars2.com/robots.txt (403)",
+        "wiki.guildwars2.com/wiki/API:Terms_of_Use (403)",
+        "guildwars2.com/en/legal/guild-wars-2-content-terms-of-use/ (redirects to arena.net, which gave an empty page)",
+        "guildwars2.com/en/legal/content-terms-of-use (404)",
+        "github.com/arenanet/api-cdi (no licence; repo no longer maintained)",
+        "api.guildwars2.com/v2.json (no terms text)",
+        "edit.tosdr.org/documents/18661 (summary only, no API or fan-project text)"
+      ],
+      "terms_seen_secondhand": "Secondary copies say fan projects must be non-commercial, must say they are unofficial, and that ArenaNet may revoke API rights or amend terms. Not verified against the official text.",
+      "new_hosts": []
+    },
+    "black-desert-online": {
+      "state": "Blocked",
+      "reason": "No licence covers the game data. The Black Desert ToS (blackdesert.pearlabyss.com/asia/en-US/Policy?_policyNo=39, effective 2026-10-29) says game data may not be distributed (sharing, selling) or claimed (Art. 15 6), and third-party commercial use of game information needs prior consent (Art. 23 2). Pearl Abyss fan content guidelines (crimsondesert.pearlabyss.com, policy 2) say Pearl Abyss owns the game content that a database would contain; the page itself returned 404 here. bdocodex.com and garmoth.com show no licence or reuse statement. garmoth.com/robots.txt allows crawling (Allow: /), but that does not grant data rights. garmoth.com/terms returned 403.",
+      "tried": [
+        "bdocodex.com robots.txt (returned an image, no rules)",
+        "bdocodex.com/us/ and item page (no legal links or licence)",
+        "garmoth.com/robots.txt (Allow: /, Sitemap listed)",
+        "garmoth.com/terms (403)",
+        "blackdesert.pearlabyss.com ToS policy 39 (game data restrictions)",
+        "Pearl Abyss fan content guidelines (404 on the cited URL)"
+      ],
+      "new_hosts": []
+    }
+  },
+  "recipes_written": [],
+  "tool_calls_used": {"guild-wars-2": 12, "black-desert-online": 11}
+}

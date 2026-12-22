@@ -1,0 +1,93 @@
+{
+  "task": "Alternative legitimate sources for Mabinogi and Grim Dawn game data: official Crate statements on fan tools, openly licensed wikis or repositories",
+  "date": "2026-12-22",
+  "outcome": "no_legitimate_source_found for both games. No recipe written, none deleted. wiki.gg not used. No downloads made.",
+  "games": {
+    "grim-dawn": {
+      "status": "no_licence_for_game_data",
+      "checked": [
+        {
+          "name": "Crate forum: permission thread for an unofficial file-format reference",
+          "url": "https://forums.crateentertainment.com/t/permission-to-publish-an-unofficial-open-grim-dawn-file-format-reference/156556",
+          "finding": "Reply by Rhis (2026-07-27) says 'Yes, this sounds fine' to a publication scope that excludes game binaries, analysis output and extracted content. Crate names no licence. The proposed MIT and CC BY 4.0 are the original poster's proposals, not Crate's. Not identified as Crate staff. Covers format documentation only, not data.",
+          "licence_for_data": null
+        },
+        {
+          "name": "Crate forum: GD Items JSON/Spreadsheet resource",
+          "url": "https://forums.crateentertainment.com/t/resource-gd-items-json-spreadsheet/137462",
+          "finding": "No licence, permission or attribution terms stated. Field list not given in text (damage and armour values not mentioned).",
+          "licence_for_data": null
+        },
+        {
+          "name": "Crate Community Highlights guidelines",
+          "url": "https://www.grimdawn.com/community/",
+          "finding": "Covers highlight submissions, mods, original fan art and removal rules. No policy on data files, wikis or derived game data.",
+          "licence_for_data": null
+        },
+        {
+          "name": "Camelot Herald item database (JSON zip, last updated 2019)",
+          "url": "https://camelotherald.com/node/1498",
+          "finding": "No licence shown in search results. Not read in full.",
+          "licence_for_data": null
+        },
+        {
+          "name": "GDLoot (loot tables, Crate forum)",
+          "url": "https://forums.crateentertainment.com/t/resource-gdloot-comprehensive-based-loottables/38221",
+          "finding": "Enemy loot tables, not item or skill stats. No licence seen in search results.",
+          "licence_for_data": null
+        },
+        {
+          "name": "gd-cli (Crate forum tool)",
+          "url": "https://forums.crateentertainment.com/t/tool-gd-cli-agent-first-grim-dawn-game-data-queries/158355",
+          "finding": "Reads a locally installed copy of the game. Users generate data from their own copies. Tool licence not confirmed, and it would not cover Crate assets.",
+          "licence_for_data": null
+        },
+        {
+          "name": "solael/GrimDawn (GitHub)",
+          "url": "https://github.com/solael/GrimDawn",
+          "finding": "No licence shown. Archived read-only since 2023-10-24.",
+          "licence_for_data": null
+        }
+      ],
+      "blocker": "No Crate licence or policy covers Grim Dawn record data. The only permissive-sounding statement concerns documentation and expressly excludes extracted content. Nothing legitimate can be recipe-ingested."
+    },
+    "mabinogi": {
+      "status": "no_licence_for_game_data",
+      "checked": [
+        {
+          "name": "Nexon Game IP Guide for content developers",
+          "url": "https://m.nexon.com/terms/716",
+          "finding": "Does not grant reuse of game data, stats, item or skill numbers, game files or database contents. Prohibits using Nexon game IP to create other games or applications. For non-profit content it asks for prior written consent from Nexon customer centre.",
+          "licence_for_data": null
+        },
+        {
+          "name": "Nexon Game IP Guide for Content Creators",
+          "url": "https://m.nexon.com/terms/1037",
+          "finding": "Allows non-commercial UGC with attribution. Grants no data licence (see earlier notes in b4-b.json and b4-c.json).",
+          "licence_for_data": null
+        },
+        {
+          "name": "Mabinogi World Wiki policy and copyright",
+          "url": "https://wiki.mabinogiworld.com/view/Mabinogi_World_Wiki:Copyright",
+          "finding": "Blocked for this agent by robots.txt, and the wiki states Nexon asked it to stop using client-extracted XML data. Not used.",
+          "licence_for_data": null
+        },
+        {
+          "name": "Mabinogi Package File Management Tool (GitHub topic listing) and SourceForge twmabi project",
+          "url": "https://sourceforge.net/projects/twmabi/",
+          "finding": "Both derive from client files. No licence seen in search results. Client-derived data is the category Nexon objected to.",
+          "licence_for_data": null
+        },
+        {
+          "name": "Nexon Open API",
+          "url": "https://openapi.nexon.com/support/terms/",
+          "finding": "Terms bar derived-data transfer and commercial use. Covers Mabinogi Heroes lookups and does not provide Mabinogi build data (see b4-b.json).",
+          "licence_for_data": null
+        }
+      ],
+      "blocker": "No openly licensed Mabinogi data source found. Nexon has no fan-data licence, and client-derived community data is the category Nexon has objected to."
+    }
+  },
+  "new_hosts": [],
+  "recommendation": "Drop both games from automated batch work, or have the owner ask Crate and Nexon for written permission. Any user-entered build pages would need separate owner approval."
+}

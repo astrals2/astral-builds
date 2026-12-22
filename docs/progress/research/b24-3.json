@@ -1,0 +1,64 @@
+{
+  "batch": "b24-3",
+  "date": "2026-12-22",
+  "games": [
+    {
+      "slug": "lost-ark",
+      "state": "Blocked",
+      "verdict": "no legitimate source",
+      "checked": [
+        {
+          "url": "https://developer-lostark.game.onstove.com/agreement",
+          "result": "Official API terms forbid storing content ('Storing any Content, including by printing, copying, modifying, or downloading them') and providing stored materials to others ('providing such stored materials to others, constitutes a violation of these Terms'). A build site that stores game data would breach them. Also needs a key, which is not available."
+        },
+        {
+          "url": "https://lostark.wiki.fextralife.com/",
+          "result": "Footer: 'Contributions to Fextralife Wikis are licensed under a Custom License' (fextralife.com/wiki-license/). That page does not state reuse terms; the Valnet terms link returned 404 and no terms text was found."
+        },
+        {
+          "url": "https://lostark.wiki.fextralife.com/robots.txt",
+          "result": "User-agent ClaudeBot and GPTBot: Disallow: /. Not usable under the robots rule."
+        },
+        {
+          "url": "https://github.com/lost-ark-dev/meter-data",
+          "result": "No licence stated. Contents are databases/, images/ and oodle_state.bin; no item or stat table seen."
+        },
+        {
+          "url": "https://github.com/Fuwn/LostArk",
+          "result": "404 on fetch, so its licence could not be read."
+        },
+        {
+          "url": "https://www.inven.co.kr / invenglobal database",
+          "result": "Commercial game database; no licence found in search results. Not fetched."
+        }
+      ],
+      "next_step": "None without the owner's decision. Any future data would need a written licence from the publisher (Smilegate/Amazon Games) that allows storage and reuse."
+    },
+    {
+      "slug": "albion-online",
+      "state": "Blocked",
+      "verdict": "no legitimate source",
+      "checked": [
+        {
+          "url": "https://www.albion-online-data.com/",
+          "result": "Says 'As long as you just look and analyze we are ok with it' (Sandbox staff, 2017) and that the tools are not affiliated. It states no licence for its API or data files."
+        },
+        {
+          "url": "https://api.openalbion.com/terms-of-service",
+          "result": "Data 'Collected from the Albion Online Wiki and the game's public data dumps.' 'MIT licensed' is stated for the project site, not for the data. The wiki licence was not found. Dumps are game-derived with no licence."
+        },
+        {
+          "url": "search: Albion Online Wiki licence and robots.txt",
+          "result": "No licence or robots.txt for the Albion Online wiki was found in search results."
+        },
+        {
+          "url": "search: Sandbox Interactive fan content policy",
+          "result": "No official Sandbox reuse policy for game data found."
+        }
+      ],
+      "next_step": "Read the Albion Online wiki footer and robots.txt directly if it is found; if it is CC BY-SA, a table-based recipe could follow. Dump-derived data stays excluded."
+    }
+  ],
+  "new_hosts": [],
+  "recipes_written": []
+}

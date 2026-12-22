@@ -1,0 +1,68 @@
+{
+  "date": "2026-12-22",
+  "status": "no_legitimate_source_for_either_game",
+  "notes": "No files were downloaded with get.ts and no recipes were written. Numbers were not confirmed from data. WebFetch and WebSearch were used for reading only.",
+  "games": {
+    "runescape-3": {
+      "candidates": [
+        {
+          "name": "Jagex RS3 item database (secure.runescape.com/m=itemdb_rs/api/catalogue)",
+          "url": "https://secure.runescape.com/robots.txt",
+          "licence_or_terms": "Jagex terms (legal.jagex.com, section 6 and 7) allow only personal, non-commercial use and bar copying, distribution and automated tools. No API reuse grant found.",
+          "robots": "User-agent: * Disallow: /m=itemdb_rs/ . Blocked for all bots, so not fetched.",
+          "fields_checked": "detail.json for one item returned name, description, price, trend and members only. No combat stats or bonuses.",
+          "verdict": "rejected: robots.txt disallows the path, terms grant no reuse, and it holds no stats needed for builds"
+        },
+        {
+          "name": "runescape.wiki bonus and infobox data (Bucket:Infobox bonuses)",
+          "verdict": "rejected: runescape.wiki robots.txt blocks AI agents (see RESEARCH_QUEUE and b3-b.json). Not fetched."
+        },
+        {
+          "name": "2003scape/rsc-data",
+          "url": "https://www.github.com/2003scape/rsc-data",
+          "licence_or_terms": "cc-by-sa-4.0 (per search listing, not opened)",
+          "verdict": "rejected: covers RuneScape Classic, not RS3"
+        },
+        {
+          "name": "osrsbox-db",
+          "verdict": "rejected: Old School RuneScape, not RS3 (see b3-b.json)"
+        }
+      ]
+    },
+    "new-world-aeternum": {
+      "candidates": [
+        {
+          "name": "Amazon Games Content Usage Policy",
+          "url": "https://digprjsurvey.amazon.com/csad/help/node/GNX7GA7HXVL9V8XZ",
+          "licence_or_terms": "Limited, revocable licence for fan sites and apps, non-commercial only, free of charge, presented tastefully. Does not name data, item stats, datamining or databases. Bans bots and cheats. Not an open data licence.",
+          "verdict": "not sufficient: no reuse grant for data and no published dataset under it"
+        },
+        {
+          "name": "giniedp/nw-buddy",
+          "url": "https://github.com/giniedp/nw-buddy",
+          "licence_or_terms": "Code MIT (LICENSE.md, text not read). README states extracted data is intellectual property of AGS and points to the Amazon Content Usage Policy.",
+          "verdict": "rejected: ships no published dataset; its CDN download fetches AGS game data, and the README says that data is AGS property"
+        },
+        {
+          "name": "Ecmelt/game-data",
+          "url": "https://github.com/Ecmelt/game-data",
+          "verdict": "rejected: Guild Wars 2 data, not New World"
+        },
+        {
+          "name": "Amazon New World Terms of Use",
+          "url": "https://www.newworld.com/en-us/legal/terms-of-use",
+          "verdict": "unread: URL returned 404"
+        },
+        {
+          "name": "Fextralife New World wiki, Fandom New World Wiki, community Google Docs",
+          "verdict": "rejected: no open licence found. Fextralife and Fandom are not CC-licensed as far as found, and the Google Doc cites other sites without a licence. Fandom robots.txt answered 403 earlier (see RESEARCH_QUEUE)."
+        }
+      ]
+    }
+  },
+  "limitations": [
+    "Search-result summaries were used for most candidates. Only the Jagex robots.txt, the Jagex item detail endpoint, the Jagex terms and the Amazon Content Usage Policy were fetched directly.",
+    "The Amazon New World Terms of Use could not be read (404), so an extraction ban is unverified.",
+    "The Jagex terms were read from the Chinese-language page at legal.jagex.com/zh-cn."
+  ]
+}

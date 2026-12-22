@@ -1,0 +1,88 @@
+{
+  "batch": "b24-1",
+  "date": "2026-12-22",
+  "games": {
+    "final-fantasy-xiv": {
+      "state": "Researching",
+      "result": "No legitimate source found. No recipe written.",
+      "checked": [
+        {
+          "source": "Square Enix FINAL FANTASY XIV Materials Usage Policy",
+          "url": "https://support.na.square-enix.com/rule.php?id=5382&la=1&tag=authc",
+          "licence_or_terms": "Permits use of text, images, screenshots, videos, and music for the purpose of supporting and growing the FFXIV community; non-commercial only; copyright notice '© SQUARE ENIX'; effective December 3, 2026.",
+          "game_data_allowed": "Not expressly. The policy does not mention game data, databases or item statistics. It covers 'text displayed in-game', which is not the same as a grant to republish a data set. Permission can be revoked by Square Enix.",
+          "verdict": "Rejected under the owner's rule (needs an express grant for game data on a free fan site). Contacting Square Enix would be the only route."
+        },
+        {
+          "source": "Square Enix West Material Usage Policy",
+          "url": "https://square-enix-games.com/documents/materialusagepolicy",
+          "verdict": "Covers Western-division titles; FFXIV is a Japanese-affiliate franchise handled case by case. Says nothing about game data. Rejected."
+        },
+        {
+          "source": "Garland Tools database credits",
+          "url": "https://www.garlandtools.org/db/credits.html",
+          "licence_or_terms": "No licence for the database. Only thanks and attributions; CC BY 3.0 notices cover icons only. Data sources include Square Enix game data.",
+          "verdict": "No reuse grant. Rejected."
+        },
+        {
+          "source": "XIVDATA/public",
+          "url": "https://github.com/XIVDATA/public",
+          "licence_or_terms": "MIT, applies to code. The page shows no data folders and no data source statement.",
+          "verdict": "Code licence only. Rejected."
+        },
+        {
+          "source": "XIVAPI/ffxiv-datamining, EXDSchema, Novus (GPL-3.0)",
+          "verdict": "Previously rejected: code licences, game-extracted data not covered."
+        }
+      ]
+    },
+    "the-elder-scrolls-online": {
+      "state": "Researching",
+      "result": "No legitimate source found. No recipe written.",
+      "checked": [
+        {
+          "source": "Bethesda Video Policy / Bethesda community standards",
+          "url": "https://bethesda.net/en-US/news/bethesda-softworks-community-standards",
+          "licence_or_terms": "Covers fan videos and fan content credit; no grant to reuse game data.",
+          "verdict": "Rejected."
+        },
+        {
+          "source": "UESP ESO game data (esodata.uesp.net)",
+          "url": "https://esodata.uesp.net/100022",
+          "result": "HTTP 403. UESP's own data notice (seen in search) says content is CC BY-SA 2.5 but game-extracted data belongs to ZeniMax Online Studios.",
+          "verdict": "Rejected. Game-extracted data is not covered by the wiki licence. Not retried."
+        },
+        {
+          "source": "eso-quant (s42ky)",
+          "url": "https://github.com/s42ky/eso-quant",
+          "licence_or_terms": "GPLv2 for code; the README gives no reuse terms for the exported data (set info, skill and stat dumps).",
+          "verdict": "Code licence only; exported data is ZeniMax game data. Rejected."
+        },
+        {
+          "source": "UESP esoapps (uesp-esoapps)",
+          "url": "https://github.com/uesp/uesp-esoapps",
+          "licence_or_terms": "GPL v2 for code; extracts data from game files.",
+          "verdict": "Code licence only. Rejected."
+        },
+        {
+          "source": "ESO-Hub (eso-hub.com)",
+          "result": "HTTP 403. Terms page not found in search. Item tooltips are ESO-Hub's own, but item stats come from the game.",
+          "verdict": "Terms unread. Rejected for now; could be revisited if the owner contacts the site."
+        },
+        {
+          "source": "AlcastHQ terms",
+          "url": "https://alcasthq.com/terms-of-use/",
+          "licence_or_terms": "Quotes allowed with credit; republishing whole guides, builds or database entries on other sites is not allowed.",
+          "verdict": "Not a data licence for ESO-Hub or UESP; forbids republishing database entries. Rejected."
+        }
+      ]
+    }
+  },
+  "notes": [
+    "Blocked hosts were not retried: UESP copyright page, esoapi.uesp.net, wiki.gg (not used).",
+    "Hosts that answered 403 this run: esodata.uesp.net, eso-hub.com.",
+    "No new ALLOWED_HOSTS entry is proposed.",
+    "No recipe file was created, so none to delete.",
+    "Next step for the owner: ask Square Enix or ZeniMax for written permission, or pick other games."
+  ]
+}

@@ -1,0 +1,31 @@
+{
+  "task": "Batch 24, scout 10: find a legitimate source of game data for undecember and wolcen-lords-of-mayhem",
+  "date": "2026-12-22",
+  "result": {
+    "undecember": "No usable source. No recipe written.",
+    "wolcen-lords-of-mayhem": "No usable source. No recipe written."
+  },
+  "games": {
+    "undecember": {
+      "tried": [
+        "WebSearch: official equipment stats table or open data licence. Only vhpg.com guide pages, which are not tables. The vhpg.com/undecember-item-type/ page returned HTTP 404, so its licence could not be read.",
+        "WebSearch: official terms and wiki licence. Result: Nexon Game IP Guide for Content Creators (https://m.nexon.com/terms/1037) and Nexon Game IP Guide (https://m.nexon.com/terms/716). Both say non-profit content using Nexon game IP needs prior written consent from Nexon, and that UGC should attribute NEXON and the game title. This is consent-based, not an open licence, and it is not confirmed to cover Undecember.",
+        "WebSearch: Undecember wiki on Fandom or Miraheze with CC BY-SA. No such wiki found in results. Fandom was not retried (402/403 recorded in b4-c).",
+        "Guides found (gamepressure, gamezebo) are prose articles with no reuse licence and no stat table."
+      ],
+      "verdict": "Blocked. No openly licensed, machine-readable or HTML-table source with numbers. Nexon's guide requires written consent. Ask Nexon for written permission or drop the game."
+    },
+    "wolcen-lords-of-mayhem": {
+      "tried": [
+        "WebSearch: item stats database with open licence. Only a Camelot Herald download of .json item files (last updated 2019), which does not name Wolcen, has no licence, and is not verified as Wolcen data. Not used.",
+        "WebSearch: wiki licence. Fextralife wiki footer (https://wolcen.wiki.fextralife.com/Stats+&+Attributes): 'Contributions to Fextralife Wikis are licensed under a Custom License' (https://fextralife.com/wiki-license/). Stats are bullet lists, not tables. Not usable without reading and agreeing to the custom licence.",
+        "Fextralife robots.txt (https://wolcen.wiki.fextralife.com/robots.txt): blocks ClaudeBot, anthropic-ai and other AI crawlers with Disallow: /, and says scraping needs written permission from Valnet. Not allowed. No fetch of the wiki content was made.",
+        "Epic store listing: portions of the game are under licence from Crytek GmbH. The game's EULA (wolcengame.com/?p=1427, per b4-d) forbids copying or exporting game components."
+      ],
+      "verdict": "Blocked. The EULA forbids copying game components. The only wiki (Fextralife) has a custom licence and blocks AI crawlers. No openly licensed community source found."
+    }
+  },
+  "new_hosts": [],
+  "recipes_written": [],
+  "tool_calls_used": 11
+}

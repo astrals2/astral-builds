@@ -1,0 +1,31 @@
+{
+  "task": "Alternative legitimate sources for Aion and The Lord of the Rings Online (batch 24, scout 7)",
+  "date": "2026-12-22",
+  "notes": "No download, no recipe and no game numbers were taken. Findings come from WebSearch and WebFetch only. wiki.gg was not used. The lotro-wiki bot check was not worked around.",
+  "games": {
+    "aion": {
+      "result": "no usable source",
+      "checked": [
+        { "url": "https://wow.allakhazam.com/wiki/Stats_(Aion)", "result": "301 redirect to wowhead.com; the Allakhazam Aion wiki says it does not keep item stat tables" },
+        { "url": "https://aion.fandom.com/wiki/Item", "result": "HTTP 402 Payment Required" },
+        { "url": "https://aion.fandom.com/robots.txt", "result": "HTTP 403 Forbidden" },
+        { "url": "https://github.com (search for Aion game data JSON)", "result": "no data repository found; only an emulator (code)" },
+        { "url": "https://metabot.gg/en/aion-2/methodology", "result": "covers AION 2, a different game; no licence found" },
+        { "url": "PLAYNC / NCSoft fan content policy (search)", "result": "no published policy for Aion data found; the only policy found was for Guild Wars 2 (other game)" }
+      ],
+      "recommendation": "Do not build. No open licence or written permission for Aion item data was found. Ask NCSoft/PLAYNC for permission, or keep Aion to user-entered data."
+    },
+    "the-lord-of-the-rings-online": {
+      "result": "no usable source",
+      "checked": [
+        { "url": "https://lotro-wiki.com (licence page)", "result": "search snippet says GNU Free Documentation License for wiki text; not a data licence; site is behind a bot check, not read, not worked around" },
+        { "url": "https://tolkiengateway.net/wiki/Lord_of_the_Rings_Online", "result": "HTTP 403 Forbidden" },
+        { "url": "https://github.com/william-aqn/item-treasury", "result": "no licence shown; no reuse terms for the item data" },
+        { "url": "https://github.com/dt192/item-treasury-database", "result": "no licence shown; no LICENSE file; item data files (Items.lua and others) with no reuse terms" },
+        { "url": "https://sourceforge.net/projects/lotrocompanion/files/16", "result": "no licence named for the game data; LICENSE.TXT referenced but not readable" },
+        { "url": "https://github.com/xDaavos/LotroIcons", "result": "icon archive only; no licence statement shown" }
+      ],
+      "recommendation": "Do not build. The only licensed wiki text (lotro-wiki, GFDL) is behind a bot check and covers wiki text, not verified data. Item databases found have no licence. Ask Standing Stone Games or the lotro-wiki owners for explicit data permission."
+    }
+  }
+}

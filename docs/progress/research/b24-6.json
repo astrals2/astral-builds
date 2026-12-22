@@ -1,0 +1,61 @@
+{
+  "task": "Alternative legitimate sources: maplestory, blade-soul",
+  "date": "2026-12-22",
+  "result": {
+    "maplestory": "no_usable_source",
+    "blade-soul": "no_usable_source"
+  },
+  "checked": [
+    {
+      "game": "maplestory",
+      "source": "StrategyWiki (strategywiki.org, MapleStory pages)",
+      "outcome": "rejected",
+      "reason": "robots.txt names ClaudeBot, GPTBot and other AI crawlers with Disallow: /. The generic group allows /wiki/ articles, but the site refuses the Claude family explicitly, and the article page returned HTTP 403 to the fetcher. Licence not verified."
+    },
+    {
+      "game": "maplestory",
+      "source": "maplestorywiki.net",
+      "outcome": "not usable",
+      "reason": "Licence page and robots.txt both returned HTTP 403. Host is not on the allowlist. No licence could be confirmed."
+    },
+    {
+      "game": "maplestory",
+      "source": "MeowDB MapleStory Classic item database (meowdb.com)",
+      "outcome": "rejected",
+      "reason": "Reuse policy (section 4 and 5) requires permission for crawling the site, its API or data files with a bot, and for republishing a database or the JSON bundles. Its CC BY-SA 4.0 licence covers only community submissions. Item stats and game names belong to the rights holders (section 7). The robots.txt blocks ClaudeBot and GPTBot. It is also the Classic version, not the main game."
+    },
+    {
+      "game": "maplestory",
+      "source": "Miraheze, openly licensed MapleStory wiki",
+      "outcome": "none found",
+      "reason": "Search found no MapleStory wiki on Miraheze. Only maplestorywiki.net and StrategyWiki came up."
+    },
+    {
+      "game": "maplestory",
+      "source": "GitHub repositories with MapleStory data under CC0 or CC-BY",
+      "outcome": "none found",
+      "reason": "No such repository surfaced. Repository licences on extracted Nexon data would not cover the game data itself."
+    },
+    {
+      "game": "blade-soul",
+      "source": "Fandom Blade & Soul wiki (bladeandsoul.fandom.com)",
+      "outcome": "rejected",
+      "reason": "Fandom general terms returned HTTP 402 to the fetcher. Secondary quotes of the terms (not verified) forbid using robots, spiders or scrapers to retrieve content. Fandom's licensing page grants Fandom a separate licence over user content, so a CC licence cannot be assumed."
+    },
+    {
+      "game": "blade-soul",
+      "source": "namu.wiki (Korean wiki, CC BY-NC-SA 2.0 KR for user text)",
+      "outcome": "rejected",
+      "reason": "Terms page returned HTTP 403, so no clause on automated access could be checked. robots.txt is Disallow: / for all agents, with an Allow: /w/ exception that is unclear. Host is not on the allowlist."
+    },
+    {
+      "game": "blade-soul",
+      "source": "MeowDB and GitHub search for BnS data",
+      "outcome": "none usable",
+      "reason": "The Camelot Herald item database has no stated licence. The unofficial BnS API blog post names no licence. BladeSoulTool, BnsDatTool and similar are tools, not licensed datasets."
+    }
+  ],
+  "new_hosts": [],
+  "recipes_written": [],
+  "recommendation": "Keep maplestory and blade-soul as Blocked or Researching with null build data. Permission from Nexon or NCSoft, or from the operators of the wikis named above, is the only route to a reusable source. That is a decision for the project owner."
+}

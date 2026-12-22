@@ -1,0 +1,105 @@
+{
+  "task": "Legitimate reusable data for build pages: throne-and-liberty, star-wars-the-old-republic",
+  "date": "2026-12-22",
+  "status": "no usable source found for either game; no recipe written",
+  "notes": {
+    "wiki_gg": "Not used, per instructions.",
+    "tools": "WebSearch and WebFetch only. No download through get.ts, because neither candidate host is in ALLOWED_HOSTS and adding hosts is the main session's job.",
+    "robots": "Where robots.txt could not be read (403 or 402), the source was treated as unusable."
+  },
+  "throne_and_liberty": {
+    "candidates": [
+      {
+        "name": "minmax.wiki/throne-and-liberty",
+        "url": "https://minmax.wiki/throne-and-liberty",
+        "licence": "Mixed. Community content says CC-BY-SA (version 2.0 linked). The same page says game material is trademark and copyright of its publisher and that all rights are reserved.",
+        "numbers": "No item or weapon tables and no numeric stats on the page.",
+        "usable": false,
+        "reason": "No stat tables, and game material is marked all rights reserved."
+      },
+      {
+        "name": "strategywiki.org/wiki/THRONE_AND_LIBERTY",
+        "url": "https://strategywiki.org/wiki/THRONE_AND_LIBERTY",
+        "licence": "StrategyWiki is CC BY-SA (per search snippets of its licence page, not confirmed on this page).",
+        "result": "HTTP 403 on the page. robots.txt names ClaudeBot with Disallow: / , so this agent may not fetch the site.",
+        "usable": false,
+        "reason": "Blocked by robots.txt for ClaudeBot."
+      },
+      {
+        "name": "throneandliberty.gameslantern.com/wiki",
+        "url": "https://throneandliberty.gameslantern.com/wiki",
+        "result": "HTTP 403. No licence was shown in search snippets.",
+        "usable": false,
+        "reason": "Blocked (403) and no licence found."
+      },
+      {
+        "name": "game8.co Throne and Liberty weapon lists",
+        "url": "https://game8.co/games/Throne-and-Liberty",
+        "licence": "Copyright 2023-2024 NCSOFT Corporation, all rights reserved (per search snippet). Coverage ended March 2025.",
+        "usable": false,
+        "reason": "Commercial, all rights reserved."
+      },
+      {
+        "name": "guysuvijak/fireball-tl",
+        "url": "https://github.com/guysuvijak/fireball-tl",
+        "licence": "MIT for code (per README)",
+        "usable": false,
+        "reason": "Guild-management site with no build or stat data. Image assets are not covered by the code licence."
+      },
+      {
+        "name": "Ecmelt/game-data",
+        "url": "https://github.com/Ecmelt/game-data",
+        "result": "HTTP 404 in an earlier session. Not found again.",
+        "usable": false,
+        "reason": "Unavailable, licence unknown."
+      }
+    ],
+    "official_terms": "amazongames.com help pages returned 403 earlier. Amazon's legal notice lists MIT components only (third-party libraries), not a data licence.",
+    "conclusion": "No openly licensed wiki or data repository with item stats was found."
+  },
+  "star_wars_the_old_republic": {
+    "candidates": [
+      {
+        "name": "swtor.fandom.com (Star Wars: The Old Republic Wiki)",
+        "url": "https://swtor.fandom.com/wiki/Star_Wars:_The_Old_Republic_Wiki",
+        "licence": "Fandom default is CC BY-SA 3.0 for community text unless the wiki says otherwise (per fandom.com/Licensing snippet). The wiki's own licence was not confirmed.",
+        "result": "robots.txt returned 403 to WebFetch, so its rules could not be read. Fandom host is not in ALLOWED_HOSTS.",
+        "usable": false,
+        "reason": "robots.txt unreadable, host not allowed, and wiki licence unconfirmed. Would need the main session to check licence and robots.txt before adding the host."
+      },
+      {
+        "name": "swtor.jedipedia.net codex",
+        "url": "https://swtor.jedipedia.net/en/cdx",
+        "licence": "None stated on the visible page.",
+        "numbers": "Codex table has Name, Category, Level, Faction, Location. No gear stat values.",
+        "usable": false,
+        "reason": "No licence and no gear stats."
+      },
+      {
+        "name": "SWTOR-Slicers/WikiPedia",
+        "url": "https://github.com/SWTOR-Slicers/WikiPedia",
+        "licence": "None (repository metadata shows no licence)",
+        "usable": false,
+        "reason": "No licence, so all rights reserved. Contains tool notes, not data."
+      },
+      {
+        "name": "swtorista.com, merlyn-swtor gearing guide, torcommunity gearing guide",
+        "url": "https://swtorista.com/articles/swtor-7-0-recommended-gear-chart/",
+        "licence": "Not stated (commercial or fan guide sites)",
+        "usable": false,
+        "reason": "Commercial or fan articles without an open licence; several are marked outdated."
+      },
+      {
+        "name": "OpenSWU/data",
+        "url": "https://github.com/OpenSWU/data",
+        "licence": "ODbL and DbCL (per search snippet)",
+        "usable": false,
+        "reason": "Wrong game (Star Wars: Unlimited)."
+      }
+    ],
+    "conclusion": "No licensed, reusable SWTOR gear data was found. Earlier research (b3-c.json) reached the same result."
+  },
+  "new_hosts": [],
+  "recipes_written": [],
+  "recommendation": "Leave both games Researching with reason 'no legitimate source'. The only plausible route is a Fandom wiki with a confirmed licence and permitted robots.txt, which needs a main-session check."
+}

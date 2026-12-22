@@ -1,0 +1,31 @@
+{
+  "batch": "b24-9",
+  "date": "2026-12-22",
+  "games": {
+    "torchlight-infinite": {
+      "state": "Researching",
+      "result": "No usable source. No recipe written.",
+      "tried": [
+        {"source": "https://github.com/aclinia/torchlight-of-building", "result": "Rejected. Data bars rehosting (already recorded in queue.json)."},
+        {"source": "https://torchlightinfinite.fandom.com/wiki/Affix", "result": "Rejected. HTTP 402 on fetch, so licence and robots.txt could not be checked."},
+        {"source": "https://www.vhpg.com (affix tables)", "result": "Rejected. Fan site with no licence found; terms not checked."},
+        {"source": "https://maxroll.gg/torchlight-infinite", "result": "Rejected. Commercial guide site; no open licence."},
+        {"source": "tlidb (community database)", "result": "Rejected. No terms or licence found in search results."},
+        {"source": "GitHub search for extracted game data (MIT, CC0, GPL)", "result": "None found. Searches returned store pages and press releases only."}
+      ],
+      "reason": "No openly licensed dataset or wiki with stat tables was found. Community sources have no licence, or their terms could not be read."
+    },
+    "titan-quest-ii": {
+      "state": "Researching",
+      "result": "No usable source. No recipe written.",
+      "tried": [
+        {"source": "https://titanquest2.wiki.fextralife.com/Items", "result": "Rejected. Footer says 'Custom License', not an open licence. Items page has no numeric stat tables."},
+        {"source": "https://game8.co/games/Titan-Quest-2", "result": "Rejected. Commercial guide site; no open licence found."},
+        {"source": "https://giantbomb.com/wiki/Games/Titan_Quest_II", "result": "Not verified. HTTP 403 on fetch, so licence and content could not be checked."},
+        {"source": "https://git.tdem.in/fonsleenaars/tqdb", "result": "Rejected. Covers Titan Quest Anniversary Edition, a different game (already recorded in queue.json)."},
+        {"source": "GitHub search for Titan Quest II data repositories", "result": "None found."}
+      ],
+      "reason": "No openly licensed Titan Quest II dataset or wiki with stat tables was found. The only wiki with a licence is under a custom licence, and the Giant Bomb wiki could not be read."
+    }
+  }
+}
