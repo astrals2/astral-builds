@@ -1,3 +1,3 @@
 # Progress
 
-- Round 3: complete redesign; a cover for every game; item pictures for 53164 of 94512 items in 86 games. Published 2026-12-22 at the owner's request.
+- Mixed order, live search, games without data hidden; item pictures for 67218 of 94512 items in 87 games. Work moved to the main checkout on 2026-12-22 after the redesign worktree was removed. Not published.

@@ -10,7 +10,7 @@ export function useGameData(game: string, version: number): { data: GameData | n
   const [raw, setRaw] = useState<{ items: GameItem[]; aux: Record<string, unknown>; images: Record<string, string> } | null>(null), [failed, setFailed] = useState(false), [n, setN] = useState(0)
   useEffect(() => {
     let live = true
-    fetch(`/api/games/${game}/data?v=${version}&a=2`).then((r) => (r.ok ? r.json() : Promise.reject(r.status))).then((d) => { if (live) setRaw(d) }, () => { if (live) setFailed(true) })
+    fetch(`/api/games/${game}/data?v=${version}&a=3`).then((r) => (r.ok ? r.json() : Promise.reject(r.status))).then((d) => { if (live) setRaw(d) }, () => { if (live) setFailed(true) })
     return () => { live = false }
   }, [game, version, n])
   const adapter = getAdapter(game)
