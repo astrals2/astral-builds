@@ -20,6 +20,8 @@ const SOURCES: Record<string, () => Promise<GameDataset>> = {
   'epic-seven': async () => (await import('./sources/epic-seven')).epicSeven(),
   'dark-souls-iii': async () => (await import('./sources/dark-souls-iii')).darkSouls3(),
   'lords-of-the-fallen-2023': async () => (await import('./sources/lords-of-the-fallen-2023')).lordsOfTheFallen(),
+  'dofus': async () => (await import('./sources/dofus')).dofus(),
+  'wakfu': async () => (await import('./sources/wakfu')).wakfu(),
   'destiny-2': async () => (await import('./sources/destiny')).destiny2(),
 }
 

@@ -10,6 +10,8 @@ import { summonersWar } from './summoners-war-sky-arena'
 import { epicSeven } from './epic-seven'
 import { darkSouls3 } from './dark-souls-iii'
 import { lordsOfTheFallen } from './lords-of-the-fallen-2023'
+import { dofus } from './dofus'
+import { wakfu } from './wakfu'
 
 export type Quick = Pick<Spec, 'title' | 'category' | 'objective' | 'equip' | 'summary' | 'when'> & Partial<Pick<Spec, 'avoid' | 'adapt' | 'inputs' | 'slots' | 'pool' | 'allocate' | 'limits'>>
 export interface GameBuilds {
@@ -29,4 +31,6 @@ export const GAMES: Record<string, GameBuilds> = {
   'epic-seven': epicSeven,
   'dark-souls-iii': darkSouls3,
   'lords-of-the-fallen-2023': lordsOfTheFallen,
+  'dofus': dofus,
+  'wakfu': wakfu,
 }

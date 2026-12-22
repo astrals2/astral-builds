@@ -137,3 +137,41 @@ describe('Lords of the Fallen (2023)', () => {
   })
   it('refuses a shield while two-handing', () => expect(errors(lotf({ weapon: 'ancestors-sword', shield: dataset('lords-of-the-fallen-2023').items.find((i) => i.kind === 'shield')!.id }, { two_handed: true }))).toEqual(['shield']))
 })
+
+describe('Dofus', () => {
+  const dofus = (slots: Record<string, string>, inputs = {}) => run('dofus', { class: 'class-iop', ...slots }, inputs)
+  const item = (id: string) => dataset('dofus').items.find((i) => i.id === id)!
+  it('starts from the base values of a level 200 character', () => {
+    const m = dofus({}).result.metrics
+    expect(m.ap).toBe(7); expect(m.mp).toBe(3); expect(m.hp).toBe(1050)
+  })
+  it('gives the bonus of the highest set step only', () => {
+    const m = dofus({ hat: 'gobball-headgear', cape: 'gobball-cape' }, { level: 200 }).result.metrics, set = dataset('dofus').aux.sets as Record<string, { bonuses: Record<string, Record<string, number>> }>
+    const two = set[String(item('gobball-cape').data!.set)]!.bonuses['2']!
+    expect(m.strength).toBe((item('gobball-headgear').stats.strength ?? 0) + (item('gobball-cape').stats.strength ?? 0) + (two.strength ?? 0))
+  })
+  it('limits the points and counts what they cost', () => {
+    expect(dofus({}, { points_strength: 398 }).issues.filter((i) => i.level === 'error')).toEqual([])
+    expect(dofus({}, { points_strength: 399 }).issues.filter((i) => i.level === 'error')).toHaveLength(1)
+  })
+  it('refuses an item whose condition is not met', () => {
+    const it = dataset('dofus').items.find((i) => i.kind === 'weapon' && (i.data!.conditions as string[][] | undefined)?.some((c) => c[0] === 'strength' && c[1] === '>'))!
+    expect(errors(dofus({ weapon: it.id }))[0]).toBe('weapon')
+  })
+})
+
+describe('Wakfu', () => {
+  const items = () => dataset('wakfu').items
+  it('counts mastery in N elements only for that many elements', () => {
+    const three = items().find((i) => i.name === 'Primitive Headgear' && i.stats.mastery_three === 272)!, slots = { head: three.id }
+    expect(run('wakfu', slots, { elements: 3 }).result.metrics.mastery).toBe(272)
+    const two = items().find((i) => i.name === 'Wingulet' && i.stats.mastery_two === 244)!
+    expect(run('wakfu', { neck: two.id }, { elements: 3 }).result.metrics.mastery).toBe(0); expect(run('wakfu', { neck: two.id }, { elements: 2 }).result.metrics.mastery).toBe(244)
+  })
+  it('gives base values for the level', () => { const m = run('wakfu', {}, { level: 100 }).result.metrics; expect(m.hp).toBe(1000); expect(m.ap).toBe(6); expect(m.crit).toBe(3) })
+  it('allows one relic, one epic and no off-hand beside a two-handed weapon', () => {
+    const relics = items().filter((i) => i.type?.startsWith('Relic') && ['head', 'chest'].includes(i.kind)), a = relics.find((i) => i.kind === 'head')!, b = relics.find((i) => i.kind === 'chest')!
+    expect(errors(run('wakfu', { head: a.id, chest: b.id }))).toHaveLength(1)
+    expect(errors(run('wakfu', { weapon: items().find((i) => i.kind === 'weapon-two-handed')!.id, offhand: items().find((i) => i.kind === 'offhand')!.id }))).toContain('offhand')
+  })
+})
