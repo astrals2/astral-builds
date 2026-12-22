@@ -1,0 +1,46 @@
+{
+  "slug": "assassins-creed-valhalla",
+  "name": "Assassin's Creed Valhalla",
+  "section": "Action RPGs and Soulslikes",
+  "source": {
+    "name": "Assassin's Creed Wiki, weapon tables",
+    "url": "https://assassinscreedwiki.accesstheanimus.com/wiki/Assassin%27s_Creed_Wiki:CST/Weapons",
+    "licence": "CC BY-SA 4.0 (page footer; the wiki's copyright page also names GFDL 1.2 or later). Assassin's Creed © Ubisoft",
+    "reliability": "medium",
+    "notes": "Tables written by wiki editors. They do not state the upgrade level of the values. Not checked against the game."
+  },
+  "stats": {
+    "attack": "Attack",
+    "speed": "Speed",
+    "stun": "Stun",
+    "crit": "Crit Pre",
+    "headshot": "Headshot damage"
+  },
+  "tables": [
+    {
+      "kind": "melee", "label": "Melee weapons",
+      "url": "https://assassinscreedwiki.accesstheanimus.com/api.php?action=parse&page=Assassin%27s_Creed_Wiki:CST/Weapons&prop=wikitext&format=json",
+      "format": "wikitable", "id": "Name", "name": "Name",
+      "stats": { "attack": "Atk", "speed": "Spd", "stun": "Stun", "crit": "Crit Pre" },
+      "acquisition": "Availability",
+      "where": { "era": ["Viking Expansion Europe (9th century)"], "section": ["Atgeir", "Bearded Axe", "Dane Axe", "Flail", "Great Sword", "Hammer", "Short blades", "Spear", "Sword", "Scythes", "Sickles"] }
+    },
+    {
+      "kind": "bow", "label": "Bows",
+      "url": "https://assassinscreedwiki.accesstheanimus.com/api.php?action=parse&page=Assassin%27s_Creed_Wiki:CST/Weapons&prop=wikitext&format=json",
+      "format": "wikitable", "id": "Name", "name": "Name",
+      "stats": { "attack": "Atk", "speed": "Spd", "stun": "Stun", "crit": "Crit Pre", "headshot": "Hd Shot" },
+      "acquisition": "Availability",
+      "where": { "era": ["Viking Expansion Europe (9th century)"], "section": ["Hunter Bow", "Light Bow", "Predator Bow"] }
+    }
+  ],
+  "slots": [
+    { "id": "melee", "label": "Melee weapon", "kind": "melee" },
+    { "id": "bow", "label": "Bow", "kind": "bow" }
+  ],
+  "limitations": [
+    "One melee weapon and one bow only: a second weapon, shields, armor, skills, abilities and runes are not included.",
+    "The source does not state the upgrade level of the values.",
+    "The numbers of the two weapons are added to compare them; only one is in hand at a time."
+  ]
+}
