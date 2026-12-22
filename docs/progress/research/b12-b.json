@@ -1,0 +1,83 @@
+{
+  "batch": "b12-b",
+  "date": "2026-12-22",
+  "games": ["the-elder-scrolls-iii-morrowind", "the-elder-scrolls-iv-oblivion"],
+  "outcome": "no licensed machine-readable item table found; no recipe written",
+  "constraints": {
+    "bash": "denied in this run, so downloads via scripts/expansion/get.ts were not possible; WebFetch used for checks",
+    "uesp": "en.uesp.net robots.txt disallows ClaudeBot and Claude-Web and disallows all AI crawlers (Disallow: /). UESP was not fetched."
+  },
+  "candidates": [
+    {
+      "name": "OAAB-Modding/Data",
+      "url": "https://github.com/OAAB-Modding/Data",
+      "game": "morrowind",
+      "licence": "unclear: page lists Attribution and Non-Commercial terms, resembling CC BY-NC, but no named licence",
+      "machine_readable_items": false,
+      "verdict": "rejected: no JSON/CSV/YAML stat tables visible; licence not confirmed"
+    },
+    {
+      "name": "Nonsurplused/AATL",
+      "url": "https://github.com/Nonsurplused/AATL",
+      "game": "morrowind",
+      "licence": "unnamed: original AATL assets free to modify and reupload with credit; non-AATL assets need additional permission",
+      "machine_readable_items": false,
+      "verdict": "rejected: no stat files visible; mixed licence"
+    },
+    {
+      "name": "loot/oblivion",
+      "url": "https://github.com/loot/oblivion",
+      "game": "oblivion",
+      "licence": "CC0-1.0",
+      "machine_readable_items": false,
+      "verdict": "rejected: contains only masterlist.yaml (LOOT plugin load rules), no item stats"
+    },
+    {
+      "name": "pStyl3/oblivion",
+      "url": "https://github.com/pStyl3/oblivion",
+      "game": "oblivion",
+      "licence": "unnamed (fork of loot/oblivion)",
+      "machine_readable_items": false,
+      "verdict": "rejected: same LOOT masterlist content"
+    },
+    {
+      "name": "Isvvc/xEdit-Armor-Export",
+      "url": "https://github.com/Isvvc/xEdit-Armor-Export",
+      "game": "skyrim",
+      "licence": "none shown",
+      "machine_readable_items": false,
+      "verdict": "rejected: Skyrim scripts; JSON output is generated, not shipped"
+    },
+    {
+      "name": "EKl40/OBRem_IDs",
+      "url": "https://github.com/EKl40/OBRem_IDs",
+      "game": "oblivion-remastered (not the original Oblivion)",
+      "licence": "LICENSE file present, type not shown",
+      "machine_readable_items": false,
+      "verdict": "rejected: wrong game; only HTML and README visible at top level"
+    },
+    {
+      "name": "RoyalCities/Elder_Scrolls_Wiki_Dataset (Hugging Face)",
+      "url": "https://huggingface.co/datasets/RoyalCities/Elder_Scrolls_Wiki_Dataset",
+      "game": "morrowind, oblivion",
+      "licence": "CC BY-SA 2.5 (as listed)",
+      "machine_readable_items": false,
+      "verdict": "not downloaded: JSONL of wiki text scraped from UESP, not a stat table; provenance conflicts with UESP robots.txt"
+    },
+    {
+      "name": "UESP Morrowind Item Table / Tamriel Data / Fandom Items (Morrowind)",
+      "url": "https://en.uesp.net/morrow/hints/mwitemtable.shtml",
+      "game": "morrowind",
+      "licence": "UESP wiki text, CC BY-SA in general; not confirmed in results",
+      "machine_readable_items": false,
+      "verdict": "not fetched: UESP disallows AI crawlers; Fandom item page not checked"
+    }
+  ],
+  "limitations": [
+    "Morrowind: no licensed JSON/CSV/YAML item table with damage, armour rating, weight or value was confirmed.",
+    "Oblivion: no licensed item-stat table was confirmed; the only permissive (CC0) Oblivion repo holds LOOT load-order data.",
+    "OpenMW (GPL-3.0) is the engine and does not ship item stat data; its parsers in source code are not data tables.",
+    "Next options: a human-provided export from the user's own game files (ESM parsed with a permissively licensed tool), or permission from UESP to use its tables."
+  ],
+  "recipes_written": []
+}

@@ -62,6 +62,7 @@ const SOURCES: Record<string, () => Promise<GameDataset>> = {
   'punishing-gray-raven': async () => (await import('./sources/punishing-gray-raven')).punishingGrayRaven(),
   'mu-online': async () => (await import('./sources/mu-online')).muOnline(),
   'ultima-online': async () => (await import('./sources/ultima-online')).ultimaOnline(),
+  diablo: async () => (await import('./sources/diablo')).diablo(),
   ...pokemonSources,
   ...recipeSources,
   'destiny-2': async () => (await import('./sources/destiny')).destiny2(),

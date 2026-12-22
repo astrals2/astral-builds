@@ -1,0 +1,62 @@
+{
+  "batch": "b12-a",
+  "date": "2026-12-22",
+  "bash": "denied in this run; all fetches via WebFetch, so row counts are model-read, not byte-verified",
+  "games": {
+    "diablo": {
+      "status": "candidate, licence not clear for data; no recipe written",
+      "source": {
+        "name": "DevilutionX",
+        "repo": "https://github.com/diasurgical/devilutionX",
+        "branch": "master",
+        "commit": "not shown by WebFetch",
+        "files": {
+          "itemdat": "https://raw.githubusercontent.com/diasurgical/devilutionX/master/assets/txtdata/items/itemdat.tsv",
+          "unique_itemdat": "https://raw.githubusercontent.com/diasurgical/devilutionX/master/assets/txtdata/items/unique_itemdat.tsv",
+          "prefixes": "assets/txtdata/items/item_prefixes.tsv",
+          "suffixes": "assets/txtdata/items/item_suffixes.tsv"
+        },
+        "format": "TSV (tab-separated; recipe.ts does not support TSV)",
+        "itemdat_columns": ["id", "dropRate", "class", "equipType", "cursorGraphic", "itemType", "uniqueBaseItem", "name", "shortName", "minMonsterLevel", "durability", "minDamage", "maxDamage", "minArmor", "maxArmor", "minStrength", "minMagic", "minDexterity", "specialEffects", "miscId", "spell", "usable", "value"],
+        "itemdat_rows": "168 (model count)",
+        "unique_itemdat_columns": ["name", "cursorGraphic", "uniqueBaseItem", "minLevel", "value", "power0", "power0.value1", "power0.value2", "...up to power5.value2"],
+        "unique_itemdat_rows": "90 (model count)",
+        "licence": {
+          "file": "https://raw.githubusercontent.com/diasurgical/devilutionX/master/LICENSE.md",
+          "name": "Sustainable Use License, Version 1.0",
+          "summary": "Use, copy, distribute and make derivatives only for internal business, non-commercial or personal use; distribution only free of charge and for non-commercial purposes; licence notices must be kept; terminates on violation. Says nothing about game assets or Blizzard copyright; 'software' is defined to include any portion of it, so assets are covered only by implication.",
+          "concern": "Not an OSI licence. Covers the code by name; the Diablo data is Blizzard's and the licence does not say it grants rights to it. Needs a decision before use."
+        }
+      },
+      "limitations": ["Data licence unclear for Blizzard-owned tables", "TSV not supported by recipe format", "Numbers not byte-verified in this run"]
+    },
+    "diablo-ii": {
+      "status": "no classic-only licensed source confirmed; no recipe written",
+      "rejected": [
+        {
+          "source": "blizzhackers/d2data",
+          "url": "https://github.com/blizzhackers/d2data",
+          "reason": "README says files are from the D2R CASC data, so it is Resurrected, not classic 1.14. Licence MIT (https://raw.githubusercontent.com/blizzhackers/d2data/master/LICENSE, Copyright (c) 2020 blizzhackers). Already used for diablo-ii-resurrected."
+        },
+        {
+          "source": "MephisTools/node-diablo2-data",
+          "url": "https://github.com/MephisTools/node-diablo2-data",
+          "licence": "MIT, Copyright (c) 2019 Louis Beaumont (https://raw.githubusercontent.com/MephisTools/node-diablo2-data/master/LICENSE); README does not say the MIT covers the data",
+          "data_folders": {
+            "bnet_1.14b": "contains only a placeholder file 'fillme'; no classic data",
+            "pod_1.13d": "real txt tables (weapons.txt, armor.txt, uniqueitems.txt, itemstatcost.txt, etc.), tab-separated, about 160 columns in weapons.txt; expansion-era 1.13d, not 1.14"
+          },
+          "pod_1.13d_weapons_raw": "https://raw.githubusercontent.com/MephisTools/node-diablo2-data/master/data/pod_1.13d/weapons.txt",
+          "reason": "Version is 1.13d, not 1.14; data origin and copyright not stated; row counts not verified."
+        },
+        {
+          "source": "OpenDiablo2/OpenDiablo2",
+          "url": "https://github.com/OpenDiablo2/OpenDiablo2",
+          "reason": "GPL-3.0 code, but ships no game data (user supplies MPQ)."
+        }
+      ],
+      "next_step": "Find a repo with explicit licence covering 1.14 txt tables, or accept the d2data D2R data as a different game."
+    }
+  },
+  "wiki_gg": "not fetched"
+}

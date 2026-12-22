@@ -846,6 +846,22 @@ describe('Lineage II', () => {
   })
 })
 
+describe('Diablo', () => {
+  const base = 'uniqueBaseItem\tname\titemType\tequipType\tdropRate\tminDamage\tmaxDamage\tminArmor\tmaxArmor\tminStrength\tminMagic\tminDexterity\nAXE\tAxe\tAxe\tTwo-handed\t1\t4\t12\t0\t0\t22\t0\t0\nCAP\tCap\tHelm\tHelm\t1\t0\t0\t1\t3\t100\t0\t0\n'
+  const unique = 'name\tuniqueBaseItem\tpower0\tpower0.value1\tpower0.value2\tpower1\tpower1.value1\tpower1.value2\nTest Axe\tAXE\tDAMP\t100\t100\tSTR_CURSE\t5\t10\n'
+  const max = (str: number) => `Attribute\tValue\nmaxStr\t${str}\nmaxMag\t50\nmaxDex\t60\n`
+  it('gives a unique the numbers of its base item and its powers at the best roll', async () => {
+    const { diabloItems } = await import('../../scripts/ingest/sources/diablo')
+    const items = diabloItems(base, unique, { warrior: max(250), rogue: max(55), sorcerer: max(45) }, 'u')
+    expect(items.find((i) => i.id === 'test-axe')).toMatchObject({ stats: { damage_min: 4, damage_max: 12, damage_pct: 100, str: -5 }, data: { twoHanded: true, classes: ['warrior', 'rogue', 'sorcerer'] } })
+    expect(items.find((i) => i.id === 'cap')!.data!.classes).toEqual(['warrior'])
+  })
+  it('does not give a shield to a two-handed weapon', () => {
+    const items = dataset('diablo').items, two = items.find((i) => i.kind === 'weapon' && i.data!.twoHanded)!, shield = items.find((i) => i.kind === 'shield')!
+    expect(errors(run('diablo', { class: 'warrior', weapon: two.id, shield: shield.id }))).not.toEqual([])
+  })
+})
+
 describe('Pokémon main series', () => {
   it('counts damage against every type, with the bonus for the same type', () => {
     const r = run('pokemon-red-blue-yellow', { pokemon: 'charizard', 'move-1': 'flamethrower' })

@@ -1,0 +1,51 @@
+{
+  "batch": "b12-d",
+  "date": "2026-12-22",
+  "games": {
+    "diablo-immortal": {
+      "status": "no_licensed_source_found",
+      "recipes_written": false,
+      "checked": [
+        {
+          "source": "https://github.com/blizzhackers/d4data",
+          "result": "Rejected. Diablo 4 data, not Diablo Immortal. Archived read-only 2024-07-04. README says parsing code is community MIT-style code but 'all direct game assets remain property of Blizzard'. Licence does not clearly cover the data."
+        },
+        {
+          "source": "GitHub repository search for 'diablo immortal' json",
+          "result": "No results returned by the unauthenticated search page. Not conclusive."
+        },
+        {
+          "source": "https://diabloimmortal.wiki.fextralife.com",
+          "result": "Rejected. Commercial wiki with no open licence stated in the sources checked."
+        }
+      ]
+    },
+    "torchlight-iii": {
+      "status": "no_licensed_source_found",
+      "recipes_written": false,
+      "checked": [
+        {
+          "source": "https://github.com/aclinia/torchlight-of-building",
+          "result": "Rejected. Covers Torchlight Infinite, not Torchlight III. MIT licence (LICENSE.txt), but game differs."
+        },
+        {
+          "source": "https://torchlight.fandom.com",
+          "result": "Rejected. Covers Torchlight I/II. robots.txt returned HTTP 403, so AI-agent access cannot be confirmed. Wiki page returned HTTP 402. Fandom licence not verified on this site."
+        },
+        {
+          "source": "https://strategywiki.org/wiki/Torchlight/Item_index",
+          "result": "Rejected. Covers original Torchlight. Licence and terms not checked; strategy guide site, not an open-licence data source."
+        },
+        {
+          "source": "GitHub repository search for 'torchlight iii' json",
+          "result": "No results returned by the unauthenticated search page. Not conclusive."
+        }
+      ]
+    }
+  },
+  "notes": [
+    "No GitHub repository with a LICENSE and Torchlight III or Diablo Immortal item/skill tables was found.",
+    "No recipes written. Nothing in src/games/recipes was created.",
+    "Authenticated GitHub search (gh CLI) would be needed to settle the repo-search gaps."
+  ]
+}

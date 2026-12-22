@@ -1,0 +1,66 @@
+{
+  "batch": "b12-c",
+  "date": "2026-12-22",
+  "games": {
+    "crowfall": {
+      "status": "partial",
+      "found": [
+        {
+          "repo": "https://github.com/Crowcaine/crowfall-data",
+          "licence": "MIT (LICENSE file: 'MIT License', Copyright (c) 2021 Filipe Araujo)",
+          "licence_verified_via": "https://raw.githubusercontent.com/Crowcaine/crowfall-data/master/LICENSE",
+          "tables": "data/powers/*.js (powers/skills, one file per power; listing truncated after 15 entries, total not counted); also data/classes, domains, majors, minors, promotions, races, stats, talents",
+          "format": "JavaScript modules, not JSON/CSV/YAML",
+          "sample_verified": "https://raw.githubusercontent.com/Crowcaine/crowfall-data/master/data/powers/absolution.js : id absolution, version 6.540, instant cast, 9 s cooldown, 132 mana, range 25, 195 fire damage rising to 444 by sin stacks",
+          "limitations": "Licence covers the repository's compiled data and code, not Crowfall's game content or names, which remain the rights of their owner. Data is JS, so a recipe table would need conversion; no items table found."
+        },
+        {
+          "repo": "https://github.com/zenosuke/crowfallData",
+          "licence": "MIT (LICENSE file: 'MIT License', Copyright (c) 2017 Scree)",
+          "licence_verified_via": "https://raw.githubusercontent.com/zenosuke/crowfallData/master/LICENSE",
+          "tables": "data/class, data/disciplines, data/powers, data/race (directories; contents not read, a guessed raw path returned 404)",
+          "format": "Description says JSON objects per recipe, race, class, power, discipline; files not verified",
+          "limitations": "Last updated 2017; no item table; unverified files."
+        }
+      ],
+      "blocked_or_rejected": [
+        "Other GitHub repos in search (Daeloc/CrowfallData, ootuskaai/CrowFallData): no licence shown; not fetched further.",
+        "github.com/search results for crowfall were fetched; no licence on the search page itself."
+      ]
+    },
+    "shroud-of-the-avatar": {
+      "status": "no table",
+      "found": [
+        {
+          "source": "https://sotawiki.org/sota/SotA_Wiki (formerly sotawiki.net, 301 redirect)",
+          "licence": "CC BY 3.0 ('Content is available under Creative Commons Attribution unless otherwise noted')",
+          "robots": "https://sotawiki.org/robots.txt: User-agent * with only Disallow on index.php, api.php, rest.php, Special pages; no AI-crawler rule",
+          "content": "Prose wiki pages (skills, adventuring, sigils); no structured item or skill table seen"
+        }
+      ],
+      "blocked_or_rejected": [
+        "No GitHub data repo found in search."
+      ]
+    },
+    "mir4": {
+      "status": "none found",
+      "found": [],
+      "blocked_or_rejected": [
+        "github.com/userXinos/HadesSpace: AGPL-3.0, but it parses tables for Hades' Star, not MIR4. Rejected as not MIR4 data.",
+        "GamingOnLinux lists MIR4 as proprietary; extracted data is not freely licensed.",
+        "GameWith MIR4 guide pages: copyright notice, no open licence found. Not used."
+      ]
+    },
+    "night-crows": {
+      "status": "none found",
+      "found": [],
+      "blocked_or_rejected": [
+        "github.com/Night-Crows organisation returned 404 on WebFetch.",
+        "Search results were unrelated games or store pages."
+      ]
+    }
+  },
+  "recipes_written": [],
+  "recipe_note": "No recipe JSON written: the only licensed tables are JS skill files, not an item table in the recipe.ts format.",
+  "wiki_gg": "Not accessed."
+}

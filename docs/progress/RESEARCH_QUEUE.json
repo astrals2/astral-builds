@@ -568,123 +568,126 @@
   "name": "Dragon Nest",
   "state": "Researching",
   "reason": "Repositories found are tools (dn-tools MIT, dnutils GPL-3.0) with no data tables seen; Fandom answered 403.",
-  "attempts": 1
+  "attempts": 2
  },
  {
   "slug": "elsword",
   "name": "Elsword",
   "state": "Researching",
   "reason": "Elwiki answered 403 for robots.txt and licence pages; no licensed data repository found.",
-  "attempts": 1
+  "attempts": 2
  },
  {
   "slug": "shaiya",
   "name": "Shaiya",
   "state": "Researching",
   "reason": "7Power/Origin (MIT) does not state the origin of its item data; its src/ and the GPLv2 skill planner were not opened.",
-  "attempts": 1
+  "attempts": 2
  },
  {
   "slug": "priston-tale",
   "name": "Priston Tale",
   "state": "Researching",
   "reason": "Only item database found (itch.io blueprint) has no licence and copies wiki.priston.com.br, which answered 403.",
-  "attempts": 1
+  "attempts": 2
  },
  {
   "slug": "knight-online",
   "name": "Knight Online",
   "state": "Researching",
   "reason": "Open-KO answered HTTP 451; KOServer and fan sites have no licence.",
-  "attempts": 1
+  "attempts": 2
  },
  {
   "slug": "metin2",
   "name": "Metin2",
   "state": "Researching",
   "reason": "Gameforge wiki states no licence; no licensed item table found.",
-  "attempts": 1
+  "attempts": 2
  },
  {
   "slug": "tarisland",
   "name": "Tarisland",
   "state": "Researching",
   "reason": "No datamine, fan wiki or open data export found.",
-  "attempts": 1
+  "attempts": 2
  },
  {
   "slug": "blue-protocol",
   "name": "Blue Protocol",
   "state": "Researching",
   "reason": "No datamine, fan wiki or open data export found.",
-  "attempts": 1
+  "attempts": 2
  },
  {
   "slug": "phantasy-star-online-2",
   "name": "Phantasy Star Online 2",
   "state": "Researching",
   "reason": "No repository with a licensed item table found; Fandom robots.txt answered 403.",
-  "attempts": 1
+  "attempts": 2
  },
  {
   "slug": "crowfall",
   "name": "Crowfall",
-  "state": "Pending",
-  "reason": "No source checked yet."
+  "state": "Researching",
+  "reason": "Crowcaine/crowfall-data (MIT) has one JavaScript file per power and no item table. Needs a reader for those files. See research/b12-c.json.",
+  "attempts": 1
  },
  {
   "slug": "shroud-of-the-avatar",
   "name": "Shroud of the Avatar",
-  "state": "Pending",
-  "reason": "No source checked yet."
+  "state": "Researching",
+  "reason": "sotawiki.org is CC BY 3.0, but its pages are prose, not tables. See research/b12-c.json.",
+  "attempts": 1
  },
  {
   "slug": "mir4",
   "name": "MIR4",
-  "state": "Pending",
-  "reason": "No source checked yet."
+  "state": "Researching",
+  "reason": "No licensed data found. See research/b12-c.json.",
+  "attempts": 1
  },
  {
   "slug": "night-crows",
   "name": "Night Crows",
-  "state": "Pending",
-  "reason": "No source checked yet."
- },
- {
-  "slug": "diablo",
-  "name": "Diablo",
-  "state": "Pending",
-  "reason": "No source checked yet."
+  "state": "Researching",
+  "reason": "No data found. See research/b12-c.json.",
+  "attempts": 1
  },
  {
   "slug": "diablo-ii",
   "name": "Diablo II",
-  "state": "Pending",
-  "reason": "No source checked yet."
+  "state": "Researching",
+  "reason": "MephisTools/node-diablo2-data (MIT) has LoD 1.13d txt tables in data/pod_1.13d/, but its README does not say the licence covers the data. blizzhackers/d2data is Resurrected, already used. See research/b12-a.json.",
+  "attempts": 1
  },
  {
   "slug": "diablo-immortal",
   "name": "Diablo Immortal",
-  "state": "Pending",
-  "reason": "No source checked yet."
+  "state": "Researching",
+  "reason": "No licensed data found. See research/b12-d.json.",
+  "attempts": 1
  },
  {
   "slug": "torchlight-iii",
   "name": "Torchlight III",
-  "state": "Pending",
-  "reason": "No source checked yet."
+  "state": "Researching",
+  "reason": "No licensed data found; the Fandom wiki refuses automated reading. See research/b12-d.json.",
+  "attempts": 1
  },
  {
   "slug": "the-elder-scrolls-iii-morrowind",
   "name": "The Elder Scrolls III: Morrowind",
-  "state": "Pending",
-  "reason": "No source checked yet."
+  "state": "Researching",
+  "reason": "No licensed item table found; UESP's robots.txt refuses AI agents. See research/b12-b.json.",
+  "attempts": 1
  },
  {
   "slug": "the-elder-scrolls-iv-oblivion",
   "name": "The Elder Scrolls IV: Oblivion",
-  "state": "Pending",
-  "reason": "No source checked yet."
+  "state": "Researching",
+  "reason": "No licensed item table found; UESP's robots.txt refuses AI agents. See research/b12-b.json.",
+  "attempts": 1
  },
  {
   "slug": "the-elder-scrolls-v-skyrim",

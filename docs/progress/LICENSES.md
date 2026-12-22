@@ -18,6 +18,7 @@ Game names and game data belong to their publishers. A repository licence covers
 | diablo-ii-resurrected | [d2data](https://github.com/blizzhackers/d2data) | MIT (code and files); game data © Blizzard Entertainment | 2026-12-22 |
 | diablo-iii | [d3planner](https://github.com/d07RiV/d3planner) | Apache-2.0 (code and files); game data © Blizzard Entertainment | 2026-12-22 |
 | diablo-iv | [Diablo4Companion](https://github.com/josdemmers/Diablo4Companion) | MIT (code and files); game data © Blizzard Entertainment | 2026-12-22 |
+| diablo | [DevilutionX](https://github.com/diasurgical/DevilutionX/tree/9c2c9388771be059df9e2ffd4c8fae636cd26199/assets/txtdata) | Sustainable Use License 1.0: non-commercial use only. Diablo © Blizzard Entertainment | 2026-12-22 |
 | dofus | [Dofus Forge](https://github.com/Wembie/dofus-forge) | MIT (code and files); game data © Ankama | 2026-12-22 |
 | dota-2 | [OpenDota dotaconstants](https://github.com/odota/dotaconstants) | MIT (code and files); game data © Valve | 2026-12-22 |
 | elden-ring | [elden-ring-weapon-calculator regulation data](https://github.com/ThomasJClark/elden-ring-weapon-calculator) | MIT | 2026-12-22 |

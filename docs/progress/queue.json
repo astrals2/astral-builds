@@ -1,4 +1,29 @@
 {
+ "diablo": {
+  "state": "Completed",
+  "reason": "DevilutionX item tables (Sustainable Use License 1.0, non-commercial). 15 builds."
+ },
+ "diablo-ii": {
+  "state": "Researching",
+  "reason": "MephisTools/node-diablo2-data (MIT) has LoD 1.13d txt tables in data/pod_1.13d/, but its README does not say the licence covers the data. blizzhackers/d2data is Resurrected, already used. See research/b12-a.json.",
+  "attempts": 1
+ },
+ "crowfall": {
+  "state": "Researching",
+  "reason": "Crowcaine/crowfall-data (MIT) has one JavaScript file per power and no item table. Needs a reader for those files. See research/b12-c.json.",
+  "attempts": 1
+ },
+ "shroud-of-the-avatar": {
+  "state": "Researching",
+  "reason": "sotawiki.org is CC BY 3.0, but its pages are prose, not tables. See research/b12-c.json.",
+  "attempts": 1
+ },
+ "mir4": { "state": "Researching", "reason": "No licensed data found. See research/b12-c.json.", "attempts": 1 },
+ "night-crows": { "state": "Researching", "reason": "No data found. See research/b12-c.json.", "attempts": 1 },
+ "diablo-immortal": { "state": "Researching", "reason": "No licensed data found. See research/b12-d.json.", "attempts": 1 },
+ "torchlight-iii": { "state": "Researching", "reason": "No licensed data found; the Fandom wiki refuses automated reading. See research/b12-d.json.", "attempts": 1 },
+ "the-elder-scrolls-iii-morrowind": { "state": "Researching", "reason": "No licensed item table found; UESP's robots.txt refuses AI agents. See research/b12-b.json.", "attempts": 1 },
+ "the-elder-scrolls-iv-oblivion": { "state": "Researching", "reason": "No licensed item table found; UESP's robots.txt refuses AI agents. See research/b12-b.json.", "attempts": 1 },
  "guild-wars-2": {
   "state": "Researching",
   "reason": "Official API works without a key, but ArenaNet's current terms could not be read (empty page, 403). Needs a reading of them before import.",

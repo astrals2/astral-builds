@@ -164,6 +164,17 @@
   "notes": "Names, texts and allowed classes of unique items and aspects. The file replaces the numbers in texts with #."
  },
  {
+  "game": "diablo",
+  "id": "devilutionx",
+  "name": "DevilutionX",
+  "url": "https://github.com/diasurgical/DevilutionX/tree/9c2c9388771be059df9e2ffd4c8fae636cd26199/assets/txtdata",
+  "type": "public_dataset",
+  "licence": "Sustainable Use License 1.0: non-commercial use only. Diablo © Blizzard Entertainment",
+  "reliability": "medium",
+  "verifiedAt": "2026-12-22",
+  "notes": "Item and class tables of an open-source re-implementation at commit 9c2c938877. They are not official game files."
+ },
+ {
   "game": "dofus",
   "id": "dofus-forge",
   "name": "Dofus Forge",

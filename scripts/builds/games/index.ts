@@ -52,6 +52,7 @@ import { demonsSouls } from './demons-souls'
 import { punishingGrayRaven } from './punishing-gray-raven'
 import { muOnline } from './mu-online'
 import { ultimaOnline } from './ultima-online'
+import { diablo } from './diablo'
 
 export type Quick = Pick<Spec, 'title' | 'category' | 'objective' | 'equip' | 'summary' | 'when'> & Partial<Pick<Spec, 'avoid' | 'adapt' | 'inputs' | 'slots' | 'pool' | 'allocate' | 'limits'>>
 export interface GameBuilds {
@@ -112,6 +113,7 @@ export const GAMES: Record<string, GameBuilds> = {
   'punishing-gray-raven': punishingGrayRaven,
   'mu-online': muOnline,
   'ultima-online': ultimaOnline,
+  diablo,
   ...pokemonBuilds,
   ...recipeBuilds,
 }

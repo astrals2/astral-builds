@@ -1,11 +1,11 @@
 # Progress
 
-- Games with builds: 63
-- Builds: 15551
-- Games in the catalogue: 117
-- Waiting: 483
+- Games with builds: 64
+- Builds: 15566
+- Games in the catalogue: 118
+- Waiting: 482
 - Blocked: 2
-- Last commit: d2affa2
+- Last commit: 92d8d97
 
 ## Builds per game
 
@@ -23,6 +23,7 @@
 - diablo-ii-resurrected: 160
 - diablo-iii: 143
 - diablo-iv: 206
+- diablo: 15
 - dofus: 100
 - dota-2: 356
 - elden-ring: 429
