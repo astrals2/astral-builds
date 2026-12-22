@@ -452,3 +452,35 @@ describe('Last Epoch', () => {
     expect(errors(le({ skill: one('Detonating Arrow').id, weapon: sword.id }))).toEqual(['weapon'])
   })
 })
+
+describe('Tower of Fantasy', () => {
+  const tof = (slots: Record<string, string>, inputs = {}) => run('tower-of-fantasy', slots, inputs)
+  it('counts resonance, traits and matrices for the element of the main weapon', () => {
+    // One Flame weapon: 60% critical rate at 50% critical damage and nothing else.
+    expect(tof({ 'weapon-1': 'cobalt-b' }).result.metrics.damage).toBeCloseTo(1.3, 6)
+    // Salidy's two pieces add 26% flame attack, four pieces 22% flame damage.
+    const two = tof({ 'weapon-1': 'cobalt-b', 'matrix-1-1': 'matrix-salidy' }).result.metrics, four = tof({ 'weapon-1': 'cobalt-b', 'matrix-1-1': 'matrix-salidy', 'matrix-1-2': 'matrix-salidy' }).result.metrics
+    expect(two.attack).toBeCloseTo(0.26, 6); expect(two.elemental).toBe(0); expect(four.elemental).toBeCloseTo(0.22, 6); expect(four.damage).toBeCloseTo(1.3 * 1.26 * 1.22, 6)
+    expect(tof({ 'weapon-1': 'tsubasa', 'matrix-1-1': 'matrix-salidy' }).result.metrics.attack).toBe(0)
+  })
+  it('counts the same matrix bonus once and reads stars', () => {
+    const slots = { 'weapon-1': 'cobalt-b', 'weapon-2': 'king', 'matrix-1-1': 'matrix-salidy' }
+    expect(tof({ ...slots, 'matrix-2-1': 'matrix-salidy' }).result.metrics.attack).toBe(tof(slots).result.metrics.attack)
+    expect(tof({ 'weapon-1': 'cobalt-b', 'matrix-1-1': 'matrix-salidy' }, { matrix_stars: 3 }).result.metrics.attack).toBeCloseTo(0.32, 6)
+  })
+  it('refuses two forms of one weapon', () => expect(errors(tof({ 'weapon-1': 'nola-altered', 'weapon-2': 'nola-flame-physical' }))).toEqual(['weapon-2']))
+})
+
+describe('Pokémon UNITE', () => {
+  const unite = (slots: Record<string, string>, inputs = {}) => run('pokemon-unite', { pokemon: 'venusaur', ...slots }, inputs)
+  it('adds held items to the stats of the level', () => {
+    const base = unite({}).result.metrics.sp_atk!
+    expect(unite({}, { level: 1 }).result.metrics.sp_atk).toBe(50)
+    expect(unite({ 'held-1': 'wise-glasses' }).result.metrics.main_attack).toBeCloseTo((base + 39) * 1.07, 6)
+    expect(unite({ 'held-1': 'sp-atk-specs' }, { goals: 6 }).result.metrics.main_attack).toBeCloseTo(base + 24 + 16 * 6, 6)
+  })
+  it('keeps moves to their Pokémon and one copy of each item', () => {
+    expect(unite({ 'move-1': 'venusaur-giga-drain', 'move-2': 'venusaur-solar-beam', 'held-1': 'energy-amplifier' }).result.metrics.moves_per_minute).toBeCloseTo((60 / 7 + 60 / 10) / 0.955, 6)
+    expect(errors(run('pokemon-unite', { pokemon: 'charizard', 'move-1': 'venusaur-giga-drain' }))).toEqual(['move-1']); expect(errors(unite({ 'held-1': 'leftovers', 'held-2': 'leftovers' }))).toEqual(['held-2'])
+  })
+})

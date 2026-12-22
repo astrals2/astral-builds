@@ -31,11 +31,13 @@ import { arcaneOdyssey } from './arcane-odyssey'
 import { neverwinter } from './neverwinter'
 import { oldSchoolRunescape } from './old-school-runescape'
 import { lastEpoch } from './last-epoch'
+import { towerOfFantasy } from './tower-of-fantasy'
+import { pokemonUnite } from './pokemon-unite'
 import { warframe } from './warframe'
 
 /** The only place that lists adapters. Adding a game means adding a line here. */
 export const adapters: Record<string, GameAdapter> = Object.fromEntries(
-  [eldenRing, monsterHunterWorld, monsterHunterWilds, warframe, genshinImpact, destiny2, helldivers2, leagueOfLegends, dota2, mobileLegends, honkaiStarRail, zenlessZoneZero, summonersWar, epicSeven, darkSouls3, lordsOfTheFallen, dofus, wakfu, monsterHunterRise, monsterHunterGenerationsUltimate, diablo2Resurrected, worldOfWarcraftClassic, pathOfExile, pathOfExile2, diablo3, diablo4, division2, darkSouls, darkSouls2, arcaneOdyssey, neverwinter, oldSchoolRunescape, lastEpoch].map((a) => [a.slug, a]),
+  [eldenRing, monsterHunterWorld, monsterHunterWilds, warframe, genshinImpact, destiny2, helldivers2, leagueOfLegends, dota2, mobileLegends, honkaiStarRail, zenlessZoneZero, summonersWar, epicSeven, darkSouls3, lordsOfTheFallen, dofus, wakfu, monsterHunterRise, monsterHunterGenerationsUltimate, diablo2Resurrected, worldOfWarcraftClassic, pathOfExile, pathOfExile2, diablo3, diablo4, division2, darkSouls, darkSouls2, arcaneOdyssey, neverwinter, oldSchoolRunescape, lastEpoch, towerOfFantasy, pokemonUnite].map((a) => [a.slug, a]),
 )
 export const getAdapter = (slug: string): GameAdapter | undefined => (Object.hasOwn(adapters, slug) ? adapters[slug] : undefined)
  
