@@ -55,3 +55,24 @@ Six findings graded minor were fixed too, because they affect honest numbers or 
 - Very long bracket sequences are slow in the Markdown reader (1.2 s for 40,000 characters; the limit is 20,000 for builds).
 - A build saved during an import is rechecked only at the next one.
 - The site starts without `RATE_LIMIT_SALT`, which weakens the pseudonyms.
+
+## Complete builds (2026-12-21)
+
+The owner asked for every published build to be complete. A build is complete when no empty slot is left that a legal item in the data could fill. `tests/unit/builds.test.ts` checks exactly that.
+
+| Step | Content |
+|---|---|
+| 1 | Test for completeness; delete the nine empty Destiny 2 builds, also from the database |
+| 2 | `completeBuild` in `src/core/optimizer.ts`: fill what the main search leaves empty, one stated reason at a time |
+| 3 | Monster Hunter: armour by defence; World moves to MHWorldData (MIT), which has Master Rank weapons |
+| 4 | Warframe: frame by effective health, with its mods, aura and arcanes; weapon arcane, stance and Exilus |
+| 5 | Genshin Impact: artifact main stats, substat rolls and four-piece sets |
+| 6 | Elden Ring: armour, talismans and ash of war |
+| 7 | Destiny 2: super, abilities, both aspects, every fragment, armour mods and exotics |
+| 8 | Regenerate, document, check |
+
+Rulings:
+
+- Each filled slot states why its item was chosen. When no number separates the options, the build says so. Cost if wrong: a pick that looks like a recommendation but is not one.
+- Helldivers 2 keeps no builds. The current datasets are CC BY-NC-SA, are copied from that wiki under another label, or were decrypted from the game client. Cost if wrong: one game without builds.
+- Elden Ring talismans come from patch 1.10 and leave out the expansion; no licensed source with later values was found. Cost if wrong: a stale talisman value.
