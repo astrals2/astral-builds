@@ -27,3 +27,6 @@
 - Batch 22: no source for any of the 20 games. Fandom refused `get.ts` (403) for the wikis tried, so CC BY-SA wiki tables, as used for the Assassin's Creed games, could not be checked. Owner may ask for permission.
 - Batch 22: Bash was denied to at least one scout (b22-b).
 - Batch 22: owner to decide whether the Underrail developer wiki (no stated licence) may be asked for permission.
+- Batch 23: no source for any of the 20 games. StrategyWiki disallows AI agents in `robots.txt`; do not fetch it without permission.
+- Batch 23: owner decisions on meowdb.com (asks for permission by email, Octopath), GPL-licensed tools that embed game data (FFTPatcher) and Data Crystal's `ai-train=no` (Final Fantasy X).
+- Batch 23: Bash was denied to at least one scout (b23-a).

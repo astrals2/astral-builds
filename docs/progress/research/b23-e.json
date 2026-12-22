@@ -1,0 +1,43 @@
+{
+  "batch": "b23-e",
+  "games": ["final-fantasy-xii", "final-fantasy-xiii"],
+  "date": "2026-12-22",
+  "method": "Four WebSearch rounds (weapon/armor datasets, GitHub datamining, open-licence dataset queries). get.ts downloads: github.com repo pages for davoodinator/ff12doc and FrozenSync/ffxiii-guide (HTML read for licence badge and description). raw.githubusercontent.com README and LICENSE URLs returned 404 on master and main. No wiki.gg page was fetched. Nothing was written to src/games/recipes.",
+  "results": {
+    "final-fantasy-xii": {
+      "state": "Researching",
+      "source": null,
+      "recipe_written": false,
+      "numbers_found": "None under a verified open licence.",
+      "reason": "davoodinator/ff12doc is a VBF file-format documentation repo (its page says 'FF12 Zodiac Age VBF Documentation') with no item or stat tables, and no licence badge or LICENSE link appeared in the cached repo page. The Steam thread mentions an item-data GitHub issue and license_data.bin, but no repository with a licence was located. A Camelot Herald item database (zip of JSON with weapon, armor and jewelry stats, updated 2019) names no game in the snippet and states no licence; it is likely Final Fantasy XI data and was not downloaded. Jegged, Fandom and wikiwiki.jp hold FFXII equipment tables but their licences were not verified and they were not collected from.",
+      "next": "Locate the GitHub item-data repository named in the Zodiac Age Steam thread and read its LICENSE file. If none declares a licence, leave null."
+    },
+    "final-fantasy-xiii": {
+      "state": "Researching",
+      "source": null,
+      "recipe_written": false,
+      "numbers_found": "None under a verified open licence.",
+      "reason": "FrozenSync/ffxiii-guide is a treasure-chest tracker; its cached repo page shows no licence badge and no weapon or accessory stat data. The search turned up no FFXIII datamining repository or CSV export. The XIV and XIVDATA projects found are for Final Fantasy XIV, not XIII, and FFXDataParser is for a different title. Jegged, Nexus Mods and Fandom pages hold FFXIII weapon data but carry no verified licence, and no numbers were taken from them.",
+      "next": "Search GitHub for an FFXIII repository that declares a licence and ships a data file. Otherwise leave null and ask the owner."
+    }
+  },
+  "urls_checked": [
+    "https://github.com/davoodinator/ff12doc (get.ts ok; no licence badge found; VBF docs only)",
+    "https://github.com/FrozenSync/ffxiii-guide (get.ts ok; no licence badge found; treasure-chest tracker)",
+    "https://raw.githubusercontent.com/davoodinator/ff12doc/master/README.md (404)",
+    "https://raw.githubusercontent.com/davoodinator/ff12doc/main/README.md (404)",
+    "https://raw.githubusercontent.com/FrozenSync/ffxiii-guide/master/LICENSE (404)",
+    "https://steamcommunity.com/app/595520/discussions/0/1700541698690214622/ (search result only)",
+    "https://www.camelotherald.com/article/official-item-database-download (search result only; likely FFXI)",
+    "https://jegged.com/Games/Final-Fantasy-XII/Equipment-and-Items/Armor (search result only; no licence seen)",
+    "https://jegged.com/Games/Final-Fantasy-XIII/Weapons/Gunblades/ (search result only; no licence seen)",
+    "https://www.nexusmods.com/finalfantasy13/about/stats (search result only)"
+  ],
+  "policy_notes": [
+    "No licensed JSON, CSV or YAML table with FFXII or FFXIII equipment numbers was found, so no src/games/recipes file was written.",
+    "A repository with no declared licence was not treated as open data.",
+    "Game data belongs to Square Enix; a fan-site or mod licence does not cover the numbers without a checked terms page.",
+    "wiki.gg was not used. Fandom and other fan-wiki pages were not collected from because their licences were not verified."
+  ],
+  "next": "Both games stay Researching. Owner decision needed on whether a non-wiki source with permission exists for either title."
+}

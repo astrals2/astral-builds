@@ -1,0 +1,49 @@
+{
+  "batch": "b23-b",
+  "games": ["shadowrun-returns", "valkyria-chronicles", "valkyria-chronicles-4"],
+  "date": "2026-12-22",
+  "method": "WebSearch (six queries). get.ts downloads: robots.txt for valkyria.fandom.com and shadowrun.fandom.com (both HTTP 403); a Google Sheets CSV export (fetched, content reviewed); raw LICENSE of JamesB192/Shadowrun-Unlimited-rip on main and master (both 404). wiki.gg not used. No recipe written for any game.",
+  "results": {
+    "shadowrun-returns": {
+      "state": "Researching",
+      "source": null,
+      "recipe_written": false,
+      "numbers_found": "None under a verified licence.",
+      "reason": "Shadowrun Returns is a Harebrained Schemes game with Paradox as publisher; its game files are under the publisher's commercial EULA, and no open data licence was found. Shadow-Tune (Van-Ziegelstein) is a music-resource editing tool, not a data table. The Shadowrun Unlimited rip repo (JamesB192) is a Dragonfall user-content fork whose LICENSE could not be fetched, and a 'rip' is extracted game content, so it is not cleared. The Fandom Shadowrun wiki (shadowrun.fandom.com) has robots.txt returning 403, so its licence and robots rules could not be checked. Catalyst Game Labs' fan-use policy was not found in search results, so the tabletop Shadowrun rules are not cleared either.",
+      "next": "Owner decision needed. Find Catalyst's written community-use terms (store or Holostreets/DriveThruRPG pages) and a data-only repo that states its own licence. Fandom robots check needs a route that is allowed."
+    },
+    "valkyria-chronicles": {
+      "state": "Researching",
+      "source": null,
+      "recipe_written": false,
+      "numbers_found": "None under a verified licence.",
+      "reason": "The Valkyria Wiki (valkyria.fandom.com) holds per-unit and per-weapon stat pages, but its robots.txt returned 403, so its licence and robots rules could not be checked; Fandom CC BY-SA is not confirmed here. A community Google Sheet of weapon data (contributors listed) was downloaded and reviewed: its item names (for example Prinny Staff, Makai Wars, Overlord Armor, Medal of Unworth) match Disgaea, not Valkyria Chronicles, so it is not usable for this game. Its only licence statement is 'Please use this document and data however you like', which is not a named licence and is not used. Sega owns the game data; no open licence for it was found.",
+      "next": "Owner decision needed on the Valkyria Wiki licence and robots access. Re-check the Google Sheet owner for a named licence, and confirm it is Valkyria data before any use."
+    },
+    "valkyria-chronicles-4": {
+      "state": "Researching",
+      "source": null,
+      "recipe_written": false,
+      "numbers_found": "None under a verified licence.",
+      "reason": "Same as valkyria-chronicles: the Valkyria Wiki's VC4 pages (for example Zaiga/VC4 and Sniper_Rifles_(VC4)) carry stats, but robots.txt is unreadable (403) and the licence is unconfirmed. No GitHub JSON or CSV dataset for VC4 was found. Nexus Mods 'stats' page is download statistics, and OpenCritic exports are review metadata; neither is game data. The same Google Sheet does not match VC4. Gameplay guides are not structured data.",
+      "next": "Same owner decision as valkyria-chronicles. A GitHub search for a VC4 data repo with its own LICENSE file would be the next cheap check."
+    }
+  },
+  "urls_checked": [
+    "https://valkyria.fandom.com/robots.txt (403)",
+    "https://shadowrun.fandom.com/robots.txt (403)",
+    "https://docs.google.com/spreadsheets/d/1Py7Syr8l8v086j_mvJO4MYqvQRSbmpAc2PwCPoWyrGg/export?format=csv (fetched; Disgaea item names, not Valkyria)",
+    "https://raw.githubusercontent.com/JamesB192/Shadowrun-Unlimited-rip/master/LICENSE (404)",
+    "https://raw.githubusercontent.com/JamesB192/Shadowrun-Unlimited-rip/main/LICENSE (404)",
+    "https://github.com/Van-Ziegelstein/Shadow-Tune (search result only, music tool)",
+    "https://www.nexusmods.com/valkyriachronicles/about/stats (search result only, not data)",
+    "https://valkyria.fandom.com/wiki/Zaiga/VC4 (search result only, not fetched)"
+  ],
+  "policy_notes": [
+    "No table with numbers was found under a verified licence for any of the three games, so no src/games/recipes file was written.",
+    "Fandom wikis were not used for numbers while their robots.txt is unreadable (403).",
+    "The Google Sheet is labelled as Valkyria but contains Disgaea item names; it is not used for either Valkyria game. Its 'use however you like' note is not a named licence.",
+    "Tool and code repos (Shadow-Tune) and extracted game content (rip repos) are not treated as data licences."
+  ],
+  "next": "All three games stay Researching. Owner decision needed on Fandom licence and robots access for Valkyria and Shadowrun, and on Catalyst's community-use terms."
+}

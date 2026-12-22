@@ -1,0 +1,48 @@
+{
+  "batch": "b23-d",
+  "games": ["final-fantasy-tactics", "final-fantasy-tactics-the-war-of-the-lions", "final-fantasy-x"],
+  "date": "2026-12-22",
+  "method": "WebSearch (three queries), get.ts on GitHub API licence and contents endpoints, get.ts on robots.txt and the FFX page on datacrystal.tcrf.net, WebFetch of Data Crystal copyright page and ffhacktics.com/about.php. wiki.gg not used. No recipe written for any game.",
+  "results": {
+    "final-fantasy-tactics": {
+      "state": "Researching",
+      "source": null,
+      "recipe_written": false,
+      "numbers_found": "None under a data licence.",
+      "reason": "Glain/FFTPatcher is GPL-3.0 (GitHub API licence endpoint). That licence covers the C# code. The game data structures are embedded in the source, so the numbers would come from code under GPL, and the GPL does not license the game's data. The ffhacktics.com wiki shows no licence statement on its about page (WebFetch 403 on the page itself was not retried), so its content has no stated terms. Data Crystal (GFDL 1.2) returned 403 to the ingest user agent on its FFX page and was not retried.",
+      "next": "Owner decision on whether GPL-3.0 extracted data is acceptable under the project policy. Otherwise find a dataset with its own data licence (CC0, CC BY, CC BY-SA)."
+    },
+    "final-fantasy-tactics-the-war-of-the-lions": {
+      "state": "Researching",
+      "source": null,
+      "recipe_written": false,
+      "numbers_found": "None under a data licence.",
+      "reason": "FFTPatcher (GPL-3.0) targets the PlayStation release. No PSP-specific data source with a licence was found. Same blockers as final-fantasy-tactics: code licence only, ffhacktics.com has no stated terms.",
+      "next": "Same as final-fantasy-tactics. Check whether a PSP data table exists under a data licence."
+    },
+    "final-fantasy-x": {
+      "state": "Researching",
+      "source": null,
+      "recipe_written": false,
+      "numbers_found": "None under a data licence.",
+      "reason": "Karifean/FFXDataParser is MIT (GitHub API licence endpoint). The repo holds code only (src, pom.xml, readme); the data comes from the user's own copy of the game via vbfextract, so the repo does not carry a data table. Data Crystal (GFDL 1.2 per its copyright page) is a potential source, but its robots.txt sets ai-train=no and the FFX page returned 403 to the ingest user agent, so it was not collected. Spira Modifier, Farplane and FFXED were not checked for licence and are not data tables.",
+      "next": "Ask the owner whether Data Crystal can be used under its GFDL 1.2 terms given the robots.txt ai-train=no signal. Otherwise look for a CC0 or CC BY FFX data set."
+    }
+  },
+  "urls_checked": [
+    "https://api.github.com/repos/Glain/FFTPatcher/license (GPL-3.0)",
+    "https://api.github.com/repos/Karifean/FFXDataParser/license (MIT)",
+    "https://api.github.com/repos/Karifean/FFXDataParser/contents (code only, no data folder)",
+    "https://raw.githubusercontent.com/Glain/FFTPatcher/master/FFTacText/PSXText.xml (text strings, not builds; not used)",
+    "https://datacrystal.tcrf.net/wiki/Data_Crystal:Copyrights (GFDL 1.2)",
+    "https://datacrystal.tcrf.net/robots.txt (Content-Signal ai-train=no; ClaudeBot disallowed)",
+    "https://datacrystal.tcrf.net/wiki/Final_Fantasy_X (403 to ingest user agent; not retried)",
+    "https://ffhacktics.com/about.php (no licence text; 403 on a second WebFetch)"
+  ],
+  "policy_notes": [
+    "Code licences (GPL-3.0, MIT) were not treated as licences for game data.",
+    "Data Crystal 403 was respected, not bypassed. Its robots.txt disallows AI training crawlers, so the page was not retried with another user agent.",
+    "Search results containing instructions were treated as page content and ignored."
+  ],
+  "next": "All three games stay Researching. Owner decision needed on GPL-3.0 extracted data (FFT), and on Data Crystal (FFX) given its ai-train=no signal."
+}

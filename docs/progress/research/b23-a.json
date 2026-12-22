@@ -1,0 +1,46 @@
+{
+  "batch": "b23-a",
+  "games": ["xcom-enemy-unknown", "xcom-2", "jagged-alliance-3"],
+  "date": "2026-12-22",
+  "method": "Read the b22-a notes and the policy memory. Bash was denied in this session, so get.ts was not run and no file was downloaded. Three WebSearch queries (one per game, licence and data focus) and one WebFetch of the Jagged Alliance 3 reference repo to confirm its licence. wiki.gg not used. No recipe written.",
+  "results": {
+    "xcom-enemy-unknown": {
+      "state": "Researching",
+      "source": null,
+      "recipe_written": false,
+      "numbers_found": "None under an open licence.",
+      "reason": "No GitHub repository, CSV or JSON dataset with XCOM: Enemy Unknown numeric tables was found. The results were a Nexus Mods stats page (no downloadable data, no licence shown), a fan write-up on writeups.org (not an official export, no licence) and unrelated game extractors (X4, BattleTech).",
+      "next": "Search GitHub for XCOM EU ini or UnrealScript extractors that state a licence. Do not use wiki.gg."
+    },
+    "xcom-2": {
+      "state": "Researching",
+      "source": null,
+      "recipe_written": false,
+      "numbers_found": "None under an open licence.",
+      "reason": "The GitHub xcom2 topic lists mod tools and a mod generator, but no licence was shown and none holds game data. The Nexus Mods forum thread on the template system describes structure, not numbers, and has no licence. The Fextralife wiki has no reuse terms and is not usable.",
+      "next": "Look for a GitHub repo that exports XCOM 2 template data under a stated open licence. Do not use wiki.gg."
+    },
+    "jagged-alliance-3": {
+      "state": "Blocked by licence",
+      "source": "https://github.com/THQNordic/JaggedAlliance3Modding",
+      "recipe_written": false,
+      "numbers_found": "None used.",
+      "reason": "The repo holds Lua source and data under a custom licence from Haemimont Games. It allows reproduction only for reference and for embedding in Jagged Alliance 3 mods, and states 'No other distribution or modification of the Source Code is permitted'. A site that publishes builds is not a mod, so this data cannot be used. The fan cheat sheet on gamepressure.com is a secondary guide with no licence and was not used.",
+      "next": "Owner decision only. No further collection planned unless the publisher grants a licence."
+    }
+  },
+  "urls_checked": [
+    "https://www.nexusmods.com/xcom/about/stats (search result only)",
+    "https://www.writeups.org/xcom-weapons/ (search result only)",
+    "https://github.com/topics/xcom2 (search result only)",
+    "https://forums.nexusmods.com/topic/3973370-x2abilitytemplate-almost-full-content-for-a-better-use (search result only)",
+    "https://github.com/THQNordic/JaggedAlliance3Modding (WebFetch, licence confirmed)",
+    "https://gamepressure.com/newsroom/jagged-alliance-3-player-created-weapon-and-merc-stat-cheat-sheet/z85ab0 (search result only)"
+  ],
+  "policy_notes": [
+    "No licensed table was found for any of the three games, so no src/games/recipes file was written.",
+    "The Jagged Alliance 3 repo licence forbids redistribution outside mods, so it is excluded.",
+    "Fan write-ups, wikis and mod-site pages without a data licence were not treated as data sources."
+  ],
+  "next": "All three games stay Researching or blocked. Bash was denied, so get.ts runs are pending a session with Bash access."
+}

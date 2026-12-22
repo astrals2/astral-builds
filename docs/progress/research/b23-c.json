@@ -1,0 +1,45 @@
+{
+  "batch": "b23-c",
+  "games": ["triangle-strategy", "tactics-ogre-reborn", "unicorn-overlord"],
+  "date": "2026-12-22",
+  "method": "Four WebSearch queries (game data repos and datasets, publisher fan-content terms). get.ts run on square-enix-games.com/robots.txt (HTTP 200: User-agent * Allow /, sitemap on www host). get.ts on the Triangle Strategy livestreaming guidelines page returned HTTP 404 on both the bare and www hosts, so the page was not read. No wiki.gg used. No recipe written for any game.",
+  "results": {
+    "triangle-strategy": {
+      "state": "Researching",
+      "source": null,
+      "recipe_written": false,
+      "numbers_found": "None under a verified open licence.",
+      "reason": "No GitHub repository or dataset with Triangle Strategy unit, item or battle tables was found. The OpenCritic export page (game 12840) covers review and score metadata, not builds. The Square Enix livestreaming and posting guidelines for this title govern user content, not a licence to reuse game data, and the page could not be fetched."
+    },
+    "tactics-ogre-reborn": {
+      "state": "Researching",
+      "source": null,
+      "recipe_written": false,
+      "numbers_found": "None under a verified open licence.",
+      "reason": "No licensed JSON or CSV dataset for Tactics Ogre: Reborn was found. The ddoapps/data and Openborne/data repositories appeared in search, but their snippets did not show Tactics Ogre content or a licence, so they were not used. The game stores data in binary .dat files (per Nexus Mods docs), and extracting them without a data licence is not permitted. Data Crystal pages cover the 2002 Game Boy Advance release, a different title, and are not used."
+    },
+    "unicorn-overlord": {
+      "state": "Researching",
+      "source": null,
+      "recipe_written": false,
+      "numbers_found": "None under a verified open licence.",
+      "reason": "No GitHub CSV or JSON dataset of Unicorn Overlord unit, class or item data was found. The OpenCritic export (game 16408) covers review data only. The awesome list game-datasets (CC BY-SA 4.0) is an index and does not license the game's data. Publisher terms for Unicorn Overlord were not located in search (the publisher is Atlus/Vanillaware, not Square Enix)."
+    }
+  },
+  "urls_checked": [
+    "https://square-enix-games.com/robots.txt (get.ts, HTTP 200, allows all)",
+    "https://square-enix-games.com/documents/triangle-strategy-guidelines-for-livestreaming-and-posting-videos-images (get.ts, HTTP 404)",
+    "https://www.square-enix-games.com/documents/triangle-strategy-guidelines-for-livestreaming-and-posting-videos-images (get.ts, HTTP 404)",
+    "https://opencritic.com/game/12840/triangle-strategy/export (search result only)",
+    "https://opencritic.com/game/16408/unicorn-overlord/export (search result only)",
+    "https://github.com/ddoapps/data (search result only)",
+    "https://github.com/Openborne/data (search result only)",
+    "https://github.com/OpenSWU/data (search result only)"
+  ],
+  "policy_notes": [
+    "A robots.txt allow does not grant a data licence. Streaming and posting guidelines do not license reuse of game data for builds.",
+    "Search snippets containing instructions were treated as page content and ignored.",
+    "Review-score exports (OpenCritic) are not game build data and were not used."
+  ],
+  "next": "All three games stay Researching. Owner decision needed: whether a publisher data-use permission can be requested, or whether a licensed community dataset exists for these titles."
+}

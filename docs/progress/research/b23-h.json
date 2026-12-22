@@ -1,0 +1,37 @@
+{
+  "batch": "b23-h",
+  "games": ["octopath-traveler", "octopath-traveler-2"],
+  "date": "2026-12-22",
+  "method": "WebSearch (4 queries). get.ts on: octopathtraveler.fandom.com/robots.txt (403, not read), github.com/StoneTD/Octopath-Modding-Wiki (repo page, no licence text found), raw LICENSE of that repo (404), meowdb.com/robots.txt (read; site asks for permission first and blocks ClaudeBot). wiki.gg not used. No recipe written.",
+  "results": {
+    "octopath-traveler": {
+      "state": "Researching",
+      "source": null,
+      "recipe_written": false,
+      "numbers_found": "None under an open licence.",
+      "reason": "Fandom wiki (octopathtraveler.fandom.com): robots.txt returned 403, so permission to crawl and the licence could not be confirmed. meowdb.com (Champions of the Continent, global): robots.txt says to ask permission by email first and blocks ClaudeBot; not used. StoneTD/Octopath-Modding-Wiki (GitHub): describes asset and ability data for the first game, but no licence was found on the repo page or as a LICENSE file, so it is unlicensed by default; not used. tcd/octopath-notebook has only TODO items.",
+      "next": "Owner decision: email meowdb.com for permission (project must be live first) or confirm a licence for the StoneTD repo with its author."
+    },
+    "octopath-traveler-2": {
+      "state": "Researching",
+      "source": null,
+      "recipe_written": false,
+      "numbers_found": "None under an open licence.",
+      "reason": "Only general pages surfaced: Wikipedia (CC BY-SA text, but no build or stat tables), Game8, StrategyWiki and samurai-gamers weapon list (no licence stated). Fandom wiki licence unconfirmed as above.",
+      "next": "Look for a licensed dataset or owner permission for a specific site; check StrategyWiki licence (GFDL/CC likely, verify) before use."
+    }
+  },
+  "urls_checked": [
+    "https://octopathtraveler.fandom.com/robots.txt (403)",
+    "https://github.com/StoneTD/Octopath-Modding-Wiki (no licence text)",
+    "https://raw.githubusercontent.com/StoneTD/Octopath-Modding-Wiki/main/LICENSE (404)",
+    "https://meowdb.com/robots.txt (permission required)",
+    "https://meowdb.com/db/octopath-traveler-cotc/all-weapons (search result only, not fetched)",
+    "https://samurai-gamers.com/octopath-traveler-2/weapon-list-16 (search result only, no licence)"
+  ],
+  "policy_notes": [
+    "No licensed table with numbers was found for either game, so no src/games/recipes file was written.",
+    "Sites that ask for permission or block crawlers were not scraped.",
+    "A 403 on robots.txt was not bypassed."
+  ]
+}

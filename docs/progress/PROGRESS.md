@@ -3,9 +3,9 @@
 - Games with builds: 66
 - Builds: 15584
 - Games in the catalogue: 120
-- Waiting: 474
-- Blocked: 8
-- Last commit: ae5a243
+- Waiting: 473
+- Blocked: 9
+- Last commit: 9672dbe
 
 ## Builds per game
 
@@ -86,3 +86,4 @@
 - pokemon-gold-silver: Duplicate candidate: already in the catalogue with builds as pokemon-gold-silver-crystal.
 - pokemon-ruby-sapphire: Duplicate candidate: already in the catalogue with builds as pokemon-ruby-sapphire-emerald.
 - pokemon-diamond-pearl: Duplicate candidate: already in the catalogue with builds as pokemon-diamond-pearl-platinum.
+- jagged-alliance-3: The publisher's reference repository forbids redistribution outside mods for the game. See research/b23-a.json.

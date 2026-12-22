@@ -49,5 +49,12 @@
   "name": "Pokémon Diamond and Pearl",
   "state": "Blocked",
   "reason": "Duplicate candidate: already in the catalogue with builds as pokemon-diamond-pearl-platinum."
+ },
+ {
+  "slug": "jagged-alliance-3",
+  "name": "Jagged Alliance 3",
+  "state": "Blocked",
+  "reason": "The publisher's reference repository forbids redistribution outside mods for the game. See research/b23-a.json.",
+  "attempts": 1
  }
 ]

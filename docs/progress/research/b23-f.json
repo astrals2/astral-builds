@@ -1,0 +1,41 @@
+{
+  "batch": "b23-f",
+  "games": ["disgaea-1", "disgaea-2"],
+  "date": "2026-12-22",
+  "method": "WebSearch (four queries). get.ts used on strategywiki.org/robots.txt (read), and on the StrategyWiki Items page for each game (both returned 403 to the ingest client, not read). No retry with another client. wiki.gg not used.",
+  "results": {
+    "disgaea-1": {
+      "state": "Researching",
+      "source": null,
+      "recipe_written": false,
+      "numbers_found": "None under an open licence.",
+      "reason": "StrategyWiki Items page returned 403 to get.ts. Its robots.txt names ClaudeBot, GPTBot and other AI agents with Disallow: /, so AI-agent access is refused there. Google Sheets weapon tables carry only an informal 'use freely' note with no licence. The GitHub hits are tools (pg_disatools, makaikit, D5tools, Liminori/Test) and not item data; their licences are unconfirmed and a code licence does not license game data anyway.",
+      "next": "Owner decision on whether AI-agent access to StrategyWiki is acceptable, or an openly licensed extract is found."
+    },
+    "disgaea-2": {
+      "state": "Researching",
+      "source": null,
+      "recipe_written": false,
+      "numbers_found": "None under an open licence.",
+      "reason": "Same blocker as disgaea-1: StrategyWiki Items page returned 403 and robots.txt disallows ClaudeBot and GPTBot. Google Sheets with weapon data credit echocolat and others with an informal permission note, not a licence. No GitHub dataset found; ProgSys/pg_disatools and UDT are tools with unconfirmed licences.",
+      "next": "Same as disgaea-1. Check pg_disatools licence only if an extract could be derived from a licensed tool output."
+    }
+  },
+  "urls_checked": [
+    "https://strategywiki.org/robots.txt (get.ts, read; ClaudeBot and GPTBot Disallow: /)",
+    "https://strategywiki.org/wiki/Disgaea_2:_Cursed_Memories/Items (get.ts, 403, not read)",
+    "https://strategywiki.org/wiki/Disgaea:_Hour_of_Darkness/Items (get.ts, 403, not read)",
+    "https://strategywiki.org/wiki/StrategyWiki:License (search result only; CC BY-SA 4.0 per search snippet, not read)",
+    "https://docs.google.com/spreadsheets/d/1Py7Syr8l8v086j_mvJO4MYqvQRSbmpAc2PwCPoWyrGg (search result only, not downloaded)",
+    "https://github.com/ProgSys/pg_disatools (search result only, licence not seen)",
+    "https://github.com/HybridEidolon/makaikit (search result only, targets Disgaea 6)",
+    "https://github.com/BTAxis/D5tools (search result only, Disgaea 5)"
+  ],
+  "policy_notes": [
+    "No openly licensed numeric table was found for either game, so no src/games/recipes file was written.",
+    "StrategyWiki content is CC BY-SA per its licence page snippet, but robots.txt disallows ClaudeBot and GPTBot, and the page returned 403. Not worked around.",
+    "Informal 'use freely' notes on Google Sheets are not licences.",
+    "A code licence does not license game data, so GitHub tools were not used as data sources."
+  ],
+  "next": "Both games stay Researching. Owner decision needed on AI-agent access to StrategyWiki, or an openly licensed extract."
+}

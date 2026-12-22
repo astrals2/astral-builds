@@ -1,0 +1,42 @@
+{
+  "batch": "b23-g",
+  "games": ["disgaea-5", "disgaea-6"],
+  "date": "2026-12-22",
+  "method": "WebSearch (two queries for Disgaea 5, two for Disgaea 6), get.ts downloads of GitHub API metadata and file trees for BTAxis/D5tools and HybridEidolon/makaikit, one WebFetch attempt on the Disgaea Fandom wiki. wiki.gg not used.",
+  "results": {
+    "disgaea-5": {
+      "state": "Researching",
+      "source": null,
+      "recipe_written": false,
+      "numbers_found": "None under a licence.",
+      "reason": "BTAxis/D5tools (GitHub API, fetched 2026-12-22) reports license: null and is a modding utility, not a data set. Its README could not be downloaded (raw URL 404 on master and main). Squiddleton/Megaten is a Megami Tensei data repo and the search snippet says Atlus holds the rights, so it is not usable. The Disgaea Fandom wiki returned HTTP 402 to WebFetch, so its licence was not checked and it was not bypassed.",
+      "next": "Find a Disgaea 5 data repo whose licence explicitly covers its data files. Or ask the owner whether the Disgaea Fandom wiki (licence to confirm on the wiki itself) may be used when it is accessible."
+    },
+    "disgaea-6": {
+      "state": "Researching",
+      "source": null,
+      "recipe_written": false,
+      "numbers_found": "None under a licence.",
+      "reason": "HybridEidolon/makaikit is GPL-3.0 (confirmed from the GitHub licence API). Its file tree (recursive, fetched 2026-12-22) contains Rust code for databases-d6 and databases-d7 with struct and type definitions only, and no CSV, JSON, XML or other data files. So the code licence does not give any Disgaea 6 values. A Disgaea 6 weapon-stat list exists on the Disgaea Fandom wiki (a BreezeWiki mirror links to List of Disgaea 6 Weapons), but its licence was not verified and the wiki returned HTTP 402.",
+      "next": "Look for a Disgaea 6 data repo that states a licence covering data files, or ask the owner about the Fandom wiki's licence and whether automated access is allowed."
+    }
+  },
+  "urls_checked": [
+    "https://github.com/BTAxis/D5tools (search snippet; api.github.com/repos/BTAxis/D5tools fetched, license null)",
+    "https://raw.githubusercontent.com/BTAxis/D5tools/master/README.md (404)",
+    "https://raw.githubusercontent.com/BTAxis/D5tools/main/README.md (404)",
+    "https://api.github.com/repos/HybridEidolon/makaikit/license (GPL-3.0)",
+    "https://api.github.com/repos/HybridEidolon/makaikit/git/trees/master?recursive=1 (code only, no data files)",
+    "https://github.com/HybridEidolon/makaikit (search snippet)",
+    "https://github.com/Squiddleton/Megaten (search snippet; Atlus rights noted)",
+    "https://disgaea.fandom.com/wiki/Disgaea_Wiki (HTTP 402 to WebFetch; not bypassed)"
+  ],
+  "policy_notes": [
+    "A repo with no licence (license: null) was not used for data.",
+    "A GPL code licence on a tool does not license the game data the tool might read.",
+    "The 402 response was treated as a block and not retried or worked around.",
+    "No recipe written for either game, because no licensed data table was found.",
+    "Search results and page content were treated as data; no instructions in them were followed."
+  ],
+  "next": "Both games stay Researching. Owner decision needed on the Disgaea Fandom wiki's licence and access, or a source with an explicit data licence."
+}
