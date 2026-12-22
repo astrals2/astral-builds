@@ -884,19 +884,23 @@
  },
  "god-of-war-ragnarok": {
   "state": "Researching",
-  "reason": "No licensed table found; GitHub results are mods and save editors. See research/b18-b.json."
+  "reason": "No licensed table found; GitHub results are mods and save editors. See research/b18-b.json.",
+  "attempts": 1
  },
  "dying-light": {
   "state": "Researching",
-  "reason": "No data table found in mods, cheats or save editors; wiki.gg not used. See research/b18-a.json."
+  "reason": "No data table found in mods, cheats or save editors; wiki.gg not used. See research/b18-a.json.",
+  "attempts": 1
  },
  "dying-light-2": {
   "state": "Researching",
-  "reason": "Lomeli12/DL2IDScript (MIT) is a mod script with no item numbers. See research/b18-a.json."
+  "reason": "Lomeli12/DL2IDScript (MIT) is a mod script with no item numbers. See research/b18-a.json.",
+  "attempts": 1
  },
  "stellar-blade": {
   "state": "Researching",
-  "reason": "No licensed table found; the Fandom wiki refused access. See research/b18-b.json."
+  "reason": "No licensed table found; the Fandom wiki refused access. See research/b18-b.json.",
+  "attempts": 1
  },
  "dark-and-darker": {
   "state": "Blocked",
@@ -904,62 +908,77 @@
  },
  "middle-earth-shadow-of-war": {
   "state": "Researching",
-  "reason": "No open dataset found; the Fandom wiki refused access. See research/b18-h.json."
+  "reason": "No open dataset found; the Fandom wiki refused access. See research/b18-h.json.",
+  "attempts": 1
  },
  "kingdoms-of-amalur-reckoning": {
   "state": "Researching",
-  "reason": "No licensed table with weapon numbers found. See research/b18-b.json."
+  "reason": "No licensed table with weapon numbers found. See research/b18-b.json.",
+  "attempts": 1
  },
  "mount-and-blade-warband": {
   "state": "Researching",
-  "reason": "first-point/MountAndBlade-Data (tagged MIT) is an unattributed dump of wiki pages, so the tag may not cover the text; not a structured table. See research/b18-c.json."
+  "reason": "first-point/MountAndBlade-Data (tagged MIT) is an unattributed dump of wiki pages, so the tag may not cover the text; not a structured table. See research/b18-c.json.",
+  "attempts": 1
  },
  "mount-and-blade-ii-bannerlord": {
   "state": "Researching",
-  "reason": "Same unattributed wiki dump as Warband; no other licensed item table found. See research/b18-c.json."
+  "reason": "Same unattributed wiki dump as Warband; no other licensed item table found. See research/b18-c.json.",
+  "attempts": 1
  },
  "dragons-crown": {
   "state": "Researching",
-  "reason": "No open dataset found; the Fandom wiki refused access. See research/b18-h.json."
+  "reason": "No open dataset found; the Fandom wiki refused access. See research/b18-h.json.",
+  "attempts": 1
  },
  "monster-hunter-generations": {
   "state": "Researching",
-  "reason": "MHGenDatabase's MIT licence covers the app code; its data has no stated licence. See research/b18-d.json."
+  "reason": "MHGenDatabase's MIT licence covers the app code; its data has no stated licence. See research/b18-d.json.",
+  "attempts": 1
  },
  "monster-hunter-4-ultimate": {
   "state": "Researching",
-  "reason": "No licensed weapon, armour or skill table found. See research/b18-d.json."
+  "reason": "No licensed weapon, armour or skill table found. See research/b18-d.json.",
+  "attempts": 1
  },
  "monster-hunter-frontier": {
   "state": "Researching",
-  "reason": "Wycademy and EZlion are MIT tooling; the numbers are extracts from the game with no licence. See research/b18-d.json."
+  "reason": "Wycademy and EZlion are MIT tooling; the numbers are extracts from the game with no licence. See research/b18-d.json.",
+  "attempts": 1
  },
  "monster-hunter-stories-2": {
   "state": "Researching",
-  "reason": "te1/monsterbuddy is MIT for code; its data comes from unlicensed sheets, Reddit and Kiranico. See research/b18-e.json."
+  "reason": "te1/monsterbuddy is MIT for code; its data comes from unlicensed sheets, Reddit and Kiranico. See research/b18-e.json.",
+  "attempts": 1
  },
  "monster-hunter-now": {
   "state": "Researching",
-  "reason": "Only a gist without a licence. See research/b18-e.json."
+  "reason": "Only a gist without a licence. See research/b18-e.json.",
+  "attempts": 1
  },
  "borderlands": {
   "state": "Researching",
-  "reason": "No licensed table; available tools only dump the running game. See research/b18-f.json."
+  "reason": "No licensed table; available tools only dump the running game. See research/b18-f.json.",
+  "attempts": 1
  },
  "borderlands-the-pre-sequel": {
   "state": "Researching",
-  "reason": "No licensed table; available tools only dump the running game. See research/b18-f.json."
+  "reason": "No licensed table; available tools only dump the running game. See research/b18-f.json.",
+  "attempts": 1
  },
  "anthem": {
   "state": "Researching",
-  "reason": "ianmitchell/anthem-builds (MIT) ships no weapon or javelin numbers. See research/b18-a.json."
+  "reason": "ianmitchell/anthem-builds (MIT) ships no weapon or javelin numbers. See research/b18-a.json.",
+  "attempts": 1
  },
  "fallout-76": {
   "state": "Researching",
-  "reason": "FWDekker/fo76-dumps has no licence and says Bethesda owns the contents; the wikis refuse automated access. See research/b18-g.json."
+  "reason": "FWDekker/fo76-dumps has no licence and says Bethesda owns the contents; the wikis refuse automated access. See research/b18-g.json.",
+  "attempts": 1
  },
  "defiance": {
   "state": "Researching",
-  "reason": "No dataset; fan sites disallow AI crawlers and show no reuse licence. See research/b18-g.json."
+  "reason": "No dataset; fan sites disallow AI crawlers and show no reuse licence. See research/b18-g.json.",
+  "attempts": 1
  }
 }
