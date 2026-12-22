@@ -1,0 +1,40 @@
+{
+  "slug": "dragon-quest-ix",
+  "name": "Dragon Quest IX",
+  "section": "RPGs",
+  "source": {
+    "name": "Dragon Quest Wiki (dragon-quest.org), weapon, armour and shield lists of Dragon Quest IX",
+    "url": "https://dragon-quest.org/wiki/List_of_weapons_in_Dragon_Quest_IX",
+    "licence": "CC BY-SA 3.0 (Dragon Quest Wiki Copyrights page, https://dragon-quest.org/wiki/Dragon_Quest_Wiki:Copyrights). Dragon Quest is the property of Square Enix.",
+    "reliability": "medium",
+    "notes": "Community wiki tables, read from the page HTML. Vocation codes and their names are the legend printed on the pages; the vocations that start with shields are those the shield page names. The pages state no game version; values not checked against the game."
+  },
+  "stats": { "attack": "Attack", "defence": "Defence" },
+  "tables": [
+    {
+      "kind": "vocation", "label": "Vocations", "url": [], "format": "json", "id": "code", "name": "name", "stats": {},
+      "rows": [
+        { "code": "WA", "name": "Warrior" }, { "code": "PR", "name": "Priest" }, { "code": "MG", "name": "Mage" }, { "code": "MA", "name": "Martial Artist" },
+        { "code": "TH", "name": "Thief" }, { "code": "MI", "name": "Minstrel" }, { "code": "GL", "name": "Gladiator" }, { "code": "PL", "name": "Paladin" },
+        { "code": "AR", "name": "Armamentalist" }, { "code": "RA", "name": "Ranger" }, { "code": "SA", "name": "Sage" }, { "code": "LU", "name": "Luminary" }
+      ]
+    },
+    { "kind": "weapon", "label": "Weapons", "url": "https://dragon-quest.org/wiki/List_of_weapons_in_Dragon_Quest_IX", "format": "html", "id": "Name", "name": "Name", "stats": { "attack": "Attack" }, "classes": "Equip", "effects": ["Category", "Notes"] },
+    { "kind": "armour", "label": "Armour", "url": "https://dragon-quest.org/wiki/List_of_armor_in_Dragon_Quest_IX", "format": "html", "id": "Name", "name": "Name", "stats": { "defence": "Stats~Defence|Defense" }, "classes": "Equip", "effects": ["Stats", "Notes"] },
+    { "kind": "shield", "label": "Shields", "url": "https://dragon-quest.org/wiki/List_of_shields_in_Dragon_Quest_IX", "format": "html", "id": "Name", "name": "Name", "stats": { "defence": "Stats~Defence|Defense" }, "set": { "users": "WA, PR, MG, MI, PL, AR, SA, LU" }, "classes": "users", "effects": ["Stats", "Notes"] }
+  ],
+  "slots": [
+    { "id": "vocation", "label": "Vocation", "kind": "vocation", "required": true },
+    { "id": "weapon", "label": "Weapon", "kind": "weapon" },
+    { "id": "armour", "label": "Armour", "kind": "armour" },
+    { "id": "shield", "label": "Shield", "kind": "shield" }
+  ],
+  "subject": "vocation",
+  "limitations": [
+    "Only attack (weapons) and defence (body armour and shields) are added. Headgear, arm, leg and foot armour and accessories are not included.",
+    "Vocations follow the Equip column. Skill points that open weapons or shields to other vocations are not counted, and neither are restrictions by character gender.",
+    "Two-handed weapons are not told apart from one-handed ones, so a shield may be listed beside a weapon that leaves no hand for it.",
+    "Skills, alchemy, drops and vocation or character base stats are not counted.",
+    "The pages do not state the game version."
+  ]
+}
