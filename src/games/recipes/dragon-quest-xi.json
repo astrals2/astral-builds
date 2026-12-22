@@ -1,0 +1,34 @@
+{
+  "slug": "dragon-quest-xi",
+  "name": "Dragon Quest XI",
+  "section": "RPGs",
+  "source": {
+    "name": "Dragon Quest Wiki (dragon-quest.org), weapon and armour lists of Dragon Quest XI",
+    "url": "https://dragon-quest.org/wiki/List_of_weapons_in_Dragon_Quest_XI",
+    "licence": "CC BY-SA 3.0 (Dragon Quest Wiki Copyrights page, https://dragon-quest.org/wiki/Dragon_Quest_Wiki:Copyrights). Dragon Quest is the property of Square Enix.",
+    "reliability": "medium",
+    "notes": "Community wiki tables, read from the page HTML. Where a cell lists one value per upgrade level, the first (not upgraded) is read. The pages state no game version; values not checked against the game."
+  },
+  "stats": { "attack": "Attack", "defence": "Defence" },
+  "tables": [
+    {
+      "kind": "weapon-type", "label": "Weapon types", "url": [], "format": "json", "id": "name", "name": "name", "stats": {},
+      "rows": [{ "name": "Swords" }, { "name": "Axes" }, { "name": "Boomerang" }, { "name": "Claws" }, { "name": "Greatswords" }, { "name": "Heavy wands" }, { "name": "Knives" }, { "name": "Spears" }, { "name": "Wands" }, { "name": "Whips" }]
+    },
+    { "kind": "weapon", "label": "Weapons", "url": "https://dragon-quest.org/wiki/List_of_weapons_in_Dragon_Quest_XI", "format": "html", "id": "Name", "name": "Name", "stats": { "attack": "Stats~Attack" }, "classes": "section", "effects": ["Stats", "Notes"], "acquisition": "How to Obtain" },
+    { "kind": "armour", "label": "Armour", "url": "https://dragon-quest.org/wiki/List_of_armor_in_Dragon_Quest_XI", "format": "html", "id": "Name", "name": "Name", "stats": { "defence": "Stats~Defence|Defense" }, "where": { "Equip": ["All", "Everyone"] }, "effects": ["Stats", "Notes"], "acquisition": "How to Obtain" }
+  ],
+  "slots": [
+    { "id": "weapon-type", "label": "Weapon type", "kind": "weapon-type", "required": true },
+    { "id": "weapon", "label": "Weapon", "kind": "weapon" },
+    { "id": "armour", "label": "Armour", "kind": "armour" }
+  ],
+  "subject": "weapon-type",
+  "limitations": [
+    "Only the attack of the weapon and the defence of the body armour are added, both before any upgrade at the forge.",
+    "Only body armour every character can wear is included. Armour for particular characters, headgear, shields and accessories are not.",
+    "Which character can use each weapon type is not checked.",
+    "Skills, other equipment bonuses and character stats are not counted.",
+    "The pages do not state the game version or platform."
+  ]
+}
