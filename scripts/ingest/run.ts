@@ -47,6 +47,7 @@ const SOURCES: Record<string, () => Promise<GameDataset>> = {
   'ragnarok-online': async () => (await import('./sources/ragnarok-online')).ragnarokOnline(),
   'palworld': async () => (await import('./sources/palworld')).palworld(),
   'terraria': async () => (await import('./sources/terraria')).terraria(),
+  'lineage-ii': async () => (await import('./sources/lineage-ii')).lineage2(),
   'destiny-2': async () => (await import('./sources/destiny')).destiny2(),
 }
 

@@ -1,11 +1,11 @@
 # Progress
 
-- Games with builds: 40
-- Builds: 10044
-- Games in the catalogue: 101
+- Games with builds: 41
+- Builds: 10056
+- Games in the catalogue: 102
 - Waiting: 61
 - Blocked: 2
-- Last commit: bca4b29
+- Last commit: 94976be
 
 ## Builds per game
 
@@ -41,6 +41,7 @@
 - pokemon-unite: 150
 - ragnarok-online: 92
 - summoners-war-sky-arena: 1648
+- terraria: 12
 - titan-quest: 308
 - tom-clancys-the-division-2: 91
 - torchlight-ii: 93

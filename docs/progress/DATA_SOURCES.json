@@ -445,6 +445,18 @@
   "notes": "Rune sets and highest main stat and substat values."
  },
  {
+  "game": "terraria",
+  "id": "terraria-wiki",
+  "name": "Official Terraria Wiki, through Terraria-Dataset by natan-dot-com",
+  "url": "https://terraria.wiki.gg/",
+  "type": "community_reference",
+  "licence": "CC BY-NC-SA (wiki content); MIT (collection scripts). Terraria © Re-Logic",
+  "reliability": "low",
+  "publishedAt": "2022-01-31",
+  "verifiedAt": "2026-12-22",
+  "notes": "Scraped in early 2022: later game updates are missing. This data file stays under CC BY-NC-SA."
+ },
+ {
   "game": "titan-quest",
   "id": "tq-calculator",
   "name": "Titan Quest Calculator by ByteSquire",

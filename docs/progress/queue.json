@@ -1,15 +1,15 @@
 {
  "guild-wars-2": {
   "state": "Source Research",
-  "reason": "Official API; terms of use still to read."
+  "reason": "Official API: needs api.guildwars2.com on the allowlist and a reading of its terms."
  },
  "eve-online": {
   "state": "Source Research",
-  "reason": "Official SDE; licence still to read."
+  "reason": "Official SDE: terms not confirmed; fittings need the dogma rules."
  },
  "dead-cells": {
   "state": "Source Research",
-  "reason": "MIT repository last updated in 2023; weapon files not opened."
+  "reason": "MIT repository from 2023; weapon numbers not checked."
  },
  "arknights": {
   "state": "Blocked",
@@ -18,5 +18,45 @@
  "blue-archive": {
   "state": "Blocked",
   "reason": "SchaleDB has no licence."
+ },
+ "project-zomboid": {
+  "state": "Source Research",
+  "reason": "MIT file mixes game and third-party mod weapons."
+ },
+ "heroes-of-the-storm": {
+  "state": "Blocked",
+  "reason": "Parser is MIT; no permission found for the game data."
+ },
+ "albion-online": {
+  "state": "Blocked",
+  "reason": "ao-bin-dumps has no licence."
+ },
+ "final-fantasy-xiv": {
+  "state": "Blocked",
+  "reason": "Datamining repository has no licence."
+ },
+ "wuthering-waves": {
+  "state": "Blocked",
+  "reason": "Data repositories found have no licence."
+ },
+ "fire-emblem-heroes": {
+  "state": "Blocked",
+  "reason": "No source with a compatible licence."
+ },
+ "valheim": {
+  "state": "Blocked",
+  "reason": "Repository found has no licence."
+ },
+ "rust": {
+  "state": "Blocked",
+  "reason": "Repositories found have no licence."
+ },
+ "brotato": {
+  "state": "Blocked",
+  "reason": "Repository found has no licence."
+ },
+ "risk-of-rain-2": {
+  "state": "Blocked",
+  "reason": "Repository found has no licence."
  }
 }

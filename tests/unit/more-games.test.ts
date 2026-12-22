@@ -567,3 +567,13 @@ describe('Terraria', () => {
     expect(data.items.find((i) => i.name === 'Dynamite')).toBeUndefined()
   })
 })
+
+describe('Lineage II', () => {
+  const data = dataset('lineage-ii'), id = (name: string) => data.items.find((i) => i.name === name)!.id
+  it('keeps full body armour away from leggings and drops test weapons', () => {
+    expect(data.items.filter((i) => (i.stats.p_atk ?? 0) > 1000)).toEqual([])
+    const legs = data.items.find((i) => i.kind === 'legs')!
+    expect(errors(run('lineage-ii', { chest: id('Full Plate Armor'), legs: legs.id }, { grade: 's' }))).toEqual(['legs'])
+    expect(run('lineage-ii', { weapon: id('Short Sword') }).result.metrics.p_atk).toBe(8)
+  })
+})

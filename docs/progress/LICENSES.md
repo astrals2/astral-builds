@@ -42,6 +42,7 @@ Game names and game data belong to their publishers. A repository licence covers
 | ragnarok-online | [rAthena renewal item database](https://github.com/rathena/rathena) | GPL-3.0 (rAthena). Ragnarok Online © Gravity and Lee Myoungjin | 2026-12-22 |
 | summoners-war-sky-arena | [SWARFARM bestiary](https://github.com/swarfarm/swarfarm) | Apache-2.0 (code and files); game data © Com2uS | 2026-12-22 |
 | summoners-war-sky-arena | [Summoners War Exporter](https://github.com/Xzandro/sw-exporter) | Apache-2.0 | 2026-12-22 |
+| terraria | [Official Terraria Wiki, through Terraria-Dataset by natan-dot-com](https://terraria.wiki.gg/) | CC BY-NC-SA (wiki content); MIT (collection scripts). Terraria © Re-Logic | 2026-12-22 |
 | titan-quest | [Titan Quest Calculator by ByteSquire](https://github.com/ByteSquire/TitanQuestCalculator) | MIT (code and files); game data © THQ Nordic | 2026-12-22 |
 | tom-clancys-the-division-2 | [The Division 2 - Item database](https://github.com/faildruid/division-2-db) | MIT (code and files); game data © Ubisoft | 2026-12-22 |
 | torchlight-ii | [Torchlight-2-Database by Faust404](https://github.com/Faust404/Torchlight-2-Database) | GPL-3.0 (repository). Values are read from the game files; Torchlight II © Runic Games | 2026-12-22 |
