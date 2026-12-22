@@ -28,3 +28,8 @@ describe.each(games)('%s published builds', (game) => {
     expect(gaps.slice(0, 5), `${gaps.length} open slots`).toEqual([])
   })
 })
+
+it('keeps Primed and Galvanized mods out of every slot of the build that promises to avoid them', () => {
+  const build = all.find((b) => b.slug === 'soma-prime-starter-mods')!, index = indexItems(dataset('warframe').items)
+  expect(Object.values(build.config.slots).map((id) => index.get(id ?? '')?.name ?? '').filter((n) => /^Primed |^Galvanized /.test(n))).toEqual([])
+})

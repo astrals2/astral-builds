@@ -9,7 +9,7 @@ export interface Spec {
   equip: Record<string, string>; inputs?: Record<string, InputValue>; slots?: string[]; pool?: (i: GameItem) => boolean; allocate?: boolean; limits?: { metric: string; max?: number; min?: number }[]
 }
 export const MODS = range('mod-', 8), ARMOUR = ['head', 'chest', 'gloves', 'waist', 'legs', 'charm']
-const plainMods = (i: GameItem) => i.kind !== 'mod' || !/^Primed |^Galvanized /.test(i.name)
+const plainMods = (i: GameItem) => !/^Primed |^Galvanized /.test(i.name)
 const mhPool = (type: string, rank: RegExp, rarity: number) => (i: GameItem) => (i.kind === 'weapon' ? i.type === type && Number(i.rarity) <= rarity : ['charm', 'decoration', 'weapon-decoration', 'armor-decoration'].includes(i.kind) || rank.test(i.type ?? ''))
 export const SPECS: Spec[] = [
   { game: 'warframe', slug: 'soma-prime-sustained-damage', title: 'Soma Prime: sustained damage', category: 'critical', objective: 'sustained_dps', difficulty: 3, equip: { weapon: 'soma-prime' }, slots: MODS,

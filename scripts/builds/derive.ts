@@ -36,22 +36,25 @@ interface Plan {
 }
 const goal = (w: Work, slots: string[]): FillStage => ({ objective: w.spec.objective, slots, why: `Raises the goal of this build: ${w.label}` })
 
-/* ---------- Warframe: the frame does not depend on the weapon, so it is worked out once ---------- */
+/* ---------- Warframe: the frame does not depend on the weapon, so it is worked out once for each item pool ---------- */
 const FRAME = ['warframe', ...range('frame-mod-', 8), 'frame-exilus', 'frame-arcane-1', 'frame-arcane-2']
-let toughest: Record<string, string | null> | undefined
+const toughest = new Map<Spec['pool'], Record<string, string | null>>()
 function toughestFrame(w: Work): Record<string, string | null> {
-  if (toughest) return toughest
+  const known = toughest.get(w.spec.pool)
+  if (known) return known
   const index = indexItems(w.all), base = defaultConfig(w.adapter), ehp = (c: BuildConfig) => evaluateContext(w.adapter, contextFrom(c, index, w.aux)).result.metrics.ehp ?? 0
   const bare = (id: string): BuildConfig => ({ ...base, slots: { ...base.slots, warframe: id } })
   let best: { config: BuildConfig; score: number } | undefined
-  for (const f of w.all.filter((i) => i.kind === 'warframe')) {
+  for (const f of w.items.filter((i) => i.kind === 'warframe')) {
     const start = bare(f.id), from = ehp(start)
     // Only mods that raise this frame's effective health on their own can matter to the search.
-    const pool = w.all.filter((i) => (i.kind === 'frame-mod' && ehp({ ...start, slots: { ...start.slots, 'frame-mod-1': i.id } }) > from) || (i.kind === 'frame-arcane' && ehp({ ...start, slots: { ...start.slots, 'frame-arcane-1': i.id } }) > from))
+    const pool = w.items.filter((i) => (i.kind === 'frame-mod' && ehp({ ...start, slots: { ...start.slots, 'frame-mod-1': i.id } }) > from) || (i.kind === 'frame-arcane' && ehp({ ...start, slots: { ...start.slots, 'frame-arcane-1': i.id } }) > from))
     const r = optimize(w.adapter, start, [f, ...pool], w.aux, { objective: 'ehp', slots: FRAME.slice(1) })
     if (r.feasible && r.score != null && (!best || r.score > best.score + 1e-9)) best = { config: r.config, score: r.score }
   }
-  return (toughest = Object.fromEntries(FRAME.map((s) => [s, best!.config.slots[s] ?? null])))
+  const frame = Object.fromEntries(FRAME.map((s) => [s, best!.config.slots[s] ?? null]))
+  toughest.set(w.spec.pool, frame)
+  return frame
 }
 function withFrame(w: Work, found: BuildConfig) {
   const frame = toughestFrame(w), slots = FRAME.filter((id) => frame[id])
