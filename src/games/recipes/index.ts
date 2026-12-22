@@ -17,6 +17,7 @@ import r13 from './shin-megami-tensei-iv.json'
 import r14 from './shin-megami-tensei-v-vengeance.json'
 import r15 from './shin-megami-tensei-v.json'
 import r16 from './soul-hackers-2.json'
-import r17 from './unicorn-overlord.json'
+import r17 from './the-binding-of-isaac-rebirth.json'
+import r18 from './unicorn-overlord.json'
 
-export const recipes = [r0, r1, r2, r3, r4, r5, r6, r7, r8, r9, r10, r11, r12, r13, r14, r15, r16, r17] as unknown as Recipe[]
+export const recipes = [r0, r1, r2, r3, r4, r5, r6, r7, r8, r9, r10, r11, r12, r13, r14, r15, r16, r17, r18] as unknown as Recipe[]
