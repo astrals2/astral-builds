@@ -1,4 +1,6 @@
 'use client'
+import { Inspect, ItemArt } from './equipment'
+
 import Link from 'next/link'
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { contextFrom, decodeBuild, encodeBuild, evaluateContext, sanitizeConfig } from '@/core/engine'
@@ -54,12 +56,12 @@ function Panel({ game, data }: { game: string; data: GameData }) {
       </section>
       <section><h2 className="mb-3">{t('Starting build')}</h2><ConfigEditor data={data} config={config} metric={metric} onChange={setConfig} /></section>
     </div>
-    <div className="flex min-w-0 flex-col gap-5 lg:sticky lg:top-4" aria-live="polite" aria-busy={busy}>
+    <div className="readout flex min-w-0 flex-col gap-5 lg:sticky lg:top-4" aria-live="polite" aria-busy={busy}>
       {!out || !after ? <div className="panel p-5"><h2>{busy ? t('Searching…') : t('No search yet')}</h2><p className="muted mt-1 max-w-[60ch]">{t('Choose a goal and what may change, then start the search. It runs on your device, so nothing is uploaded.')}</p></div> : <>
         <section><h2>{t.any(metric.label)}: {fmt(t, out.r.score, metric)}</h2><p className="muted mt-1">{t('{n} combinations checked in {s} s.', { n: t.num(out.r.evaluations, 0), s: t.num(out.ms / 1000, 2) })}</p>
           <div className="mt-3"><Note>{!out.r.feasible ? (out.r.exhaustive ? t('Every combination was checked and none meets these settings. This is the closest one.') : t('The search found no setup that meets these settings. This is the closest one it found.')) : out.r.exhaustive ? t('Every combination was checked. This is the best one under these settings.') : t('This is the best result found, not a proven maximum. The search checks a small part of all combinations.')}</Note></div></section>
         <Issues issues={after.issues} />
-        <section><h2 className="mb-2">{t('Changes')}</h2><ul className="panel divide-y">{adapter.slots.filter((s) => out.from.slots[s.id] !== out.r.config.slots[s.id]).map((s) => <li key={s.id} className="flex flex-wrap gap-x-3 px-3 py-2"><span className="muted w-24 text-sm">{t.any(s.label)}</span><span className="min-w-0 flex-1"><span className="muted">{data.index.get(out.from.slots[s.id] ?? '')?.name ?? t('Empty')}</span> → <strong>{data.index.get(out.r.config.slots[s.id] ?? '')?.name ?? t('Empty')}</strong></span></li>)}
+        <section><h2 className="mb-2">{t('Changes')}</h2><ul className="panel divide-y">{adapter.slots.filter((s) => out.from.slots[s.id] !== out.r.config.slots[s.id]).map((s) => <li key={s.id} className="flex flex-wrap gap-x-3 px-3 py-2"><span className="muted w-24 text-sm">{t.any(s.label)}</span><span className="min-w-0 flex-1"><span className="muted">{data.index.get(out.from.slots[s.id] ?? '')?.name ?? t('Empty')}</span> → <ChangeItem data={data} id={out.r.config.slots[s.id]} /></span></li>)}
           {adapter.inputs.filter((i) => out.from.inputs[i.id] !== out.r.config.inputs[i.id]).map((i) => <li key={i.id} className="flex gap-3 px-3 py-2 tabular-nums"><span className="muted w-24 text-sm">{t.any(i.label)}</span><span><span className="muted">{String(out.from.inputs[i.id])}</span> → <strong>{String(out.r.config.inputs[i.id])}</strong></span></li>)}
           {encodeBuild(out.from) === encodeBuild(out.r.config) && <li className="px-3 py-2">{t('Your starting build is already the best found.')}</li>}</ul></section>
         <MetricTable game={adapter.slug} now={after.result} base={evalOf(out.from).result} />
@@ -67,4 +69,14 @@ function Panel({ game, data }: { game: string; data: GameData }) {
       </>}
     </div>
   </div>
+}
+
+function ChangeItem({ data, id }: { data: GameData; id?: string | null }) {
+  const t = useT(), item = data.index.get(id ?? '')
+  if (!item) return <strong>{t('Empty')}</strong>
+  return <Inspect data={data} item={item}>
+    <Link className="link mt-1 flex items-center gap-2 font-bold" href={t.href(`/games/${data.adapter.slug}/items/${item.id}`)}>
+      <ItemArt data={data} item={item} />{item.name}
+    </Link>
+  </Inspect>
 }

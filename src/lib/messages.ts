@@ -1,5 +1,6 @@
 /** English text, then Brazilian Portuguese and Spanish. Game terms coming from data stay in English. */
 export const messages = {
+  "{n} of {total} equipped": ["{n} de {total} equipados", "{n} de {total} equipados"],
   "Write a guide": ["Escrever um guia", "Escribir una guía"],
   "Using an existing address replaces that guide.": ["Usar um endereço existente substitui aquele guia.", "Usar una dirección existente reemplaza esa guía."],
   "Administration": ["Administração", "Administración"],

@@ -52,7 +52,7 @@ export function Crumbs({ t, items }: { t: T; items: [string, string?][] }) {
 export const JsonLd = ({ data }: { data: object }) => <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(data).replace(/</g, '\\u003c') }} />
 
 export function Empty({ title, children, action }: { title: string; children?: ReactNode; action?: ReactNode }) {
-  return <div className="panel px-5 py-7"><p className="font-semibold">{title}</p>{children && <div className="muted mt-1 max-w-[65ch]">{children}</div>}{action && <div className="mt-4 flex flex-wrap gap-2">{action}</div>}</div>
+  return <div className="readout px-5 py-7"><p className="font-semibold">{title}</p>{children && <div className="muted mt-1 max-w-[65ch]">{children}</div>}{action && <div className="mt-4 flex flex-wrap gap-2">{action}</div>}</div>
 }
 export function Note({ children, tone = 'info' }: { children: ReactNode; tone?: 'info' | 'warn' }) {
   const Icon = tone === 'warn' ? Warning : Info

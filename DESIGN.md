@@ -1,50 +1,12 @@
----
-name: Astral Builds
-description: A frame-data chart for every game. Dense, legible, and honest about where each number comes from.
-colors:
-  bg: "oklch(0.205 0.022 225)"
-  panel: "oklch(0.242 0.024 225)"
-  ink: "oklch(0.95 0.008 220)"
-  muted: "oklch(0.77 0.02 220)"
-  accent: "oklch(0.71 0.165 30)"
-  good: "oklch(0.8 0.13 165)"
-  bad: "oklch(0.78 0.13 350)"
-  warn: "oklch(0.83 0.13 80)"
-typography:
-  heading: { fontFamily: "Archivo Variable", fontWeight: 700, fontStretch: "112%" }
-  body: { fontFamily: "Archivo Variable", fontSize: "1rem", lineHeight: 1.55 }
-rounded: { md: "5px", lg: "8px" }
----
+# Astral Builds ? Equipment room
 
-# Design
+Design for a player checking a loadout mid-session. Use a midnight slate field, steel surfaces and amber for actions, selection and changing values. The light theme uses paper and burnt amber. Keep provenance and signed changes in their own labelled colours. Use Archivo wide for titles, compact medium weight for controls and tabular figures for comparisons.
 
-## Overview
+## Surfaces
 
-The model is the frame-data chart fighting-game players read: rows of cells, signed differences, and a label for how each value is known. Tables carry the content; panels exist to hold tables. Tokens for both themes are in `src/app/globals.css`, the source of truth.
-
-## Colors
-
-Colour has a job or is absent. Coral is action and the current place. Green and pink are signed change, always with a sign. Six provenance hues label how a number was obtained, always with the word. Chart series have their own validated set. Dark is the default; light has its own values, not an inversion.
-
-## Typography
-
-One family, Archivo, with its width axis: headings slightly wide, table heads slightly narrow. Numbers use tabular figures. Text columns stay under about 70 characters.
-
-## Elevation
-
-Flat. Lines separate; only dialogs and the search list cast a shadow.
-
-## Components
-
-- **Cells:** a 20-step bar for a share, next to its number, never alone.
-- **Provenance label:** outlined, coloured, worded.
-- **Metric table:** before, now, change, how we know.
-- **Notice:** full border and an icon. No coloured side stripes.
-- **Buttons:** one filled per view; the rest outlined or quiet.
-
-## Do's and Don'ts
-
-- Do show the sign, the unit and the source. Do say "no data" plainly.
-- Do keep 4.5:1 contrast, visible focus and reduced motion.
-- Don't use gradients, glass, neon, emoji as icons, or labels above headings.
-- Don't wrap single values in large cards.
+- The four-point sight marks home. Use compact global navigation, then a game banner and scrollable section tabs. Reserve large artwork for discovery.
+- Catalogue shelves group games by section. Crop capsules to the frame. Keep names, status, versions and counts outside the image. Missing art leaves a gridded insignia and a legible name.
+- Group equipment by adapter slot group. Use an arsenal rack, champion lead slot, paired armour columns, horizontal loadout rows, party portraits, narrow deck cards or an adaptive grid. A filled track counts occupied slots only. Never infer game capacity or rarity.
+- Keep the live results rail beside equipment on wide screens. Stack on phones. Preserve comparison tables, formula links, sources, limitations and unknown values.
+- Item art fits without cropping. The item name is always text. Hover or focus for inspection, Escape to dismiss, Enter or Space to choose. Keep removal and item links separate. Use short, reduced-motion-aware feedback.
+- Preserve native forms and dialogs, visible focus, touch targets and labelled states. No information conveyed by colour alone. Test both themes, narrow screens, translated labels, broken assets and keyboard-only use.

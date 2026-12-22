@@ -14,7 +14,7 @@ export function MetricTable({ game, now, base }: { game: string; now: Evaluation
     <thead><tr><th>{t('Metric')}</th>{base && <th className="num">{t('Before')}</th>}<th className="num">{base ? t('Now') : t('Value')}</th>{base && <th className="num">{t('Change')}</th>}<th>{t('How we know')}</th></tr></thead>
     {(Object.keys(METRIC_GROUPS) as (keyof typeof METRIC_GROUPS)[]).map((g) => { const list = adapter.metrics.filter((m) => m.group === g && (now.metrics[m.id] != null || base?.metrics[m.id] != null)); return list.length > 0 && <tbody key={g}>
       <tr><th colSpan={5} scope="rowgroup" className="muted! pt-4! text-sm!">{t(METRIC_GROUPS[g])}</th></tr>
-      {list.map((m) => { const a = base?.metrics[m.id], b = now.metrics[m.id]; return <tr key={m.id}><th scope="row">{t.any(m.label)}</th>{base && <td className="num muted">{fmt(t, a, m)}</td>}<td className="num font-semibold">{fmt(t, b, m)}</td>
+      {list.map((m) => { const a = base?.metrics[m.id], b = now.metrics[m.id]; return <tr key={m.id}><th scope="row">{t.any(m.label)}</th>{base && <td className="num muted">{fmt(t, a, m)}</td>}<td className="num font-semibold"><span key={b} className="signal">{fmt(t, b, m)}</span></td>
         {base && <td className="num">{a == null || b == null ? '—' : a === 0 ? (b === 0 ? <span className="muted">0%</span> : <span className={b > 0 === m.higherIsBetter ? 'text-good' : 'text-bad'}>{b > 0 ? '+' : '−'}{fmt(t, Math.abs(b), m)}</span>) : <Delta t={t} v={(b - a) / Math.abs(a)} better={b > a === m.higherIsBetter} />}</td>}<td><Prov t={t} p={m.provenance} /></td></tr> })}
     </tbody> })}
   </table></div>

@@ -1,3 +1,5 @@
+import { itemImages } from '@/assets'
+import { Art } from '@/components/art'
 import Link from 'next/link'
 import { notFound } from 'next/navigation'
 import { cache } from 'react'
@@ -16,7 +18,7 @@ export default async function Item({ params }: P) {
   if (!x) notFound()
   const { item } = x, base = `/games/${g.slug}`, stats = Object.entries(item.stats), show = (v: unknown) => (v == null ? '—' : typeof v === 'object' ? JSON.stringify(v).slice(0, 160) : String(v))
   return <><Track event="item_view" subject={`${g.slug}/${item.id}`.slice(0, 80)} /><Crumbs t={t} items={[[t('Games'), '/games'], [g.name, base], [t('Items'), `${base}/items`], [item.name]]} />
-    <h1>{item.name}</h1><p className="muted mt-1">{[t.any(a?.kinds[item.kind] ?? item.kind), item.type, item.rarity && t('Rarity {r}', { r: item.rarity })].filter(Boolean).join(' · ')}</p>
+    <Art className="float-left me-4 mb-3 size-24" eager src={(await itemImages(g.slug))[item.id]} kind={item.kind} /><h1>{item.name}</h1><p className="muted mt-1">{[t.any(a?.kinds[item.kind] ?? item.kind), item.type, item.rarity && t('Rarity {r}', { r: item.rarity })].filter(Boolean).join(' · ')}</p>
     {x.removed && <div className="mt-4"><Note tone="warn">{t('This item is no longer in the latest game data.')}</Note></div>}
     <div className="mt-7 grid grid-cols-[minmax(0,1fr)] items-start gap-10 lg:grid-cols-[minmax(0,1.5fr)_minmax(0,1fr)]"><div className="flex min-w-0 flex-col gap-9">
       {item.description && <p className="max-w-[70ch]" lang="en">{item.description}</p>}
