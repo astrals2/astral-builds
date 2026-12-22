@@ -37,9 +37,15 @@ export default async function Build({ params }: P) {
       {b.method && <Note><strong>{t('How this was found.')}</strong> {t('A search checked {n} combinations for the highest {metric}.', { n: t.num(b.method.evaluations), metric: t.any(v.metric.label) })} {b.method.exhaustive ? t('Every combination was checked. This is the best one under these settings.') : t('This is the best result found, not a proven maximum.')} {b.method.steps.map((s) => t.any(s)).join(' ')} {t('It has not been play-tested.')}</Note>}</div>
     <div className="mt-8 grid grid-cols-[minmax(0,1fr)] items-start gap-10 lg:grid-cols-[minmax(0,1.5fr)_minmax(0,1fr)]">
       <div className="flex min-w-0 flex-col gap-10">
-        <section><h2>{t('Equipment')}</h2><p className="muted mt-1 mb-3 text-sm">{t('Percentages show how much {metric} changes. Losses overlap, so they do not add up to 100%.', { metric: t.any(v.metric.label) })}</p>
+        <section><h2>{t('Equipment')}</h2>
+          <div className="loadout-strip loadout-full scroll-x">{adapter.slots.map((slot) => {
+            const id = b.config.slots[slot.id], item = id && v.index.get(id)
+            return item ? <Link key={slot.id} title={item.name} href={t.href(`/games/${b.game}/items/${item.id}`)}>
+              <Art kind={item.kind} src={images[item.id]} className="thumbnail" />
+              <span>{t.any(slot.label)}</span><span className="sr-only">{item.name}</span>
+            </Link> : null
+          })}</div><p className="muted mt-1 mb-3 text-sm">{t('Percentages show how much {metric} changes. Losses overlap, so they do not add up to 100%.', { metric: t.any(v.metric.label) })}</p>
           <ul className="panel divide-y">{adapter.slots.filter((s) => b.config.slots[s.id]).map((s) => { const id = b.config.slots[s.id]!, item = v.index.get(id), loss = worth.get(s.id), alt = v.swaps[s.id] ?? []; return <li key={s.id} className="flow-root px-4 py-3.5">
-            {item && <Art className="float-left me-3 mb-2 size-16 sm:size-24" kind={item.kind} src={images[id]} />}
             <div className="flex flex-wrap items-baseline gap-x-3 wrap-anywhere"><span className="muted w-24 shrink-0 text-sm" style={{ fontStretch: '88%' }}>{t.any(s.label)}</span><h3 className="flex-1">{item ? <Link className="link" href={t.href(`/games/${b.game}/items/${id}`)}>{item.name}</Link> : <span className="text-bad">{id}: {t('No longer in the data')}</span>}</h3>{loss != null && loss > 1e-9 && <span className="flex items-center gap-2 text-sm tabular-nums"><span className="w-28"><Cells value={loss} /></span><span>{t('without it')} <Delta t={t} v={-loss} /></span></span>}</div>
             {item && <div className="mt-1 text-[0.93rem] sm:ps-27">{item.effects.length > 0 && <p className="muted">{item.effects.join(' · ')}</p>}{Object.keys(item.stats).length > 0 && <p className="muted">{Object.entries(item.stats).slice(0, 6).map(([k, x]) => `${t.any(adapter.statLabels[k] ?? k)} ${t.num(x, 2)}`).join(' · ')}</p>}{item.acquisition && <p className="mt-1"><span className="font-semibold">{t('Where to get it')}:</span> {item.acquisition}</p>}
               {alt.length > 0 && <p className="mt-1"><span className="font-semibold">{t('Alternatives')}:</span> {alt.map((x, i) => <span key={x.itemId}>{i > 0 && ', '}<Link className="link" href={t.href(`/games/${b.game}/items/${x.itemId}`)}>{x.name}</Link> <Delta t={t} v={x.change} better={x.change > 0 === v.metric.higherIsBetter} /></span>)}</p>}</div>}

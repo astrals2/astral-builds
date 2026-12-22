@@ -1,6 +1,6 @@
 import { gameArt, itemImages } from '@/assets'
 import { Art } from '@/components/art'
-import { GameCover } from '@/components/game-cover'
+import { GameCover, coverOrder } from '@/components/game-cover'
 import { ArrowRight } from '@phosphor-icons/react/dist/ssr'
 import Link from 'next/link'
 import { BuildTable } from '@/components/build-table'
@@ -25,7 +25,7 @@ export default async function Home({ params }: { params: Params }) {
   return <div className="flex min-w-0 flex-col gap-10">
     <JsonLd data={{ '@context': 'https://schema.org', '@type': 'WebSite', name: 'Astral Builds', url: SITE_URL }} />
     <section className="min-w-0">
-        <div className="banner showcase"><Art gameName={build?.gameName} eager src={build ? gameArt(build.game)?.hero : undefined} /><div className="showcase-copy">
+        <div className="banner showcase"><Art gameName={build?.gameName} eager src={build ? gameArt(build.game)?.banner : undefined} /><div className="showcase-copy">
         <h1 className="text-[clamp(2rem,4vw,3.5rem)]">{t('Builds you can check')}</h1>
         <p className="muted mt-3 max-w-[62ch] text-lg">{t('Every number shows its formula, its source and what it leaves out. Here is one build, opened up.')}</p>
         <Link className="btn btn-main mt-5" href={t.href('/games?status=available')}>{t('Choose a game')}<ArrowRight aria-hidden /></Link></div></div>
@@ -37,7 +37,7 @@ export default async function Home({ params }: { params: Params }) {
         </article>}
       </section>
       <section><h2 className="mb-3">{t('Games with data')}</h2>
-        <ul className="rack">{ready.map((g) => <GameCover game={g} t={t} key={g.slug} />)}</ul>
+        <ul className="rack">{ready.sort((a,b) => coverOrder(a) - coverOrder(b)).map((g) => <GameCover game={g} t={t} key={g.slug} />)}</ul>
         <p className="mt-3"><Link className="link inline-flex items-center gap-1" href={t.href('/games')}>{t('All {n} games and what each one is waiting for', { n: games.length })}<ArrowRight size={15} aria-hidden /></Link></p>
       </section>
     <section><div className="mb-3 flex items-baseline justify-between gap-3"><h2>{t('Latest builds')}</h2><Link className="link" href={t.href('/builds')}>{t('See all builds')}</Link></div><BuildTable t={t} rows={recent.rows.slice(0, 8)} /></section>

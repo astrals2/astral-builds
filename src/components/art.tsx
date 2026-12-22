@@ -2,7 +2,7 @@
 import { GameController, Hexagon, Plus } from '@phosphor-icons/react'
 
 /** The adjacent title supplies the accessible name, even when the image fails. */
-export function Art({ src, kind, gameName, className = '', eager = false }: { src?: string; kind?: string; gameName?: string; className?: string; eager?: boolean }) {
+export function Art({ src, fallback, kind, gameName, className = '', eager = false }: { src?: string; fallback?: string; kind?: string; gameName?: string; className?: string; eager?: boolean }) {
   const Glyph = kind === undefined ? GameController : kind ? Hexagon : Plus
   return <span aria-hidden className={`art ${className}`}>
     {gameName ? <Emblem name={gameName} /> : <Glyph size="48%" weight="duotone" />}
@@ -13,7 +13,12 @@ export function Art({ src, kind, gameName, className = '', eager = false }: { sr
       alt="" loading={eager ? 'eager' : 'lazy'} src={src}
       ref={(node) => { if (node?.naturalWidth) node.dataset.ready = 'true' }}
       onLoad={(e) => { e.currentTarget.dataset.ready = 'true' }}
-      onError={(e) => { delete e.currentTarget.dataset.ready }} />}
+      onError={(e) => { const image = e.currentTarget
+        delete image.dataset.ready
+        if (fallback && image.src !== fallback && !image.dataset.retried) {
+          image.dataset.retried = 'true'
+          image.src = fallback
+        } else image.dataset.failed = 'true' }} />}
   </span>
 }
 

@@ -3,13 +3,15 @@ import { ArrowSquareOut, X } from '@phosphor-icons/react'
 import { useDeferredValue, useMemo, useState } from 'react'
 import { contextFrom, evaluateContext, inputOptions } from '@/core/engine'
 import type { BuildConfig, GameItem, InputDef, Issue, MetricDef, SlotDef } from '@/core/types'
+import { subjectArt } from '@/assets/subject'
+import { Mannequin } from './mannequin'
 import { archetypeOf } from '@/games/presentation'
 import { Art } from './art'
 import { Inspect, ItemArt } from './equipment'
 import { Dialog } from './dialog'
 import type { GameData } from './game-data'
 import { useT } from './i18n'
-import { Delta, fmt } from './ui'
+import { Delta, fmt, Prov } from './ui'
 
 const statLine = (t: ReturnType<typeof useT>, data: GameData, i: GameItem, max = 4) => Object.entries(i.stats).slice(0, max).map(([k, v]) => `${t.any(data.adapter.statLabels[k] ?? k)} ${t.num(v, 4)}`).join(' · ')
 
@@ -67,23 +69,45 @@ export function ConfigEditor({ data, config, metric, onChange, locked }: { data:
   const t = useT(), [open, setOpen] = useState<string | null>(null), { adapter } = data
   const kinds = useMemo(() => new Set(data.items.map((i) => i.kind)), [data.items])
   const available = adapter.slots.filter((s) => s.kinds.some((k) => kinds.has(k)))
-  const groups = [...new Set(available.map((s) => s.group))], slot = adapter.slots.find((s) => s.id === open)
+  const layout = archetypeOf(adapter.slug)
+  const groups = [...new Set(available.map((s) => s.group))].map((name, index) => {
+    const slots = available.filter((s) => s.group === name)
+    const has = (...types: string[]) => slots.some((s) => s.kinds.some((k) => types.includes(k)))
+    let placement = 'rack'
+    if (layout === 'arsenal') placement = index === 0 ? 'centre' : index === 1 ? 'mods' : 'rack'
+    if (layout === 'champion') placement = index === 0 ? 'portrait' : has('boots', 'item') ? 'belt' : 'side'
+    if (layout === 'paperdoll') placement = has('head','chest','arms','legs','helm','helmet','body') ? 'armour'
+      : has('weapon','mainhand','offhand','shield') ? 'hands' : 'trinkets'
+    return { name, slots, placement }
+  })
+  const armour = groups.filter((g) => g.placement === 'armour')
+  const fitted = armour.length === 1 && armour[0]?.slots.length === 4 && groups.filter((g) => g.placement === 'hands').length === 1
+  const costs = layout === 'arsenal' ? adapter.metrics.filter((m) => m.group === 'cost') : []
+  const values = costs.length ? evaluateContext(adapter, contextFrom(config, data.index, data.aux)).result.metrics : {}
+  const slot = adapter.slots.find((s) => s.id === open)
   const set = (id: string, v: string | null) => onChange({ ...config, slots: { ...config.slots, [id]: v } })
-  return <div className="flex min-w-0 flex-col gap-6" data-layout={archetypeOf(adapter.slug)}>
-    {groups.map((g) => { const slots = available.filter((s) => s.group === g); return slots.length > 0 && <section key={g} aria-label={t.any(g)}>
-      <div className="mb-2 flex items-center gap-3">
+  return <div className="flex min-w-0 flex-col gap-6" data-layout={layout}>
+    <div className="equipment-stage" data-fitted={fitted}>
+    {groups.map(({ name: g, slots, placement }) => <section key={g} data-zone={placement} aria-label={t.any(g)}>
+      {placement === 'armour' && <Mannequin />}
+      <div className="group-label">
         <h2>{t.any(g)}</h2>
         <span className="slot-track" aria-hidden>{slots.map((s) => <i key={s.id} className={data.index.has(config.slots[s.id] ?? '') ? 'filled' : ''} />)}</span>
         <span className="muted text-sm tabular-nums">{t('{n} of {total} equipped', { n: slots.filter((s) => data.index.has(config.slots[s.id] ?? '')).length, total: slots.length })}</span>
       </div>
+      {placement === 'mods' && <div className="drain">{costs.map((m) => values[m.id] != null && <span key={m.id}>
+        {t.any(m.label)} <strong>{fmt(t, values[m.id], m)}</strong> <Prov t={t} p={m.provenance} />
+      </span>)}</div>}
       <ul className="sockets">{slots.map((s) => {
         const id = config.slots[s.id], item = id ? data.index.get(id) : undefined
-        return <li key={s.id} className="socket">
+        const icon = item && data.images[item.id]
+        const portrait = subjectArt(icon)
+        return <li key={s.id} className="socket" data-filled={!!item}>
         <Inspect data={data} item={item}>
           <button type="button" disabled={locked?.(s.id)} className="slot-trigger" aria-haspopup="dialog" onClick={() => setOpen(s.id)}>
             <span className="muted text-sm">{t.any(s.label)}</span>
-            {item ? <ItemArt key={item.id} data={data} item={item} className="slot-art signal" /> : <Art kind="" className="slot-art" />}
-            <span>{item ? <><strong>{item.name}</strong><span className="muted mt-1 line-clamp-2 text-sm">{item.effects.join(' ') || statLine(t, data, item)}</span></> : <span className={id ? 'text-bad' : 'muted'}>{id ? t('No longer in the data') : t('Empty')}</span>}</span>
+            {item ? <Art key={item.id} kind={item.kind} src={portrait ?? icon} fallback={portrait ? icon : undefined} eager={placement === 'centre' || placement === 'portrait'} className="slot-art signal" /> : <Art kind="" className="slot-art" />}
+            <span>{item ? <><strong>{item.name}</strong><span className="muted mt-1 line-clamp-2 text-sm">{item.effects.join(' ') || statLine(t, data, item)}</span></> : <span className={id ? 'text-bad' : 'sr-only'}>{id ? t('No longer in the data') : t('Empty')}</span>}</span>
           </button>
         </Inspect>
         {id && <div className="socket-actions">
@@ -91,7 +115,8 @@ export function ConfigEditor({ data, config, metric, onChange, locked }: { data:
         {id && !s.required && <button type="button" className="btn btn-quiet btn-sm" onClick={() => set(s.id, null)} aria-label={t('Remove {name}', { name: item?.name ?? id })}><X size={16} aria-hidden /></button>}
         </div>}
       </li> })}</ul>
-    </section> })}
+    </section>)}
+    </div>
     {(Object.keys(GROUPS) as (keyof typeof GROUPS)[]).map((g) => { const defs = adapter.inputs.filter((i) => i.group === g); return defs.length > 0 && <section key={g} aria-label={t(GROUPS[g])}>
       <h2 className="mb-2">{t(GROUPS[g])}</h2>
       <div className="grid grid-cols-[repeat(auto-fill,minmax(10.5rem,1fr))] items-start gap-x-4 gap-y-3">{defs.map((d) => <Field key={d.id} def={d} config={config} data={data} onChange={(v) => onChange({ ...config, inputs: { ...config.inputs, [d.id]: v } })} />)}</div>

@@ -5,9 +5,14 @@ import type { GameRow } from '@/modules/items'
 import { Art } from './art'
 import { Status } from './ui'
 
+export function coverOrder(g: GameRow) {
+  return (g.status === 'available' ? 0 : 2) + (gameArt(g.slug) ? 0 : 1)
+}
+
 export function GameCover({ game: g, t, eager }: { game: GameRow; t: T; eager?: boolean }) {
-  return <li className="cover panel">
-    <Art gameName={g.name} src={gameArt(g.slug)?.capsule} className="capsule" eager={eager} />
+  const capsule = gameArt(g.slug)?.capsule
+  return <li className={capsule ? 'cover panel' : 'cover cover-quiet'}>
+    {capsule && <Art gameName={g.name} src={capsule} className="capsule" eager={eager} />}
     <div className="flex flex-1 flex-col items-start gap-2 p-3 wrap-anywhere">
       <h3><Link href={t.href(`/games/${g.slug}`)}>{g.name}</Link></h3>
       <Status t={t} s={g.status} />

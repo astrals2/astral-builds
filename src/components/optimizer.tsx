@@ -64,7 +64,7 @@ function Panel({ game, data }: { game: string; data: GameData }) {
         <section><h2 className="mb-2">{t('Changes')}</h2><ul className="panel divide-y">{adapter.slots.filter((s) => out.from.slots[s.id] !== out.r.config.slots[s.id]).map((s) => <li key={s.id} className="flex flex-wrap gap-x-3 px-3 py-2"><span className="muted w-24 text-sm">{t.any(s.label)}</span><span className="min-w-0 flex-1"><span className="muted">{data.index.get(out.from.slots[s.id] ?? '')?.name ?? t('Empty')}</span> → <ChangeItem data={data} id={out.r.config.slots[s.id]} /></span></li>)}
           {adapter.inputs.filter((i) => out.from.inputs[i.id] !== out.r.config.inputs[i.id]).map((i) => <li key={i.id} className="flex gap-3 px-3 py-2 tabular-nums"><span className="muted w-24 text-sm">{t.any(i.label)}</span><span><span className="muted">{String(out.from.inputs[i.id])}</span> → <strong>{String(out.r.config.inputs[i.id])}</strong></span></li>)}
           {encodeBuild(out.from) === encodeBuild(out.r.config) && <li className="px-3 py-2">{t('Your starting build is already the best found.')}</li>}</ul></section>
-        <MetricTable game={adapter.slug} now={after.result} base={evalOf(out.from).result} />
+        <MetricTable goal={metric?.id} game={adapter.slug} now={after.result} base={evalOf(out.from).result} />
         <div className="flex flex-wrap gap-2"><Link className="btn btn-main" href={t.href(`/games/${game}/builder`) + `#b=${encodeBuild(out.r.config)}`}>{t('Open in the builder')}</Link><button type="button" className="btn" onClick={() => setConfig(out.r.config)}>{t('Use as the starting build')}</button></div>
       </>}
     </div>

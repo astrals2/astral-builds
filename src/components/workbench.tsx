@@ -52,7 +52,7 @@ function Bench({ data, mode, saved, game }: Props & { data: GameData }) {
           {base && <button type="button" className="btn btn-sm" onClick={() => setBase(config)}>{t('Use this as the start')}</button>}
           <button type="button" className="btn btn-sm" onClick={() => setConfig(base ?? start)}><ArrowCounterClockwise size={15} aria-hidden />{t('Undo changes')}</button></div>
         <Issues issues={now.issues} />
-        <MetricTable game={adapter.slug} now={now.result} base={before} />
+        <MetricTable goal={metric?.id} game={adapter.slug} now={now.result} base={before} />
       </section>
       <Insight data={data} config={config} goal={goal} setGoal={setGoal} />
       {mode === 'simulator' && <Sweep data={data} config={config} base={base} goal={goal} />}
@@ -71,7 +71,7 @@ export function firstConfig({ adapter, items, index, aux }: GameData): BuildConf
 }
 export function GoalSelect({ data, goal, setGoal }: { data: GameData; goal: string; setGoal: (g: string) => void }) {
   const t = useT()
-  return <label className="flex items-center gap-2 text-sm"><span className="muted">{t('Goal')}</span><select className="field w-auto" value={goal} onChange={(e) => setGoal(e.target.value)}>{data.adapter.metrics.filter((m) => m.objective).map((m) => <option key={m.id} value={m.id}>{t.any(m.label)}</option>)}</select></label>
+  return <label className="flex min-w-0 max-w-full items-center gap-2 text-sm"><span className="muted">{t('Goal')}</span><select className="field min-w-0 w-auto max-w-full flex-1" value={goal} onChange={(e) => setGoal(e.target.value)}>{data.adapter.metrics.filter((m) => m.objective).map((m) => <option key={m.id} value={m.id}>{t.any(m.label)}</option>)}</select></label>
 }
 function Insight({ data, config, goal, setGoal }: { data: GameData; config: BuildConfig; goal: string; setGoal: (g: string) => void }) {
   const t = useT(), c = useMemo(() => contributions(data.adapter, config, data.index, data.aux, goal).filter((x) => Math.abs(x.loss) > 1e-9), [data, config, goal]), m = useMemo(() => marginals(data.adapter, config, data.index, data.aux, goal), [data, config, goal])
@@ -95,7 +95,7 @@ function Sweep({ data, config, base, goal }: { data: GameData; config: BuildConf
   })()
   const flat = series.every((s) => s.points.every((p) => Math.abs(p[1] - s.points[0]![1]) < 1e-9))
   if (!def) return null
-  return <section className="readout"><div className="mb-2 flex flex-wrap items-center justify-between gap-2"><h2>{t('Change one value')}</h2><label className="flex items-center gap-2 text-sm"><span className="muted">{t('Value')}</span><select className="field w-auto" value={id} onChange={(e) => setId(e.target.value)}>{inputs.map((i) => <option key={i.id} value={i.id}>{t.any(i.label)}</option>)}</select></label></div>
+  return <section className="readout"><div className="mb-2 flex flex-wrap items-center justify-between gap-2"><h2>{t('Change one value')}</h2><label className="flex min-w-0 max-w-full items-center gap-2 text-sm"><span className="muted">{t('Value')}</span><select className="field min-w-0 w-auto max-w-full flex-1" value={id} onChange={(e) => setId(e.target.value)}>{inputs.map((i) => <option key={i.id} value={i.id}>{t.any(i.label)}</option>)}</select></label></div>
     {series.length === 0 || flat ? <p className="muted">{t('{input} does not change {metric} in this build.', { input: t.any(def.label), metric: t.any(metric.label) })}</p> : <LineChart series={series} x={t.any(def.label)} y={t.any(metric.label)} format={(n) => fmt(t, n, metric)} title={`${t.any(metric.label)} / ${t.any(def.label)}`} />}
   </section>
 }
