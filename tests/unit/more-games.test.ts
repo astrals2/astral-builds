@@ -377,3 +377,28 @@ describe('Helldivers 2', () => {
     expect(hd({ 'stratagem-1': 'jump-pack', 'stratagem-2': 'supply-pack' }).issues.map((i) => i.level)).toEqual(['warning'])
   })
 })
+
+describe('Neverwinter', () => {
+  const nw = (slots: Record<string, string>, inputs = {}) => run('neverwinter', slots, inputs)
+  it('turns ratings into percentages against item level', () => {
+    const one = nw({ class: 'arbiter' }).result.metrics
+    expect(one.item_level).toBe(5000)
+    // With no gear every rating is 5,000 short: Accuracy is 50% - 5%, Power 60% - 15%. Forte (60% - 15%) gives Power half of itself.
+    expect(one.accuracy).toBeCloseTo(45, 6); expect(one.power).toBeCloseTo(45 + 45 / 2, 6)
+  })
+  it('adds combined rating to every rating', () => {
+    const a = nw({ class: 'arbiter' }).result.metrics, b = nw({ class: 'arbiter', 'ring-1': 'm24-eilistraee-s-grace' }).result.metrics
+    expect(b.accuracy! - a.accuracy!).toBeCloseTo((1480 - 1850) / 1000, 6); expect(b.combat_advantage! - a.combat_advantage!).toBeCloseTo((1480 + 5550 - 1850) / 1000, 6)
+  })
+  it('counts a set bonus only with enough pieces and an area bonus only against groups', () => {
+    const sets = dataset('neverwinter').aux.bonuses as Record<string, { grants: { min?: number; enemies?: [number, number] }[] }>
+    expect(Object.values(sets).some((b) => b.grants.some((g) => g.min === 2))).toBe(true); expect(Object.values(sets).some((b) => b.grants.some((g) => g.enemies?.[0] === 2))).toBe(true)
+  })
+  it('leaves out the stand-ins of the source tool, which are not items', () => {
+    expect(dataset('neverwinter').items.filter((i) => /^(Generic|Max) /.test(i.name) || (!['class', 'race'].includes(i.kind) && !i.stats.il && i.kind !== 'bonus-enchantment')).map((i) => i.name)).toEqual([])
+  })
+  it('refuses the same artifact twice and gear of another class', () => {
+    expect(errors(nw({ class: 'arbiter', 'artifact-1': 'demon-skull', 'artifact-2': 'demon-skull' }))).toEqual(['artifact-2'])
+    expect(errors(nw({ class: 'arcanist', mainhand: 'm26-duergar-mercenary-s-steel-pactblade' }))).toEqual(['mainhand'])
+  })
+})

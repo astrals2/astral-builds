@@ -24,7 +24,7 @@ export const catalog: CatalogGame[] = [
   g("MMORPGs and MMOs", "eve-online", "EVE Online", []),
   g("MMORPGs and MMOs", "dofus", "Dofus", [], "available", ""),
   g("MMORPGs and MMOs", "wakfu", "Wakfu", [], "available", ""),
-  g("MMORPGs and MMOs", "neverwinter", "Neverwinter", []),
+  g("MMORPGs and MMOs", "neverwinter", "Neverwinter", [], "available", ""),
   g("MMORPGs and MMOs", "blade-soul", "Blade & Soul", ["bns"]),
   g("MMORPGs and MMOs", "aion", "Aion", []),
   g("MMORPGs and MMOs", "lineage-ii", "Lineage II", ["l2"]),
