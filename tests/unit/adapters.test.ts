@@ -170,6 +170,45 @@ describe('Warframe', () => {
   })
 })
 
+describe('Warframe loadout', () => {
+  const calc = (slots: Record<string, string>, inputs = {}) => warframe.calculate(ctx(warframe, slots, inputs)).metrics
+  const errors = (slots: Record<string, string>) => warframe.validate(ctx(warframe, slots)).filter((i) => i.level === 'error').map((i) => i.slot)
+  it('adds health, armour and shield mods to effective health', () => {
+    // Rhino Prime: 270 health, 290 armour, 455 shields. Vitality +100%, Steel Fiber +100%, Physique +20% from the aura.
+    expect(calc({ warframe: 'rhino-prime', 'frame-mod-1': 'vitality', 'frame-mod-2': 'steel-fiber', aura: 'physique' }).ehp).toBeCloseTo(270 * 2.2 * (1 + 580 / 300) + 455, 6)
+  })
+  it('counts arcane armour only while its condition holds', () => {
+    const slots = { warframe: 'rhino-prime', 'frame-arcane-1': 'arcane-guardian' }
+    expect(calc(slots).ehp).toBeCloseTo(calc({ warframe: 'rhino-prime' }).ehp!, 9)
+    expect(calc(slots, { conditional: true }).ehp).toBeCloseTo(270 * (1 + (290 + 900) / 300) + 455, 6)
+  })
+  it('adds the permanent part of a weapon arcane always, and the stacks only when asked', () => {
+    const slots = { weapon: 'soma-prime', 'weapon-arcane': 'primary-merciless' }
+    expect(calc(slots).reload).toBeCloseTo(3 / 1.3, 6)
+    expect(calc(slots).hit_damage).toBeCloseTo(12, 4)
+    expect(calc(slots, { conditional: true }).hit_damage).toBeCloseTo(12 * (1 + 0.3 * 12), 3)
+    expect(calc(slots, { conditional: true }).reload).toBeCloseTo(3 / 1.3, 6)
+  })
+  it('gives a damage aura only to the weapons it names', () => {
+    expect(calc({ weapon: 'nikana-prime', aura: 'steel-charge' }).hit_damage! / calc({ weapon: 'nikana-prime' }).hit_damage!).toBeCloseTo(1.6, 6)
+    expect(calc({ weapon: 'soma-prime', aura: 'steel-charge' }).hit_damage).toBeCloseTo(12, 4)
+  })
+  it('keeps each piece in the place the game allows', () => {
+    expect(errors({ weapon: 'nikana-prime', stance: 'blind-justice', 'weapon-arcane': 'melee-crescendo' })).toEqual([])
+    expect(errors({ weapon: 'orthos', stance: 'blind-justice' })).toEqual(['stance'])
+    expect(errors({ weapon: 'soma-prime', 'weapon-arcane': 'melee-crescendo' })).toEqual(['weapon-arcane'])
+    expect(errors({ weapon: 'soma-prime', exilus: 'serration' })).toEqual(['exilus'])
+    expect(errors({ weapon: 'soma-prime', 'mod-1': 'stabilizer', exilus: 'stabilizer' })).toEqual(['exilus'])
+    expect(errors({ warframe: 'rhino-prime', 'frame-mod-1': 'vitality', 'frame-mod-2': 'umbral-vitality' })).toEqual(['frame-mod-2'])
+    expect(errors({ warframe: 'rhino-prime', 'frame-arcane-1': 'arcane-grace', 'frame-arcane-2': 'arcane-grace' })).toEqual([])
+  })
+  it('reports recoil, sprint speed and the capacity of a matching stance', () => {
+    expect(calc({ weapon: 'soma-prime', exilus: 'stabilizer' }).recoil).toBeCloseTo(0.1, 6)
+    expect(calc({ warframe: 'rhino-prime', 'frame-mod-1': 'armored-agility' }).sprint).toBeCloseTo(1.15, 6)
+    expect(calc({ weapon: 'nikana-prime', stance: 'blind-justice' }).stance_capacity).toBe(10)
+  })
+})
+
 describe('Genshin Impact', () => {
   it('follows the published damage formula step by step', () => {
     const r = genshinImpact.calculate(ctx(genshinImpact, { character: 'hu-tao', weapon: 'staff-of-homa' }, {
