@@ -1,0 +1,37 @@
+{
+  "slug": "persona-5",
+  "state": "Blocked",
+  "reason": "No source with a licence covering the data and a recipe-compatible format (JSON, CSV, YAML, HTML table or page).",
+  "tried": [
+    {
+      "source": "https://github.com/chinhodado/persona5_calculator (Apache-2.0, data/PersonaData.ts, Data5.ts)",
+      "result": "Data is a TypeScript object literal (not JSON). stats is an unlabelled array of five numbers. Repo README credits data from three other projects and does not state a data licence. Not a recipe format."
+    },
+    {
+      "source": "https://github.com/arantius/persona-fusion-calculator (Apache-2.0, data5.js)",
+      "result": "Data is JavaScript (data5.js), not a recipe format. README does not state a data source or copyright."
+    },
+    {
+      "source": "https://github.com/Squiddleton/Megaten (MIT)",
+      "result": "README says Atlus retains all rights to the Megami Tensei series and the data comes from the Megaten Fusion Tool, the Megami Tensei Wiki and the games. Data is in src/*.ts. Licence does not clearly cover the data."
+    },
+    {
+      "source": "https://megatenwiki.com (P5R Persona Stats template)",
+      "result": "robots.txt refuses fetching (get.ts reported 'robots.txt refuses /robots.txt'). Not used."
+    },
+    {
+      "source": "https://megamitensei.fandom.com/robots.txt",
+      "result": "HTTP 403 when read. Host is not on ALLOWED_HOSTS. robots status unknown, not used."
+    },
+    {
+      "source": "https://samurai-gamers.com/persona-5/persona-compendium/",
+      "result": "HTML table with base level and base stats in one cell. No licence or reuse statement on the page. Not used."
+    },
+    {
+      "source": "https://github.com/aqiu384/p5-tool",
+      "result": "No licence shown. Data not in a table format."
+    }
+  ],
+  "new_hosts": [],
+  "next": "Needs a page with a CC BY-SA or similar licence that allows bots, and labelled stat columns."
+}
