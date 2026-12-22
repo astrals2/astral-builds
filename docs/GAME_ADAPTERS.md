@@ -5,7 +5,7 @@
 3. **Adapter.** Write `src/games/<slug>.ts` implementing `GameAdapter` from `src/core/types.ts`, and add it to `src/games/registry.ts`.
 4. **Tests.** In `tests/unit/adapters.test.ts`, check at least one result against a worked example from the source, and one illegal setup.
 5. **Status.** Change the game in `src/games/catalog.ts`. "Available" needs current data and tested calculations.
-6. **Optional.** A tier list in `src/games/tier-specs.ts`; builds in `scripts/derive-builds.ts`; a guide in `data/guides.json`.
+6. **Optional.** A tier list in `src/games/tier-specs.ts`; builds in `scripts/builds/specs.ts`, with the order in which their slots are filled in `scripts/builds/derive.ts`; a guide in `data/guides.json`.
 
 | Part of the adapter | Purpose |
 |---|---|

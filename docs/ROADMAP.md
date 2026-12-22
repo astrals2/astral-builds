@@ -3,10 +3,8 @@
 ## Next
 
 1. Email service: address confirmation and password reset.
-2. Elden Ring armour, talismans and ashes of war; Warframe arcanes and Warframe mods.
-3. Master Rank weapons for Monster Hunter: World, when a licensed source exists.
-4. Portuguese and Spanish for guides, build text and validation messages.
-5. Play-tested builds from verified contributors, to give the "tested" class real content.
+2. Portuguese and Spanish for guides, build text and validation messages.
+3. Play-tested builds from verified contributors, to give the "tested" class real content.
 
 ## Waiting on something outside
 
@@ -15,7 +13,9 @@
 | Path of Exile 2 | Permission to reuse the exported data |
 | Deepwoken | An API key and its terms |
 | Blox Fruits | A structured, licensed source |
-| Helldivers 2 as available | A current dataset |
+| Helldivers 2 as available, and its builds | A current dataset that allows commercial use |
+| Elden Ring spells; armour and talismans of the expansion | A licensed source with their values |
+| Warframe Rivens, Incarnon forms and stance combos | A licensed source with their values |
 | Destiny 2 damage | A published formula, or measured data with a method |
 | 90 other games | A source each, then an adapter |
 

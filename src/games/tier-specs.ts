@@ -23,7 +23,7 @@ const mh = (game: string, rarity: number) => spec(game, { id: 'weapons', title: 
 /** Rankings the engine can compute honestly. A game is left out when its maths cannot support one. */
 export const tierSpecs: Record<string, TierSpec[]> = {
   warframe: [wf('primary', 'Primary weapons'), wf('secondary', 'Secondary weapons'), wf('melee', 'Melee weapons')],
-  'monster-hunter-world': [mh('monster-hunter-world', 8)],
+  'monster-hunter-world': [mh('monster-hunter-world', 12)],
   'monster-hunter-wilds': [mh('monster-hunter-wilds', 7)],
   'elden-ring': [spec('elden-ring', { id: 'weapons', title: 'Weapons', slot: 'weapon', metric: 'ar_total', filter: (i) => i.kind === 'weapon', inputs: { str: 60, dex: 60, int: 60, fai: 60, arc: 60, upgrade: 25 },
     criteria: 'Attack rating at the highest upgrade with every damage attribute at 60 and the standard affinity. Attack speed, reach, weapon skills and status build-up are not counted.' })],

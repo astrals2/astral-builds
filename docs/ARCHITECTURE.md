@@ -5,7 +5,7 @@ One Next.js application and one Postgres database. Calculations are pure functio
 ```
 data/games/*.json   reviewed datasets, one per game
 scripts/ingest      reads outside sources, writes data/games
-src/core            contracts, engine, analysis, optimizer, tiers, diff. Names no game
+src/core            contracts, engine, analysis, optimizer, build completion, tiers, diff. Names no game
 src/games           one adapter per game, the registry, the catalogue, tier list definitions
 src/db              client (embedded or remote Postgres), migrations
 src/modules         business rules: auth, builds, community, ingestion, items, search, admin
