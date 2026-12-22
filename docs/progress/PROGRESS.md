@@ -1,11 +1,11 @@
 # Progress
 
-- Games with builds: 39
-- Builds: 10002
-- Games in the catalogue: 100
-- Waiting: 62
+- Games with builds: 40
+- Builds: 10044
+- Games in the catalogue: 101
+- Waiting: 61
 - Blocked: 2
-- Last commit: c07ae0d
+- Last commit: bca4b29
 
 ## Builds per game
 
@@ -35,6 +35,7 @@
 - monster-hunter-world: 76
 - neverwinter: 60
 - old-school-runescape: 102
+- palworld: 42
 - path-of-exile-2: 286
 - path-of-exile: 560
 - pokemon-unite: 150

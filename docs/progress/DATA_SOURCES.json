@@ -362,6 +362,18 @@
   "notes": "Names written next to the item numbers."
  },
  {
+  "game": "palworld",
+  "id": "palsphere",
+  "name": "PalSphere data",
+  "url": "https://palsphere.app",
+  "type": "public_dataset",
+  "licence": "PalSphere Data License: non-commercial use with credit and a link to palsphere.app. Palworld © Pocketpair",
+  "reliability": "medium",
+  "publishedAt": "2026-12-17",
+  "verifiedAt": "2026-12-22",
+  "notes": "Species statistics, work suitability and partner skills, extracted from the game by PalSphere."
+ },
+ {
   "game": "path-of-exile-2",
   "id": "path-of-building",
   "name": "Path of Building Community",

@@ -35,6 +35,7 @@ import { borderlands2 } from './borderlands-2'
 import { torchlight2 } from './torchlight-ii'
 import { ragnarokOnline } from './ragnarok-online'
 import { palworld } from './palworld'
+import { terraria } from './terraria'
 
 export type Quick = Pick<Spec, 'title' | 'category' | 'objective' | 'equip' | 'summary' | 'when'> & Partial<Pick<Spec, 'avoid' | 'adapt' | 'inputs' | 'slots' | 'pool' | 'allocate' | 'limits'>>
 export interface GameBuilds {
@@ -79,4 +80,5 @@ export const GAMES: Record<string, GameBuilds> = {
   'torchlight-ii': torchlight2,
   'ragnarok-online': ragnarokOnline,
   'palworld': palworld,
+  'terraria': terraria,
 }

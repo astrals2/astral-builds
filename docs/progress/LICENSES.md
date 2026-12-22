@@ -35,6 +35,7 @@ Game names and game data belong to their publishers. A repository licence covers
 | neverwinter | [Carlos Carlos NW Builder](https://github.com/doublecarlos/carlos-carlos-nw-builder) | MIT (code and files); game data © Cryptic Studios / Wizards of the Coast | 2026-12-22 |
 | old-school-runescape | [OSPulse equipment data](https://github.com/jonathanavis96/ospulse) | BSD-2-Clause (code and files); game data © Jagex | 2026-12-22 |
 | old-school-runescape | [RuneLite item names](https://github.com/runelite/runelite) | BSD-2-Clause | 2026-12-22 |
+| palworld | [PalSphere data](https://palsphere.app) | PalSphere Data License: non-commercial use with credit and a link to palsphere.app. Palworld © Pocketpair | 2026-12-22 |
 | path-of-exile-2 | [Path of Building Community](https://github.com/PathOfBuildingCommunity/PathOfBuilding-PoE2) | MIT (code and files); game data © Grinding Gear Games | 2026-12-22 |
 | path-of-exile | [Path of Building Community](https://github.com/PathOfBuildingCommunity/PathOfBuilding) | MIT (code and files); game data © Grinding Gear Games | 2026-12-22 |
 | pokemon-unite | [PvPoke UNITE](https://github.com/pvpoke/pvpoke-unite) | MIT (code and files); game data © The Pokémon Company, TiMi Studio Group | 2026-12-22 |

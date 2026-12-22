@@ -360,12 +360,6 @@
   "reason": "No source checked yet."
  },
  {
-  "slug": "palworld",
-  "name": "palworld",
-  "state": "License Verified",
-  "reason": "palsphere/palsphere-data, non-commercial use with attribution."
- },
- {
   "slug": "dead-cells",
   "name": "dead-cells",
   "state": "Source Research",

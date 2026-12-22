@@ -558,3 +558,12 @@ describe('Palworld', () => {
     expect(errors(run('palworld', { 'pal-1': id('Nyafia'), 'pal-2': id('Nyafia') }))).toEqual(['pal-2'])
   })
 })
+
+describe('Terraria', () => {
+  const data = dataset('terraria'), id = (name: string) => data.items.find((i) => i.name === name)!.id
+  it('reads damage per second from damage, use time and critical chance', () => {
+    const r = run('terraria', { weapon: id('Iron Broadsword') })
+    expect(r.result.metrics.dps).toBeCloseTo((10 * 60 / 21) * 1.04, 1)
+    expect(data.items.find((i) => i.name === 'Dynamite')).toBeUndefined()
+  })
+})
