@@ -32,4 +32,5 @@
 - Batch 23: Bash was denied to at least one scout (b23-a).
 - Batch 26: owner to decide whether a single weapon counts as a build. Four Fire Emblem recipes are `held` in `src/games/recipes/` until then.
 - Batch 26: several scouts were denied Bash again. The main session was denied a `for` loop and `mv`.
+- Batch 27 lead: `aqiu384/megaten-fusion-tool` (Unlicense) also has data folders for other Shin Megami Tensei games; copy the recipe of `persona-5`. Check that each data file has the same fields.
 - Batch 26: delete the scratch scripts `.cache/probe.ts` and `.cache/probe2.ts` (not in git).

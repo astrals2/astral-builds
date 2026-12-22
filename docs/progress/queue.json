@@ -1479,32 +1479,32 @@
  "fire-emblem-shadow-dragon": {
   "state": "Researching",
   "reason": "Recipe written and passing, held: fireemblemwiki (GFDL) gives only weapon numbers, and one weapon is not a build. Needs a second choice with numbers, or an owner decision.",
-  "attempts": 1
+  "attempts": 2
  },
  "fire-emblem-the-sacred-stones": {
   "state": "Researching",
   "reason": "Recipe written and passing, held: fireemblemwiki (GFDL) gives only weapon numbers, and one weapon is not a build. Needs a second choice with numbers, or an owner decision.",
-  "attempts": 1
+  "attempts": 2
  },
  "fire-emblem-path-of-radiance": {
   "state": "Researching",
   "reason": "fireemblemwiki (GFDL) has a weapon table only; one weapon is not a build. No recipe yet.",
-  "attempts": 1
+  "attempts": 2
  },
  "fire-emblem-radiant-dawn": {
   "state": "Researching",
   "reason": "fireemblemwiki (GFDL) item list has no numbers to pair with weapons; one weapon is not a build. No recipe yet.",
-  "attempts": 1
+  "attempts": 2
  },
  "fire-emblem-awakening": {
   "state": "Researching",
   "reason": "fireemblemwiki (GFDL) has a weapon table only; one weapon is not a build. A character and class pair needs who may use each class. No recipe yet.",
-  "attempts": 1
+  "attempts": 2
  },
  "fire-emblem-fates": {
   "state": "Researching",
   "reason": "fireemblemwiki (GFDL) has a weapon table only; one weapon is not a build. A character and class pair needs who may use each class. No recipe yet.",
-  "attempts": 1
+  "attempts": 2
  },
  "fire-emblem-three-houses": {
   "state": "Completed",
@@ -1513,22 +1513,22 @@
  "fire-emblem-engage": {
   "state": "Researching",
   "reason": "fireemblemwiki (GFDL) weapon tables only so far; needs stat bonuses of Emblems or rings as a second choice. Enemy-only rows are marked in the notes.",
-  "attempts": 1
+  "attempts": 2
  },
  "fire-emblem-echoes-shadows-of-valentia": {
   "state": "Researching",
   "reason": "Recipe written and passing, held: the item list has no numbers, and one weapon is not a build.",
-  "attempts": 1
+  "attempts": 2
  },
  "fire-emblem-genealogy-of-the-holy-war": {
   "state": "Researching",
   "reason": "Recipe written and passing, held: ring bonuses are only in text, and one weapon is not a build.",
-  "attempts": 1
+  "attempts": 2
  },
  "octopath-traveler-0": {
   "state": "Researching",
   "reason": "Only guide sites without a reuse licence; Fandom refuses and meowdb needs permission.",
-  "attempts": 1
+  "attempts": 2
  },
  "dragon-quest-ix": {
   "state": "Completed",
