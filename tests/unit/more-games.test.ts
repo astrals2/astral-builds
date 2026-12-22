@@ -184,3 +184,20 @@ describe('Monster Hunter Rise', () => {
   })
   it('has no charm slot, because talismans are random', () => expect(getAdapter('monster-hunter-rise')!.slots.some((s) => s.id === 'charm')).toBe(false))
 })
+
+describe('Monster Hunter Generations Ultimate', () => {
+  const mh = (slots: Record<string, string>, inputs = {}) => run('monster-hunter-generations-ultimate', slots, inputs), items = () => dataset('monster-hunter-generations-ultimate').items
+  it('turns a skill on at its number of points', () => {
+    const jewel = items().find((i) => i.name === 'Attack Jwl 3')!, three = items().filter((i) => i.data!.slots === 3 && i.kind === 'weapon' && i.type === 'Great Sword')[0]!
+    const m = mh({ weapon: three.id, 'weapon-deco-1': jewel.id }, { goal: 'raw' }).result
+    expect(m.metrics.goal_points).toBe(5); expect(m.metrics.goal_active).toBe(0)
+  })
+  it('counts how many slots a decoration takes in its own piece', () => {
+    const jewel = items().find((i) => i.name === 'Attack Jwl 3')!, two = items().find((i) => i.kind === 'weapon' && i.data!.slots === 2)!
+    expect(errors(mh({ weapon: two.id, 'weapon-deco-1': jewel.id }))).toEqual(['weapon-deco-1'])
+  })
+  it('keeps gunner armour away from blades', () => {
+    const blade = items().find((i) => i.type === 'Great Sword')!, helm = items().find((i) => i.kind === 'head' && i.data!.hunter === 'gunner')!
+    expect(errors(mh({ weapon: blade.id, head: helm.id }))).toEqual(['head'])
+  })
+})

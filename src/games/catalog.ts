@@ -72,7 +72,7 @@ export const catalog: CatalogGame[] = [
   g("Looter shooters, co-op and hunting", "monster-hunter-world", "Monster Hunter: World", ["mhw","iceborne","mhwi"], "available", ""),
   g("Looter shooters, co-op and hunting", "monster-hunter-rise", "Monster Hunter Rise", ["mhr","sunbreak"], "available", ""),
   g("Looter shooters, co-op and hunting", "monster-hunter-wilds", "Monster Hunter Wilds", ["mhwilds"], "available", ""),
-  g("Looter shooters, co-op and hunting", "monster-hunter-generations-ultimate", "Monster Hunter Generations Ultimate", ["mhgu"]),
+  g("Looter shooters, co-op and hunting", "monster-hunter-generations-ultimate", "Monster Hunter Generations Ultimate", ["mhgu"], "available", ""),
   g("Looter shooters, co-op and hunting", "deep-rock-galactic", "Deep Rock Galactic", ["drg"]),
   g("Looter shooters, co-op and hunting", "warhammer-40-000-darktide", "Warhammer 40,000: Darktide", ["darktide"]),
   g("Looter shooters, co-op and hunting", "warhammer-vermintide-2", "Warhammer: Vermintide 2", ["vermintide 2"]),

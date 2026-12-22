@@ -45,16 +45,17 @@ export function parseCsv(text: string, separator = ','): Record<string, string>[
 }
 
 /** Text files inside a zip archive. Only the names asked for are read; nothing is written to disk. */
-export function unzip(zip: Buffer, names: string[], maxBytes = 200 * 1024 * 1024): Map<string, string> {
+export const unzip = (zip: Buffer, names: string[], maxBytes?: number) => new Map([...unzipBytes(zip, names, maxBytes)].map(([k, b]) => [k, b.toString('utf8')]))
+export function unzipBytes(zip: Buffer, names: string[], maxBytes = 200 * 1024 * 1024): Map<string, Buffer> {
   let end = zip.length - 22
   while (end >= 0 && zip.readUInt32LE(end) !== 0x06054b50) end--
   if (end < 0) throw new Error('Not a zip archive')
-  const out = new Map<string, string>()
+  const out = new Map<string, Buffer>()
   for (let at = zip.readUInt32LE(end + 16), left = zip.readUInt16LE(end + 10); left > 0; left--) {
     const method = zip.readUInt16LE(at + 10), size = zip.readUInt32LE(at + 20), nameLength = zip.readUInt16LE(at + 28), name = zip.toString('utf8', at + 46, at + 46 + nameLength)
     if (names.includes(name)) {
       const local = zip.readUInt32LE(at + 42), start = local + 30 + zip.readUInt16LE(local + 26) + zip.readUInt16LE(local + 28), body = zip.subarray(start, start + size)
-      out.set(name, (method === 0 ? body : inflateRawSync(body, { maxOutputLength: maxBytes })).toString('utf8'))
+      out.set(name, method === 0 ? body : inflateRawSync(body, { maxOutputLength: maxBytes }))
     }
     at += 46 + nameLength + zip.readUInt16LE(at + 30) + zip.readUInt16LE(at + 32)
   }

@@ -13,6 +13,7 @@ import { lordsOfTheFallen } from './lords-of-the-fallen-2023'
 import { dofus } from './dofus'
 import { wakfu } from './wakfu'
 import { monsterHunterRise } from './monster-hunter-rise'
+import { monsterHunterGenerationsUltimate } from './monster-hunter-generations-ultimate'
 
 export type Quick = Pick<Spec, 'title' | 'category' | 'objective' | 'equip' | 'summary' | 'when'> & Partial<Pick<Spec, 'avoid' | 'adapt' | 'inputs' | 'slots' | 'pool' | 'allocate' | 'limits'>>
 export interface GameBuilds {
@@ -35,4 +36,5 @@ export const GAMES: Record<string, GameBuilds> = {
   'dofus': dofus,
   'wakfu': wakfu,
   'monster-hunter-rise': monsterHunterRise,
+  'monster-hunter-generations-ultimate': monsterHunterGenerationsUltimate,
 }
