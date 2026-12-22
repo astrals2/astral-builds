@@ -9,7 +9,7 @@
   "slug": "final-fantasy-xiv",
   "name": "Final Fantasy XIV",
   "state": "Researching",
-  "reason": "Datamining repository has no licence."
+  "reason": "No reuse grant for the data on XIVAPI, ffxiv-datamining or EXDSchema; their licences cover code."
  },
  {
   "slug": "the-elder-scrolls-online",
@@ -21,7 +21,7 @@
   "slug": "guild-wars-2",
   "name": "Guild Wars 2",
   "state": "Researching",
-  "reason": "Official API: needs api.guildwars2.com on the allowlist and a reading of its terms."
+  "reason": "Official API works without a key, but ArenaNet's current terms could not be read (empty page, 403). Needs a reading of them before import."
  },
  {
   "slug": "black-desert-online",
@@ -39,7 +39,7 @@
   "slug": "albion-online",
   "name": "Albion Online",
   "state": "Researching",
-  "reason": "ao-bin-dumps has no licence."
+  "reason": "ao-bin-dumps and albiondata-bin-dumper have no licence. OpenAlbion/api claims MIT but its LICENSE file answers 404 and the data is from the wiki and game dumps."
  },
  {
   "slug": "runescape-3",
@@ -1131,7 +1131,7 @@
   "slug": "escape-from-tarkov",
   "name": "Escape from Tarkov",
   "state": "Researching",
-  "reason": "sp-tarkov/server, NCSA. templates/items.json is a Git LFS pointer and media.githubusercontent.com answers 404 (2026-12-22); try another copy of the item database."
+  "reason": "sp-tarkov/server, NCSA. templates/items.json is a Git LFS pointer and media.githubusercontent.com answers 404 (2026-12-22); try another copy of the item database. TarkovTracker/tarkovdata has items.en.json but no licence; ask its maintainers."
  },
  {
   "slug": "minecraft-dungeons",
@@ -2274,12 +2274,6 @@
   "reason": "No source checked yet."
  },
  {
-  "slug": "cataclysm-dark-days-ahead",
-  "name": "Cataclysm: Dark Days Ahead",
-  "state": "Pending",
-  "reason": "No source checked yet."
- },
- {
   "slug": "nethack",
   "name": "NetHack",
   "state": "Pending",
@@ -2968,12 +2962,6 @@
   "name": "abiotic-factor",
   "state": "Source found",
   "reason": "A wiki.gg wiki has data tables under Creative Commons, but wiki.gg blocks AI agents in robots.txt. Needs the owner’s decision or the wiki’s permission."
- },
- {
-  "slug": "cataclysm-dda",
-  "name": "cataclysm-dda",
-  "state": "Source verified",
-  "reason": "CleverRaven/Cataclysm-DDA, CC BY-SA 3.0."
  },
  {
   "slug": "yu-gi-oh-master-duel",

@@ -42,6 +42,7 @@ export const catalog: CatalogGame[] = [
   g("Gacha and character RPGs", "pokemon-scarlet-violet", "Pokémon Scarlet and Violet", [], "available", ""),
   g("Survival and crafting", "palworld", "Palworld", [], "available", ""),
   g("Survival and crafting", "terraria", "Terraria", [], "available", ""),
+  g("Survival and crafting", "cataclysm-dda", "Cataclysm: Dark Days Ahead", ["cdda"], "available", ""),
   g("Action RPGs and Soulslikes", "path-of-exile", "Path of Exile", ["poe","poe1"], "available", ""),
   g("Action RPGs and Soulslikes", "path-of-exile-2", "Path of Exile 2", ["poe2","poe 2"], "available", ""),
   g("Action RPGs and Soulslikes", "diablo-ii-resurrected", "Diablo II: Resurrected", ["d2r"], "available", ""),

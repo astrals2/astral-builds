@@ -1,17 +1,18 @@
 # Progress
 
-- Games with builds: 53
-- Builds: 12871
-- Games in the catalogue: 113
-- Waiting: 497
+- Games with builds: 54
+- Builds: 12902
+- Games in the catalogue: 114
+- Waiting: 495
 - Blocked: 0
-- Last commit: 9efb896
+- Last commit: 49c921f
 
 ## Builds per game
 
 - arcane-odyssey: 200
 - battle-for-wesnoth: 28
 - borderlands-2: 136
+- cataclysm-dda: 31
 - dark-souls-ii: 112
 - dark-souls-iii: 303
 - dark-souls: 72

@@ -1,0 +1,75 @@
+[
+{
+"game": "Final Fantasy XIV (xivapi v2)",
+"verdict": "not permitted for the data: no explicit reuse grant found; the code licences do not cover game data",
+"urls": [
+"https://v2.xivapi.com/api/sheet/Item?limit=1",
+"https://v2.xivapi.com/docs/welcome/",
+"https://v2.xivapi.com/docs/software/",
+"https://xivapi.com/robots.txt",
+"https://github.com/xivapi/ffxiv-datamining",
+"https://github.com/xivdev/EXDSchema",
+"https://github.com/xivdata/public",
+"https://github.com/mattantonelli/ffxiv-collect",
+"https://github.com/thewakingsands/boilmaster",
+"https://github.com/ufx/garlandtools"
+],
+"licence": {
+"xivapi_v2_data": "none stated on the docs pages read",
+"xivapi_ffxiv_datamining_repo": "none shown on the repo page",
+"xivdev_EXDSchema_repo": "none shown on the repo page",
+"xivdata_public_repo": "MIT (code; README does not mention game data)",
+"ffxiv_collect_repo": "MIT (code)",
+"boilmaster_repo": "AGPL-3.0 (code)",
+"garlandtools_repo": "MIT (code; text not shown on page)",
+"square_enix_materials_usage_license": "governs FINAL FANTASY XIV materials; current text not retrieved (wiki copy is dated 2017; a newer revision reportedly exists)"
+},
+"quoted_terms": {
+"xivapi_welcome": "The API, its dependencies, and much of the FFXIV developer ecosystem is proudly open source.",
+"xivapi_software": "XIVAPI makes use of, is, and will always be open source.",
+"ffxiv_datamining_readme": "findings \"will be provided here for all in the FFXIV Community to read, learn and use.\" (a purpose statement, not a licence)",
+"ffxiv_collect_readme": "FINAL FANTASY XIV © SQUARE ENIX CO., LTD.",
+"materials_usage_license_2017_transcript": "Its general guidelines require a copyright notice whenever copyrighted Materials (such as screenshots or gameplay video) are used. (third-party wiki copy, revised 2017)"
+},
+"sample": {
+"xiv_item_sample": "returned 249 bytes of JSON (a schema header with one empty row), so no real numbers were confirmed",
+"xivapi_v1_status": "v1 is deprecated and returns an error body pointing to v2 docs"
+},
+"notes": "No licence or terms grant for the game data was found on any XIVAPI, datamining or schema repo. Code licences (MIT, AGPL) cover scripts and wrappers, not the Square Enix data they extract. The datamining README purpose statement is not a licence. The Square Enix Materials Usage License covers fan use of materials and does not grant a data-reuse right; its current text was not retrieved (www.finalfantasyxiv.com returned 404). Treat FFXIV as blocked until Square Enix or the XIVAPI maintainers grant written permission for the data."
+},
+{
+"game": "Guild Wars 2 (official API)",
+"verdict": "conditional: no-key endpoints work, but reuse is governed by ArenaNet Content Terms of Use and Website Terms of Use, which were not readable; hold until read",
+"urls": [
+"https://api.guildwars2.com/v2/items/19976",
+"https://api.guildwars2.com/v2/items?ids=19976&lang=en",
+"https://api.guildwars2.com/v2/build",
+"https://wiki.guildwars2.com/wiki/API:Main",
+"https://wiki.guildwars2.com/wiki/API:Terms_of_Use",
+"https://gw2developers.github.io/forum-backup/API-Documentation",
+"https://www.arena.net/legal/content-terms-of-use",
+"https://www.arena.net/legal/website-terms-of-use",
+"https://www.guildwars2.com/en/legal/guild-wars-2-content-terms-of-use/",
+"https://edit.tosdr.org/documents/18661",
+"https://blishhud.com/legal"
+],
+"licence": {
+"api_data": "governed by ArenaNet Content Terms of Use and Website Terms of Use (text not retrieved: arena.net pages returned only the page title; wiki.guildwars2.com API:Terms_of_Use returned 403)",
+"github_datasets": "no MIT or CC0 GW2 item or recipe dataset was confirmed; candidates (Ecmelt/game-data, jayvan/Giygas, Illianthe/gw2base) have no licence text read"
+},
+"quoted_terms": {
+"wiki_api_main": "Any use of the APIs must comply with ArenaNet's Content Terms of Use and Website Terms of Use",
+"forum_backup_2013_commercial": "you may use the API's to make commercial products so long as they are otherwise compliant and do not compete with ArenaNet.",
+"forum_backup_2015_update": "you may include the Guild Wars 2 APIs in applications that are sold or contain in app purchases",
+"forum_backup_revocation": "ArenaNet may revoke your right to use the API's at any time.",
+"forum_backup_pending_licence": "ArenaNet \"is in the process of developing a full license agreement for these API's\"",
+"tosdr_summary_content_terms": "ArenaNet reserves the right to deny or revoke permission to use Our Content in our sole discretion. (third-party summary, not the official text)"
+},
+"sample": {
+"items_19976": "returned 530 bytes of valid JSON with no key (Mystic Coin, id 19976, vendor_value 50, chat_link and icon fields)",
+"items_lang_en": "returned 578 bytes of JSON, same item",
+"build": "returned id 211934 (current build id, checked against api.guildwars2.com/v2/build)"
+},
+"notes": "The forum backup is a 2013-2015 copy and says a full licence was still being written, so it is not the current terms. The official Content Terms page redirects to arena.net, which returned no body text in WebFetch. The wiki API terms page returned 403 and was not bypassed. Fan-site rules from the tosdr copy: fan sites must be labelled unaffiliated and must not use ArenaNet logos to imply endorsement. The Blish HUD legal page describes a fan project not affiliated with ArenaNet. Next step: read the current Content Terms in a browser and check whether a free non-commercial fan site with a fan label is covered, then decide. Do not use the 2013 forum quote as the licence."
+}
+]

@@ -36,6 +36,18 @@
   "notes": "Skill texts and the number each rank adds. Weapons and items are not in it."
  },
  {
+  "game": "cataclysm-dda",
+  "id": "cdda",
+  "name": "Cataclysm: Dark Days Ahead repository",
+  "url": "https://github.com/CleverRaven/Cataclysm-DDA",
+  "type": "public_dataset",
+  "licence": "CC BY-SA 3.0 (repository)",
+  "reliability": "high",
+  "publishedAt": "2026-12-22",
+  "verifiedAt": "2026-12-22",
+  "notes": "Martial art styles and melee weapons at commit 7f8630219e of the development branch."
+ },
+ {
   "game": "dark-souls-ii",
   "id": "ds2-armor-optimizer",
   "name": "ds2-armor-optimizer",

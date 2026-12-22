@@ -551,6 +551,27 @@ describe('Battle for Wesnoth', () => {
   })
 })
 
+describe('Cataclysm: Dark Days Ahead', () => {
+  it('gives a weapon the styles that accept it, following copy-from', async () => {
+    const { cddaItems } = await import('../../scripts/ingest/sources/cataclysm-dda')
+    const styles = [{ type: 'martial_art', id: 'style_bo', name: { str: 'Bojutsu' }, weapon_category: ['STAVES'] }, { type: 'martial_art', id: 'style_none', name: { str: 'No style' } }]
+    const objects = [
+      { id: 'stick', type: 'ITEM', name: { str: 'stick' }, weight: '1 kg', melee_damage: { bash: 10 }, weapon_category: ['STAVES'], techniques: ['WBLOCK_1'] },
+      { id: 'iron', type: 'ITEM', name: { str: 'iron staff' }, 'copy-from': 'stick', weight: '1500 g' },
+      { id: 'odd', type: 'ITEM', name: { str: 'odd staff' }, 'copy-from': 'stick', proportional: { melee_damage: { bash: 2 } } },
+    ]
+    const items = cddaItems(styles, objects.map((o) => ({ ...o, url: 'https://example.org' })), 'https://example.org')
+    expect(items.map((i) => i.id)).toEqual(['bojutsu', 'stick', 'iron-staff'])
+    expect(items[2]).toMatchObject({ stats: { damage: 10, weight: 1500, techniques: 1 }, data: { classes: ['bojutsu'] } })
+  })
+  it('keeps a weapon to the styles the game lists', () => {
+    const data = dataset('cataclysm-dda'), weapon = data.items.find((i) => i.kind === 'weapon')!
+    const style = (weapon.data!.classes as string[])[0]!, other = data.items.find((i) => i.kind === 'style' && !(weapon.data!.classes as string[]).includes(i.id))!
+    expect(run('cataclysm-dda', { class: style, weapon: weapon.id }).result.metrics.damage).toBe(weapon.stats.damage)
+    expect(errors(run('cataclysm-dda', { class: other.id, weapon: weapon.id }))).toContain('weapon')
+  })
+})
+
 describe('Heroes of the Storm', () => {
   it('links talents to the basic abilities the data names', async () => {
     const { heroItems } = await import('../../scripts/ingest/sources/heroes-of-the-storm')

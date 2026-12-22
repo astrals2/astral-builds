@@ -1,7 +1,7 @@
 {
  "guild-wars-2": {
   "state": "Researching",
-  "reason": "Official API: needs api.guildwars2.com on the allowlist and a reading of its terms."
+  "reason": "Official API works without a key, but ArenaNet's current terms could not be read (empty page, 403). Needs a reading of them before import."
  },
  "eve-online": {
   "state": "Source verified",
@@ -29,11 +29,11 @@
  },
  "albion-online": {
   "state": "Researching",
-  "reason": "ao-bin-dumps has no licence."
+  "reason": "ao-bin-dumps and albiondata-bin-dumper have no licence. OpenAlbion/api claims MIT but its LICENSE file answers 404 and the data is from the wiki and game dumps."
  },
  "final-fantasy-xiv": {
   "state": "Researching",
-  "reason": "Datamining repository has no licence."
+  "reason": "No reuse grant for the data on XIVAPI, ffxiv-datamining or EXDSchema; their licences cover code."
  },
  "wuthering-waves": {
   "state": "Researching",
@@ -120,12 +120,12 @@
   "reason": "28 recruit lists from wesnoth/wesnoth unit files (GPL-2.0)."
  },
  "cataclysm-dda": {
-  "state": "Source verified",
-  "reason": "CleverRaven/Cataclysm-DDA, CC BY-SA 3.0."
+  "state": "Completed",
+  "reason": "31 martial art and weapon builds from CleverRaven/Cataclysm-DDA (CC BY-SA 3.0)."
  },
  "escape-from-tarkov": {
   "state": "Researching",
-  "reason": "sp-tarkov/server, NCSA. templates/items.json is a Git LFS pointer and media.githubusercontent.com answers 404 (2026-12-22); try another copy of the item database."
+  "reason": "sp-tarkov/server, NCSA. templates/items.json is a Git LFS pointer and media.githubusercontent.com answers 404 (2026-12-22); try another copy of the item database. TarkovTracker/tarkovdata has items.en.json but no licence; ask its maintainers."
  },
  "yu-gi-oh-master-duel": {
   "state": "Source verified",
