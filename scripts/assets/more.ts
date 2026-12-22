@@ -143,7 +143,31 @@ const dofus: Source = async (items) => {
   return (i) => img.get(String(i.data?.unique))
 }
 
+/** Calculator repositories that ship an icon per item, named after it. */
+const ICONS = (repo: string) => repoFiles(repo, 'HEAD', /\.(png|webp|jpg)$/i)
+
+const lineage: Source = async () => {
+  const dir = `${raw}/pmbstyle/L2Solo/HEAD/src/WorldObserver/public/item-icons`
+  const { items } = await json(`${dir}/index.json`)
+  return (i) => { const icon = items[/-(\d+)$/.exec(i.id)?.[1] ?? '']?.localFile; return icon ? `${dir}/${icon}` : undefined }
+}
+
+const torchlight: Source = async () => {
+  const repo = `${raw}/Faust404/Torchlight-2-Database/HEAD`
+  // Names are in the CSV next to the icon; fields are quoted, and only the first five are needed.
+  const rows = (await (await fetch(`${repo}/data/csv/items.csv`)).text()).split('\n').map((l) => l.split('","'))
+  return byName(table(rows.map((c) => [c[3], c[1] ? `${repo}/data/icons/${c[1].toLowerCase()}.png` : undefined])))
+}
+
+/** Icons are named class-skill. */
+const borderlands: Source = async () => {
+  const rows = table((await tree('seigler/bl2skills.com', 'HEAD')).filter((p) => /^icons\/.+\.png$/.test(p)).map((p) => [file(p), `${raw}/seigler/bl2skills.com/HEAD/${p}`]))
+  return (i) => rows.get(key(((i.data?.classes as string[] | undefined)?.[0] ?? '') + i.name))
+}
+
 export const MORE: Record<string, Source> = {
+  'stardew-valley': ICONS('chiefpansancolt/stardew-valley-data'), 'titan-quest': ICONS('ByteSquire/TitanQuestCalculator'), 'epic-seven': ICONS('dandancow874/epic7-calc-mobile'),
+  'helldivers-2': ICONS('damiascus/helldivers-hub-loadout-data'), 'last-epoch': ICONS('Musholic/LastEpochPlanner'), 'lineage-ii': lineage, 'torchlight-ii': torchlight, 'borderlands-2': borderlands,
   ...Object.fromEntries(['red-blue-yellow', 'gold-silver-crystal', 'ruby-sapphire-emerald', 'diamond-pearl-platinum', 'black-white', 'x-y', 'sun-moon', 'sword-shield', 'scarlet-violet', 'unite'].map((g) => [`pokemon-${g}`, pokemon])),
   'old-school-runescape': runescape, 'ragnarok-online': ragnarok, 'honkai-star-rail': starRail, 'zenless-zone-zero': zenless, 'destiny-2': destiny,
   'elden-ring': eldenRing, 'heroes-of-the-storm': storm, 'the-binding-of-isaac-rebirth': isaac, 'the-binding-of-isaac-repentance': isaac,
