@@ -6,7 +6,7 @@ import type { BuildConfig, GameDataset, GameItem } from '@/core/types'
 import type { Db, Query } from '@/db/client'
 import { catalog } from '@/games/catalog'
 import { getAdapter } from '@/games/registry'
-import { ITEM_COLUMNS } from './items'
+import { readItems, tidy, writeItems, type StoredItem } from './item-store'
 
 /** Add catalogue games that are missing. Never overwrites what an admin changed. */
 export async function syncCatalog(db: Db) {
@@ -31,7 +31,7 @@ export async function applyDataset(db: Db, input: GameDataset): Promise<ApplyRes
   const result = await db.tx(async (q): Promise<ApplyResult> => {
     const [current] = await q<{ id: number; checksum: string; adapter: string }>('select v.id::int as id, v.checksum, v.adapter_version as adapter from games g join game_versions v on v.id = g.current_version_id where g.slug = $1 for update of g', [dataset.game])
     if (current?.checksum === checksum && current.adapter === adapter.adapterVersion) return { status: 'unchanged', added: 0, removed: 0, changed: 0, affectedBuilds: 0 }
-    const before = (await q<GameItem>(`select ${ITEM_COLUMNS} from items i where i.game_slug = $1 and not i.removed`, [dataset.game]))
+    const stored = [...(await readItems(q, dataset.game)).all.values()], before = stored.filter((x) => !x.removed).map((x) => x.item)
     const [version] = await q<{ id: number }>(
       `insert into game_versions (game_slug, label, adapter_version, checksum, aux) values ($1, $2, $3, $4, $5::text::jsonb)
        on conflict (game_slug, checksum, adapter_version) do update set label = excluded.label returning id::int as id`, [dataset.game, dataset.version, adapter.adapterVersion, checksum, JSON.stringify(dataset.aux)])
@@ -41,14 +41,12 @@ export async function applyDataset(db: Db, input: GameDataset): Promise<ApplyRes
       [s.id, dataset.game, s.name, s.url, s.type, s.licence, s.reliability, s.publishedAt ?? null, s.verifiedAt, s.notes ?? ''])
     // jsonb drops key order, so compare against the same normalised form.
     const diff = diffDatasets({ items: before.map(normal) }, { items: dataset.items.map(normal) })
-    for (let i = 0; i < dataset.items.length; i += 500) await q(
-      `insert into items (game_slug, id, kind, name, type, rarity, description, stats, effects, tags, acquisition, source_id, source_url, data, version_id)
-       select $1, x.id, x.kind, x.name, x.type, x.rarity, x.description, x.stats, x.effects, array(select jsonb_array_elements_text(x.tags)), x.acquisition, $2, x."sourceUrl", coalesce(x.data, '{}'), $3::int
-       from jsonb_to_recordset($4::text::jsonb) as x(id text, kind text, name text, type text, rarity text, description text, stats jsonb, effects jsonb, tags jsonb, acquisition text, "sourceUrl" text, data jsonb)
-       on conflict (game_slug, id) do update set kind = excluded.kind, name = excluded.name, type = excluded.type, rarity = excluded.rarity, description = excluded.description, stats = excluded.stats, effects = excluded.effects,
-         tags = excluded.tags, acquisition = excluded.acquisition, source_id = excluded.source_id, source_url = excluded.source_url, data = excluded.data, version_id = excluded.version_id, removed = false, updated_at = now()`,
-      [dataset.game, dataset.sources[0]!.id, version!.id, JSON.stringify(dataset.items.slice(i, i + 500))])
-    if (diff.removed.length) await q('update items set removed = true, updated_at = now() where game_slug = $1 and id in (select jsonb_array_elements_text($2::text::jsonb))', [dataset.game, JSON.stringify(diff.removed)])
+    const at = Date.now(), now = new Set(dataset.items.map((i) => i.id)), lost = new Set(diff.removed)
+    // An item the game no longer has is kept and marked: its page and old builds still point at it.
+    await writeItems(q, dataset.game, [
+      ...dataset.items.map((i): StoredItem => ({ item: tidy({ ...i, data: i.data ?? {} }), version: version!.id, source: dataset.sources[0]!.id, at })),
+      ...stored.filter((x) => !now.has(x.item.id)).map((x): StoredItem => (lost.has(x.item.id) ? { ...x, removed: true, at } : x)),
+    ])
     if (current) {
       const names = new Map(before.map((i) => [i.id, i.name])), added = new Map(dataset.items.map((i) => [i.id, i.name]))
       const rows = [...diff.added.map((id) => ({ id, change: 'added', name: added.get(id), fields: [] })), ...diff.removed.map((id) => ({ id, change: 'removed', name: names.get(id), fields: [] })), ...diff.changed.map((c) => ({ id: c.id, change: 'changed', name: c.name, fields: c.fields }))]

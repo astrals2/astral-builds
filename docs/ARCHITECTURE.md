@@ -42,4 +42,5 @@ English has no prefix; `/pt-br` and `/es` do. `src/proxy.ts` rewrites plain addr
 | Datasets in Git | Every data change is reviewed as a diff | Files of several megabytes |
 | Plain SQL, no ORM | Policies and queries stay visible | Row types are written by hand |
 | Policy without a nonce for scripts | Cached pages cannot carry a per-request nonce | `unsafe-inline` for scripts; user text is always rendered as text |
+| Items kept as one compressed row for each game (`game_items`, `src/modules/item-store.ts`) | The items of a game are read together, and take about a twentieth of the space of one row each. Removed items stay in the pack, marked | SQL cannot look inside: filters and item search run in the application, on packs kept in memory |
 | Search in Postgres (`pg_trgm`) | Typo tolerance with no extra service | A dedicated engine may be needed at a much larger scale |

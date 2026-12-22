@@ -2,7 +2,7 @@ import { z } from 'zod'
 import { evaluate, sanitizeConfig } from '@/core/engine'
 import { UserError } from '@/core/errors'
 import type { BuildConfig } from '@/core/types'
-import type { Db, Query } from '@/db/client'
+import type { Db } from '@/db/client'
 import { getAdapter } from '@/games/registry'
 import type { SessionUser } from './auth'
 import { calcData } from './items'
@@ -62,13 +62,6 @@ export const listRevisions = (db: Db, userId: string | null, buildId: string) =>
 const slugify = (s: string) => s.normalize('NFKD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '').slice(0, 60) || 'build'
 const suffix = () => Array.from(crypto.getRandomValues(new Uint8Array(5)), (b) => 'abcdefghjkmnpqrstuvwxyz23456789'[b % 31]).join('')
 
-async function writeItems(q: Query, buildId: string, game: string, config: BuildConfig) {
-  await q('delete from build_items where build_id = $1', [buildId])
-  const rows = Object.entries(config.slots).filter(([, id]) => id).map(([slot, id]) => ({ slot, id }))
-  if (rows.length) await q(`insert into build_items (build_id, slot, game_slug, item_id) select $1::text::uuid, x.slot, $2, x.id from jsonb_to_recordset($3::text::jsonb) as x(slot text, id text)`, [buildId, game, JSON.stringify(rows)])
-}
-
-/** Create or update. Everything numeric is recalculated here; numbers sent by the browser are ignored. */
 export async function saveBuild(db: Db, user: SessionUser, raw: BuildInput): Promise<{ id: string; slug: string }> {
   const parsed = buildInput.safeParse(raw)
   if (!parsed.success) throw new UserError(parsed.error.issues[0]!.message)
@@ -97,7 +90,6 @@ export async function saveBuild(db: Db, user: SessionUser, raw: BuildInput): Pro
       [row] = await q(`insert into builds (visibility, title, summary, guide, category, difficulty, config, metrics, version_id, adapter_version, game_slug, slug, author_id)
         values ($1::text::build_visibility, $2, $3, $4, $5, $6::int, $7::text::jsonb, $8::text::jsonb, $9::int, $10, $11, $12, app_uid()) returning id, slug, revision`, [...values, v.game, `${slugify(v.title)}-${suffix()}`])
     }
-    await writeItems(q, row!.id, v.game, config)
     await q('insert into build_revisions (build_id, revision, snapshot, note, editor_id) values ($1, $2::int, $3::text::jsonb, $4, app_uid())', [row!.id, row!.revision, JSON.stringify({ title: v.title, summary: v.summary, guide: v.guide, category: v.category, difficulty: v.difficulty, config }), v.note])
     return row!
   })

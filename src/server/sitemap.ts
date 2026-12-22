@@ -2,6 +2,7 @@ import 'server-only'
 import { HTML_LANG, LOCALES, localePath } from '@/lib/i18n'
 import { SITE_URL } from '@/lib/url'
 import { tierSpecs } from '@/games/tier-specs'
+import { readItems } from '@/modules/item-store'
 import { pub } from './db'
 import { pages, PER_FILE } from './sitemap-pages'
 
@@ -28,6 +29,7 @@ export async function sitemapPart(file: string): Promise<Response> {
   }
   if (name === 'guides') return urls((await pub((q) => q<Entry>(`select '/games/' || x.game_slug || '/guides/' || x.slug as path, x.updated_at as at from guides x join games g on g.slug = x.game_slug where g.status = 'available' and x.published`))).map((e) => ({ ...e, locales: ['en'] })))
   const game = /^items-([a-z0-9-]+)$/.exec(name)?.[1]
-  const rows = game ? await pub((q) => q<Entry>(`select '/games/' || i.game_slug || '/items/' || i.id as path, i.updated_at as at from items i join games g on g.slug = i.game_slug where g.status = 'available' and i.game_slug = $1 and not i.removed order by i.id limit 15000`, [game])) : []
+  const open = game ? await pub(async (q) => ((await q(`select 1 from games where slug = $1 and status = 'available'`, [game])).length ? [...(await readItems(q, game)).all.values()] : [])) : []
+  const rows = open.filter((x) => !x.removed).slice(0, 15000).map((x): Entry => ({ path: `/games/${game}/items/${x.item.id}`, at: new Date(x.at) }))
   return rows.length ? urls(rows) : new Response('Not found', { status: 404 })
 }
