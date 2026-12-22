@@ -202,7 +202,8 @@ export const warframe: GameAdapter = {
     if (ALL_FRAME_MODS.includes(slot.id)) return !!frame && (slot.id !== 'frame-exilus' || item.data?.exilus === true) && fitsFrame(frame, item) && alone(ALL_FRAME_MODS)
     if (slot.id === 'stance') return !!weapon && fitsStance(weapon, item)
     if (slot.id === 'weapon-arcane') return !!weapon && fitsArcane(weapon, item)
-    return slot.id === 'aura' || FRAME_ARCANES.includes(slot.id) ? !!frame : true
+    if (FRAME_ARCANES.includes(slot.id)) return !!frame && !FRAME_ARCANES.some((id) => id !== slot.id && ctx.equipped[id]?.id === item.id)
+    return slot.id !== 'aura' || !!frame
   },
   validate(ctx) {
     const issues: Issue[] = [], { weapon, warframe: frame, stance, aura } = ctx.equipped, arcane = ctx.equipped['weapon-arcane']
@@ -227,6 +228,8 @@ export const warframe: GameAdapter = {
     if (arcane && !(weapon && fitsArcane(weapon, arcane))) error('weapon-arcane', weapon ? `${arcane.name} does not fit ${weapon.name}.` : 'Choose a weapon before adding an arcane.')
     if (arcane && parseMod(arcane).ignored.length) issues.push({ level: 'warning', slot: 'weapon-arcane', message: `${arcane.name}, not counted: ${parseMod(arcane).ignored.join('; ').slice(0, 160)}` })
     for (const id of ['aura', ...FRAME_ARCANES]) if (ctx.equipped[id] && !frame) error(id, 'Choose a Warframe first.')
+    const [first, second] = FRAME_ARCANES.map((id) => ctx.equipped[id])
+    if (first && first.id === second?.id) error('frame-arcane-2', `${first.name} is equipped twice.`)
     // A stance or an aura in a slot of its own polarity gives twice its capacity.
     const room = (extra: GameItem | undefined) => 60 + 2 * (extra?.stats.capacity ?? 0), need = polarised(equippedMods(ctx)), frameNeed = polarised(pick(ctx, ALL_FRAME_MODS))
     if (need > room(stance)) issues.push({ level: 'error', message: `These mods need at least ${need} capacity even with every slot polarised. The limit is ${room(stance)} with an Orokin Catalyst${stance ? ' and this stance' : ''}.` })

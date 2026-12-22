@@ -48,12 +48,13 @@ async function equipment() {
   const real = (id: string, name: string | undefined): name is string => !!name && !/^\[ERROR\]|^%null%|^Ragged /.test(name) && Number(id) >= 1000 && !/^10[0-3]00$/.test(id)
   const items: GameItem[] = []
   for (const a of table('EquipParamProtector.csv')) {
-    const id = a['Row ID']!, name = armour.get(id), kind = (['head', 'body', 'arm', 'leg'] as const).find((k) => a[`${k}Equip`] === '1')
+    // The equip flags put four pieces on the head by mistake; the category is right for all of them.
+    const id = a['Row ID']!, name = armour.get(id), kind = ['head', 'chest', 'arms', 'legs'][Number(a.protectorCategory)]
     if (!real(id, name) || !kind) continue
     const taken = Object.fromEntries(Object.entries(ELEMENTS).map(([t, f]) => [t, Number(a[`${f}DamageCutRate`])]))
     const poise = round(Number(a.toughnessCorrectRate) * 1000, 1)
     items.push({
-      id: slugify(name), kind: { head: 'head', body: 'chest', arm: 'arms', leg: 'legs' }[kind], name, effects: [], tags: [], sourceUrl: 'https://github.com/EldenRingDatabase/erdb',
+      id: slugify(name), kind, name, effects: [], tags: [], sourceUrl: 'https://github.com/EldenRingDatabase/erdb',
       stats: nums({ weight: Number(a.weight), poise, ...Object.fromEntries(Object.entries(taken).map(([t, v]) => [`neg_${t}`, round((1 - v) * 100, 1)])), immunity: Number(a.resistPoison), robustness: Number(a.resistBlood), focus: Number(a.resistSleep), vitality: Number(a.resistCurse) }),
       data: { taken, passive: passive([a.residentSpEffectId, a.residentSpEffectId2, a.residentSpEffectId3].map((e) => effects.get(e!))) },
     })

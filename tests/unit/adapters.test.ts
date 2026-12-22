@@ -52,6 +52,10 @@ describe('Elden Ring equipment', () => {
     expect([1, 40, 60, 99].map((vigor) => calc({}, { vigor }).hp)).toEqual([300, 1450, 1900, 2100])
     expect([8, 25, 60].map((endurance) => calc({}, { endurance }).max_load)).toEqual([45, 72, 120])
   })
+  it('files each armour piece under the part of the body it covers', () => {
+    const kind = (id: string) => dataset('elden-ring').items.find((i) => i.id === id)?.kind
+    expect([kind('rotten-duelist-greaves'), kind('fias-robe'), kind('deathbed-dress')]).toEqual(['legs', 'chest', 'chest'])
+  })
   it('multiplies damage taken by each armour piece', () => {
     const m = calc({ chest: 'scale-armor', legs: 'leather-trousers' }, { vigor: 60 }), taken = 0.881 * 0.935
     expect(m.negation_physical).toBeCloseTo(1 - taken, 6)
@@ -253,7 +257,7 @@ describe('Warframe loadout', () => {
     expect(errors({ weapon: 'soma-prime', exilus: 'serration' })).toEqual(['exilus'])
     expect(errors({ weapon: 'soma-prime', 'mod-1': 'stabilizer', exilus: 'stabilizer' })).toEqual(['exilus'])
     expect(errors({ warframe: 'rhino-prime', 'frame-mod-1': 'vitality', 'frame-mod-2': 'umbral-vitality' })).toEqual(['frame-mod-2'])
-    expect(errors({ warframe: 'rhino-prime', 'frame-arcane-1': 'arcane-grace', 'frame-arcane-2': 'arcane-grace' })).toEqual([])
+    expect(errors({ warframe: 'rhino-prime', 'frame-arcane-1': 'arcane-grace', 'frame-arcane-2': 'arcane-grace' })).toEqual(['frame-arcane-2'])
   })
   it('reports recoil, sprint speed and the capacity of a matching stance', () => {
     expect(calc({ weapon: 'soma-prime', exilus: 'stabilizer' }).recoil).toBeCloseTo(0.1, 6)
