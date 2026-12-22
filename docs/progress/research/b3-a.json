@@ -1,0 +1,66 @@
+{
+  "task": "Licensed reusable data for build pages: WoW, ESO, BDO",
+  "date": "2026-12-22",
+  "notes": "Bash was denied (don't-ask mode), so scripts/expansion/get.ts was not run. Findings come from WebFetch/WebSearch only. No numbers were downloaded or confirmed. Blizzard and UESP copyright pages returned 403 and could not be read directly.",
+  "games": {
+    "world_of_warcraft": {
+      "status": "no_clear_data_licence",
+      "api": "Blizzard Game Data APIs (community.developer.battle.net, redirected from develop.battle.net). Endpoint paths not retrieved.",
+      "terms_found": "Secondhand only. Forum and third-party summaries say apps may not charge premiums for API-dependent features, may not put API content behind paywalls, and should credit Blizzard. The official Developer API Terms of Use text was not retrieved.",
+      "licence_for_data": null,
+      "format": "JSON over OAuth (client credentials) per the Blizzard docs (not confirmed on the fetched page)",
+      "build_fields_possible": "talents, specs, spells, items (only if terms allow)",
+      "recommendation": "Do not ingest until the official Developer API Terms are read in full and checked against a non-commercial free site."
+    },
+    "elder_scrolls_online": {
+      "status": "conditional",
+      "sources": [
+        {
+          "name": "UESP wiki and ESO data extracts (esodata.uesp.net, esoapi.uesp.net)",
+          "licence_text_found": "UESP copyright content is stated as Attribution-ShareAlike 2.5 (from search snippets of UESP pages). UESP ESO log viewer says some data is extracted from ZeniMax game files and copyright belongs to ZeniMax Online Studios.",
+          "licence_for_data": "CC BY-SA 2.5 for UESP-authored text. ZeniMax copyright on game-extracted data is not licensed by UESP.",
+          "format": "Extracted Lua/global data per API version (esodata.uesp.net/100034 etc.); not downloaded",
+          "build_fields_possible": "skill and item text, set data (only the UESP-authored layer is clearly licensed)",
+          "caveat": "esoapi.uesp.net returned 403 to WebFetch, so the page was not verified."
+        },
+        {
+          "name": "ZeniMax Add-on Terms of Use",
+          "licence_for_data": null,
+          "note": "Only a 2014 forum mention of an add-on terms page; current text not found."
+        }
+      ]
+    },
+    "black_desert_online": {
+      "status": "no_clear_data_licence",
+      "sources": [
+        {
+          "name": "BDO REST API (github.com/man90es/BDO-REST-API)",
+          "repo_licence": "MIT (code only, per GitHub page)",
+          "data_licence": null,
+          "note": "Scraper of the official BDO site, fan project, not affiliated with Pearl Abyss. Hosted instance api.cutepap.us run by a third party. Data terms not stated."
+        },
+        {
+          "name": "bdo-data-extractor (Go CLI, reads a locally installed game)",
+          "data_licence": null,
+          "note": "Snippet says it outputs items.json, recipes.json and class_skills.json from client files. Repo licence not seen. Extracting from the client is likely a Pearl Abyss terms issue."
+        },
+        {
+          "name": "calpheonjs (npm)",
+          "data_licence": null,
+          "note": "Scrapes BDOCodex, a third-party site. Its terms not checked."
+        }
+      ]
+    }
+  },
+  "alternatives": {
+    "simulationcraft": {
+      "url": "https://github.com/simulationcraft/simc",
+      "code_licence": "GPL-3.0 primary (the repo lists GPL-3.0 plus BSL-1.0, BSD-2/3-Clause, LGPL-3.0, MIT and Unlicense for bundled parts). A README on the midnight branch mentions MIT for some code. Verify per file before reuse.",
+      "data_licence": null,
+      "data_folders_seen": ["SpellDataDump", "dbc_extract3", "casc_extract"],
+      "note": "Game data in these folders has no stated licence. Running SimC offline and reading its output is possible, but its extracted data is not licensed for redistribution on a site.",
+      "game": "World of Warcraft"
+    }
+  },
+  "recommendation_summary": "No game here has a clearly licensed data source that grants reuse of game data on a free non-commercial site. UESP-authored ESO text (CC BY-SA 2.5) is the closest fit, but ZeniMax-extracted tables are not covered. Ask the user to decide whether to proceed with unlicensed data, or to limit the build pages to user-entered data."
+}

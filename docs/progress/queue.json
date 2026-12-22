@@ -144,6 +144,55 @@
   "state": "Completed",
   "reason": "247 archetype cores from the YGOPRODeck API (free to use). The Master Duel forbidden list is not in the data."
  },
+ "world-of-warcraft": {
+  "state": "Completed",
+  "reason": "47 default raid profiles from simulationcraft/simc (GPL-3.0), Midnight season 2. The season 1 profiles are not imported."
+ },
+ "the-elder-scrolls-online": {
+  "state": "Researching",
+  "reason": "UESP text is reported as CC BY-SA 2.5 (search snippets only); its copyright page and esoapi.uesp.net answered 403, and game-extracted data belongs to ZeniMax.",
+  "attempts": 1
+ },
+ "black-desert-online": {
+  "state": "Researching",
+  "reason": "BDO-REST-API (MIT) covers code only and bdo-data-extractor has no data licence.",
+  "attempts": 1
+ },
+ "lost-ark": {
+  "state": "Researching",
+  "reason": "Official developer API exists (developer-lostark.game.onstove.com), but its terms page was not read and it needs a key. Engraving simulators found have no licence.",
+  "attempts": 1
+ },
+ "runescape-3": {
+  "state": "Researching",
+  "reason": "runescape.wiki robots.txt blocks AI agents and disallows api.php. No other licensed RS3 data found.",
+  "attempts": 1
+ },
+ "new-world-aeternum": {
+  "state": "Researching",
+  "reason": "No open data project found. The game's closure was announced in 2025.",
+  "attempts": 1
+ },
+ "throne-and-liberty": {
+  "state": "Researching",
+  "reason": "Official terms answered 403, no API found, and the repositories found hold no reusable item data.",
+  "attempts": 1
+ },
+ "star-wars-the-old-republic": {
+  "state": "Researching",
+  "reason": "Data repositories found have no licence; publisher legal pages answered 404.",
+  "attempts": 1
+ },
+ "maplestory": {
+  "state": "Researching",
+  "reason": "Nexon Open API terms limit retention to 30 days and bar redistribution; maplestory.io states no data licence.",
+  "attempts": 1
+ },
+ "blade-soul": {
+  "state": "Researching",
+  "reason": "No official data API; BladeSoulTool (GPL-2.0, 2016) says nothing about game data.",
+  "attempts": 1
+ },
  "magic-the-gathering-arena": {
   "state": "Source verified",
   "reason": "Scryfall API (terms allow reuse). Needs api.scryfall.com on the allowlist and a way to group decks that the data itself supports; cards have no archetype field.",

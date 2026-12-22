@@ -97,5 +97,5 @@ for (const [game, g] of Object.entries(GAMES)) {
   const d = load(game), slots = getAdapter(game)!.slots.map((x) => x.id)
   for (const q of g.specs(d)) SPECS.push({
     avoid: 'Treating it as proven best: check what the calculation leaves out.', adapt: 'Open it in the builder and swap what you do not own.', slots: slots.filter((id) => !q.equip[id]),
-    ...q, game, summary: `${q.summary} Found by search, not play-tested.`, slug: slugify(q.title), difficulty: null, bulk: true })
+    ...q, game, summary: `${q.summary} ${g.origin ?? 'Found by search, not play-tested.'}`, slug: slugify(q.title), difficulty: null, bulk: true })
 }

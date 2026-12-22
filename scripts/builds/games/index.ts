@@ -45,6 +45,7 @@ import { yuGiOhMasterDuel } from './yu-gi-oh-master-duel'
 import { fireEmblemHeroes } from './fire-emblem-heroes'
 import { arknights } from './arknights'
 import { pokemonBuilds } from './pokemon'
+import { worldOfWarcraft } from './world-of-warcraft'
 
 export type Quick = Pick<Spec, 'title' | 'category' | 'objective' | 'equip' | 'summary' | 'when'> & Partial<Pick<Spec, 'avoid' | 'adapt' | 'inputs' | 'slots' | 'pool' | 'allocate' | 'limits'>>
 export interface GameBuilds {
@@ -52,6 +53,8 @@ export interface GameBuilds {
   specs(d: GameDataset): Quick[]
   /** What to raise in slots the goal leaves empty: [metric, reason]. */
   fill?: [string, string][]
+  /** Ends each summary. Defaults to saying the build was found by search. */
+  origin?: string
   plan?: Partial<Plan>
 }
 export const GAMES: Record<string, GameBuilds> = {
@@ -97,5 +100,6 @@ export const GAMES: Record<string, GameBuilds> = {
   'yu-gi-oh-master-duel': yuGiOhMasterDuel,
   'fire-emblem-heroes': fireEmblemHeroes,
   arknights,
+  'world-of-warcraft': worldOfWarcraft,
   ...pokemonBuilds,
 }

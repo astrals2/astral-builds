@@ -6,7 +6,7 @@ const g = (section: string, slug: string, name: string, aliases: string[] = [], 
 
 /** The games of the founding brief and those added since. A listing here is not a claim of content: see `status`. */
 export const catalog: CatalogGame[] = [
-  g("MMORPGs and MMOs", "world-of-warcraft", "World of Warcraft", ["wow","retail"]),
+  g("MMORPGs and MMOs", "world-of-warcraft", "World of Warcraft", ["wow","retail"], "available", ""),
   g("MMORPGs and MMOs", "world-of-warcraft-classic", "World of Warcraft Classic", ["wow classic"], "available", ""),
   g("MMORPGs and MMOs", "final-fantasy-xiv", "Final Fantasy XIV", ["ff14","ffxiv"]),
   g("MMORPGs and MMOs", "the-elder-scrolls-online", "The Elder Scrolls Online", ["eso"]),

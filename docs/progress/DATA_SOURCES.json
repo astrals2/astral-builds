@@ -729,6 +729,17 @@
   "notes": "Items of rare quality or better, enchants, equipment rules of each class, and the default stat weights of each simulator."
  },
  {
+  "game": "world-of-warcraft",
+  "id": "simc",
+  "name": "SimulationCraft",
+  "url": "https://github.com/simulationcraft/simc",
+  "type": "public_dataset",
+  "licence": "GPL-3.0. World of Warcraft © Blizzard Entertainment",
+  "reliability": "medium",
+  "verifiedAt": "2026-12-22",
+  "notes": "Default raid profiles used for simulation. Item names are the simulator’s identifiers written as words."
+ },
+ {
   "game": "yu-gi-oh-master-duel",
   "id": "ygoprodeck",
   "name": "YGOPRODeck API",

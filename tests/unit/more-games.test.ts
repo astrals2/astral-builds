@@ -620,6 +620,34 @@ describe('Arknights', () => {
   })
 })
 
+describe('World of Warcraft', () => {
+  const profile = (actor: string, ilevel: number) => `deathknight="${actor}"\nspec=blood\nrole=tank\ntalents=CoPAAA\npotion=draught_2\nflask=flask_of_x_2\n\nactions=auto_attack\nactions+=/use_items\nactions+=/death_strike,if=x\nactions+=/heart_strike\n\nhead=grim_casque,id=1,bonus_id=2,ilevel=${ilevel}\nfinger1=band,id=2,ilevel=300\nmain_hand=fury,id=3,ilevel=310\n\n# gear_strength=1927\n# gear_crit_rating=1261\n`
+  it('reads a simulation profile into gear, talents and the published totals', async () => {
+    const { wowItems } = await import('../../scripts/ingest/sources/world-of-warcraft')
+    const items = wowItems([{ text: profile('MID2_Death_Knight_Blood', 334), url: 'u1' }, { text: 'not a profile', url: 'u2' }])
+    expect(items.map((i) => [i.kind, i.name])).toEqual([['profile', 'Blood Death Knight'], ['head', 'Grim Casque'], ['finger', 'Band'], ['main-hand', 'Fury'], ['talents', 'Talents: Blood Death Knight']])
+    expect(items[0]).toMatchObject({ type: 'Death Knight', data: { totals: { strength: 1927, crit: 1261 } } })
+    expect(items.at(-1)!.effects).toEqual(['Talent import string: CoPAAA', 'Consumables: Draught, Flask Of X', 'Abilities in the priority list: Death Strike, Heart Strike'])
+  })
+  it('publishes each profile with its own gear and nothing added', () => {
+    const data = dataset('world-of-warcraft'), builds = JSON.parse(readFileSync('data/builds/world-of-warcraft.json', 'utf8')) as { config: { slots: Record<string, string | null> } }[]
+    expect(builds).toHaveLength(data.items.filter((i) => i.kind === 'profile').length)
+    for (const b of builds) {
+      const { class: own, ...rest } = b.config.slots
+      expect(Object.fromEntries(Object.entries(rest).filter(([, id]) => id))).toEqual(data.items.find((i) => i.id === own)!.data!.gear)
+    }
+  })
+  it('shows the published totals only for the published gear', () => {
+    const data = dataset('world-of-warcraft'), own = data.items.find((i) => i.kind === 'profile')!
+    const gear = own.data!.gear as Record<string, string>
+    const full = run('world-of-warcraft', { class: own.id, ...gear }).result.metrics
+    expect(full.stamina).toBe((own.data!.totals as Record<string, number>).stamina)
+    expect(full.item_level).toBeGreaterThan(200)
+    const { head: _, ...rest } = gear
+    expect(run('world-of-warcraft', { class: own.id, ...rest }).result.metrics.stamina).toBeNull()
+  })
+})
+
 describe('Cataclysm: Dark Days Ahead', () => {
   it('gives a weapon the styles that accept it, following copy-from', async () => {
     const { cddaItems } = await import('../../scripts/ingest/sources/cataclysm-dda')

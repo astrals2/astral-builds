@@ -1,0 +1,83 @@
+{
+  "researchDate": "2026-12-22",
+  "scope": "MapleStory, Blade & Soul: licensed, reusable game data for build pages",
+  "toolNotes": [
+    "Bash was denied in this session, so scripts/expansion/get.ts was not run and no files were downloaded. Findings come from WebSearch and WebFetch only.",
+    "wiki.gg was not fetched."
+  ],
+  "verdict": {
+    "maplestory": "no_licensed_data_found",
+    "bladeAndSoul": "no_licensed_data_found"
+  },
+  "games": {
+    "maplestory": {
+      "candidates": [
+        {
+          "name": "Nexon Open API (MapleStory)",
+          "url": "https://openapi.nexon.com/guide",
+          "termsUrl": "https://openapi.nexon.com/support/terms/",
+          "termsVersion": "Nexon Korea Open API Terms of Service, last updated 2025-04-21",
+          "formats": "Developer API with key; registration per region",
+          "dataOffered": ["basic attributes", "equipped items", "stats", "guild details"],
+          "licenceText": {
+            "permittedUse": "Section 8.1: collection, use and disclosure of Nexon Game Data is restricted to developing Applications.",
+            "commercialUse": "Section 8.13: use of the API for commercial purposes is not permitted without Nexon's prior written agreement.",
+            "storage": "Section 8.7: a maximum 30-day TTL for all Nexon Game Data; data may be retained no longer than 30 days.",
+            "redistribution": "Section 8.2 and 8.3: no sale, licence or transfer of Nexon Game Data, including derived or aggregate data, to third parties.",
+            "attribution": "Section 8.4: identify Nexon in the Application as the source of the data. Section 6.2(b) requires proper attribution per Nexon guides."
+          },
+          "fit": "not_suitable_for_static_build_catalogue",
+          "reason": "Stored build data would exceed the 30-day TTL, and derived data may not be redistributed. The API also has no non-commercial grant. Nexon may revoke access without notice (Section 8.14).",
+          "rateLimit": "Error OPENAPI00007 indicates the request allowance was exceeded; the numeric limit was not found."
+        },
+        {
+          "name": "maplestory.io",
+          "url": "https://maplestory.io/",
+          "termsUrl": null,
+          "licenceText": null,
+          "dataOffered": ["NPC renders", "mob renders", "UI icons from WZ"],
+          "fit": "unknown_licence",
+          "reason": "The site says the media, icons and character information are the sole property of NEXON and refers to the Terms of Service without quoting them. No API licence or attribution rule was found. Items and maps were not confirmed."
+        },
+        {
+          "name": "Nexon Game IP Guide for Content Creators",
+          "url": "https://m.nexon.com/terms/1037",
+          "licenceText": "Section 1 defines Game IP as copyrighted materials, including characters, images and music. Section 3 asks for attribution to NEXON and the game title. Commercial use of UGC is prohibited (Section 4).",
+          "fit": "not_a_data_grant",
+          "reason": "Covers content platforms and NEXON-hosted events. Says nothing about fan websites or redistribution of raw data."
+        },
+        {
+          "name": "WZ tools on GitHub (e.g. Leonana69/wz-python, MIT; wz_reader crate, MIT)",
+          "fit": "code_licence_only",
+          "reason": "The code licence does not cover the extracted Nexon assets. Extracting client files is not a licensed data source."
+        }
+      ]
+    },
+    "bladeAndSoul": {
+      "candidates": [
+        {
+          "name": "Official NCSoft / Blade & Soul open data API",
+          "found": false,
+          "reason": "No official open data API was found in search."
+        },
+        {
+          "name": "AkiniKites/BladeSoulTool",
+          "url": "https://github.com/AkiniKites/BladeSoulTool",
+          "licence": "GPL-2.0 (README says GPLv2)",
+          "dataOffered": "Extraction toolkit for game models, icons and upk data; offers image archives",
+          "lastRelease": "v2.0.7, 2016-09-29",
+          "fit": "code_licence_only",
+          "reason": "The README does not address ownership or redistribution of extracted assets. The tool is old. A GPL code licence does not grant reuse of NCSoft data."
+        },
+        {
+          "name": "NCSoft user agreement (general)",
+          "url": "https://www.bladeandsoul.com/en-us/legal",
+          "licenceText": "Grants a revocable, non-exclusive, non-transferable licence for personal, non-commercial use of the services.",
+          "fit": "not_a_data_grant",
+          "reason": "Covers personal use of the services. Blade & Soul fan content guidelines were not found. The Guild Wars 2 fan policy found in search is not applicable."
+        }
+      ]
+    }
+  },
+  "recommendation": "Use null for MapleStory and Blade & Soul build data and say why in the page. Do not treat extracted WZ or upk assets as licensed. A permission request to Nexon or NCSoft for a non-commercial fan site is the only route to a reusable source, and that is a decision for the user."
+}

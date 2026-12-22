@@ -1,11 +1,11 @@
 # Progress
 
-- Games with builds: 57
-- Builds: 15270
+- Games with builds: 58
+- Builds: 15317
 - Games in the catalogue: 115
-- Waiting: 491
+- Waiting: 490
 - Blocked: 0
-- Last commit: 2020050
+- Last commit: 3851a6b
 
 ## Builds per game
 
@@ -64,6 +64,7 @@
 - wakfu: 150
 - warframe: 577
 - world-of-warcraft-classic: 240
+- world-of-warcraft: 47
 - yu-gi-oh-master-duel: 247
 - zenless-zone-zero: 144
 

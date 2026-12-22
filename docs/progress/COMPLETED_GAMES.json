@@ -275,6 +275,11 @@
   "builds": 240
  },
  {
+  "slug": "world-of-warcraft",
+  "state": "Completed",
+  "builds": 47
+ },
+ {
   "slug": "yu-gi-oh-master-duel",
   "state": "Completed",
   "builds": 247

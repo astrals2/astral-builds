@@ -1,11 +1,5 @@
 [
  {
-  "slug": "world-of-warcraft",
-  "name": "World of Warcraft",
-  "state": "Pending",
-  "reason": "No source checked yet."
- },
- {
   "slug": "final-fantasy-xiv",
   "name": "Final Fantasy XIV",
   "state": "Researching",
@@ -15,8 +9,9 @@
  {
   "slug": "the-elder-scrolls-online",
   "name": "The Elder Scrolls Online",
-  "state": "Pending",
-  "reason": "No source checked yet."
+  "state": "Researching",
+  "reason": "UESP text is reported as CC BY-SA 2.5 (search snippets only); its copyright page and esoapi.uesp.net answered 403, and game-extracted data belongs to ZeniMax.",
+  "attempts": 1
  },
  {
   "slug": "guild-wars-2",
@@ -28,14 +23,16 @@
  {
   "slug": "black-desert-online",
   "name": "Black Desert Online",
-  "state": "Pending",
-  "reason": "No source checked yet."
+  "state": "Researching",
+  "reason": "BDO-REST-API (MIT) covers code only and bdo-data-extractor has no data licence.",
+  "attempts": 1
  },
  {
   "slug": "lost-ark",
   "name": "Lost Ark",
-  "state": "Pending",
-  "reason": "No source checked yet."
+  "state": "Researching",
+  "reason": "Official developer API exists (developer-lostark.game.onstove.com), but its terms page was not read and it needs a key. Engraving simulators found have no licence.",
+  "attempts": 1
  },
  {
   "slug": "albion-online",
@@ -47,32 +44,37 @@
  {
   "slug": "runescape-3",
   "name": "RuneScape 3",
-  "state": "Pending",
-  "reason": "No source checked yet."
+  "state": "Researching",
+  "reason": "runescape.wiki robots.txt blocks AI agents and disallows api.php. No other licensed RS3 data found.",
+  "attempts": 1
  },
  {
   "slug": "new-world-aeternum",
   "name": "New World: Aeternum",
-  "state": "Pending",
-  "reason": "No source checked yet."
+  "state": "Researching",
+  "reason": "No open data project found. The game's closure was announced in 2025.",
+  "attempts": 1
  },
  {
   "slug": "throne-and-liberty",
   "name": "Throne and Liberty",
-  "state": "Pending",
-  "reason": "No source checked yet."
+  "state": "Researching",
+  "reason": "Official terms answered 403, no API found, and the repositories found hold no reusable item data.",
+  "attempts": 1
  },
  {
   "slug": "star-wars-the-old-republic",
   "name": "Star Wars: The Old Republic",
-  "state": "Pending",
-  "reason": "No source checked yet."
+  "state": "Researching",
+  "reason": "Data repositories found have no licence; publisher legal pages answered 404.",
+  "attempts": 1
  },
  {
   "slug": "maplestory",
   "name": "MapleStory",
-  "state": "Pending",
-  "reason": "No source checked yet."
+  "state": "Researching",
+  "reason": "Nexon Open API terms limit retention to 30 days and bar redistribution; maplestory.io states no data licence.",
+  "attempts": 1
  },
  {
   "slug": "eve-online",
@@ -84,8 +86,9 @@
  {
   "slug": "blade-soul",
   "name": "Blade & Soul",
-  "state": "Pending",
-  "reason": "No source checked yet."
+  "state": "Researching",
+  "reason": "No official data API; BladeSoulTool (GPL-2.0, 2016) says nothing about game data.",
+  "attempts": 1
  },
  {
   "slug": "aion",
@@ -253,7 +256,8 @@
   "slug": "wuthering-waves",
   "name": "Wuthering Waves",
   "state": "Researching",
-  "reason": "Data repositories have no licence; Fandom answers 402/403; Moegirlpedia refuses unauthorised API calls."
+  "reason": "Data repositories have no licence; Fandom answers 402/403; Moegirlpedia refuses unauthorised API calls.",
+  "attempts": 1
  },
  {
   "slug": "honkai-impact-3rd",
@@ -1214,7 +1218,8 @@
   "slug": "blue-archive",
   "name": "Blue Archive",
   "state": "Researching",
-  "reason": "SchaleDB has no licence; arufars/api-blue-archive (MIT) covers code only; bluearchive.wiki robots.txt disallows the API."
+  "reason": "SchaleDB has no licence; arufars/api-blue-archive (MIT) covers code only; bluearchive.wiki robots.txt disallows the API.",
+  "attempts": 1
  },
  {
   "slug": "uma-musume-pretty-derby",
@@ -2012,7 +2017,8 @@
   "slug": "dead-cells",
   "name": "Dead Cells",
   "state": "Researching",
-  "reason": "raeneau/DeadCells-DatabaseInfo (MIT, 2023) checked: it has internal ids and French names, not the official English names, and weapon files hold only hit data. Needs a source of the English names. Fandom answers 402/403 to automated reading."
+  "reason": "raeneau/DeadCells-DatabaseInfo (MIT, 2023) checked: it has internal ids and French names, not the official English names, and weapon files hold only hit data. Needs a source of the English names. Fandom answers 402/403 to automated reading.",
+  "attempts": 1
  },
  {
   "slug": "rogue-legacy",
@@ -2181,7 +2187,8 @@
   "slug": "risk-of-rain-2",
   "name": "Risk of Rain 2",
   "state": "Researching",
-  "reason": "Repositories have no licence or copy wiki.gg; Fandom answers 403."
+  "reason": "Repositories have no licence or copy wiki.gg; Fandom answers 403.",
+  "attempts": 1
  },
  {
   "slug": "noita",
@@ -2193,7 +2200,8 @@
   "slug": "brotato",
   "name": "Brotato",
   "state": "Researching",
-  "reason": "Repository found has no licence; the Brotato wiki terms forbid automated queries."
+  "reason": "Repository found has no licence; the Brotato wiki terms forbid automated queries.",
+  "attempts": 1
  },
  {
   "slug": "vampire-survivors",
@@ -2295,7 +2303,8 @@
   "slug": "valheim",
   "name": "Valheim",
   "state": "Researching",
-  "reason": "Repositories have no licence or no item stats; Fandom terms could not be read."
+  "reason": "Repositories have no licence or no item stats; Fandom terms could not be read.",
+  "attempts": 1
  },
  {
   "slug": "the-forest",
@@ -2373,7 +2382,8 @@
   "slug": "rust",
   "name": "Rust",
   "state": "Researching",
-  "reason": "Repositories found have no licence; Fandom and RustLabs terms could not be read."
+  "reason": "Repositories found have no licence; Fandom and RustLabs terms could not be read.",
+  "attempts": 1
  },
  {
   "slug": "icarus",
@@ -2427,7 +2437,8 @@
   "slug": "project-zomboid",
   "name": "Project Zomboid",
   "state": "Researching",
-  "reason": "pmelanson/zomboid-scripts reads only Workshop mods, so the dump has no vanilla weapons. pzwiki.net refuses AI agents in robots.txt."
+  "reason": "pmelanson/zomboid-scripts reads only Workshop mods, so the dump has no vanilla weapons. pzwiki.net refuses AI agents in robots.txt.",
+  "attempts": 1
  },
  {
   "slug": "dragon-quest-builders-2",

@@ -1,0 +1,65 @@
+{
+  "date": "2026-12-22",
+  "status": "no_licensed_source_confirmed_for_any_of_the_three_games",
+  "notes": "Bash was denied, so scripts/expansion/get.ts was not run and no files were downloaded. No numbers were confirmed from data.",
+  "games": {
+    "lost_ark": {
+      "candidates": [
+        {
+          "name": "Lost Ark official developer API",
+          "url": "https://developer-lostark.game.onstove.com/usage-guide",
+          "licence_or_terms": "Usage guide links to a Terms of Service at /agreement, which was not retrieved. The guide does not state redistribution, commercial or attribution rules.",
+          "format": "REST JSON",
+          "usable_for_builds": "Unknown. Skill, engraving and character endpoints were not confirmed; only GET /armories/characters/{name}/profiles is named.",
+          "verdict": "blocked until /agreement is read and reuse is confirmed"
+        },
+        {
+          "name": "AgainPsychoX/Lost-Ark-Engravings-Simulator",
+          "url": "https://github.com/AgainPsychoX/Lost-Ark-Engravings-Simulator",
+          "licence_or_terms": "No licence declared (per search metadata)",
+          "verdict": "rejected: unlicensed"
+        },
+        {
+          "name": "Fuwn/LostArk",
+          "url": "https://github.com/Fuwn/LostArk",
+          "licence_or_terms": "Not confirmed (fetch returned 404)",
+          "verdict": "unverified"
+        },
+        {
+          "name": "lost-ark-dev org (loa-details, meter-data)",
+          "url": "https://github.com/lost-ark-dev",
+          "licence_or_terms": "Not confirmed",
+          "verdict": "unverified; meter tools, not build data"
+        }
+      ]
+    },
+    "runescape_3": {
+      "candidates": [
+        {
+          "name": "runescape.wiki (RS3 wiki, CC BY-NC-SA)",
+          "url": "https://runescape.wiki/robots.txt",
+          "licence_or_terms": "Wiki text is CC BY-NC-SA. robots.txt (fetched via summary) disallows api.php, query-string URLs and Special: pages, and fully blocks ClaudeBot, GPTBot, CCBot and other AI crawlers.",
+          "verdict": "rejected for automated collection: API and bot access blocked for AI agents. runescape.wiki/w/RuneScape:Copyright and RuneScape:API returned HTTP 403, so no API policy was read."
+        },
+        {
+          "name": "osrsbox-db (Old School RuneScape, NOT RS3)",
+          "url": "https://github.com/osrsbox/osrsbox-db",
+          "licence_or_terms": "Repository GPL-3.0. Item and monster metadata from the OSRS Wiki is CC BY-NC-SA 3.0, per the README exceptions. Attribution asked: link to repo or osrsbox.com. Not affiliated with JaGeX.",
+          "format": "JSON per item, monster and prayer, plus PNG icons",
+          "verdict": "usable for OSRS only; a different game, so not for RS3 builds"
+        }
+      ]
+    },
+    "new_world_aeternum": {
+      "candidates": [
+        {
+          "name": "Community datamine or planner repos",
+          "licence_or_terms": "No open data project found in search. Amazon Games terms do not grant data redistribution. The game closure was announced 2025-10-28, per the New World Wiki.",
+          "verdict": "no licensed source found"
+        }
+      ]
+    }
+  },
+  "build_shape_if_a_source_is_found": ["skill or talent choices", "gear or set pieces", "perks or engravings", "stat priorities"],
+  "limitations": ["Search-result summaries were used; full licence texts were not downloaded.", "Nothing was verified with a download."]
+}

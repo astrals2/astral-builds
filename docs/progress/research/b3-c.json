@@ -1,0 +1,61 @@
+{
+  "task": "Licensed reusable data for build pages: Throne and Liberty, Star Wars: The Old Republic",
+  "date": "2026-12-22",
+  "status": "no licensed data source found for either game",
+  "notes": {
+    "bash": "Bash was denied in this session, so scripts/expansion/get.ts was not run and no download was made. Findings come from WebSearch and WebFetch only.",
+    "wiki_gg": "Not fetched, per instructions."
+  },
+  "throne_and_liberty": {
+    "official_terms_text": "Not retrieved. amazongames.com redirected to help.playthroneandliberty.com, which returned 403 Forbidden.",
+    "official_api": "None found in search results.",
+    "candidates": [
+      {
+        "name": "guysuvijak/fireball-tl",
+        "url": "https://github.com/guysuvijak/fireball-tl",
+        "licence": "MIT (stated in README; LICENSE file text not read)",
+        "content": "Guild management site with static JSON in public/data (member, queue, update) and images in public/assets (boss and item imagery).",
+        "usable_for_build_data": "No. Contains no build or stat data. Images of game assets are not covered by the MIT licence of the code, and origin is unverified."
+      },
+      {
+        "name": "Ecmelt/game-data",
+        "url": "https://github.com/Ecmelt/game-data",
+        "licence": "unknown",
+        "result": "HTTP 404 on fetch. Repository may be removed or private."
+      }
+    ]
+  },
+  "star_wars_the_old_republic": {
+    "official_terms_text": "Not retrieved. ea.com and swtor.com legal URLs returned 404.",
+    "candidates": [
+      {
+        "name": "SWTOR-Slicers/WikiPedia",
+        "url": "https://github.com/SWTOR-Slicers/WikiPedia",
+        "licence": "none stated",
+        "content": "Modding and extraction guides, file-format notes, links to tools. No game data files.",
+        "usable_for_build_data": "No. No licence means all rights reserved by default. Only a disclaimer about malicious use was found."
+      },
+      {
+        "name": "swg-ostrich/dsrc",
+        "url": "https://github.com/swg-ostrich/dsrc",
+        "licence": "unchecked",
+        "content": "Star Wars Galaxies data, not SWTOR.",
+        "usable_for_build_data": "No, wrong game."
+      },
+      {
+        "name": "OpenSWU/data",
+        "url": "https://github.com/OpenSWU/data",
+        "licence": "GPL-3.0 and ODbL (per search snippet, not verified)",
+        "content": "Star Wars: Unlimited card game data, not SWTOR.",
+        "usable_for_build_data": "No, wrong game. Noted as a licence-model example only."
+      },
+      {
+        "name": "Jedipedia tools (SWTOR-Slicers ecosystem)",
+        "url": "https://github-wiki-see.page/m/SWTOR-Slicers/WikiPedia/wiki/JediPedia",
+        "licence": "unknown",
+        "usable_for_build_data": "Unknown. Not verified."
+      }
+    ]
+  },
+  "recommendation": "Leave build fields for both games as null with reason 'no licensed source'. Ask the user to decide whether to request permission from the publishers (NCSoft for TL, EA/BioWare for SWTOR) or to enter data by hand under their own terms. Re-check with get.ts once Bash is allowed."
+}
