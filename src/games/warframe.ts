@@ -69,7 +69,8 @@ export function parseFrameMod(mod: GameItem) {
     const shields = /^x(\d*\.\d+) Max Shield Capacity$/i.exec(line)?.[1] ?? (/^Remove all Shields/i.test(line) ? '0' : undefined)
     if (shields !== undefined) bonuses.push({ key: 'shield', how: 'times', value: Number(shields), conditional: false })
     let read = false
-    for (const part of line.split(/ and (?=[+-]\d)/i)) {
+    // "Squad's Companions receive ..." is not about the Warframe.
+    for (const part of /\bcompanions?\b/i.test(line) ? [] : line.split(/ and (?=[+-]\d)/i)) {
       const m = FRAME_LINE.exec(part), tail = m?.[4]!.trim() ?? '', stacks = Number(/stacks up to (\d+)x/i.exec(line)?.[1] ?? 1)
       // Anything left over that is not a duration or a stack limit is a condition nobody can set here.
       if (!m || !/^\.?\s*(for [\d.]+s\b.*)?(stacks up to \d+x\.?)?$/i.test(tail)) continue

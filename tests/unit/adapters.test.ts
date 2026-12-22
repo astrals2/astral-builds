@@ -177,6 +177,9 @@ describe('Warframe loadout', () => {
     // Rhino Prime: 270 health, 290 armour, 455 shields. Vitality +100%, Steel Fiber +100%, Physique +20% from the aura.
     expect(calc({ warframe: 'rhino-prime', 'frame-mod-1': 'vitality', 'frame-mod-2': 'steel-fiber', aura: 'physique' }).ehp).toBeCloseTo(270 * 2.2 * (1 + 580 / 300) + 455, 6)
   })
+  it('does not give the Warframe what an aura gives to companions', () => {
+    expect(calc({ warframe: 'rhino-prime', aura: 'shepherd' }).ehp).toBeCloseTo(calc({ warframe: 'rhino-prime' }).ehp!, 9)
+  })
   it('counts arcane armour only while its condition holds', () => {
     const slots = { warframe: 'rhino-prime', 'frame-arcane-1': 'arcane-guardian' }
     expect(calc(slots).ehp).toBeCloseTo(calc({ warframe: 'rhino-prime' }).ehp!, 9)
