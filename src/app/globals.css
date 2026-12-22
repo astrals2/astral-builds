@@ -212,8 +212,8 @@
 [data-layout=champion] .equipment-stage > [data-zone=portrait] { grid-column:1; grid-row:1 / span 2 }
 [data-layout=champion] .equipment-stage > [data-zone=side] { grid-column:2 }
 [data-zone=portrait] :is(.sockets,.socket) { height:100% }
-.equipment-stage [data-zone=portrait] .slot-art { flex:1; min-height:16rem }
-[data-zone=portrait] .slot-art img { object-fit:cover; object-position:50% 20%; padding:0 }
+.equipment-stage [data-zone=portrait] .slot-art { flex:1; min-height:23rem }
+[data-zone=portrait] .slot-art img { object-fit:cover; object-position:50% 0; padding:0 }
 [data-zone=side] .sockets { grid-template-columns:repeat(2,minmax(0,1fr)) }
 [data-zone=side] .slot-track, [data-zone=belt] .slot-track { display:none }
 :is([data-zone=side],[data-zone=belt]) .group-label { justify-content:space-between; flex-wrap:wrap }
@@ -308,7 +308,7 @@ main:has(> .tool-page) > :not(.sections,.banner) { grid-column:1/-1 }
 .loadout-strip a:is(:hover,:focus-visible) { color:var(--accent); outline:1px solid var(--accent); outline-offset:0 }
 .loadout-strip .thumbnail { width:2.8rem; height:2.8rem; border-bottom:2px solid var(--line-strong) }
 .loadout-strip a:first-child .thumbnail { border-color:var(--accent) }
-.loadout-full { width:100%; padding:.5rem; margin-block:.8rem; gap:.4rem }
+.loadout-full { flex-wrap:wrap; width:100%; padding:.5rem; margin-block:.8rem; gap:.4rem }
 .loadout-full a { width:4rem }
 .loadout-full .thumbnail { width:100%; height:4rem; margin-bottom:.35rem }
 
