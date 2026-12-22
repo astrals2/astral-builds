@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { decide, FRESH, readLimit } from '../../scripts/expansion/policy'
+import { decide, FRESH, readLimit, sessionEnv } from '../../scripts/expansion/policy'
 
 const event = (status: string, rateLimitType: string, extra = {}) => ({ type: 'rate_limit_event', rate_limit_info: { status, rateLimitType, resetsAt: 2000, ...extra } })
 const session = { code: 0, killed: null, error: '', progressed: true }
@@ -37,5 +37,12 @@ describe('what happens after a session', () => {
     for (let i = 0; i < 5; i++) { const d = after({ progressed: false }, c); c = d.counters; last = d.action }
     expect(last).toBe('stop')
     expect(after({}, c).counters).toEqual(FRESH)
+  })
+})
+
+describe('session environment', () => {
+  it('keeps the login and drops keys instead of replacing them with a junk value', () => {
+    const env = sessionEnv({ CLAUDE_CONFIG_DIR: 'c', ANTHROPIC_API_KEY: 'k', GITHUB_TOKEN: 't', GH_TOKEN: 't', CLAUDECODE: '1', PATH: 'p' })
+    expect([env.CLAUDE_CONFIG_DIR, env.PATH, env.ANTHROPIC_API_KEY, env.CLAUDECODE, env.GITHUB_TOKEN, env.GH_TOKEN]).toEqual(['c', 'p', undefined, undefined, undefined, undefined])
   })
 })

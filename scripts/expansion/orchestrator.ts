@@ -4,7 +4,7 @@ import { appendFileSync, existsSync, mkdirSync, readdirSync, readFileSync, renam
 import { homedir } from 'node:os'
 import { join } from 'node:path'
 import { createInterface } from 'node:readline'
-import { decide, FRESH, readLimit, type Limit, type Outcome } from './policy'
+import { decide, FRESH, readLimit, sessionEnv, type Limit, type Outcome } from './policy'
 
 const root = process.cwd(), dir = process.env.EXPANSION_DIR ?? '.data/expansion'
 const LOCK = `${dir}/lock`, STOP = `${dir}/STOP`, STATE = `${dir}/state.json`, LOG = `${dir}/orchestrator.log`
@@ -24,13 +24,6 @@ const alive = (pid: number) => { try { process.kill(pid, 0); return true } catch
 let child: ReturnType<typeof spawn> | null = null
 const kill = () => { if (child?.pid) spawnSync('taskkill', ['/PID', String(child.pid), '/T', '/F']) }
 
-/** The session gets the login of the subscription and nothing that could publish or charge. */
-function environment() {
-  const env: NodeJS.ProcessEnv = { ...process.env }
-  for (const key of Object.keys(env)) if ((/^(ANTHROPIC_|CLAUDE|DATABASE_URL|VERCEL|NEON)/i.test(key)) && key !== 'CLAUDE_CONFIG_DIR') delete env[key]
-  return { ...env, GH_TOKEN: 'disabled', GITHUB_TOKEN: 'disabled', GIT_TERMINAL_PROMPT: '0', GIT_CONFIG_COUNT: '1', GIT_CONFIG_KEY_0: 'remote.origin.pushurl', GIT_CONFIG_VALUE_0: 'disabled://no-push-during-expansion' }
-}
-
 const TOOLS = 'Bash,Read,Edit,Write,Glob,Grep,Agent,WebSearch,WebFetch'
 const ALLOW = ['Read', 'Glob', 'Grep', 'Agent', 'WebSearch', 'WebFetch', 'Edit(./**)', ...['npm run', 'npm test', 'npx tsx', 'npx vitest', 'npx tsc', 'npx eslint', 'git add', 'git commit', 'git status', 'git diff', 'git log', 'ls', 'mkdir'].map((c) => `Bash(${c}:*)`)]
 const DENY = ['Read(./.env*)', 'Edit(./.env*)', 'Edit(./.git/**)', 'Edit(./.github/**)', 'Edit(./.claude/**)', 'Edit(./scripts/expansion/**)', 'Edit(./LICENSE)', 'WebFetch(domain:*.wiki.gg)', 'WebFetch(domain:wiki.gg)',
@@ -49,7 +42,7 @@ async function session(note: string): Promise<Omit<Outcome, 'progressed'>> {
   const args = ['-p', '--model', 'claude-sonnet-5-6', '--effort', 'medium', '--output-format', 'stream-json', '--verbose', '--setting-sources', 'project', '--strict-mcp-config', '--disable-slash-commands',
     '--permission-mode', 'dontAsk', '--tools', TOOLS, '--allowedTools', ALLOW.join(','), '--disallowedTools', DENY.join(','), '--agents', JSON.stringify(AGENTS)]
   const bin = process.env.CLAUDE_BIN ?? join(homedir(), '.local', 'bin', 'claude.exe')
-  child = fake ? spawn(process.execPath, [fake, ...args], { env: environment() }) : spawn(bin, args, { env: environment() })
+  child = fake ? spawn(process.execPath, [fake, ...args], { env: sessionEnv(process.env) }) : spawn(bin, args, { env: sessionEnv(process.env) })
   const file = `${dir}/session-${Date.now()}.jsonl`
   let limit: Limit | null = null, error = '', killed: Outcome['killed'] = null, last = Date.now()
   const started = last
@@ -81,7 +74,7 @@ async function session(note: string): Promise<Omit<Outcome, 'progressed'>> {
 function fullCheck(state: { checkedAt: number }) {
   if (process.env.EXPANSION_FAKE || games() < state.checkedAt + 50) return ''
   log('running npm run check')
-  const r = spawnSync('npm run check', { shell: true, encoding: 'utf8', env: environment(), timeout: 30 * 60_000, maxBuffer: 64e6 })
+  const r = spawnSync('npm run check', { shell: true, encoding: 'utf8', env: sessionEnv(process.env), timeout: 30 * 60_000, maxBuffer: 64e6 })
   write(`${dir}/check.log`, `${r.stdout}\n${r.stderr}`)
   state.checkedAt = games()
   log(`check exit ${r.status}`)
