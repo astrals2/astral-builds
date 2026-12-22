@@ -81,6 +81,15 @@ function fullCheck(state: { checkedAt: number }) {
   return r.status === 0 ? '' : `\nA verificação completa falhou. Corrija antes do lote; o log está em ${dir}/check.log.`
 }
 
+/** Costs no subscription: a type error would stop the site from being built. */
+function typeErrors() {
+  if (process.env.EXPANSION_FAKE) return ''
+  const r = spawnSync('npx tsc --noEmit', { shell: true, encoding: 'utf8', env: sessionEnv(process.env), timeout: 300_000 })
+  if (r.status === 0) return ''
+  log('tsc failed after the session')
+  return `\nO TypeScript falhou depois da última sessão. Corrija antes do lote:\n${r.stdout.slice(0, 1500)}`
+}
+
 function finish(reason: string) {
   const integrity = process.env.EXPANSION_FAKE ? { status: 0 } : spawnSync('npx vitest run tests/unit/datasets.test.ts', { shell: true, timeout: 600_000 })
   const text = `# Last automatic run\n\n- Ended: ${new Date().toISOString()}\n- Reason: ${reason}\n- Games with builds: ${games()}\n- Commit: ${git('rev-parse', '--short', 'HEAD')}\n- Data integrity test: ${integrity.status === 0 ? 'passed' : 'FAILED'}\n- Uncommitted files: ${git('status', '--porcelain').split('\n').filter(Boolean).length}\n\nResume with \`start-expansion.bat\`. Logs are in \`${dir}/\`.\n`
@@ -112,7 +121,7 @@ async function main() {
     counters = d.counters
     log(`${d.action}: ${d.reason}${d.waitMs ? ` Waiting ${Math.round(d.waitMs / 60_000)} min.` : ''}`)
     if (d.action === 'stop') { reason = d.reason; break }
-    if (d.action === 'next') note = ''
+    if (d.action === 'next') note = typeErrors()
     await sleep(d.waitMs * WAIT_SCALE)
   }
   finish(reason)
