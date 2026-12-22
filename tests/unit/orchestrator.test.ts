@@ -17,8 +17,8 @@ describe('quota events', () => {
 describe('what happens after a session', () => {
   const after = (s: object, c = FRESH) => decide({ ...session, limit: null, ...s }, c, 0)
   it('starts another session after a normal end', () => expect(after({}).action).toBe('next'))
-  it('shuts down for the weekly limit and for nothing else', () => {
-    expect(after({ limit: { kind: 'weekly' }, code: 1 }).action).toBe('shutdown')
+  it('stops at the weekly limit and never waits on it', () => {
+    expect(after({ limit: { kind: 'weekly' }, code: 1 }).action).toBe('stop')
     expect(after({ limit: { kind: 'overage' } }).action).toBe('stop')
     expect(after({ code: 1, error: 'API Error: 401 authentication_error' }).action).toBe('stop')
     expect(after({ code: 1, error: 'fetch failed' }).action).toBe('wait')

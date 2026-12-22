@@ -10,8 +10,8 @@ const root = process.cwd(), dir = process.env.EXPANSION_DIR ?? '.data/expansion'
 const LOCK = `${dir}/lock`, STOP = `${dir}/STOP`, STATE = `${dir}/state.json`, LOG = `${dir}/orchestrator.log`
 const number = (name: string, fallback: number) => Number(process.env[name] ?? fallback)
 const SESSION_MS = number('EXPANSION_SESSION_MINUTES', 75) * 60_000, STALL_MS = number('EXPANSION_STALL_MINUTES', 20) * 60_000
-const MAX_SESSIONS = number('EXPANSION_MAX_SESSIONS', Infinity), COUNTDOWN = number('EXPANSION_COUNTDOWN', 120), WAIT_SCALE = number('EXPANSION_WAIT_SCALE', 1)
-const DRY = process.argv.includes('--dry-shutdown')
+const MAX_SESSIONS = number('EXPANSION_MAX_SESSIONS', Infinity), WAIT_SCALE = number('EXPANSION_WAIT_SCALE', 1)
+
 
 const log = (text: string) => { const line = `${new Date().toISOString()} ${text}`; console.log(line); appendFileSync(LOG, line + '\n') }
 const write = (file: string, text: string) => { writeFileSync(`${file}.tmp`, text); renameSync(`${file}.tmp`, file) }
@@ -89,22 +89,13 @@ function finish(reason: string) {
   log(`finished: ${reason}`)
 }
 
-async function shutdown() {
-  log(`Windows shuts down in ${COUNTDOWN} s. Press Ctrl+C or run stop-expansion.bat to cancel.`)
-  for (let left = COUNTDOWN; left > 0; left -= 10) { await sleep(Math.min(10, left) * 1000); if (existsSync(STOP)) return log('shutdown cancelled'); if (left > 10) log(`${left - 10} s left`) }
-  if (DRY) return log('DRY RUN: shutdown.exe /s /t 0')
-  // Without /f, and with no timeout, programs with unsaved work can still block the shutdown.
-  spawnSync('shutdown.exe', ['/s', '/t', '0'])
-}
-
 async function main() {
   mkdirSync(dir, { recursive: true })
   if (existsSync(LOCK) && alive(Number(readFileSync(LOCK, 'utf8')))) { console.error('Another orchestrator is running.'); process.exit(2) }
   rmSync(LOCK, { force: true }); writeFileSync(LOCK, String(process.pid), { flag: 'wx' })
   rmSync(STOP, { force: true })
   process.on('exit', () => { kill(); rmSync(LOCK, { force: true }) })
-  let counting = false
-  process.on('SIGINT', () => { writeFileSync(STOP, 'ctrl+c'); log(counting ? 'cancelling' : 'interrupted') })
+  process.on('SIGINT', () => { writeFileSync(STOP, 'ctrl+c'); log('interrupted') })
   if (git('branch', '--show-current') !== 'feat/all-games') { log('Not on feat/all-games. Nothing done.'); process.exit(3) }
   const state = existsSync(STATE) ? JSON.parse(readFileSync(STATE, 'utf8')) as { sessions: number; checkedAt: number } : { sessions: 0, checkedAt: games() }
   log(`started, pid ${process.pid}, ${games()} games`)
@@ -121,7 +112,6 @@ async function main() {
     counters = d.counters
     log(`${d.action}: ${d.reason}${d.waitMs ? ` Waiting ${Math.round(d.waitMs / 60_000)} min.` : ''}`)
     if (d.action === 'stop') { reason = d.reason; break }
-    if (d.action === 'shutdown') { finish(d.reason); counting = true; await shutdown(); return }
     if (d.action === 'next') note = ''
     await sleep(d.waitMs * WAIT_SCALE)
   }

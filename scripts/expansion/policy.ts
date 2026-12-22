@@ -3,7 +3,7 @@ export type Limit = { kind: 'weekly' } | { kind: 'short'; until: number } | { ki
 export interface Counters { failures: number; idle: number }
 export const FRESH: Counters = { failures: 0, idle: 0 }
 export interface Outcome { code: number | null; killed: 'timeout' | 'stalled' | 'limit' | null; error: string; progressed: boolean; limit: Limit | null }
-export interface Decision { action: 'next' | 'wait' | 'stop' | 'shutdown'; waitMs: number; reason: string; counters: Counters }
+export interface Decision { action: 'next' | 'wait' | 'stop'; waitMs: number; reason: string; counters: Counters }
 
 /** Only the structured event of the CLI counts. Text about limits can come from anywhere. */
 export function readLimit(event: unknown): Limit | null {
@@ -20,7 +20,7 @@ export function readLimit(event: unknown): Limit | null {
 const BACKOFF = [1, 5, 15, 30, 60]
 export function decide(o: Outcome, c: Counters, now: number): Decision {
   const d = (action: Decision['action'], reason: string, waitMs = 0, counters = c): Decision => ({ action, reason, waitMs, counters })
-  if (o.limit?.kind === 'weekly') return d('shutdown', 'The weekly limit of the subscription is used up.')
+  if (o.limit?.kind === 'weekly') return d('stop', 'The weekly limit of the subscription is used up.')
   if (o.limit?.kind === 'overage') return d('stop', 'The CLI reports paid extra usage. Stopped so that nothing is charged.')
   if (o.limit?.kind === 'short') return d('wait', 'A short usage window is closed until it resets.', Math.max(0, o.limit.until - now) + 60_000)
   if (o.code !== 0 || o.killed) {
