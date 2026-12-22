@@ -1,5 +1,5 @@
 'use client'
-import { Bell, List, MagnifyingGlass, Moon, Sun, X } from '@phosphor-icons/react'
+import { Bell, CompassRose, List, MagnifyingGlass, Moon, Sun, X } from '@phosphor-icons/react'
 import Link from 'next/link'
 import { usePathname } from 'next/navigation'
 import { useEffect, useState } from 'react'
@@ -25,21 +25,21 @@ export function Header() {
   }
   const nav = [['/games', 'Games'], ['/builds', 'Builds'], ['/guides', 'Guides'], ['/methodology', 'Methodology']] as const
   const u = me?.user
-  return <header className="border-b bg-panel">
-    <div className="wrap flex min-h-14 flex-wrap items-center gap-x-5 gap-y-1 py-1.5">
-      <Link href={t.href('/')} className="text-lg font-bold tracking-tight no-underline" style={{ fontStretch: '122%' }}>Astral Builds</Link>
-      <button type="button" className="btn btn-quiet btn-sm ms-auto md:hidden" aria-expanded={open} aria-controls="menu" onClick={() => setOpen(!open)}>{open ? <X size={20} aria-hidden /> : <List size={20} aria-hidden />}{t('Menu')}</button>
-      <div id="menu" className={`${open ? 'flex' : 'hidden'} w-full flex-col gap-2 pb-3 md:flex md:w-auto md:flex-1 md:flex-row md:items-center md:pb-0`}>
-        <nav aria-label={t('Main')} className="flex flex-col md:flex-row md:gap-1">{nav.map(([href, label]) => <Link key={href} href={t.href(href)} aria-current={path.startsWith(href) ? 'page' : undefined} className="rounded-md px-2.5 py-2 font-medium no-underline hover:bg-raised aria-[current=page]:underline aria-[current=page]:decoration-accent aria-[current=page]:decoration-2">{t(label)}</Link>)}</nav>
-        <button type="button" className="btn justify-start font-normal md:ms-auto md:w-60" onClick={() => setSearch(true)}><MagnifyingGlass size={17} aria-hidden /><span className="muted flex-1 text-start">{t('Search')}</span><kbd className="muted font-sans text-xs">Ctrl K</kbd></button>
+  return <header className="deck-head border-b bg-panel">
+    <div className="wrap flex min-h-16 flex-wrap items-center gap-x-5 gap-y-1 py-1.5">
+      <Link href={t.href('/')} className="brand"><CompassRose size={32} weight="duotone" className="text-accent" aria-hidden />Astral Builds</Link>
+      <button type="button" className="btn btn-quiet btn-sm ms-auto xl:hidden" aria-expanded={open} aria-controls="menu" onClick={() => setOpen(!open)}>{open ? <X size={20} aria-hidden /> : <List size={20} aria-hidden />}{t('Menu')}</button>
+      <div id="menu" className={`${open ? 'flex' : 'hidden'} w-full flex-col gap-2 pb-3 xl:flex xl:w-auto xl:flex-1 xl:flex-row xl:items-center xl:pb-0`}>
+        <nav aria-label={t('Main')} className="flex flex-col xl:flex-row xl:gap-1">{nav.map(([href, label]) => <Link key={href} href={t.href(href)} aria-current={path.startsWith(href) ? 'page' : undefined} className="rounded-md px-2.5 py-2 font-medium no-underline hover:bg-raised aria-[current=page]:underline aria-[current=page]:decoration-accent aria-[current=page]:decoration-2">{t(label)}</Link>)}</nav>
+        <button type="button" className="btn justify-start font-normal xl:ms-auto xl:w-44" onClick={() => setSearch(true)}><MagnifyingGlass size={17} aria-hidden /><span className="muted flex-1 text-start">{t('Search')}</span><kbd className="muted font-sans text-xs">Ctrl K</kbd></button>
         <div className="flex flex-wrap items-center gap-1">
-          <label><span className="sr-only">{t('Language')}</span><select className="field w-auto" value={t.locale} onChange={(e) => { window.location.assign(localePath(e.target.value as never, path) + window.location.search) }}>{LOCALES.map((l) => <option key={l} value={l}>{LOCALE_NAMES[l]}</option>)}</select></label>
+          <label><span className="sr-only">{t('Language')}</span><select className="field w-auto" value={t.locale} onChange={(e) => { window.location.assign(localePath(e.target.value as never, path) + window.location.search + window.location.hash) }}>{LOCALES.map((l) => <option key={l} value={l}>{LOCALE_NAMES[l]}</option>)}</select></label>
           <button type="button" className="btn btn-quiet px-2.5" onClick={theme} aria-label={t('Switch between dark and light')}><Sun size={19} aria-hidden className="hidden [[data-theme=light]_&]:block" /><Moon size={19} aria-hidden className="[[data-theme=light]_&]:hidden" /></button>
           {u ? <>
             <Link href={t.href('/notifications')} className="btn btn-quiet px-2.5" aria-label={t('Notifications: {n} unread', { n: me!.unread })}><Bell size={19} weight={me!.unread ? 'fill' : 'regular'} aria-hidden />{me!.unread > 0 && <span className="text-sm">{me!.unread}</span>}</Link>
             <details className="relative" onKeyDown={(e) => { if (e.key === 'Escape') { e.currentTarget.open = false; e.currentTarget.querySelector('summary')?.focus() } }} onBlur={(e) => { if (!e.currentTarget.contains(e.relatedTarget)) e.currentTarget.open = false }}>
               <summary className="btn list-none">@{u.handle}</summary>
-              <div className="z-40 mt-1 flex min-w-52 flex-col rounded-md border bg-panel p-1 shadow-[var(--shadow)] md:absolute md:end-0">
+              <div className="z-40 mt-1 flex min-w-52 flex-col rounded-md border bg-panel p-1 shadow-[var(--shadow)] xl:absolute xl:end-0">
                 {([[`/creators/${u.handle}`, 'Your profile'], ['/my-builds', 'Your builds'], ['/favorites', 'Favourites'], ['/collections', 'Collections'], ['/settings', 'Settings']] as const).map(([h, l]) => <Link key={h} className="rounded px-3 py-2 no-underline hover:bg-raised" href={t.href(h)}>{t(l)}</Link>)}
                 {(u.role === 'moderator' || u.role === 'admin') && <Link className="rounded px-3 py-2 no-underline hover:bg-raised" href={t.href('/moderation')}>{t('Moderation')}</Link>}
                 {u.role !== 'user' && <Link className="rounded px-3 py-2 no-underline hover:bg-raised" href={t.href('/admin')}>{t('Administration')}</Link>}

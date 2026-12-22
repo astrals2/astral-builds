@@ -1,4 +1,6 @@
 'use client'
+import { Inspect, ItemArt } from './equipment'
+
 import { ArrowCounterClockwise, FloppyDisk, LinkSimple, PushPin } from '@phosphor-icons/react'
 import Link from 'next/link'
 import { useEffect, useMemo, useState } from 'react'
@@ -20,7 +22,7 @@ interface Props { game: string; version: number; mode: 'builder' | 'simulator'; 
 export function LoadGame({ game, version, children }: { game: string; version: number; children: (d: GameData) => React.ReactNode }) {
   const t = useT(), { data, failed, retry } = useGameData(game, version)
   if (failed) return <div className="panel p-5"><p className="font-semibold">{t('The game data did not load.')}</p><button type="button" className="btn mt-3" onClick={retry}>{t('Try again')}</button></div>
-  if (!data) return <div role="status" className="flex flex-col gap-2"><span className="sr-only">{t('Loading game data')}</span>{[0, 1, 2, 3, 4, 5].map((i) => <div key={i} className="h-12 animate-pulse rounded-md bg-panel" />)}</div>
+  if (!data) return <div role="status" className="inventory"><span className="col-span-full muted">{t('Loading game data')}</span>{[0, 1, 2, 3, 4, 5].map((i) => <div key={i} className="h-40 motion-safe:animate-pulse rounded-md border bg-panel" />)}</div>
   return children(data)
 }
 export const Workbench = (p: Props) => <LoadGame game={p.game} version={p.version}>{(data) => <Bench {...p} data={data} />}</LoadGame>
@@ -41,10 +43,10 @@ function Bench({ data, mode, saved, game }: Props & { data: GameData }) {
   const before = useMemo(() => (base ? evaluateContext(adapter, contextFrom(base, data.index, data.aux)).result : null), [adapter, base, data])
   useEffect(() => { window.history.replaceState(window.history.state, '', `#b=${encodeBuild(config)}`) }, [config])
   useEffect(() => { track('simulate', game) }, [game])
-  return <div className="grid grid-cols-[minmax(0,1fr)] items-start gap-8 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.05fr)]">
+  return <div className="grid grid-cols-[minmax(0,1fr)] items-start gap-8 lg:grid-cols-[minmax(0,1.22fr)_minmax(0,1fr)]">
     <ConfigEditor data={data} config={config} metric={metric} onChange={setConfig} />
     <div className="flex min-w-0 flex-col gap-6 lg:sticky lg:top-4">
-      <section aria-label={t('Results')}>
+      <section className="readout" aria-label={t('Results')}>
         <div className="mb-2 flex flex-wrap items-center gap-2"><h2 className="me-auto">{t('Results')}</h2>
           <button type="button" className="btn btn-sm" aria-pressed={!!base} onClick={() => setBase(base ? null : config)}><PushPin size={15} aria-hidden />{base ? t('Stop comparing') : t('Compare from here')}</button>
           {base && <button type="button" className="btn btn-sm" onClick={() => setBase(config)}>{t('Use this as the start')}</button>}
@@ -75,7 +77,7 @@ function Insight({ data, config, goal, setGoal }: { data: GameData; config: Buil
   const t = useT(), c = useMemo(() => contributions(data.adapter, config, data.index, data.aux, goal).filter((x) => Math.abs(x.loss) > 1e-9), [data, config, goal]), m = useMemo(() => marginals(data.adapter, config, data.index, data.aux, goal), [data, config, goal])
   return <section><div className="mb-2 flex flex-wrap items-center justify-between gap-2"><h2>{t('What matters most')}</h2><GoalSelect data={data} goal={goal} setGoal={setGoal} /></div>
     {c.length + m.length === 0 ? <p className="muted">{t('Nothing here changes this goal yet. Add an item or pick another goal.')}</p> : <div className="flex flex-col gap-4">
-      {c.length > 0 && <div className="panel scroll-x"><table className="data"><thead><tr><th>{t('Item')}</th><th>{t('Lost if you remove it')}</th><th className="num">%</th></tr></thead><tbody>{c.map((x) => <tr key={x.slot}><th scope="row">{x.name}</th><td className="w-2/5"><Cells value={x.loss} /></td><td className="num"><Delta t={t} v={-x.loss} /></td></tr>)}</tbody></table></div>}
+      {c.length > 0 && <div className="panel scroll-x"><table className="data"><thead><tr><th>{t('Item')}</th><th>{t('Lost if you remove it')}</th><th className="num">%</th></tr></thead><tbody>{c.map((x) => <tr key={x.slot}><th scope="row">{data.index.get(x.itemId) ? <Inspect data={data} item={data.index.get(x.itemId)}><Link className="link flex items-center gap-2" href={t.href(`/games/${data.adapter.slug}/items/${x.itemId}`)}><ItemArt data={data} item={data.index.get(x.itemId)!} />{x.name}</Link></Inspect> : x.name}</th><td className="w-2/5"><Cells value={x.loss} /></td><td className="num"><Delta t={t} v={-x.loss} /></td></tr>)}</tbody></table></div>}
       {m.length > 0 && <div className="panel scroll-x"><table className="data"><thead><tr><th>{t('Next points')}</th><th className="num">{t('Gain')}</th></tr></thead><tbody>{m.map((x) => <tr key={x.input}><th scope="row">{t.any(x.label)} +{x.step}</th><td className="num"><Delta t={t} v={x.gain} /></td></tr>)}</tbody></table></div>}
     </div>}
   </section>
@@ -93,7 +95,7 @@ function Sweep({ data, config, base, goal }: { data: GameData; config: BuildConf
   })()
   const flat = series.every((s) => s.points.every((p) => Math.abs(p[1] - s.points[0]![1]) < 1e-9))
   if (!def) return null
-  return <section><div className="mb-2 flex flex-wrap items-center justify-between gap-2"><h2>{t('Change one value')}</h2><label className="flex items-center gap-2 text-sm"><span className="muted">{t('Value')}</span><select className="field w-auto" value={id} onChange={(e) => setId(e.target.value)}>{inputs.map((i) => <option key={i.id} value={i.id}>{t.any(i.label)}</option>)}</select></label></div>
+  return <section className="readout"><div className="mb-2 flex flex-wrap items-center justify-between gap-2"><h2>{t('Change one value')}</h2><label className="flex items-center gap-2 text-sm"><span className="muted">{t('Value')}</span><select className="field w-auto" value={id} onChange={(e) => setId(e.target.value)}>{inputs.map((i) => <option key={i.id} value={i.id}>{t.any(i.label)}</option>)}</select></label></div>
     {series.length === 0 || flat ? <p className="muted">{t('{input} does not change {metric} in this build.', { input: t.any(def.label), metric: t.any(metric.label) })}</p> : <LineChart series={series} x={t.any(def.label)} y={t.any(metric.label)} format={(n) => fmt(t, n, metric)} title={`${t.any(metric.label)} / ${t.any(def.label)}`} />}
   </section>
 }
