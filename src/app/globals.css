@@ -668,3 +668,6 @@ footer .link { color:var(--muted); font-size:.89rem }
 
 /* Loadout slots are tiles, not full-width bars. */
 [data-layout=loadout] .sockets { grid-template-columns:repeat(auto-fill,minmax(13rem,1fr)) }
+
+/* A missing item picture is filled by its game, dimmed, so no card is a grey box. */
+.art:not(.hero-art, .capsule):not(:has([data-ready]))::before { content:''; position:absolute; inset:0; z-index:-1; background:var(--game-art, none) center 25%/cover; opacity:.28 }

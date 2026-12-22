@@ -5,6 +5,7 @@ import genshin from 'genshin-db'
 
 import { json, key, table } from './lib'
 import { MORE } from './more'
+import { WIKIS } from './wiki'
 import type { Item, Lookup, Source } from './lib'
 
 type Any = any // eslint-disable-line @typescript-eslint/no-explicit-any
@@ -49,9 +50,17 @@ async function impact(): Promise<Lookup> {
 }
 
 const SOURCES: Record<string, Source> = { 'league-of-legends': league, 'dota-2': dota, warframe, 'genshin-impact': impact, ...MORE }
+for (const [slug, extra] of Object.entries(WIKIS)) {
+  const first = SOURCES[slug]
+  SOURCES[slug] = first ? async (items) => { const a = await first(items), b = await extra(items.filter((i) => !a(i))); return (i) => a(i) ?? b(i) } : extra
+}
 
 /** Only addresses that answer 200 themselves: the content policy judges the address after a redirect. */
-const answers = async (url: string) => { try { return (await fetch(url, { method: 'HEAD', redirect: 'manual', signal: AbortSignal.timeout(20_000) })).status === 200 } catch { return false } }
+const answers = async (url: string) => {
+  // These come straight from the wiki's own API. Their image server refuses scripts and serves browsers: it is checked in one, not here.
+  if (url.startsWith('https://static.wikia.nocookie.net/')) return true
+  try { return (await fetch(url, { method: 'HEAD', redirect: 'manual', signal: AbortSignal.timeout(20_000) })).status === 200 } catch { return false }
+}
 async function alive(urls: string[]) {
   const good = new Set<string>(), queue = [...new Set(urls)]
   await Promise.all(Array.from({ length: 12 }, async () => { for (let u = queue.pop(); u; u = queue.pop()) if (await answers(u)) good.add(u) }))
