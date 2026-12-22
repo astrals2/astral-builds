@@ -2154,21 +2154,21 @@
   "name": "Balatro",
   "state": "Researching",
   "reason": "Only joker table found is JavaScript in EFHIII/balatro-calculator; its MIT licence covers the code, not the game data. See research/balatro-roguebook-recipes.json.",
-  "attempts": 1
+  "attempts": 2
  },
  {
   "slug": "hearthstone",
   "name": "Hearthstone",
   "state": "Source found",
   "reason": "HearthstoneJSON has tribes and mechanics, but its CC0 does not cover Blizzard's data. Needs an owner decision.",
-  "attempts": 1
+  "attempts": 2
  },
  {
   "slug": "legends-of-runeterra",
   "name": "Legends of Runeterra",
   "state": "Source found",
   "reason": "Riot Data Dragon bundles (dd.b.pvp.net). Subtype cores are few and must respect the two-region rule; needs an importer.",
-  "attempts": 1
+  "attempts": 2
  },
  {
   "slug": "magic-the-gathering-arena",
@@ -2182,84 +2182,84 @@
   "name": "Shadowverse",
   "state": "Researching",
   "reason": "The game ended on 2026-06-30 and the card portal is down; Fandom refuses automated access.",
-  "attempts": 1
+  "attempts": 2
  },
  {
   "slug": "marvel-snap",
   "name": "Marvel Snap",
   "state": "Researching",
   "reason": "snap.fan discourages scraping, marvelsnapzone JSON is disallowed by robots.txt, Fandom refuses. See research/marvel-snap.json.",
-  "attempts": 1
+  "attempts": 2
  },
  {
   "slug": "gwent-the-witcher-card-game",
   "name": "Gwent: The Witcher Card Game",
   "state": "Source found",
   "reason": "GwentCommunityDevelopers/gwent-data-release has categories for cores, but no licence and is deprecated. Needs an owner decision.",
-  "attempts": 1
+  "attempts": 2
  },
  {
   "slug": "eternal-card-game",
   "name": "Eternal Card Game",
   "state": "Researching",
   "reason": "danzel/eternaljson has no licence; no permitted source found.",
-  "attempts": 1
+  "attempts": 2
  },
  {
   "slug": "pokemon-trading-card-game-live",
   "name": "Pokémon Trading Card Game Live",
   "state": "Source found",
   "reason": "tcgdex/cards-database (MIT), TypeScript files per card. A 60-card deck cannot be derived from them.",
-  "attempts": 1
+  "attempts": 2
  },
  {
   "slug": "pokemon-tcg-pocket",
   "name": "Pokémon Trading Card Game Pocket",
   "state": "Source found",
   "reason": "tcgdex/cards-database (MIT) has attacks, one TypeScript file per card; flibustier's JSON (MIT) has evolution but no attacks. Needs an importer and a deck rule.",
-  "attempts": 1
+  "attempts": 2
  },
  {
   "slug": "elder-scrolls-legends",
   "name": "The Elder Scrolls: Legends",
   "state": "Researching",
   "reason": "UESP blocks ClaudeBot; the public API answers 503 and states no licence.",
-  "attempts": 1
+  "attempts": 2
  },
  {
   "slug": "star-realms",
   "name": "Star Realms",
   "state": "Researching",
   "reason": "No reuse policy or readable card table found. See research/star-realms.json.",
-  "attempts": 1
+  "attempts": 2
  },
  {
   "slug": "disney-lorcana",
   "name": "Disney Lorcana",
   "state": "Source found",
   "reason": "Lorcast API has classifications for cores, but names no data licence. Needs an owner decision. See research/disney-lorcana.json.",
-  "attempts": 1
+  "attempts": 2
  },
  {
   "slug": "roguebook",
   "name": "Roguebook",
   "state": "Researching",
   "reason": "Only Fandom has card lists, and it refuses automated access. See research/balatro-roguebook-recipes.json.",
-  "attempts": 1
+  "attempts": 2
  },
  {
   "slug": "dicey-dungeons",
   "name": "Dicey Dungeons",
   "state": "Researching",
   "reason": "TerryCavanagh/diceymodgeons (MIT) has schemas but not the equipment table. See research/recipes-wizard-dicey.json.",
-  "attempts": 1
+  "attempts": 2
  },
  {
   "slug": "risk-of-rain",
   "name": "Risk of Rain",
   "state": "Researching",
   "reason": "Fandom refuses automated access; no data repository for the 2013 game. TCRF has no item numbers.",
-  "attempts": 1
+  "attempts": 2
  },
  {
   "slug": "risk-of-rain-2",
@@ -2286,99 +2286,81 @@
   "name": "Vampire Survivors",
   "state": "Researching",
   "reason": "Fandom refuses automated access; vampire.survivors.wiki blocks AI crawlers. See research/vampire-survivors.json.",
-  "attempts": 1
+  "attempts": 2
  },
  {
   "slug": "halls-of-torment",
   "name": "Halls of Torment",
   "state": "Researching",
   "reason": "Fandom refuses automated access (402); no data dump found.",
-  "attempts": 1
+  "attempts": 2
  },
  {
   "slug": "wizard-of-legend",
   "name": "Wizard of Legend",
   "state": "Researching",
   "reason": "Fandom and Gamepedia refuse automated access; no licensed data. See research/recipes-wizard-dicey.json.",
-  "attempts": 1
+  "attempts": 2
  },
  {
   "slug": "ftl-faster-than-light",
   "name": "FTL: Faster Than Light",
-  "state": "Pending",
-  "reason": "No source checked yet."
+  "state": "Researching",
+  "reason": "No licensed, reachable weapon table. See research/ftl-faster-than-light.json."
  },
  {
   "slug": "into-the-breach",
   "name": "Into the Breach",
-  "state": "Pending",
-  "reason": "No source checked yet."
+  "state": "Researching",
+  "reason": "Fandom refuses the crawler; no licensed data file. See research/into-the-breach.json."
  },
  {
   "slug": "griftlands",
   "name": "Griftlands",
-  "state": "Pending",
-  "reason": "No source checked yet."
+  "state": "Researching",
+  "reason": "Fandom and the Klei forum export are refused; no licensed data file. See research/griftlands.json."
  },
  {
   "slug": "one-step-from-eden",
   "name": "One Step From Eden",
-  "state": "Pending",
-  "reason": "No source checked yet."
+  "state": "Researching",
+  "reason": "Only store and trope pages found; Fandom refuses the crawler."
  },
  {
   "slug": "peglin",
   "name": "Peglin",
-  "state": "Pending",
-  "reason": "No source checked yet."
+  "state": "Researching",
+  "reason": "Fandom refuses; bloxodes and ludo.guide forbid reuse; GitHub tools have no licensed data file."
  },
  {
   "slug": "cult-of-the-lamb",
   "name": "Cult of the Lamb",
-  "state": "Pending",
-  "reason": "No source checked yet."
- },
- {
-  "slug": "dungeon-crawl-stone-soup",
-  "name": "Dungeon Crawl Stone Soup",
-  "state": "Pending",
-  "reason": "No source checked yet."
+  "state": "Researching",
+  "reason": "Fandom refuses; guides have no reuse licence; the official site has no tables."
  },
  {
   "slug": "caves-of-qud",
   "name": "Caves of Qud",
-  "state": "Pending",
-  "reason": "No source checked yet."
- },
- {
-  "slug": "nethack",
-  "name": "NetHack",
-  "state": "Pending",
-  "reason": "No source checked yet."
- },
- {
-  "slug": "shattered-pixel-dungeon",
-  "name": "Shattered Pixel Dungeon",
-  "state": "Pending",
-  "reason": "No source checked yet."
+  "state": "Researching",
+  "reason": "The official wiki (CC BY-NC-SA 4.0) disallows Anthropic crawlers in robots.txt; do not allow the host. No licensed data file."
  },
  {
   "slug": "dungeon-of-the-endless",
   "name": "Dungeon of the Endless",
-  "state": "Pending",
-  "reason": "No source checked yet."
+  "state": "Researching",
+  "reason": "Fandom refuses; wikiwiki.jp terms do not allow reuse. See research/dungeon-of-the-endless.json."
  },
  {
   "slug": "returnal",
   "name": "Returnal",
-  "state": "Pending",
-  "reason": "No source checked yet."
+  "state": "Researching",
+  "reason": "Fandom refuses; GamePressure forbids copying; no data file found."
  },
  {
   "slug": "minecraft",
   "name": "Minecraft",
-  "state": "Pending",
-  "reason": "No source checked yet."
+  "state": "Researching",
+  "reason": "PrismarineJS minecraft-data (MIT) has only durability and food values: the recipe builds would be arbitrary, so it was rejected. Do not register src/games/recipes/minecraft.json (untracked; it could not be moved). Needs attack damage and armour values with a clear licence."
  },
  {
   "slug": "valheim",
@@ -2390,38 +2372,38 @@
  {
   "slug": "the-forest",
   "name": "The Forest",
-  "state": "Pending",
-  "reason": "No source checked yet."
+  "state": "Researching",
+  "reason": "PinDrop terms forbid reuse; Fandom refuses; no licensed data file."
  },
  {
   "slug": "sons-of-the-forest",
   "name": "Sons of the Forest",
-  "state": "Pending",
-  "reason": "No source checked yet."
+  "state": "Researching",
+  "reason": "Fandom refuses; SOTFEdit (MIT) has no weapon damage or armour values."
  },
  {
   "slug": "subnautica",
   "name": "Subnautica",
-  "state": "Pending",
-  "reason": "No source checked yet."
+  "state": "Researching",
+  "reason": "No licensed source with stats. See research/subnautica-games.json."
  },
  {
   "slug": "subnautica-below-zero",
   "name": "Subnautica: Below Zero",
-  "state": "Pending",
-  "reason": "No source checked yet."
+  "state": "Researching",
+  "reason": "No licensed source with stats. See research/subnautica-games.json."
  },
  {
   "slug": "the-long-dark",
   "name": "The Long Dark",
-  "state": "Pending",
-  "reason": "No source checked yet."
+  "state": "Researching",
+  "reason": "Fandom refuses; no licensed data set. See research/the-long-dark.json."
  },
  {
   "slug": "ark-survival-evolved",
   "name": "ARK: Survival Evolved",
-  "state": "Pending",
-  "reason": "No source checked yet."
+  "state": "Researching",
+  "reason": "ARKStatsExtractor (MIT) has only unnamed creature stat arrays and no equipment; wiki.gg is off limits."
  },
  {
   "slug": "ark-survival-ascended",
@@ -2432,8 +2414,8 @@
  {
   "slug": "conan-exiles",
   "name": "Conan Exiles",
-  "state": "Pending",
-  "reason": "No source checked yet."
+  "state": "Researching",
+  "reason": "No licensed item numbers. See research/conan-exiles.json."
  },
  {
   "slug": "enshrouded",

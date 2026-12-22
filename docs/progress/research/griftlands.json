@@ -1,0 +1,29 @@
+{
+  "slug": "griftlands",
+  "state": "Blocked",
+  "reason": "No source with a licence that permits reuse and a robots.txt that permits access was found.",
+  "tried": [
+    {
+      "source": "Griftlands fandom wiki, https://griftlands.fandom.com/",
+      "result": "robots.txt returned HTTP 403 to the fetcher; a wiki page returned HTTP 402. Host is not on ALLOWED_HOSTS. Fandom's ad terms prohibit scraping, and secondary sources say the general terms do too. CC BY-SA covers text only, so the licence does not settle access."
+    },
+    {
+      "source": "Klei forum thread 121551 (kleiforums.com), cards.csv export via console command c_export_cards()",
+      "result": "Forum returned HTTP 403. Even if read, it is a 2020 user post with no licence. The export comes from the game's own files, which Klei's terms do not license for reuse."
+    },
+    {
+      "source": "GitHub search for a Griftlands data repository",
+      "result": "No Griftlands repository found. Results were for other games (MTGJSON, Gloomhaven, Arkham, Eternal, Frosthaven, and others)."
+    },
+    {
+      "source": "Gamepressure, gamepr.pages.dev, Steam discussion, TV Tropes",
+      "result": "Guides and discussions with no licence for reuse. No table of equipment or card numbers was found."
+    },
+    {
+      "source": "moddb.com Griftlands downloads",
+      "result": "Mods only, with no licence stated. Not used."
+    }
+  ],
+  "hosts_to_release": [],
+  "note": "Griftlands data would need a permissively licensed dataset or a site whose licence and robots.txt both allow reuse. No such source was found in about 13 tool calls."
+}

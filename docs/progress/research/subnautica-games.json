@@ -1,0 +1,26 @@
+{
+  "date": "2026-12-22",
+  "games": {
+    "subnautica": {
+      "state": "Researching",
+      "reason": "No source with a usable licence and numbers was found.",
+      "tried": [
+        {"url": "https://subnautica.fandom.com/robots.txt", "result": "HTTP 403 to the download script; the Fandom wiki (Food & Water, crafting pages) is refused, not bypassed. Its Terms of Use page answered HTTP 402 to WebFetch."},
+        {"url": "https://github.com/datvm/SubnauticaExtractor", "licence": "MIT (LICENSE.MD)", "result": "DataDump holds only 2019-12-21.zip, not JSON. The README says only the CraftData class is extracted (crafting recipes, no stat columns such as oxygen, food, water, damage). Not a table with numbers that add up; the zip is not a supported format."},
+        {"url": "https://pindrop.gg/subnautica-below-zero/crafting", "licence": "None stated; copyright line credits Unknown Worlds Entertainment, fan-made, reuse not stated", "result": "Recipe cards, no table; no reuse permission. Rejected for licence."}
+      ],
+      "next": "Needs a licensed source for base-game stats (oxygen, food, water, health, damage) and crafting recipes, in a table format."
+    },
+    "subnautica-below-zero": {
+      "state": "Researching",
+      "reason": "No source with a usable licence and numbers was found.",
+      "tried": [
+        {"url": "https://subnautica.fandom.com/robots.txt", "result": "HTTP 403 to the download script; refused, not bypassed."},
+        {"url": "https://github.com/datvm/SubnauticaExtractor", "licence": "MIT", "result": "Only CraftData from the base game is extracted; compatibility with Below Zero is unknown; last push December 2022."},
+        {"url": "https://pindrop.gg/subnautica-below-zero/crafting", "licence": "None stated", "result": "Rejected for licence, as above."},
+        {"url": "https://pindrop.gg/robots.txt", "result": "Downloaded (872 bytes), not used because the licence is missing."}
+      ],
+      "next": "Needs a licensed Below Zero source for recipes and stats."
+    }
+  }
+}

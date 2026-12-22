@@ -1,0 +1,14 @@
+{
+  "slug": "into-the-breach",
+  "name": "Into the Breach",
+  "state": "Researching",
+  "result": "No recipe. The only wiki with weapon and pilot tables blocks the crawler; no licensed data file was found.",
+  "tried": [
+    {"url": "https://intothebreach.fandom.com/wiki/Weapons", "outcome": "robots.txt answered 403, so the download was refused. Not bypassed. Fandom wiki text is CC BY-NC-SA 3.0 per the wiki footer, which would otherwise fit."},
+    {"url": "https://intothebreach.gamepedia.com/Weapons", "outcome": "robots.txt answered 403."},
+    {"url": "https://docs.google.com/spreadsheets/d/e/2PACX-1vRsflPrNQAlWNPGuvLvtDphcOdZq8zswIa0R1ixautjIF_UEqQiaobhtNY83Xt3PiqWKCYnC5a-KYYp/pubhtml", "outcome": "not identified as Into the Breach; no table in the response."},
+    {"search": "Into the Breach data on GitHub (weapons, mechs, pilots, JSON or CSV)", "outcome": "only mod repositories (RndSquad, lost-pilots, ITB-ModLoader, ItB Community org) and decompiled-script gists with no licence. Game scripts are Subset Games copyright, so no licence covers them."},
+    {"search": "Into the Breach stats outside Fandom", "outcome": "Nexus Mods stats page shows download metrics only."}
+  ],
+  "next": "Needs a page that is allowed by robots.txt with weapon and pilot tables, or a data file whose licence covers the game data. Fandom would fit its licence if its robots.txt allowed the crawler."
+}

@@ -254,6 +254,17 @@
   "notes": "Community wiki tables, read from the page HTML. Where a cell lists one value per upgrade level, the first (not upgraded) is read. The pages state no game version; values not checked against the game."
  },
  {
+  "game": "dungeon-crawl-stone-soup",
+  "id": "crawl-item-prop",
+  "name": "Dungeon Crawl Stone Soup 0.33.1 item tables",
+  "url": "https://github.com/crawl/crawl/blob/0.33.1/crawl-ref/source/item-prop.cc",
+  "type": "public_dataset",
+  "licence": "GPL-2.0-or-later",
+  "reliability": "high",
+  "verifiedAt": "2026-12-22",
+  "notes": "Official source code. Base numbers of weapons and armour only."
+ },
+ {
   "game": "elden-ring",
   "id": "er-calc",
   "name": "elden-ring-weapon-calculator regulation data",
@@ -505,6 +516,17 @@
   "reliability": "medium",
   "verifiedAt": "2026-12-22",
   "notes": "Item definitions of an open-source server emulator for Season 6, rebuilt by the community. They are not official game files."
+ },
+ {
+  "game": "nethack",
+  "id": "nethack-objects",
+  "name": "NetHack 3.6.7 object table",
+  "url": "https://github.com/NetHack/NetHack/blob/NetHack-3.6.7_Released/src/objects.c",
+  "type": "public_dataset",
+  "licence": "NetHack General Public License",
+  "reliability": "high",
+  "verifiedAt": "2026-12-22",
+  "notes": "Official source code. Base numbers of weapons and armour only."
  },
  {
   "game": "neverwinter",
@@ -785,6 +807,17 @@
   "publishedAt": "2026-12-03",
   "verifiedAt": "2026-12-22",
   "notes": "A community server emulator, not the official game. Values can differ on official servers. This data file is derived from GPL-3.0 files and stays under that licence."
+ },
+ {
+  "game": "shattered-pixel-dungeon",
+  "id": "spd-source",
+  "name": "Shattered Pixel Dungeon v4.0.4 source code",
+  "url": "https://github.com/00-Evan/shattered-pixel-dungeon/tree/v4.0.4",
+  "type": "public_dataset",
+  "licence": "GPL-3.0-or-later",
+  "reliability": "high",
+  "verifiedAt": "2026-12-22",
+  "notes": "Official source code. Level 0 numbers of melee weapons and armour."
  },
  {
   "game": "shin-megami-tensei-iii-nocturne",

@@ -110,6 +110,11 @@
   "builds": 10
  },
  {
+  "slug": "dungeon-crawl-stone-soup",
+  "state": "Completed",
+  "builds": 11
+ },
+ {
   "slug": "elden-ring",
   "state": "Completed",
   "builds": 429
@@ -198,6 +203,11 @@
   "slug": "mu-online",
   "state": "Completed",
   "builds": 13
+ },
+ {
+  "slug": "nethack",
+  "state": "Completed",
+  "builds": 21
  },
  {
   "slug": "neverwinter",
@@ -313,6 +323,11 @@
   "slug": "ragnarok-online",
   "state": "Completed",
   "builds": 92
+ },
+ {
+  "slug": "shattered-pixel-dungeon",
+  "state": "Completed",
+  "builds": 13
  },
  {
   "slug": "shin-megami-tensei-iii-nocturne",

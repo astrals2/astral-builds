@@ -1,0 +1,15 @@
+{
+  "slug": "ftl-faster-than-light",
+  "name": "FTL: Faster Than Light",
+  "state": "Researching",
+  "result": "No recipe. No source with a licence covering the data and an accessible page with weapon tables was found.",
+  "tried": [
+    {"url": "https://ftl.fandom.com/wiki/Weapons", "outcome": "robots.txt answered 403, so the download was refused. Not bypassed."},
+    {"url": "https://strategywiki.org/wiki/FTL:_Faster_Than_Light/Table_of_Contents", "outcome": "robots.txt refuses the page."},
+    {"url": "https://new.tcrf.net/FTL:_Faster_Than_Light", "outcome": "host did not resolve from the sandbox; licence not checked."},
+    {"url": "https://docs.google.com/spreadsheets/d/e/2PACX-1vRsflPrNQAlWNPGuvLvtDphcOdZq8zswIa0R1ixautjIF_UEqQiaobhtNY83Xt3PiqWKCYnC5a-KYYp/pubhtml", "outcome": "no table in the response, and the sheet is not identified as FTL. Not usable."},
+    {"search": "FTL weapons data on GitHub (XML, JSON, CSV)", "outcome": "only tools (ftldat, FTLAV, superluminal2) and mods; no data repository with a licence covering game data."},
+    {"search": "FTL weapons tables outside Fandom", "outcome": "guides and tier lists only; subsetgames.com forum spreadsheet has no stated licence."}
+  ],
+  "next": "Needs a licensed weapon table with damage, power and cost columns, or permission from the site owner. The Subset Games forum weapons spreadsheet would need its licence checked first."
+}

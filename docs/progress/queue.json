@@ -1,4 +1,101 @@
 {
+ "shattered-pixel-dungeon": {
+  "state": "Completed",
+  "reason": "Official source code, GPL-3.0-or-later, tag v4.0.4. 13 builds by tier."
+ },
+ "nethack": {
+  "state": "Completed",
+  "reason": "Official source code, NetHack General Public License."
+ },
+ "dungeon-crawl-stone-soup": {
+  "state": "Completed",
+  "reason": "Official source code, GPL."
+ },
+ "minecraft": {
+  "state": "Researching",
+  "reason": "PrismarineJS minecraft-data (MIT) has only durability and food values: the recipe builds would be arbitrary, so it was rejected. Do not register src/games/recipes/minecraft.json (untracked; it could not be moved). Needs attack damage and armour values with a clear licence.",
+  "attempts": 1
+ },
+ "caves-of-qud": {
+  "state": "Researching",
+  "reason": "The official wiki (CC BY-NC-SA 4.0) disallows Anthropic crawlers in robots.txt; do not allow the host. No licensed data file.",
+  "attempts": 1
+ },
+ "ftl-faster-than-light": {
+  "state": "Researching",
+  "reason": "No licensed, reachable weapon table. See research/ftl-faster-than-light.json.",
+  "attempts": 1
+ },
+ "into-the-breach": {
+  "state": "Researching",
+  "reason": "Fandom refuses the crawler; no licensed data file. See research/into-the-breach.json.",
+  "attempts": 1
+ },
+ "griftlands": {
+  "state": "Researching",
+  "reason": "Fandom and the Klei forum export are refused; no licensed data file. See research/griftlands.json.",
+  "attempts": 1
+ },
+ "one-step-from-eden": {
+  "state": "Researching",
+  "reason": "Only store and trope pages found; Fandom refuses the crawler.",
+  "attempts": 1
+ },
+ "peglin": {
+  "state": "Researching",
+  "reason": "Fandom refuses; bloxodes and ludo.guide forbid reuse; GitHub tools have no licensed data file.",
+  "attempts": 1
+ },
+ "cult-of-the-lamb": {
+  "state": "Researching",
+  "reason": "Fandom refuses; guides have no reuse licence; the official site has no tables.",
+  "attempts": 1
+ },
+ "dungeon-of-the-endless": {
+  "state": "Researching",
+  "reason": "Fandom refuses; wikiwiki.jp terms do not allow reuse. See research/dungeon-of-the-endless.json.",
+  "attempts": 1
+ },
+ "returnal": {
+  "state": "Researching",
+  "reason": "Fandom refuses; GamePressure forbids copying; no data file found.",
+  "attempts": 1
+ },
+ "the-forest": {
+  "state": "Researching",
+  "reason": "PinDrop terms forbid reuse; Fandom refuses; no licensed data file.",
+  "attempts": 1
+ },
+ "sons-of-the-forest": {
+  "state": "Researching",
+  "reason": "Fandom refuses; SOTFEdit (MIT) has no weapon damage or armour values.",
+  "attempts": 1
+ },
+ "ark-survival-evolved": {
+  "state": "Researching",
+  "reason": "ARKStatsExtractor (MIT) has only unnamed creature stat arrays and no equipment; wiki.gg is off limits.",
+  "attempts": 1
+ },
+ "subnautica": {
+  "state": "Researching",
+  "reason": "No licensed source with stats. See research/subnautica-games.json.",
+  "attempts": 1
+ },
+ "subnautica-below-zero": {
+  "state": "Researching",
+  "reason": "No licensed source with stats. See research/subnautica-games.json.",
+  "attempts": 1
+ },
+ "the-long-dark": {
+  "state": "Researching",
+  "reason": "Fandom refuses; no licensed data set. See research/the-long-dark.json.",
+  "attempts": 1
+ },
+ "conan-exiles": {
+  "state": "Researching",
+  "reason": "No licensed item numbers. See research/conan-exiles.json.",
+  "attempts": 1
+ },
  "yugioh-duel-links": {
   "state": "Completed",
   "reason": "YGOPRODeck API, cards marked Duel Links. 117 archetype cores; Skills and Limit List are not in the data."

@@ -1,0 +1,34 @@
+{
+  "slug": "the-long-dark",
+  "name": "The Long Dark",
+  "section": "Survival and crafting",
+  "state": "Researching",
+  "result": "No usable source found. No recipe written.",
+  "tried": [
+    {
+      "url": "https://thelongdark.fandom.com/robots.txt",
+      "outcome": "HTTP 403 Forbidden on robots.txt; the wiki pages (https://thelongdark.fandom.com/wiki/Tools) returned HTTP 402 Payment Required. Access is refused, so nothing was downloaded.",
+      "licence": "Not read: the page could not be fetched."
+    },
+    {
+      "url": "https://thelongdark-archive.fandom.com/robots.txt",
+      "outcome": "HTTP 403 Forbidden. Not downloaded.",
+      "licence": "Not read."
+    },
+    {
+      "url": "https://bloxodes.com/wiki/the-long-dark/tools-weapons",
+      "outcome": "Fetched. Items are cards with labelled fields (Weight (kg), Capacity (rounds), Damage, Damage Bonus (%), Condition Loss), not an HTML table; many values are '-' or text. Not a recipe fit without per-card parsing.",
+      "licence": "None stated. Footer reads '© 2026 Bloxodes. Not affiliated with Roblox.' with a Terms of Service link that was not readable. Reuse not allowed on the evidence available, so not used."
+    },
+    {
+      "url": "https://imfdb.org/wiki/The_Long_Dark",
+      "outcome": "Film and TV appearance wiki; no item statistics.",
+      "licence": "Not checked further."
+    },
+    {
+      "query": "GitHub search for The Long Dark data files",
+      "outcome": "Only mods and tools (ModSettings, ModComponent, TLD-Save-Editor, etc.). No data set under a licence covering game data. Mod code licences do not cover Hinterland's game assets."
+    }
+  ],
+  "next_step": "A licensed or permissive data source is needed. Options for the main session: an official Hinterland data export if one appears, or permission from the fandom host (thelongdark.fandom.com) before it is added to ALLOWED_HOSTS. Do not bypass the 403/402 responses."
+}

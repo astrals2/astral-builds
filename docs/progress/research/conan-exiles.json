@@ -1,0 +1,15 @@
+{
+  "game": "conan-exiles",
+  "verdict": "no usable source",
+  "recipe": null,
+  "tried": [
+    {"source": "https://conanexiles.fandom.com/", "result": "robots.txt returned HTTP 403 and the Weapons page HTTP 402. Fandom is blocked for agents, as in the Age of Conan note. Host not on the allowlist."},
+    {"source": "https://conanexiles.wiki.fextralife.com/Weapons", "result": "No numeric weapon table on the page. Copyright 2026 Valnet, contributions under a Custom License whose text was not readable. Host not on the allowlist."},
+    {"source": "https://conanexiles.com/wp-content/wiki/ (official modding wiki, index 2487910994.html, Item Table Primer 3051061965.html, Weapon and Combo Tables 3423174702)", "result": "Robots allow all (empty Disallow). Pages carry Funcom and CPI copyright notices with no reuse licence. Item Table Primer and the weapon table page describe fields and reach guidelines only; no per-item numbers found in the pages read. The Weapon and Combo Tables page showed no numeric table when fetched."},
+    {"source": "https://ool.iota-plus.com/items (Conan Exiles Item and Thrall Database 2026, forum thread 293852)", "result": "Interactive web database, no download or format, no licence stated. Rejected."},
+    {"source": "https://www.gamerguides.com/conan-exiles/database/resources/items", "result": "Not fetched. Commercial guide site with copyright prose; no reuse licence seen in search snippets."},
+    {"source": "https://camelotherald.com/node/1498 (2019 item database zip, JSON)", "result": "Redirect to a malformed foreign host (darkageofcamelot.comnode/1498). Not followed. No licence seen in search snippets."},
+    {"source": "GitHub or other repository search", "result": "No Conan Exiles data repository with a licence found in two searches. gh is not available to this session."}
+  ],
+  "next_step": "Ask the owner whether a permission request to Funcom or the Fandom wiki is worth making, or find a Conan Exiles data repo that states a licence. Do not use wiki.gg, Fandom or Fextralife."
+}

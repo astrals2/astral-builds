@@ -1,0 +1,24 @@
+{
+  "slug": "dungeon-of-the-endless",
+  "state": "Blocked",
+  "reason": "No source passes the licence and robots policy.",
+  "tried": [
+    {
+      "url": "https://dungeon-of-the-endless.fandom.com/wiki/Heroes",
+      "result": "robots.txt answers HTTP 403, so the research download refuses the host. Terms page also refused."
+    },
+    {
+      "url": "https://wikiwiki.jp/dotendless/Hero",
+      "result": "robots.txt allows it and the page has an HTML table with headings Name, MaxHP, Def, Speed, Power, Rng, Cd, DPS, Wit. Blocked on licence: the copyright notice at https://wikiwiki.jp/sw4f7kdk/ asks readers not to repost or reuse text and data, and the terms at https://wikiwiki.jp/pp/policies grant no public licence (Article 8 grants only WIKIWIKI a licence). Host wikiwiki.jp is not on ALLOWED_HOSTS."
+    },
+    {
+      "url": "https://wikiwiki.jp/dotendless/Character",
+      "result": "Stats are in prose paragraphs ('Base Stats: HP: 600, ...') with no tables, and the page is marked as the old hero page. Not usable by the html or page formats."
+    },
+    {
+      "url": "web search for Dungeon of the Endless data repositories",
+      "result": "No GitHub or other repository with hero data and a licence was found."
+    }
+  ],
+  "hosts_to_release": []
+}

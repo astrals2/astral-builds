@@ -1,11 +1,11 @@
 # Progress
 
-- Games with builds: 86
-- Builds: 15938
-- Games in the catalogue: 140
-- Waiting: 453
+- Games with builds: 89
+- Builds: 15983
+- Games in the catalogue: 143
+- Waiting: 450
 - Blocked: 9
-- Last commit: b5a2234
+- Last commit: 038bd5c
 
 ## Builds per game
 
@@ -31,6 +31,7 @@
 - dragon-quest-iii-hd-2d: 20
 - dragon-quest-ix: 12
 - dragon-quest-xi: 10
+- dungeon-crawl-stone-soup: 11
 - elden-ring: 429
 - epic-seven: 788
 - fire-emblem-heroes: 1162
@@ -49,6 +50,7 @@
 - monster-hunter-wilds: 76
 - monster-hunter-world: 76
 - mu-online: 13
+- nethack: 21
 - neverwinter: 60
 - old-school-runescape: 102
 - palworld: 42
@@ -72,6 +74,7 @@
 - pokemon-x-y: 382
 - punishing-gray-raven: 115
 - ragnarok-online: 92
+- shattered-pixel-dungeon: 13
 - shin-megami-tensei-iii-nocturne: 13
 - shin-megami-tensei-iv: 12
 - shin-megami-tensei-v-vengeance: 12
