@@ -27,7 +27,7 @@ export async function search(db: Db, raw: string, limit = 20, game = ''): Promis
     `select type, title, detail, href, score::float8 as score from (
       select 'game' as type, g.name as title, g.section as detail, '/games/' || g.slug as href,
         greatest(word_similarity($1, g.name), case when lower($1) = any(g.aliases) then 1.5 when g.name ilike $2 then 1.1 else 0 end) + 0.3 as score from games g
-        where $4 = '' and (g.name ilike $2 or word_similarity($1, g.name) > 0.5 or lower($1) = any(g.aliases))
+        where $4 = '' and g.current_version_id is not null and (g.name ilike $2 or word_similarity($1, g.name) > 0.5 or lower($1) = any(g.aliases))
       union all select 'build', b.title, g.name, '/games/' || b.game_slug || '/builds/' || b.slug, greatest(word_similarity($1, b.title), case when b.title ilike $2 then 1.05 else 0 end) + 0.1
         from builds b join games g on g.slug = b.game_slug where b.visibility = 'published' and ($4 = '' or b.game_slug = $4) and (b.title ilike $2 or word_similarity($1, b.title) > 0.5)
       union all select 'guide', x.title, g.name, '/games/' || x.game_slug || '/guides/' || x.slug, greatest(word_similarity($1, x.title), 0.6)

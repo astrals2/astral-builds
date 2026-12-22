@@ -1,17 +1,18 @@
 import { gameArt, itemImages } from '@/assets'
 import { Art } from '@/components/art'
 import { GameLauncher } from '@/components/game-launcher'
-import { coverOrder } from '@/components/game-cover'
 import Link from 'next/link'
 import { BuildTable } from '@/components/build-table'
 import { Cells, Delta, fmt, Freshness, JsonLd, Prov } from '@/components/ui'
 import { SITE_URL } from '@/lib/url'
+import { newSeed, shuffle } from '@/lib/shuffle'
 import { getBuild, listBuilds } from '@/modules/builds'
 import { listGames } from '@/modules/items'
 import { buildView } from '@/server/build-view'
 import { getDb, pub } from '@/server/db'
 import { loc, meta, type Params } from '@/server/page'
 
+export const dynamic = 'force-dynamic'
 const EXAMPLE = ['warframe', 'soma-prime-sustained-damage'] as const
 export async function generateMetadata({ params }: { params: Params }) {
   const t = loc((await params).locale)
@@ -19,13 +20,13 @@ export async function generateMetadata({ params }: { params: Params }) {
 }
 export default async function Home({ params }: { params: Params }) {
   const t = loc((await params).locale), db = await getDb()
-  const [games, build, recent] = await Promise.all([pub(listGames), getBuild(db, null, ...EXAMPLE), listBuilds(db, null, {})])
-  const ready = games.filter((g) => g.status === 'available' || g.status === 'in_development'), v = build && (await buildView(build.game, build.config, build.method?.objective))
+  const [games, build, recent] = await Promise.all([pub(listGames), getBuild(db, null, ...EXAMPLE), listBuilds(db, null, { sort: 'mixed', seed: newSeed() })])
+  const ready = shuffle(games.filter((g) => g.versionId)), v = build && (await buildView(build.game, build.config, build.method?.objective))
   const images = build ? await itemImages(build.game) : {}
   return <div className="flex min-w-0 flex-col gap-10">
     <JsonLd data={{ '@context': 'https://schema.org', '@type': 'WebSite', name: 'Astral Builds', url: SITE_URL }} />
     <GameLauncher backdrop={build ? gameArt(build.game)?.banner ?? gameArt(build.game)?.hero ?? gameArt(build.game)?.capsule : undefined}
-      games={ready.sort((a,b) => coverOrder(a) - coverOrder(b)).map(({ name, slug, status, items, builds }) => ({ name, slug, status, items, builds, capsule:gameArt(slug)?.capsule }))} />
+      games={ready.map(({ name, slug, status, items, builds }) => ({ name, slug, status, items, builds, capsule:gameArt(slug)?.capsule }))} />
     {build && v && <section><h2 className="section-title">{t('Featured build')}</h2><article className="featured">
           <div className="feature-intro">
             <Art className="feature-art" src={gameArt(build.game)?.capsule} gameName={build.gameName} />
@@ -43,6 +44,6 @@ export default async function Home({ params }: { params: Params }) {
             </li>)}</ul>
           <div className="mt-4 flex flex-wrap gap-2"><Link className="btn btn-main" href={t.href(`/games/${build.game}/simulator?from=${build.slug}`)}>{t('Change it in the simulator')}</Link><Link className="btn" href={t.href(`/games/${build.game}/builds/${build.slug}`)}>{t('See the working')}</Link></div>
         </article></section>}
-    <section><div className="mb-3 flex items-baseline justify-between gap-3"><h2 className="section-title">{t('Latest builds')}</h2><Link className="link" href={t.href('/builds')}>{t('See all builds')}</Link></div><BuildTable t={t} rows={recent.rows.slice(0, 6)} /></section>
+    <section><div className="mb-3 flex items-baseline justify-between gap-3"><h2 className="section-title">{t('Builds to explore')}</h2><Link className="link" href={t.href('/builds')}>{t('See all builds')}</Link></div><BuildTable t={t} rows={recent.rows.slice(0, 6)} /></section>
   </div>
 }

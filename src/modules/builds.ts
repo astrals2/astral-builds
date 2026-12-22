@@ -30,8 +30,13 @@ const CARD = `b.id, b.game_slug as game, g.name as "gameName", b.slug, b.title, 
 const FROM = `from builds b join games g on g.slug = b.game_slug join game_versions v on v.id = b.version_id left join profiles p on p.user_id = b.author_id
   left join lateral (select avg(score)::float as average, count(*)::int as count from ratings where build_id = b.id) r on true`
 
-export interface BuildFilter { game?: string; category?: string; origin?: string; freshness?: string; author?: string; q?: string; sort?: 'recent' | 'rating'; page?: number; ids?: string[]; mine?: boolean; favoritesOf?: string; collection?: string }
+export interface BuildFilter { game?: string; category?: string; origin?: string; freshness?: string; author?: string; q?: string; sort?: 'recent' | 'rating' | 'mixed'; seed?: string; page?: number; ids?: string[]; mine?: boolean; favoritesOf?: string; collection?: string }
 const PER_PAGE = 30
+/** Every game gets one build before any gets its second. The seed keeps pages stable; it is reduced to letters and digits, so it is safe in the text. */
+const mixed = (seed: string) => {
+  const s = seed.replace(/[^a-z0-9]/gi, '').slice(0, 8)
+  return `row_number() over (partition by b.game_slug order by md5(b.id::text || '${s}')), md5(b.game_slug || '${s}')`
+}
 export async function listBuilds(db: Db, userId: string | null, f: BuildFilter) {
   const params: unknown[] = [], where: string[] = [f.mine ? 'b.author_id = app_uid()' : `b.visibility = 'published'`]
   const add = (sql: string, v: unknown) => { params.push(v); where.push(sql.replaceAll('?', `$${params.length}`)) }
@@ -45,7 +50,7 @@ export async function listBuilds(db: Db, userId: string | null, f: BuildFilter) 
   if (f.favoritesOf) add('exists (select 1 from favorites x where x.build_id = b.id and x.user_id = ?::text::uuid)', f.favoritesOf)
   if (f.collection) add('exists (select 1 from collection_builds x where x.build_id = b.id and x.collection_id = ?::text::uuid)', f.collection)
   // Bayesian average: a single 5-star vote should not outrank many good ones.
-  const order = f.sort === 'rating' ? '(coalesce(r.average, 0) * coalesce(r.count, 0) + 3 * 5) / (coalesce(r.count, 0) + 5) desc, b.updated_at desc' : 'b.updated_at desc, b.id'
+  const order = f.sort === 'mixed' ? mixed(f.seed ?? '') : f.sort === 'rating' ? '(coalesce(r.average, 0) * coalesce(r.count, 0) + 3 * 5) / (coalesce(r.count, 0) + 5) desc, b.updated_at desc' : 'b.updated_at desc, b.id'
   const page = Math.max(1, f.page ?? 1), clause = where.join(' and ')
   return db.as(userId, async (q) => {
     const found = await q<BuildCard & { slots: BuildConfig['slots'] }>(`select ${CARD}, 0 as favorites, b.config->'slots' as slots ${FROM} where ${clause} order by ${order} limit ${PER_PAGE} offset ${(page - 1) * PER_PAGE}`, params)

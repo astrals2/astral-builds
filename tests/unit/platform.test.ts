@@ -68,6 +68,17 @@ describe('auth', () => {
 })
 
 describe('builds', () => {
+  it('mixes games in the random order, and keeps that order for the same seed', async () => {
+    for (const title of ['Mixed one', 'Mixed two', 'Mixed three']) await saveBuild(db, ana, draft({ title }))
+    // A second game's builds, copied: only the game differs.
+    await db.system(`insert into builds (visibility, title, summary, guide, category, difficulty, config, metrics, version_id, adapter_version, game_slug, slug, author_id, updated_at)
+      select visibility, title, summary, guide, category, difficulty, config, metrics, version_id, adapter_version, 'elden-ring', 'copy-' || slug, author_id, now() - interval '1 year' from builds where title like 'Mixed %'`)
+    const order = async (seed: string) => (await listBuilds(db, null, { sort: 'mixed', seed })).rows.map((b) => b.slug)
+    const first = (await listBuilds(db, null, { sort: 'mixed', seed: 'abc' })).rows.slice(0, 2).map((b) => b.game)
+    expect(first.sort()).toEqual(['elden-ring', 'warframe'])
+    expect(await order('abc')).toEqual(await order('abc'))
+    expect(await order('abc')).not.toEqual(await order('zzz'))
+  })
   it('gives each listed build its first equipped items, in the order of the slots', async () => {
     const { slug } = await saveBuild(db, ana, draft({ title: 'Preview order', config: { slots: { 'mod-1': 'serration', weapon: 'soma-prime' }, inputs: {} } }))
     const row = (await listBuilds(db, null, { game: 'warframe' })).rows.find((b) => b.slug === slug)!
@@ -245,7 +256,9 @@ describe('patches', () => {
 describe('search', () => {
   it('tolerates typos and finds aliases', async () => {
     expect((await search(db, 'serraton')).some((r) => r.type === 'item' && r.title === 'Serration')).toBe(true)
-    expect((await search(db, 'poe2')).some((r) => r.type === 'game' && r.title === 'Path of Exile 2')).toBe(true)
+    expect((await search(db, 'warfrme')).some((r) => r.type === 'game' && r.title === 'Warframe')).toBe(true)
+    // A game with no data yet is not offered.
+    expect((await search(db, 'poe2')).some((r) => r.type === 'game')).toBe(false)
     expect(await search(db, "'; drop table users; --")).toBeInstanceOf(Array)
     expect(await search(db, ' ')).toEqual([])
   })
