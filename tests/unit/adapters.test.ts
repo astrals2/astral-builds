@@ -45,6 +45,55 @@ describe('Elden Ring', () => {
   })
 })
 
+describe('Elden Ring equipment', () => {
+  const calc = (slots: Record<string, string>, inputs = {}) => eldenRing.calculate(ctx(eldenRing, slots, inputs)).metrics
+  const errors = (slots: Record<string, string>, inputs = {}) => eldenRing.validate(ctx(eldenRing, slots, inputs)).filter((i) => i.level === 'error').map((i) => i.slot)
+  it('reads HP and equip load from the curves in the game files', () => {
+    expect([1, 40, 60, 99].map((vigor) => calc({}, { vigor }).hp)).toEqual([300, 1450, 1900, 2100])
+    expect([8, 25, 60].map((endurance) => calc({}, { endurance }).max_load)).toEqual([45, 72, 120])
+  })
+  it('multiplies damage taken by each armour piece', () => {
+    const m = calc({ chest: 'scale-armor', legs: 'leather-trousers' }, { vigor: 60 }), taken = 0.881 * 0.935
+    expect(m.negation_physical).toBeCloseTo(1 - taken, 6)
+    expect(m.ehp).toBeCloseTo(1900 / taken, 3)
+    expect(m.weight).toBeCloseTo(8.8 + 5.5, 6)
+    expect(m.poise).toBeCloseTo(29, 6)
+  })
+  it('applies talismans to attributes, HP, load and damage taken', () => {
+    expect(calc({ 'talisman-1': 'crimson-amber-medallion-2' }, { vigor: 60 }).hp).toBeCloseTo(1900 * 1.08, 6)
+    expect(calc({ 'talisman-1': 'great-jars-arsenal' }, { endurance: 25 }).max_load).toBeCloseTo(72 * 1.19, 6)
+    expect(calc({ 'talisman-1': 'dragoncrest-greatshield-talisman' }).negation_physical).toBeCloseTo(0.2, 6)
+    expect(calc({ 'talisman-1': 'bull-goats-talisman', chest: 'scale-armor' }).poise).toBeCloseTo(18 / 0.75, 6)
+    const attributes = { str: 20, dex: 40 }
+    expect(calc({ weapon: 'uchigatana', 'talisman-1': 'prosthesis-wearer-heirloom' }, attributes).ar_total).toBeCloseTo(calc({ weapon: 'uchigatana' }, { ...attributes, dex: 45 }).ar_total!, 6)
+    // Attributes from equipment do not change the level.
+    expect(calc({ 'talisman-1': 'radagons-soreseal' }).level).toBe(calc({}).level)
+  })
+  it('does not count an effect that has a condition', () => {
+    const plain = calc({ weapon: 'uchigatana' })
+    for (const id of ['crucible-scale-talisman', 'ritual-shield-talisman', 'blue-feathered-branchsword', 'blue-dancer-charm']) expect(calc({ weapon: 'uchigatana', 'talisman-1': id }), id).toMatchObject({ ar_total: plain.ar_total, negation_physical: 0 })
+  })
+  it('multiplies attack rating by the strongest hit of the ash of war', () => {
+    const base = calc({ weapon: 'uchigatana', ash: 'unsheathe' })
+    expect(base.skill_hit).toBeCloseTo(base.ar_total! * 2.45, 3)
+    expect(calc({ weapon: 'uchigatana', ash: 'unsheathe', 'talisman-1': 'shard-of-alexander' }).skill_hit).toBeCloseTo(base.skill_hit! * 1.15, 3)
+    expect(calc({ weapon: 'uchigatana' }).skill_hit).toBeNull()
+  })
+  it('raises spells with the talisman of their school only', () => {
+    const staff = { weapon: 'carian-glintstone-staff' }, inputs = { int: 60 }, plain = calc(staff, inputs)
+    expect(plain.spell_power).toBeCloseTo(plain.spell_scaling!, 6)
+    expect(calc({ ...staff, 'talisman-1': 'graven-mass-talisman' }, inputs).spell_power).toBeCloseTo(plain.spell_power! * 1.08, 6)
+    expect(calc({ ...staff, 'talisman-1': 'flocks-canvas-talisman' }, inputs).spell_power).toBeCloseTo(plain.spell_power!, 6)
+  })
+  it('keeps ashes, talismans and weight inside the rules', () => {
+    expect(errors({ weapon: 'moonveil', ash: 'unsheathe' })).toEqual(['ash'])
+    expect(errors({ weapon: 'uchigatana', ash: 'prelates-charge' })).toEqual(['ash'])
+    expect(errors({ weapon: 'uchigatana', ash: 'unsheathe' })).toEqual([])
+    expect(errors({ 'talisman-1': 'erdtrees-favor', 'talisman-2': 'erdtrees-favor-2' })).toEqual(['talisman-2'])
+    expect(errors({ chest: 'bull-goat-armor', legs: 'bull-goat-greaves', head: 'bull-goat-helm' }, { endurance: 1 })).toEqual([undefined])
+  })
+})
+
 describe('Monster Hunter shared rules', () => {
   it('reads attack and affinity from skill text', () => {
     expect(parseSkillText('Attack +4% Bonus: +9')).toEqual({ attackPct: 4, attack: 9 })

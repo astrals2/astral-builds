@@ -36,7 +36,7 @@ const recipe = (rows: Row[] = []) => clean(rows.flatMap((r) => [1, 2, 3, 4].filt
 export async function world(): Promise<GameDataset> {
   const [weapons, sharpness, weaponCraft, armor, armorSkills, armorCraft, sets, bonuses, skills, levels, texts, charms, charmCraft, decos] = (await Promise.all(
     ['weapons/weapon_base', 'weapons/weapon_sharpness', 'weapons/weapon_craft', 'armors/armor_base', 'armors/armor_skills_ext', 'armors/armor_craft_ext', 'armors/armorset_base', 'armors/armorset_bonus_base',
-      'skills/skill_base', 'skills/skill_levels', 'skills/skill_base_translations', 'charms/charm_base', 'charms/charm_craft', 'decorations/decoration_base'].map((f) => getText(`${WORLD}/${f}.csv`)))).map(parseCsv) as Row[][]
+      'skills/skill_base', 'skills/skill_levels', 'skills/skill_base_translations', 'charms/charm_base', 'charms/charm_craft', 'decorations/decoration_base'].map((f) => getText(`${WORLD}/${f}.csv`)))).map((t) => parseCsv(t)) as Row[][]
   const items: GameItem[] = [], group = (rows: Row[], key: (r: Row) => string) => Map.groupBy(rows, key)
   const bars = new Map(sharpness!.map((r) => [`${r.base_name_en}|${r.weapon_type}`, r])), crafts = group(weaponCraft!, (r) => `${r.base_name_en}|${r.weapon_type}`)
   for (const w of weapons!) {
