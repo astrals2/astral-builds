@@ -410,6 +410,102 @@
   "notes": "Skill gems at level 20, support gems at their highest normal level, and unique items at the middle of their ranges. 292 gems without direct hits are not listed."
  },
  {
+  "game": "pokemon-black-white",
+  "id": "showdown",
+  "name": "Pokémon Showdown data",
+  "url": "https://github.com/smogon/pokemon-showdown",
+  "type": "public_dataset",
+  "licence": "MIT (repository). Pokémon © Nintendo, Creatures and GAME FREAK",
+  "reliability": "high",
+  "publishedAt": "2026-12-22",
+  "verifiedAt": "2026-12-22",
+  "notes": "Species statistics, moves, type chart and learnsets used by the battle simulator. Where one generation has several games, the simulator has one set of values."
+ },
+ {
+  "game": "pokemon-diamond-pearl-platinum",
+  "id": "showdown",
+  "name": "Pokémon Showdown data",
+  "url": "https://github.com/smogon/pokemon-showdown",
+  "type": "public_dataset",
+  "licence": "MIT (repository). Pokémon © Nintendo, Creatures and GAME FREAK",
+  "reliability": "high",
+  "publishedAt": "2026-12-22",
+  "verifiedAt": "2026-12-22",
+  "notes": "Species statistics, moves, type chart and learnsets used by the battle simulator. Where one generation has several games, the simulator has one set of values."
+ },
+ {
+  "game": "pokemon-gold-silver-crystal",
+  "id": "showdown",
+  "name": "Pokémon Showdown data",
+  "url": "https://github.com/smogon/pokemon-showdown",
+  "type": "public_dataset",
+  "licence": "MIT (repository). Pokémon © Nintendo, Creatures and GAME FREAK",
+  "reliability": "high",
+  "publishedAt": "2026-12-22",
+  "verifiedAt": "2026-12-22",
+  "notes": "Species statistics, moves, type chart and learnsets used by the battle simulator. Where one generation has several games, the simulator has one set of values."
+ },
+ {
+  "game": "pokemon-red-blue-yellow",
+  "id": "showdown",
+  "name": "Pokémon Showdown data",
+  "url": "https://github.com/smogon/pokemon-showdown",
+  "type": "public_dataset",
+  "licence": "MIT (repository). Pokémon © Nintendo, Creatures and GAME FREAK",
+  "reliability": "high",
+  "publishedAt": "2026-12-22",
+  "verifiedAt": "2026-12-22",
+  "notes": "Species statistics, moves, type chart and learnsets used by the battle simulator. Where one generation has several games, the simulator has one set of values."
+ },
+ {
+  "game": "pokemon-ruby-sapphire-emerald",
+  "id": "showdown",
+  "name": "Pokémon Showdown data",
+  "url": "https://github.com/smogon/pokemon-showdown",
+  "type": "public_dataset",
+  "licence": "MIT (repository). Pokémon © Nintendo, Creatures and GAME FREAK",
+  "reliability": "high",
+  "publishedAt": "2026-12-22",
+  "verifiedAt": "2026-12-22",
+  "notes": "Species statistics, moves, type chart and learnsets used by the battle simulator. Where one generation has several games, the simulator has one set of values."
+ },
+ {
+  "game": "pokemon-scarlet-violet",
+  "id": "showdown",
+  "name": "Pokémon Showdown data",
+  "url": "https://github.com/smogon/pokemon-showdown",
+  "type": "public_dataset",
+  "licence": "MIT (repository). Pokémon © Nintendo, Creatures and GAME FREAK",
+  "reliability": "high",
+  "publishedAt": "2026-12-22",
+  "verifiedAt": "2026-12-22",
+  "notes": "Species statistics, moves, type chart and learnsets used by the battle simulator. Where one generation has several games, the simulator has one set of values."
+ },
+ {
+  "game": "pokemon-sun-moon",
+  "id": "showdown",
+  "name": "Pokémon Showdown data",
+  "url": "https://github.com/smogon/pokemon-showdown",
+  "type": "public_dataset",
+  "licence": "MIT (repository). Pokémon © Nintendo, Creatures and GAME FREAK",
+  "reliability": "high",
+  "publishedAt": "2026-12-22",
+  "verifiedAt": "2026-12-22",
+  "notes": "Species statistics, moves, type chart and learnsets used by the battle simulator. Where one generation has several games, the simulator has one set of values."
+ },
+ {
+  "game": "pokemon-sword-shield",
+  "id": "showdown",
+  "name": "Pokémon Showdown data",
+  "url": "https://github.com/smogon/pokemon-showdown",
+  "type": "public_dataset",
+  "licence": "MIT (repository). Pokémon © Nintendo, Creatures and GAME FREAK",
+  "reliability": "high",
+  "publishedAt": "2026-12-22",
+  "verifiedAt": "2026-12-22",
+  "notes": "Species statistics, moves, type chart and learnsets used by the battle simulator. Where one generation has several games, the simulator has one set of values."
+ },
+ {
   "game": "pokemon-unite",
   "id": "pvpoke-unite",
   "name": "PvPoke UNITE",
@@ -420,6 +516,18 @@
   "publishedAt": "2021-10-06",
   "verifiedAt": "2026-12-22",
   "notes": "25 Pokémon as they were in October 2021. The game has changed many numbers since, and newer Pokémon are missing."
+ },
+ {
+  "game": "pokemon-x-y",
+  "id": "showdown",
+  "name": "Pokémon Showdown data",
+  "url": "https://github.com/smogon/pokemon-showdown",
+  "type": "public_dataset",
+  "licence": "MIT (repository). Pokémon © Nintendo, Creatures and GAME FREAK",
+  "reliability": "high",
+  "publishedAt": "2026-12-22",
+  "verifiedAt": "2026-12-22",
+  "notes": "Species statistics, moves, type chart and learnsets used by the battle simulator. Where one generation has several games, the simulator has one set of values."
  },
  {
   "game": "ragnarok-online",

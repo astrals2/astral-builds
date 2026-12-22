@@ -1,62 +1,138 @@
 {
  "guild-wars-2": {
-  "state": "Source Research",
+  "state": "Researching",
   "reason": "Official API: needs api.guildwars2.com on the allowlist and a reading of its terms."
  },
  "eve-online": {
-  "state": "Source Research",
-  "reason": "Official SDE: terms not confirmed; fittings need the dogma rules."
+  "state": "Source verified",
+  "reason": "EVE SDE, non-commercial use."
  },
  "dead-cells": {
-  "state": "Source Research",
+  "state": "Researching",
   "reason": "MIT repository from 2023; weapon numbers not checked."
  },
  "arknights": {
-  "state": "Blocked",
+  "state": "Researching",
   "reason": "The client data dump has no licence."
  },
  "blue-archive": {
-  "state": "Blocked",
+  "state": "Researching",
   "reason": "SchaleDB has no licence."
  },
  "project-zomboid": {
-  "state": "Source Research",
+  "state": "Researching",
   "reason": "MIT file mixes game and third-party mod weapons."
  },
  "heroes-of-the-storm": {
-  "state": "Blocked",
-  "reason": "Parser is MIT; no permission found for the game data."
+  "state": "Source verified",
+  "reason": "heroespatchnotes/heroes-talents, MIT, talents; last updated 2023."
  },
  "albion-online": {
-  "state": "Blocked",
+  "state": "Researching",
   "reason": "ao-bin-dumps has no licence."
  },
  "final-fantasy-xiv": {
-  "state": "Blocked",
+  "state": "Researching",
   "reason": "Datamining repository has no licence."
  },
  "wuthering-waves": {
-  "state": "Blocked",
+  "state": "Researching",
   "reason": "Data repositories found have no licence."
  },
  "fire-emblem-heroes": {
-  "state": "Blocked",
+  "state": "Researching",
   "reason": "No source with a compatible licence."
  },
  "valheim": {
-  "state": "Blocked",
+  "state": "Researching",
   "reason": "Repository found has no licence."
  },
  "rust": {
-  "state": "Blocked",
+  "state": "Researching",
   "reason": "Repositories found have no licence."
  },
  "brotato": {
-  "state": "Blocked",
+  "state": "Researching",
   "reason": "Repository found has no licence."
  },
  "risk-of-rain-2": {
-  "state": "Blocked",
+  "state": "Researching",
   "reason": "Repository found has no licence."
+ },
+ "hades": {
+  "state": "Source found",
+  "reason": "A wiki.gg wiki has data tables under Creative Commons, but wiki.gg blocks AI agents in robots.txt. Needs the owner’s decision or the wiki’s permission."
+ },
+ "enshrouded": {
+  "state": "Source found",
+  "reason": "A wiki.gg wiki has data tables under Creative Commons, but wiki.gg blocks AI agents in robots.txt. Needs the owner’s decision or the wiki’s permission."
+ },
+ "deadcells": {
+  "state": "Source found",
+  "reason": "A wiki.gg wiki has data tables under Creative Commons, but wiki.gg blocks AI agents in robots.txt. Needs the owner’s decision or the wiki’s permission."
+ },
+ "noita": {
+  "state": "Source found",
+  "reason": "A wiki.gg wiki has data tables under Creative Commons, but wiki.gg blocks AI agents in robots.txt. Needs the owner’s decision or the wiki’s permission."
+ },
+ "remnant-ii": {
+  "state": "Source found",
+  "reason": "A wiki.gg wiki has data tables under Creative Commons, but wiki.gg blocks AI agents in robots.txt. Needs the owner’s decision or the wiki’s permission."
+ },
+ "deep-rock-galactic": {
+  "state": "Source found",
+  "reason": "A wiki.gg wiki has data tables under Creative Commons, but wiki.gg blocks AI agents in robots.txt. Needs the owner’s decision or the wiki’s permission."
+ },
+ "helldivers": {
+  "state": "Source found",
+  "reason": "A wiki.gg wiki has data tables under Creative Commons, but wiki.gg blocks AI agents in robots.txt. Needs the owner’s decision or the wiki’s permission."
+ },
+ "calamity": {
+  "state": "Source found",
+  "reason": "A wiki.gg wiki has data tables under Creative Commons, but wiki.gg blocks AI agents in robots.txt. Needs the owner’s decision or the wiki’s permission."
+ },
+ "7-days-to-die": {
+  "state": "Source found",
+  "reason": "A wiki.gg wiki has data tables under Creative Commons, but wiki.gg blocks AI agents in robots.txt. Needs the owner’s decision or the wiki’s permission."
+ },
+ "slay-the-spire": {
+  "state": "Source found",
+  "reason": "A wiki.gg wiki has data tables under Creative Commons, but wiki.gg blocks AI agents in robots.txt. Needs the owner’s decision or the wiki’s permission."
+ },
+ "backpack-battles": {
+  "state": "Source found",
+  "reason": "A wiki.gg wiki has data tables under Creative Commons, but wiki.gg blocks AI agents in robots.txt. Needs the owner’s decision or the wiki’s permission."
+ },
+ "abiotic-factor": {
+  "state": "Source found",
+  "reason": "A wiki.gg wiki has data tables under Creative Commons, but wiki.gg blocks AI agents in robots.txt. Needs the owner’s decision or the wiki’s permission."
+ },
+ "ark-survival-ascended": {
+  "state": "Source found",
+  "reason": "A wiki.gg wiki has data tables under Creative Commons, but wiki.gg blocks AI agents in robots.txt. Needs the owner’s decision or the wiki’s permission."
+ },
+ "elden-ring-nightreign": {
+  "state": "Source found",
+  "reason": "A wiki.gg wiki has data tables under Creative Commons, but wiki.gg blocks AI agents in robots.txt. Needs the owner’s decision or the wiki’s permission."
+ },
+ "battle-for-wesnoth": {
+  "state": "Source verified",
+  "reason": "wesnoth/wesnoth, GPL-2.0, unit files."
+ },
+ "cataclysm-dda": {
+  "state": "Source verified",
+  "reason": "CleverRaven/Cataclysm-DDA, CC BY-SA 3.0."
+ },
+ "escape-from-tarkov": {
+  "state": "Source verified",
+  "reason": "sp-tarkov/server, NCSA, item database (archived)."
+ },
+ "yu-gi-oh-master-duel": {
+  "state": "Source verified",
+  "reason": "ygoprodeck API, free to use."
+ },
+ "magic-the-gathering-arena": {
+  "state": "Source verified",
+  "reason": "Scryfall API."
  }
 }

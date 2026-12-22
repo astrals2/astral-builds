@@ -2,343 +2,2995 @@
  {
   "slug": "world-of-warcraft",
   "name": "World of Warcraft",
-  "state": "Discovered",
+  "state": "Pending",
   "reason": "No source checked yet."
+ },
+ {
+  "slug": "final-fantasy-xiv",
+  "name": "Final Fantasy XIV",
+  "state": "Researching",
+  "reason": "Datamining repository has no licence."
  },
  {
   "slug": "the-elder-scrolls-online",
   "name": "The Elder Scrolls Online",
-  "state": "Discovered",
+  "state": "Pending",
   "reason": "No source checked yet."
  },
  {
   "slug": "guild-wars-2",
   "name": "Guild Wars 2",
-  "state": "Source Research",
+  "state": "Researching",
   "reason": "Official API: needs api.guildwars2.com on the allowlist and a reading of its terms."
  },
  {
   "slug": "black-desert-online",
   "name": "Black Desert Online",
-  "state": "Discovered",
+  "state": "Pending",
   "reason": "No source checked yet."
  },
  {
   "slug": "lost-ark",
   "name": "Lost Ark",
-  "state": "Discovered",
+  "state": "Pending",
   "reason": "No source checked yet."
+ },
+ {
+  "slug": "albion-online",
+  "name": "Albion Online",
+  "state": "Researching",
+  "reason": "ao-bin-dumps has no licence."
  },
  {
   "slug": "runescape-3",
   "name": "RuneScape 3",
-  "state": "Discovered",
+  "state": "Pending",
   "reason": "No source checked yet."
  },
  {
   "slug": "new-world-aeternum",
   "name": "New World: Aeternum",
-  "state": "Discovered",
+  "state": "Pending",
   "reason": "No source checked yet."
  },
  {
   "slug": "throne-and-liberty",
   "name": "Throne and Liberty",
-  "state": "Discovered",
+  "state": "Pending",
   "reason": "No source checked yet."
  },
  {
   "slug": "star-wars-the-old-republic",
   "name": "Star Wars: The Old Republic",
-  "state": "Discovered",
+  "state": "Pending",
   "reason": "No source checked yet."
  },
  {
   "slug": "maplestory",
   "name": "MapleStory",
-  "state": "Discovered",
+  "state": "Pending",
   "reason": "No source checked yet."
  },
  {
   "slug": "eve-online",
   "name": "EVE Online",
-  "state": "Source Research",
-  "reason": "Official SDE: terms not confirmed; fittings need the dogma rules."
+  "state": "Source verified",
+  "reason": "EVE SDE, non-commercial use."
  },
  {
   "slug": "blade-soul",
   "name": "Blade & Soul",
-  "state": "Discovered",
+  "state": "Pending",
   "reason": "No source checked yet."
  },
  {
   "slug": "aion",
   "name": "Aion",
-  "state": "Discovered",
+  "state": "Pending",
   "reason": "No source checked yet."
  },
  {
   "slug": "the-lord-of-the-rings-online",
   "name": "The Lord of the Rings Online",
-  "state": "Discovered",
+  "state": "Pending",
   "reason": "No source checked yet."
  },
  {
   "slug": "adventurequest-worlds",
   "name": "AdventureQuest Worlds",
-  "state": "Discovered",
+  "state": "Pending",
   "reason": "No source checked yet."
  },
  {
   "slug": "mabinogi",
   "name": "Mabinogi",
-  "state": "Discovered",
+  "state": "Pending",
   "reason": "No source checked yet."
  },
  {
   "slug": "grim-dawn",
   "name": "Grim Dawn",
-  "state": "Discovered",
+  "state": "Pending",
   "reason": "No source checked yet."
  },
  {
   "slug": "torchlight-infinite",
   "name": "Torchlight: Infinite",
-  "state": "Discovered",
+  "state": "Pending",
   "reason": "No source checked yet."
  },
  {
   "slug": "titan-quest-ii",
   "name": "Titan Quest II",
-  "state": "Discovered",
+  "state": "Pending",
   "reason": "No source checked yet."
  },
  {
   "slug": "undecember",
   "name": "Undecember",
-  "state": "Discovered",
+  "state": "Pending",
   "reason": "No source checked yet."
  },
  {
   "slug": "wolcen-lords-of-mayhem",
   "name": "Wolcen: Lords of Mayhem",
-  "state": "Discovered",
+  "state": "Pending",
   "reason": "No source checked yet."
  },
  {
   "slug": "bloodborne",
   "name": "Bloodborne",
-  "state": "Discovered",
+  "state": "Pending",
   "reason": "No source checked yet."
  },
  {
   "slug": "demons-souls",
   "name": "Demon's Souls",
-  "state": "Discovered",
+  "state": "Pending",
   "reason": "No source checked yet."
  },
  {
   "slug": "nioh",
   "name": "Nioh",
-  "state": "Discovered",
+  "state": "Pending",
   "reason": "No source checked yet."
  },
  {
   "slug": "nioh-2",
   "name": "Nioh 2",
-  "state": "Discovered",
+  "state": "Pending",
   "reason": "No source checked yet."
  },
  {
   "slug": "wo-long-fallen-dynasty",
   "name": "Wo Long: Fallen Dynasty",
-  "state": "Discovered",
+  "state": "Pending",
   "reason": "No source checked yet."
  },
  {
   "slug": "lies-of-p",
   "name": "Lies of P",
-  "state": "Discovered",
+  "state": "Pending",
   "reason": "No source checked yet."
  },
  {
   "slug": "remnant-ii",
   "name": "Remnant II",
-  "state": "Discovered",
-  "reason": "No source checked yet."
+  "state": "Source found",
+  "reason": "A wiki.gg wiki has data tables under Creative Commons, but wiki.gg blocks AI agents in robots.txt. Needs the owner’s decision or the wiki’s permission."
  },
  {
   "slug": "destiny",
   "name": "Destiny",
-  "state": "Discovered",
+  "state": "Pending",
   "reason": "No source checked yet."
  },
  {
   "slug": "helldivers",
   "name": "Helldivers",
-  "state": "Discovered",
-  "reason": "No source checked yet."
+  "state": "Source found",
+  "reason": "A wiki.gg wiki has data tables under Creative Commons, but wiki.gg blocks AI agents in robots.txt. Needs the owner’s decision or the wiki’s permission."
  },
  {
   "slug": "the-first-descendant",
   "name": "The First Descendant",
-  "state": "Discovered",
+  "state": "Pending",
   "reason": "No source checked yet."
  },
  {
   "slug": "tom-clancys-the-division",
   "name": "Tom Clancy's The Division",
-  "state": "Discovered",
+  "state": "Pending",
   "reason": "No source checked yet."
  },
  {
   "slug": "borderlands-3",
   "name": "Borderlands 3",
-  "state": "Discovered",
+  "state": "Pending",
   "reason": "No source checked yet."
  },
  {
   "slug": "borderlands-4",
   "name": "Borderlands 4",
-  "state": "Discovered",
+  "state": "Pending",
   "reason": "No source checked yet."
  },
  {
   "slug": "tiny-tinas-wonderlands",
   "name": "Tiny Tina's Wonderlands",
-  "state": "Discovered",
+  "state": "Pending",
   "reason": "No source checked yet."
  },
  {
   "slug": "outriders",
   "name": "Outriders",
-  "state": "Discovered",
+  "state": "Pending",
   "reason": "No source checked yet."
  },
  {
   "slug": "deep-rock-galactic",
   "name": "Deep Rock Galactic",
-  "state": "Discovered",
-  "reason": "No source checked yet."
+  "state": "Source found",
+  "reason": "A wiki.gg wiki has data tables under Creative Commons, but wiki.gg blocks AI agents in robots.txt. Needs the owner’s decision or the wiki’s permission."
  },
  {
   "slug": "warhammer-40-000-darktide",
   "name": "Warhammer 40,000: Darktide",
-  "state": "Discovered",
+  "state": "Pending",
   "reason": "No source checked yet."
  },
  {
   "slug": "warhammer-vermintide-2",
   "name": "Warhammer: Vermintide 2",
-  "state": "Discovered",
+  "state": "Pending",
   "reason": "No source checked yet."
+ },
+ {
+  "slug": "wuthering-waves",
+  "name": "Wuthering Waves",
+  "state": "Researching",
+  "reason": "Data repositories found have no licence."
  },
  {
   "slug": "honkai-impact-3rd",
   "name": "Honkai Impact 3rd",
-  "state": "Discovered",
+  "state": "Pending",
   "reason": "No source checked yet."
  },
  {
   "slug": "punishing-gray-raven",
   "name": "Punishing: Gray Raven",
-  "state": "Discovered",
+  "state": "Pending",
   "reason": "No source checked yet."
+ },
+ {
+  "slug": "arknights",
+  "name": "Arknights",
+  "state": "Researching",
+  "reason": "The client data dump has no licence."
+ },
+ {
+  "slug": "fire-emblem-heroes",
+  "name": "Fire Emblem Heroes",
+  "state": "Researching",
+  "reason": "No source with a compatible licence."
  },
  {
   "slug": "raid-shadow-legends",
   "name": "Raid: Shadow Legends",
-  "state": "Discovered",
+  "state": "Pending",
   "reason": "No source checked yet."
  },
  {
   "slug": "smite",
   "name": "SMITE",
-  "state": "Discovered",
+  "state": "Pending",
   "reason": "No source checked yet."
  },
  {
   "slug": "smite-2",
   "name": "SMITE 2",
-  "state": "Discovered",
+  "state": "Pending",
   "reason": "No source checked yet."
  },
  {
   "slug": "honor-of-kings",
   "name": "Honor of Kings",
-  "state": "Discovered",
+  "state": "Pending",
   "reason": "No source checked yet."
  },
  {
   "slug": "league-of-legends-wild-rift",
   "name": "League of Legends: Wild Rift",
-  "state": "Discovered",
+  "state": "Pending",
   "reason": "No source checked yet."
  },
  {
   "slug": "blox-fruits",
   "name": "Blox Fruits",
-  "state": "Discovered",
+  "state": "Pending",
   "reason": "No source checked yet."
  },
  {
   "slug": "deepwoken",
   "name": "Deepwoken",
-  "state": "Discovered",
+  "state": "Pending",
   "reason": "No source checked yet."
  },
  {
   "slug": "type-soul",
   "name": "Type Soul",
-  "state": "Discovered",
+  "state": "Pending",
   "reason": "No source checked yet."
  },
  {
   "slug": "peroxide",
   "name": "Peroxide",
-  "state": "Discovered",
+  "state": "Pending",
   "reason": "No source checked yet."
  },
  {
   "slug": "jujutsu-infinite",
   "name": "Jujutsu Infinite",
-  "state": "Discovered",
+  "state": "Pending",
   "reason": "No source checked yet."
  },
  {
   "slug": "grand-piece-online",
   "name": "Grand Piece Online",
-  "state": "Discovered",
+  "state": "Pending",
   "reason": "No source checked yet."
  },
  {
   "slug": "shindo-life",
   "name": "Shindo Life",
-  "state": "Discovered",
+  "state": "Pending",
   "reason": "No source checked yet."
  },
  {
   "slug": "anime-vanguards",
   "name": "Anime Vanguards",
-  "state": "Discovered",
+  "state": "Pending",
   "reason": "No source checked yet."
  },
  {
   "slug": "world-zero",
   "name": "World // Zero",
-  "state": "Discovered",
+  "state": "Pending",
+  "reason": "No source checked yet."
+ },
+ {
+  "slug": "final-fantasy-xi",
+  "name": "Final Fantasy XI",
+  "state": "Pending",
+  "reason": "No source checked yet."
+ },
+ {
+  "slug": "guild-wars",
+  "name": "Guild Wars",
+  "state": "Pending",
+  "reason": "No source checked yet."
+ },
+ {
+  "slug": "black-desert-mobile",
+  "name": "Black Desert Mobile",
+  "state": "Pending",
+  "reason": "No source checked yet."
+ },
+ {
+  "slug": "new-world",
+  "name": "New World",
+  "state": "Pending",
+  "reason": "No source checked yet."
+ },
+ {
+  "slug": "runescape",
+  "name": "RuneScape",
+  "state": "Pending",
+  "reason": "No source checked yet."
+ },
+ {
+  "slug": "lineage-2-revolution",
+  "name": "Lineage 2 Revolution",
+  "state": "Pending",
+  "reason": "No source checked yet."
+ },
+ {
+  "slug": "lineage-m",
+  "name": "Lineage M",
+  "state": "Pending",
+  "reason": "No source checked yet."
+ },
+ {
+  "slug": "blade-soul-2",
+  "name": "Blade & Soul 2",
+  "state": "Pending",
+  "reason": "No source checked yet."
+ },
+ {
+  "slug": "tera",
+  "name": "TERA",
+  "state": "Pending",
+  "reason": "No source checked yet."
+ },
+ {
+  "slug": "dungeon-and-fighter",
+  "name": "Dungeon & Fighter",
+  "state": "Pending",
+  "reason": "No source checked yet."
+ },
+ {
+  "slug": "archeage",
+  "name": "ArcheAge",
+  "state": "Pending",
+  "reason": "No source checked yet."
+ },
+ {
+  "slug": "wildstar",
+  "name": "WildStar",
+  "state": "Pending",
+  "reason": "No source checked yet."
+ },
+ {
+  "slug": "everquest",
+  "name": "EverQuest",
+  "state": "Pending",
+  "reason": "No source checked yet."
+ },
+ {
+  "slug": "everquest-2",
+  "name": "EverQuest II",
+  "state": "Pending",
+  "reason": "No source checked yet."
+ },
+ {
+  "slug": "dark-age-of-camelot",
+  "name": "Dark Age of Camelot",
+  "state": "Pending",
+  "reason": "No source checked yet."
+ },
+ {
+  "slug": "city-of-heroes",
+  "name": "City of Heroes",
+  "state": "Pending",
+  "reason": "No source checked yet."
+ },
+ {
+  "slug": "dc-universe-online",
+  "name": "DC Universe Online",
+  "state": "Pending",
+  "reason": "No source checked yet."
+ },
+ {
+  "slug": "star-trek-online",
+  "name": "Star Trek Online",
+  "state": "Pending",
+  "reason": "No source checked yet."
+ },
+ {
+  "slug": "warhammer-online",
+  "name": "Warhammer Online: Age of Reckoning",
+  "state": "Pending",
+  "reason": "No source checked yet."
+ },
+ {
+  "slug": "tree-of-savior",
+  "name": "Tree of Savior",
+  "state": "Pending",
+  "reason": "No source checked yet."
+ },
+ {
+  "slug": "rift",
+  "name": "RIFT",
+  "state": "Pending",
+  "reason": "No source checked yet."
+ },
+ {
+  "slug": "age-of-conan",
+  "name": "Age of Conan",
+  "state": "Pending",
+  "reason": "No source checked yet."
+ },
+ {
+  "slug": "vindictus",
+  "name": "Vindictus",
+  "state": "Pending",
+  "reason": "No source checked yet."
+ },
+ {
+  "slug": "toram-online",
+  "name": "Toram Online",
+  "state": "Pending",
+  "reason": "No source checked yet."
+ },
+ {
+  "slug": "flyff",
+  "name": "FlyFF",
+  "state": "Pending",
+  "reason": "No source checked yet."
+ },
+ {
+  "slug": "mu-online",
+  "name": "MU Online",
+  "state": "Pending",
+  "reason": "No source checked yet."
+ },
+ {
+  "slug": "silkroad-online",
+  "name": "Silkroad Online",
+  "state": "Pending",
+  "reason": "No source checked yet."
+ },
+ {
+  "slug": "cabal-online",
+  "name": "Cabal Online",
+  "state": "Pending",
+  "reason": "No source checked yet."
+ },
+ {
+  "slug": "wizard101",
+  "name": "Wizard101",
+  "state": "Pending",
+  "reason": "No source checked yet."
+ },
+ {
+  "slug": "pirate101",
+  "name": "Pirate101",
+  "state": "Pending",
+  "reason": "No source checked yet."
+ },
+ {
+  "slug": "dragon-nest",
+  "name": "Dragon Nest",
+  "state": "Pending",
+  "reason": "No source checked yet."
+ },
+ {
+  "slug": "elsword",
+  "name": "Elsword",
+  "state": "Pending",
+  "reason": "No source checked yet."
+ },
+ {
+  "slug": "shaiya",
+  "name": "Shaiya",
+  "state": "Pending",
+  "reason": "No source checked yet."
+ },
+ {
+  "slug": "priston-tale",
+  "name": "Priston Tale",
+  "state": "Pending",
+  "reason": "No source checked yet."
+ },
+ {
+  "slug": "knight-online",
+  "name": "Knight Online",
+  "state": "Pending",
+  "reason": "No source checked yet."
+ },
+ {
+  "slug": "metin2",
+  "name": "Metin2",
+  "state": "Pending",
+  "reason": "No source checked yet."
+ },
+ {
+  "slug": "tarisland",
+  "name": "Tarisland",
+  "state": "Pending",
+  "reason": "No source checked yet."
+ },
+ {
+  "slug": "blue-protocol",
+  "name": "Blue Protocol",
+  "state": "Pending",
+  "reason": "No source checked yet."
+ },
+ {
+  "slug": "ultima-online",
+  "name": "Ultima Online",
+  "state": "Pending",
+  "reason": "No source checked yet."
+ },
+ {
+  "slug": "phantasy-star-online-2",
+  "name": "Phantasy Star Online 2",
+  "state": "Pending",
+  "reason": "No source checked yet."
+ },
+ {
+  "slug": "crowfall",
+  "name": "Crowfall",
+  "state": "Pending",
+  "reason": "No source checked yet."
+ },
+ {
+  "slug": "shroud-of-the-avatar",
+  "name": "Shroud of the Avatar",
+  "state": "Pending",
+  "reason": "No source checked yet."
+ },
+ {
+  "slug": "mir4",
+  "name": "MIR4",
+  "state": "Pending",
+  "reason": "No source checked yet."
+ },
+ {
+  "slug": "night-crows",
+  "name": "Night Crows",
+  "state": "Pending",
+  "reason": "No source checked yet."
+ },
+ {
+  "slug": "diablo",
+  "name": "Diablo",
+  "state": "Pending",
+  "reason": "No source checked yet."
+ },
+ {
+  "slug": "diablo-ii",
+  "name": "Diablo II",
+  "state": "Pending",
+  "reason": "No source checked yet."
+ },
+ {
+  "slug": "diablo-immortal",
+  "name": "Diablo Immortal",
+  "state": "Pending",
+  "reason": "No source checked yet."
+ },
+ {
+  "slug": "torchlight-iii",
+  "name": "Torchlight III",
+  "state": "Pending",
+  "reason": "No source checked yet."
+ },
+ {
+  "slug": "the-elder-scrolls-iii-morrowind",
+  "name": "The Elder Scrolls III: Morrowind",
+  "state": "Pending",
+  "reason": "No source checked yet."
+ },
+ {
+  "slug": "the-elder-scrolls-iv-oblivion",
+  "name": "The Elder Scrolls IV: Oblivion",
+  "state": "Pending",
+  "reason": "No source checked yet."
+ },
+ {
+  "slug": "the-elder-scrolls-v-skyrim",
+  "name": "The Elder Scrolls V: Skyrim",
+  "state": "Pending",
+  "reason": "No source checked yet."
+ },
+ {
+  "slug": "fallout-3",
+  "name": "Fallout 3",
+  "state": "Pending",
+  "reason": "No source checked yet."
+ },
+ {
+  "slug": "fallout-new-vegas",
+  "name": "Fallout: New Vegas",
+  "state": "Pending",
+  "reason": "No source checked yet."
+ },
+ {
+  "slug": "fallout-4",
+  "name": "Fallout 4",
+  "state": "Pending",
+  "reason": "No source checked yet."
+ },
+ {
+  "slug": "starfield",
+  "name": "Starfield",
+  "state": "Pending",
+  "reason": "No source checked yet."
+ },
+ {
+  "slug": "elden-ring-nightreign",
+  "name": "Elden Ring Nightreign",
+  "state": "Source found",
+  "reason": "A wiki.gg wiki has data tables under Creative Commons, but wiki.gg blocks AI agents in robots.txt. Needs the owner’s decision or the wiki’s permission."
+ },
+ {
+  "slug": "sekiro-shadows-die-twice",
+  "name": "Sekiro: Shadows Die Twice",
+  "state": "Pending",
+  "reason": "No source checked yet."
+ },
+ {
+  "slug": "mortal-shell",
+  "name": "Mortal Shell",
+  "state": "Pending",
+  "reason": "No source checked yet."
+ },
+ {
+  "slug": "black-myth-wukong",
+  "name": "Black Myth: Wukong",
+  "state": "Pending",
+  "reason": "No source checked yet."
+ },
+ {
+  "slug": "code-vein",
+  "name": "Code Vein",
+  "state": "Pending",
+  "reason": "No source checked yet."
+ },
+ {
+  "slug": "the-surge",
+  "name": "The Surge",
+  "state": "Pending",
+  "reason": "No source checked yet."
+ },
+ {
+  "slug": "the-surge-2",
+  "name": "The Surge 2",
+  "state": "Pending",
+  "reason": "No source checked yet."
+ },
+ {
+  "slug": "salt-and-sanctuary",
+  "name": "Salt and Sanctuary",
+  "state": "Pending",
+  "reason": "No source checked yet."
+ },
+ {
+  "slug": "hollow-knight",
+  "name": "Hollow Knight",
+  "state": "Pending",
+  "reason": "No source checked yet."
+ },
+ {
+  "slug": "nier-automata",
+  "name": "NieR:Automata",
+  "state": "Pending",
+  "reason": "No source checked yet."
+ },
+ {
+  "slug": "nier-replicant",
+  "name": "NieR Replicant",
+  "state": "Pending",
+  "reason": "No source checked yet."
+ },
+ {
+  "slug": "kingdom-hearts-iii",
+  "name": "Kingdom Hearts III",
+  "state": "Pending",
+  "reason": "No source checked yet."
+ },
+ {
+  "slug": "final-fantasy-vii",
+  "name": "Final Fantasy VII",
+  "state": "Pending",
+  "reason": "No source checked yet."
+ },
+ {
+  "slug": "final-fantasy-vii-remake",
+  "name": "Final Fantasy VII Remake",
+  "state": "Pending",
+  "reason": "No source checked yet."
+ },
+ {
+  "slug": "final-fantasy-vii-rebirth",
+  "name": "Final Fantasy VII Rebirth",
+  "state": "Pending",
+  "reason": "No source checked yet."
+ },
+ {
+  "slug": "final-fantasy-xv",
+  "name": "Final Fantasy XV",
+  "state": "Pending",
+  "reason": "No source checked yet."
+ },
+ {
+  "slug": "final-fantasy-xvi",
+  "name": "Final Fantasy XVI",
+  "state": "Pending",
+  "reason": "No source checked yet."
+ },
+ {
+  "slug": "dragons-dogma",
+  "name": "Dragon's Dogma: Dark Arisen",
+  "state": "Pending",
+  "reason": "No source checked yet."
+ },
+ {
+  "slug": "dragons-dogma-2",
+  "name": "Dragon's Dogma 2",
+  "state": "Pending",
+  "reason": "No source checked yet."
+ },
+ {
+  "slug": "the-witcher-2",
+  "name": "The Witcher 2: Assassins of Kings",
+  "state": "Pending",
+  "reason": "No source checked yet."
+ },
+ {
+  "slug": "the-witcher-3",
+  "name": "The Witcher 3: Wild Hunt",
+  "state": "Pending",
+  "reason": "No source checked yet."
+ },
+ {
+  "slug": "cyberpunk-2077",
+  "name": "Cyberpunk 2077",
+  "state": "Pending",
+  "reason": "No source checked yet."
+ },
+ {
+  "slug": "mass-effect",
+  "name": "Mass Effect",
+  "state": "Pending",
+  "reason": "No source checked yet."
+ },
+ {
+  "slug": "mass-effect-2",
+  "name": "Mass Effect 2",
+  "state": "Pending",
+  "reason": "No source checked yet."
+ },
+ {
+  "slug": "mass-effect-3",
+  "name": "Mass Effect 3",
+  "state": "Pending",
+  "reason": "No source checked yet."
+ },
+ {
+  "slug": "mass-effect-andromeda",
+  "name": "Mass Effect: Andromeda",
+  "state": "Pending",
+  "reason": "No source checked yet."
+ },
+ {
+  "slug": "dragon-age-2",
+  "name": "Dragon Age II",
+  "state": "Pending",
+  "reason": "No source checked yet."
+ },
+ {
+  "slug": "dragon-age-inquisition",
+  "name": "Dragon Age: Inquisition",
+  "state": "Pending",
+  "reason": "No source checked yet."
+ },
+ {
+  "slug": "dragon-age-the-veilguard",
+  "name": "Dragon Age: The Veilguard",
+  "state": "Pending",
+  "reason": "No source checked yet."
+ },
+ {
+  "slug": "dishonored",
+  "name": "Dishonored",
+  "state": "Pending",
+  "reason": "No source checked yet."
+ },
+ {
+  "slug": "dishonored-2",
+  "name": "Dishonored 2",
+  "state": "Pending",
+  "reason": "No source checked yet."
+ },
+ {
+  "slug": "deus-ex-human-revolution",
+  "name": "Deus Ex: Human Revolution",
+  "state": "Pending",
+  "reason": "No source checked yet."
+ },
+ {
+  "slug": "deus-ex-mankind-divided",
+  "name": "Deus Ex: Mankind Divided",
+  "state": "Pending",
+  "reason": "No source checked yet."
+ },
+ {
+  "slug": "kingdom-come-deliverance",
+  "name": "Kingdom Come: Deliverance",
+  "state": "Pending",
+  "reason": "No source checked yet."
+ },
+ {
+  "slug": "kingdom-come-deliverance-2",
+  "name": "Kingdom Come: Deliverance II",
+  "state": "Pending",
+  "reason": "No source checked yet."
+ },
+ {
+  "slug": "the-outer-worlds",
+  "name": "The Outer Worlds",
+  "state": "Pending",
+  "reason": "No source checked yet."
+ },
+ {
+  "slug": "the-outer-worlds-2",
+  "name": "The Outer Worlds 2",
+  "state": "Pending",
+  "reason": "No source checked yet."
+ },
+ {
+  "slug": "avowed",
+  "name": "Avowed",
+  "state": "Pending",
+  "reason": "No source checked yet."
+ },
+ {
+  "slug": "star-wars-jedi-fallen-order",
+  "name": "Star Wars Jedi: Fallen Order",
+  "state": "Pending",
+  "reason": "No source checked yet."
+ },
+ {
+  "slug": "star-wars-jedi-survivor",
+  "name": "Star Wars Jedi: Survivor",
+  "state": "Pending",
+  "reason": "No source checked yet."
+ },
+ {
+  "slug": "hogwarts-legacy",
+  "name": "Hogwarts Legacy",
+  "state": "Pending",
+  "reason": "No source checked yet."
+ },
+ {
+  "slug": "assassins-creed-origins",
+  "name": "Assassin's Creed Origins",
+  "state": "Pending",
+  "reason": "No source checked yet."
+ },
+ {
+  "slug": "assassins-creed-odyssey",
+  "name": "Assassin's Creed Odyssey",
+  "state": "Pending",
+  "reason": "No source checked yet."
+ },
+ {
+  "slug": "assassins-creed-valhalla",
+  "name": "Assassin's Creed Valhalla",
+  "state": "Pending",
+  "reason": "No source checked yet."
+ },
+ {
+  "slug": "assassins-creed-shadows",
+  "name": "Assassin's Creed Shadows",
+  "state": "Pending",
+  "reason": "No source checked yet."
+ },
+ {
+  "slug": "god-of-war-2018",
+  "name": "God of War (2018)",
+  "state": "Pending",
+  "reason": "No source checked yet."
+ },
+ {
+  "slug": "god-of-war-ragnarok",
+  "name": "God of War Ragnarök",
+  "state": "Pending",
+  "reason": "No source checked yet."
+ },
+ {
+  "slug": "dying-light",
+  "name": "Dying Light",
+  "state": "Pending",
+  "reason": "No source checked yet."
+ },
+ {
+  "slug": "dying-light-2",
+  "name": "Dying Light 2 Stay Human",
+  "state": "Pending",
+  "reason": "No source checked yet."
+ },
+ {
+  "slug": "stellar-blade",
+  "name": "Stellar Blade",
+  "state": "Pending",
+  "reason": "No source checked yet."
+ },
+ {
+  "slug": "dark-and-darker",
+  "name": "Dark and Darker",
+  "state": "Pending",
+  "reason": "No source checked yet."
+ },
+ {
+  "slug": "middle-earth-shadow-of-war",
+  "name": "Middle-earth: Shadow of War",
+  "state": "Pending",
+  "reason": "No source checked yet."
+ },
+ {
+  "slug": "kingdoms-of-amalur-reckoning",
+  "name": "Kingdoms of Amalur: Reckoning",
+  "state": "Pending",
+  "reason": "No source checked yet."
+ },
+ {
+  "slug": "mount-and-blade-warband",
+  "name": "Mount & Blade: Warband",
+  "state": "Pending",
+  "reason": "No source checked yet."
+ },
+ {
+  "slug": "mount-and-blade-ii-bannerlord",
+  "name": "Mount & Blade II: Bannerlord",
+  "state": "Pending",
+  "reason": "No source checked yet."
+ },
+ {
+  "slug": "dragons-crown",
+  "name": "Dragon's Crown",
+  "state": "Pending",
+  "reason": "No source checked yet."
+ },
+ {
+  "slug": "monster-hunter-generations",
+  "name": "Monster Hunter Generations",
+  "state": "Pending",
+  "reason": "No source checked yet."
+ },
+ {
+  "slug": "monster-hunter-4-ultimate",
+  "name": "Monster Hunter 4 Ultimate",
+  "state": "Pending",
+  "reason": "No source checked yet."
+ },
+ {
+  "slug": "monster-hunter-frontier",
+  "name": "Monster Hunter Frontier",
+  "state": "Pending",
+  "reason": "No source checked yet."
+ },
+ {
+  "slug": "monster-hunter-stories-2",
+  "name": "Monster Hunter Stories 2: Wings of Ruin",
+  "state": "Pending",
+  "reason": "No source checked yet."
+ },
+ {
+  "slug": "monster-hunter-now",
+  "name": "Monster Hunter Now",
+  "state": "Pending",
+  "reason": "No source checked yet."
+ },
+ {
+  "slug": "borderlands",
+  "name": "Borderlands",
+  "state": "Pending",
+  "reason": "No source checked yet."
+ },
+ {
+  "slug": "borderlands-the-pre-sequel",
+  "name": "Borderlands: The Pre-Sequel",
+  "state": "Pending",
+  "reason": "No source checked yet."
+ },
+ {
+  "slug": "anthem",
+  "name": "Anthem",
+  "state": "Pending",
+  "reason": "No source checked yet."
+ },
+ {
+  "slug": "fallout-76",
+  "name": "Fallout 76",
+  "state": "Pending",
+  "reason": "No source checked yet."
+ },
+ {
+  "slug": "defiance",
+  "name": "Defiance",
+  "state": "Pending",
+  "reason": "No source checked yet."
+ },
+ {
+  "slug": "hunt-showdown",
+  "name": "Hunt: Showdown",
+  "state": "Pending",
+  "reason": "No source checked yet."
+ },
+ {
+  "slug": "payday-2",
+  "name": "PAYDAY 2",
+  "state": "Pending",
+  "reason": "No source checked yet."
+ },
+ {
+  "slug": "payday-3",
+  "name": "PAYDAY 3",
+  "state": "Pending",
+  "reason": "No source checked yet."
+ },
+ {
+  "slug": "dead-by-daylight",
+  "name": "Dead by Daylight",
+  "state": "Pending",
+  "reason": "No source checked yet."
+ },
+ {
+  "slug": "back-4-blood",
+  "name": "Back 4 Blood",
+  "state": "Pending",
+  "reason": "No source checked yet."
+ },
+ {
+  "slug": "killing-floor-2",
+  "name": "Killing Floor 2",
+  "state": "Pending",
+  "reason": "No source checked yet."
+ },
+ {
+  "slug": "the-finals",
+  "name": "THE FINALS",
+  "state": "Pending",
+  "reason": "No source checked yet."
+ },
+ {
+  "slug": "escape-from-tarkov",
+  "name": "Escape from Tarkov",
+  "state": "Source verified",
+  "reason": "sp-tarkov/server, NCSA, item database (archived)."
+ },
+ {
+  "slug": "minecraft-dungeons",
+  "name": "Minecraft Dungeons",
+  "state": "Pending",
+  "reason": "No source checked yet."
+ },
+ {
+  "slug": "ghost-recon-breakpoint",
+  "name": "Tom Clancy's Ghost Recon Breakpoint",
+  "state": "Pending",
+  "reason": "No source checked yet."
+ },
+ {
+  "slug": "remnant-from-the-ashes",
+  "name": "Remnant: From the Ashes",
+  "state": "Pending",
+  "reason": "No source checked yet."
+ },
+ {
+  "slug": "remnant-2",
+  "name": "Remnant 2",
+  "state": "Pending",
+  "reason": "No source checked yet."
+ },
+ {
+  "slug": "dauntless",
+  "name": "Dauntless",
+  "state": "Pending",
+  "reason": "No source checked yet."
+ },
+ {
+  "slug": "wayfinder",
+  "name": "Wayfinder",
+  "state": "Pending",
+  "reason": "No source checked yet."
+ },
+ {
+  "slug": "fate-grand-order",
+  "name": "Fate/Grand Order",
+  "state": "Pending",
+  "reason": "No source checked yet."
+ },
+ {
+  "slug": "azur-lane",
+  "name": "Azur Lane",
+  "state": "Pending",
+  "reason": "No source checked yet."
+ },
+ {
+  "slug": "granblue-fantasy",
+  "name": "Granblue Fantasy",
+  "state": "Pending",
+  "reason": "No source checked yet."
+ },
+ {
+  "slug": "brown-dust-2",
+  "name": "Brown Dust 2",
+  "state": "Pending",
+  "reason": "No source checked yet."
+ },
+ {
+  "slug": "nikke-goddess-of-victory",
+  "name": "NIKKE: Goddess of Victory",
+  "state": "Pending",
+  "reason": "No source checked yet."
+ },
+ {
+  "slug": "girls-frontline",
+  "name": "Girls' Frontline",
+  "state": "Pending",
+  "reason": "No source checked yet."
+ },
+ {
+  "slug": "girls-frontline-2-exilium",
+  "name": "Girls' Frontline 2: Exilium",
+  "state": "Pending",
+  "reason": "No source checked yet."
+ },
+ {
+  "slug": "reverse-1999",
+  "name": "Reverse: 1999",
+  "state": "Pending",
+  "reason": "No source checked yet."
+ },
+ {
+  "slug": "blue-archive",
+  "name": "Blue Archive",
+  "state": "Researching",
+  "reason": "SchaleDB has no licence."
+ },
+ {
+  "slug": "uma-musume-pretty-derby",
+  "name": "Uma Musume: Pretty Derby",
+  "state": "Pending",
+  "reason": "No source checked yet."
+ },
+ {
+  "slug": "dragalia-lost",
+  "name": "Dragalia Lost",
+  "state": "Pending",
+  "reason": "No source checked yet."
+ },
+ {
+  "slug": "puzzles-and-dragons",
+  "name": "Puzzle & Dragons",
+  "state": "Pending",
+  "reason": "No source checked yet."
+ },
+ {
+  "slug": "summoners-war",
+  "name": "Summoners War",
+  "state": "Pending",
+  "reason": "No source checked yet."
+ },
+ {
+  "slug": "cookie-run-kingdom",
+  "name": "Cookie Run: Kingdom",
+  "state": "Pending",
+  "reason": "No source checked yet."
+ },
+ {
+  "slug": "lords-mobile",
+  "name": "Lords Mobile",
+  "state": "Pending",
+  "reason": "No source checked yet."
+ },
+ {
+  "slug": "idle-heroes",
+  "name": "Idle Heroes",
+  "state": "Pending",
+  "reason": "No source checked yet."
+ },
+ {
+  "slug": "final-fantasy-brave-exvius",
+  "name": "Final Fantasy Brave Exvius",
+  "state": "Pending",
+  "reason": "No source checked yet."
+ },
+ {
+  "slug": "final-fantasy-record-keeper",
+  "name": "Final Fantasy Record Keeper",
+  "state": "Pending",
+  "reason": "No source checked yet."
+ },
+ {
+  "slug": "dissidia-final-fantasy-opera-omnia",
+  "name": "Dissidia Final Fantasy Opera Omnia",
+  "state": "Pending",
+  "reason": "No source checked yet."
+ },
+ {
+  "slug": "mobius-final-fantasy",
+  "name": "Mobius Final Fantasy",
+  "state": "Pending",
+  "reason": "No source checked yet."
+ },
+ {
+  "slug": "pokemon-masters-ex",
+  "name": "Pokémon Masters EX",
+  "state": "Pending",
+  "reason": "No source checked yet."
+ },
+ {
+  "slug": "sword-art-online-integral-factor",
+  "name": "Sword Art Online: Integral Factor",
+  "state": "Pending",
+  "reason": "No source checked yet."
+ },
+ {
+  "slug": "dragon-ball-dokkan-battle",
+  "name": "Dragon Ball Z Dokkan Battle",
+  "state": "Pending",
+  "reason": "No source checked yet."
+ },
+ {
+  "slug": "dragon-ball-legends",
+  "name": "Dragon Ball Legends",
+  "state": "Pending",
+  "reason": "No source checked yet."
+ },
+ {
+  "slug": "one-piece-bounty-rush",
+  "name": "One Piece Bounty Rush",
+  "state": "Pending",
+  "reason": "No source checked yet."
+ },
+ {
+  "slug": "one-punch-man-the-strongest",
+  "name": "One Punch Man: The Strongest",
+  "state": "Pending",
+  "reason": "No source checked yet."
+ },
+ {
+  "slug": "ensemble-stars",
+  "name": "Ensemble Stars!",
+  "state": "Pending",
+  "reason": "No source checked yet."
+ },
+ {
+  "slug": "dislyte",
+  "name": "Dislyte",
+  "state": "Pending",
+  "reason": "No source checked yet."
+ },
+ {
+  "slug": "heaven-burns-red",
+  "name": "Heaven Burns Red",
+  "state": "Pending",
+  "reason": "No source checked yet."
+ },
+ {
+  "slug": "rage-of-bahamut",
+  "name": "Rage of Bahamut",
+  "state": "Pending",
+  "reason": "No source checked yet."
+ },
+ {
+  "slug": "octopath-traveler-champions-of-the-continent",
+  "name": "Octopath Traveler: Champions of the Continent",
+  "state": "Pending",
+  "reason": "No source checked yet."
+ },
+ {
+  "slug": "seven-deadly-sins-grand-cross",
+  "name": "The Seven Deadly Sins: Grand Cross",
+  "state": "Pending",
+  "reason": "No source checked yet."
+ },
+ {
+  "slug": "destiny-child",
+  "name": "Destiny Child",
+  "state": "Pending",
+  "reason": "No source checked yet."
+ },
+ {
+  "slug": "sinoalice",
+  "name": "SINoALICE",
+  "state": "Pending",
+  "reason": "No source checked yet."
+ },
+ {
+  "slug": "magia-record",
+  "name": "Magia Record: Puella Magi Madoka Magica Side Story",
+  "state": "Pending",
+  "reason": "No source checked yet."
+ },
+ {
+  "slug": "princess-connect-re-dive",
+  "name": "Princess Connect! Re:Dive",
+  "state": "Pending",
+  "reason": "No source checked yet."
+ },
+ {
+  "slug": "kantai-collection",
+  "name": "Kantai Collection",
+  "state": "Pending",
+  "reason": "No source checked yet."
+ },
+ {
+  "slug": "pokemon-red-blue",
+  "name": "Pokémon Red and Blue",
+  "state": "Pending",
+  "reason": "No source checked yet."
+ },
+ {
+  "slug": "pokemon-gold-silver",
+  "name": "Pokémon Gold and Silver",
+  "state": "Pending",
+  "reason": "No source checked yet."
+ },
+ {
+  "slug": "pokemon-ruby-sapphire",
+  "name": "Pokémon Ruby and Sapphire",
+  "state": "Pending",
+  "reason": "No source checked yet."
+ },
+ {
+  "slug": "pokemon-diamond-pearl",
+  "name": "Pokémon Diamond and Pearl",
+  "state": "Pending",
+  "reason": "No source checked yet."
+ },
+ {
+  "slug": "pokemon-legends-arceus",
+  "name": "Pokémon Legends: Arceus",
+  "state": "Pending",
+  "reason": "No source checked yet."
+ },
+ {
+  "slug": "pokemon-legends-z-a",
+  "name": "Pokémon Legends: Z-A",
+  "state": "Pending",
+  "reason": "No source checked yet."
+ },
+ {
+  "slug": "baldurs-gate",
+  "name": "Baldur's Gate",
+  "state": "Pending",
+  "reason": "No source checked yet."
+ },
+ {
+  "slug": "baldurs-gate-2",
+  "name": "Baldur's Gate II: Shadows of Amn",
+  "state": "Pending",
+  "reason": "No source checked yet."
+ },
+ {
+  "slug": "baldurs-gate-3",
+  "name": "Baldur's Gate 3",
+  "state": "Pending",
+  "reason": "No source checked yet."
+ },
+ {
+  "slug": "divinity-original-sin",
+  "name": "Divinity: Original Sin",
+  "state": "Pending",
+  "reason": "No source checked yet."
+ },
+ {
+  "slug": "divinity-original-sin-2",
+  "name": "Divinity: Original Sin 2",
+  "state": "Pending",
+  "reason": "No source checked yet."
+ },
+ {
+  "slug": "pillars-of-eternity",
+  "name": "Pillars of Eternity",
+  "state": "Pending",
+  "reason": "No source checked yet."
+ },
+ {
+  "slug": "pillars-of-eternity-2-deadfire",
+  "name": "Pillars of Eternity II: Deadfire",
+  "state": "Pending",
+  "reason": "No source checked yet."
+ },
+ {
+  "slug": "pathfinder-kingmaker",
+  "name": "Pathfinder: Kingmaker",
+  "state": "Pending",
+  "reason": "No source checked yet."
+ },
+ {
+  "slug": "pathfinder-wrath-of-the-righteous",
+  "name": "Pathfinder: Wrath of the Righteous",
+  "state": "Pending",
+  "reason": "No source checked yet."
+ },
+ {
+  "slug": "icewind-dale",
+  "name": "Icewind Dale",
+  "state": "Pending",
+  "reason": "No source checked yet."
+ },
+ {
+  "slug": "planescape-torment",
+  "name": "Planescape: Torment",
+  "state": "Pending",
+  "reason": "No source checked yet."
+ },
+ {
+  "slug": "neverwinter-nights",
+  "name": "Neverwinter Nights",
+  "state": "Pending",
+  "reason": "No source checked yet."
+ },
+ {
+  "slug": "neverwinter-nights-2",
+  "name": "Neverwinter Nights 2",
+  "state": "Pending",
+  "reason": "No source checked yet."
+ },
+ {
+  "slug": "dragon-age-origins",
+  "name": "Dragon Age: Origins",
+  "state": "Pending",
+  "reason": "No source checked yet."
+ },
+ {
+  "slug": "star-wars-knights-of-the-old-republic",
+  "name": "Star Wars: Knights of the Old Republic",
+  "state": "Pending",
+  "reason": "No source checked yet."
+ },
+ {
+  "slug": "fallout-1",
+  "name": "Fallout",
+  "state": "Pending",
+  "reason": "No source checked yet."
+ },
+ {
+  "slug": "fallout-2",
+  "name": "Fallout 2",
+  "state": "Pending",
+  "reason": "No source checked yet."
+ },
+ {
+  "slug": "fallout-tactics",
+  "name": "Fallout Tactics: Brotherhood of Steel",
+  "state": "Pending",
+  "reason": "No source checked yet."
+ },
+ {
+  "slug": "wasteland-2",
+  "name": "Wasteland 2",
+  "state": "Pending",
+  "reason": "No source checked yet."
+ },
+ {
+  "slug": "wasteland-3",
+  "name": "Wasteland 3",
+  "state": "Pending",
+  "reason": "No source checked yet."
+ },
+ {
+  "slug": "underrail",
+  "name": "Underrail",
+  "state": "Pending",
+  "reason": "No source checked yet."
+ },
+ {
+  "slug": "tyranny",
+  "name": "Tyranny",
+  "state": "Pending",
+  "reason": "No source checked yet."
+ },
+ {
+  "slug": "disco-elysium",
+  "name": "Disco Elysium",
+  "state": "Pending",
+  "reason": "No source checked yet."
+ },
+ {
+  "slug": "torment-tides-of-numenera",
+  "name": "Torment: Tides of Numenera",
+  "state": "Pending",
+  "reason": "No source checked yet."
+ },
+ {
+  "slug": "age-of-wonders-4",
+  "name": "Age of Wonders 4",
+  "state": "Pending",
+  "reason": "No source checked yet."
+ },
+ {
+  "slug": "xcom-enemy-unknown",
+  "name": "XCOM: Enemy Unknown",
+  "state": "Pending",
+  "reason": "No source checked yet."
+ },
+ {
+  "slug": "xcom-2",
+  "name": "XCOM 2",
+  "state": "Pending",
+  "reason": "No source checked yet."
+ },
+ {
+  "slug": "jagged-alliance-3",
+  "name": "Jagged Alliance 3",
+  "state": "Pending",
+  "reason": "No source checked yet."
+ },
+ {
+  "slug": "shadowrun-returns",
+  "name": "Shadowrun Returns",
+  "state": "Pending",
+  "reason": "No source checked yet."
+ },
+ {
+  "slug": "valkyria-chronicles",
+  "name": "Valkyria Chronicles",
+  "state": "Pending",
+  "reason": "No source checked yet."
+ },
+ {
+  "slug": "valkyria-chronicles-4",
+  "name": "Valkyria Chronicles 4",
+  "state": "Pending",
+  "reason": "No source checked yet."
+ },
+ {
+  "slug": "triangle-strategy",
+  "name": "Triangle Strategy",
+  "state": "Pending",
+  "reason": "No source checked yet."
+ },
+ {
+  "slug": "tactics-ogre-reborn",
+  "name": "Tactics Ogre: Reborn",
+  "state": "Pending",
+  "reason": "No source checked yet."
+ },
+ {
+  "slug": "final-fantasy-tactics",
+  "name": "Final Fantasy Tactics",
+  "state": "Pending",
+  "reason": "No source checked yet."
+ },
+ {
+  "slug": "final-fantasy-tactics-the-war-of-the-lions",
+  "name": "Final Fantasy Tactics: The War of the Lions",
+  "state": "Pending",
+  "reason": "No source checked yet."
+ },
+ {
+  "slug": "final-fantasy-x",
+  "name": "Final Fantasy X",
+  "state": "Pending",
+  "reason": "No source checked yet."
+ },
+ {
+  "slug": "final-fantasy-xii",
+  "name": "Final Fantasy XII",
+  "state": "Pending",
+  "reason": "No source checked yet."
+ },
+ {
+  "slug": "final-fantasy-xiii",
+  "name": "Final Fantasy XIII",
+  "state": "Pending",
+  "reason": "No source checked yet."
+ },
+ {
+  "slug": "disgaea-1",
+  "name": "Disgaea: Hour of Darkness",
+  "state": "Pending",
+  "reason": "No source checked yet."
+ },
+ {
+  "slug": "disgaea-2",
+  "name": "Disgaea 2: Cursed Memories",
+  "state": "Pending",
+  "reason": "No source checked yet."
+ },
+ {
+  "slug": "disgaea-5",
+  "name": "Disgaea 5: Alliance of Vengeance",
+  "state": "Pending",
+  "reason": "No source checked yet."
+ },
+ {
+  "slug": "disgaea-6",
+  "name": "Disgaea 6: Defiance of Destiny",
+  "state": "Pending",
+  "reason": "No source checked yet."
+ },
+ {
+  "slug": "unicorn-overlord",
+  "name": "Unicorn Overlord",
+  "state": "Pending",
+  "reason": "No source checked yet."
+ },
+ {
+  "slug": "octopath-traveler",
+  "name": "Octopath Traveler",
+  "state": "Pending",
+  "reason": "No source checked yet."
+ },
+ {
+  "slug": "octopath-traveler-2",
+  "name": "Octopath Traveler II",
+  "state": "Pending",
+  "reason": "No source checked yet."
+ },
+ {
+  "slug": "octopath-traveler-0",
+  "name": "Octopath Traveler 0",
+  "state": "Pending",
+  "reason": "No source checked yet."
+ },
+ {
+  "slug": "dragon-quest-ix",
+  "name": "Dragon Quest IX: Sentinels of the Starry Skies",
+  "state": "Pending",
+  "reason": "No source checked yet."
+ },
+ {
+  "slug": "dragon-quest-xi",
+  "name": "Dragon Quest XI: Echoes of an Elusive Age",
+  "state": "Pending",
+  "reason": "No source checked yet."
+ },
+ {
+  "slug": "dragon-quest-iii-hd-2d",
+  "name": "Dragon Quest III HD-2D Remake",
+  "state": "Pending",
+  "reason": "No source checked yet."
+ },
+ {
+  "slug": "persona-3",
+  "name": "Persona 3",
+  "state": "Pending",
+  "reason": "No source checked yet."
+ },
+ {
+  "slug": "persona-3-reload",
+  "name": "Persona 3 Reload",
+  "state": "Pending",
+  "reason": "No source checked yet."
+ },
+ {
+  "slug": "persona-4",
+  "name": "Persona 4",
+  "state": "Pending",
+  "reason": "No source checked yet."
+ },
+ {
+  "slug": "persona-4-golden",
+  "name": "Persona 4 Golden",
+  "state": "Pending",
+  "reason": "No source checked yet."
+ },
+ {
+  "slug": "persona-5",
+  "name": "Persona 5",
+  "state": "Pending",
+  "reason": "No source checked yet."
+ },
+ {
+  "slug": "persona-5-royal",
+  "name": "Persona 5 Royal",
+  "state": "Pending",
+  "reason": "No source checked yet."
+ },
+ {
+  "slug": "shin-megami-tensei-iii-nocturne",
+  "name": "Shin Megami Tensei III: Nocturne",
+  "state": "Pending",
+  "reason": "No source checked yet."
+ },
+ {
+  "slug": "shin-megami-tensei-iv",
+  "name": "Shin Megami Tensei IV",
+  "state": "Pending",
+  "reason": "No source checked yet."
+ },
+ {
+  "slug": "shin-megami-tensei-v",
+  "name": "Shin Megami Tensei V",
+  "state": "Pending",
+  "reason": "No source checked yet."
+ },
+ {
+  "slug": "shin-megami-tensei-v-vengeance",
+  "name": "Shin Megami Tensei V: Vengeance",
+  "state": "Pending",
+  "reason": "No source checked yet."
+ },
+ {
+  "slug": "digital-devil-saga",
+  "name": "Digital Devil Saga",
+  "state": "Pending",
+  "reason": "No source checked yet."
+ },
+ {
+  "slug": "soul-hackers-2",
+  "name": "Soul Hackers 2",
+  "state": "Pending",
+  "reason": "No source checked yet."
+ },
+ {
+  "slug": "chrono-trigger",
+  "name": "Chrono Trigger",
+  "state": "Pending",
+  "reason": "No source checked yet."
+ },
+ {
+  "slug": "chrono-cross",
+  "name": "Chrono Cross",
+  "state": "Pending",
+  "reason": "No source checked yet."
+ },
+ {
+  "slug": "xenoblade-chronicles",
+  "name": "Xenoblade Chronicles",
+  "state": "Pending",
+  "reason": "No source checked yet."
+ },
+ {
+  "slug": "xenoblade-chronicles-2",
+  "name": "Xenoblade Chronicles 2",
+  "state": "Pending",
+  "reason": "No source checked yet."
+ },
+ {
+  "slug": "xenoblade-chronicles-3",
+  "name": "Xenoblade Chronicles 3",
+  "state": "Pending",
+  "reason": "No source checked yet."
+ },
+ {
+  "slug": "xenoblade-chronicles-x",
+  "name": "Xenoblade Chronicles X",
+  "state": "Pending",
+  "reason": "No source checked yet."
+ },
+ {
+  "slug": "tales-of-berseria",
+  "name": "Tales of Berseria",
+  "state": "Pending",
+  "reason": "No source checked yet."
+ },
+ {
+  "slug": "tales-of-arise",
+  "name": "Tales of Arise",
+  "state": "Pending",
+  "reason": "No source checked yet."
+ },
+ {
+  "slug": "tales-of-vesperia",
+  "name": "Tales of Vesperia",
+  "state": "Pending",
+  "reason": "No source checked yet."
+ },
+ {
+  "slug": "tales-of-zestiria",
+  "name": "Tales of Zestiria",
+  "state": "Pending",
+  "reason": "No source checked yet."
+ },
+ {
+  "slug": "star-ocean-the-second-story-r",
+  "name": "Star Ocean: The Second Story R",
+  "state": "Pending",
+  "reason": "No source checked yet."
+ },
+ {
+  "slug": "eiyuden-chronicle-hundred-heroes",
+  "name": "Eiyuden Chronicle: Hundred Heroes",
+  "state": "Pending",
+  "reason": "No source checked yet."
+ },
+ {
+  "slug": "lost-odyssey",
+  "name": "Lost Odyssey",
+  "state": "Pending",
+  "reason": "No source checked yet."
+ },
+ {
+  "slug": "xenogears",
+  "name": "Xenogears",
+  "state": "Pending",
+  "reason": "No source checked yet."
+ },
+ {
+  "slug": "trails-of-cold-steel",
+  "name": "The Legend of Heroes: Trails of Cold Steel",
+  "state": "Pending",
+  "reason": "No source checked yet."
+ },
+ {
+  "slug": "trails-of-cold-steel-iv",
+  "name": "The Legend of Heroes: Trails of Cold Steel IV",
+  "state": "Pending",
+  "reason": "No source checked yet."
+ },
+ {
+  "slug": "bravely-default",
+  "name": "Bravely Default",
+  "state": "Pending",
+  "reason": "No source checked yet."
+ },
+ {
+  "slug": "bravely-default-ii",
+  "name": "Bravely Default II",
+  "state": "Pending",
+  "reason": "No source checked yet."
+ },
+ {
+  "slug": "sea-of-stars",
+  "name": "Sea of Stars",
+  "state": "Pending",
+  "reason": "No source checked yet."
+ },
+ {
+  "slug": "chained-echoes",
+  "name": "Chained Echoes",
+  "state": "Pending",
+  "reason": "No source checked yet."
+ },
+ {
+  "slug": "live-a-live",
+  "name": "Live A Live",
+  "state": "Pending",
+  "reason": "No source checked yet."
+ },
+ {
+  "slug": "yakuza-like-a-dragon",
+  "name": "Yakuza: Like a Dragon",
+  "state": "Pending",
+  "reason": "No source checked yet."
+ },
+ {
+  "slug": "fire-emblem-shadow-dragon",
+  "name": "Fire Emblem: Shadow Dragon",
+  "state": "Pending",
+  "reason": "No source checked yet."
+ },
+ {
+  "slug": "fire-emblem-the-sacred-stones",
+  "name": "Fire Emblem: The Sacred Stones",
+  "state": "Pending",
+  "reason": "No source checked yet."
+ },
+ {
+  "slug": "fire-emblem-path-of-radiance",
+  "name": "Fire Emblem: Path of Radiance",
+  "state": "Pending",
+  "reason": "No source checked yet."
+ },
+ {
+  "slug": "fire-emblem-radiant-dawn",
+  "name": "Fire Emblem: Radiant Dawn",
+  "state": "Pending",
+  "reason": "No source checked yet."
+ },
+ {
+  "slug": "fire-emblem-awakening",
+  "name": "Fire Emblem Awakening",
+  "state": "Pending",
+  "reason": "No source checked yet."
+ },
+ {
+  "slug": "fire-emblem-fates",
+  "name": "Fire Emblem Fates",
+  "state": "Pending",
+  "reason": "No source checked yet."
+ },
+ {
+  "slug": "fire-emblem-three-houses",
+  "name": "Fire Emblem: Three Houses",
+  "state": "Pending",
+  "reason": "No source checked yet."
+ },
+ {
+  "slug": "fire-emblem-engage",
+  "name": "Fire Emblem Engage",
+  "state": "Pending",
+  "reason": "No source checked yet."
+ },
+ {
+  "slug": "fire-emblem-echoes-shadows-of-valentia",
+  "name": "Fire Emblem Echoes: Shadows of Valentia",
+  "state": "Pending",
+  "reason": "No source checked yet."
+ },
+ {
+  "slug": "fire-emblem-genealogy-of-the-holy-war",
+  "name": "Fire Emblem: Genealogy of the Holy War",
+  "state": "Pending",
+  "reason": "No source checked yet."
+ },
+ {
+  "slug": "slay-the-spire",
+  "name": "Slay the Spire",
+  "state": "Source found",
+  "reason": "A wiki.gg wiki has data tables under Creative Commons, but wiki.gg blocks AI agents in robots.txt. Needs the owner’s decision or the wiki’s permission."
+ },
+ {
+  "slug": "hades",
+  "name": "Hades",
+  "state": "Source found",
+  "reason": "A wiki.gg wiki has data tables under Creative Commons, but wiki.gg blocks AI agents in robots.txt. Needs the owner’s decision or the wiki’s permission."
+ },
+ {
+  "slug": "hades-2",
+  "name": "Hades II",
+  "state": "Pending",
+  "reason": "No source checked yet."
+ },
+ {
+  "slug": "the-binding-of-isaac-rebirth",
+  "name": "The Binding of Isaac: Rebirth",
+  "state": "Pending",
+  "reason": "No source checked yet."
+ },
+ {
+  "slug": "the-binding-of-isaac-repentance",
+  "name": "The Binding of Isaac: Repentance",
+  "state": "Pending",
   "reason": "No source checked yet."
  },
  {
   "slug": "dead-cells",
-  "name": "dead-cells",
-  "state": "Source Research",
+  "name": "Dead Cells",
+  "state": "Researching",
   "reason": "MIT repository from 2023; weapon numbers not checked."
  },
  {
+  "slug": "rogue-legacy",
+  "name": "Rogue Legacy",
+  "state": "Pending",
+  "reason": "No source checked yet."
+ },
+ {
+  "slug": "rogue-legacy-2",
+  "name": "Rogue Legacy 2",
+  "state": "Pending",
+  "reason": "No source checked yet."
+ },
+ {
+  "slug": "enter-the-gungeon",
+  "name": "Enter the Gungeon",
+  "state": "Pending",
+  "reason": "No source checked yet."
+ },
+ {
+  "slug": "nuclear-throne",
+  "name": "Nuclear Throne",
+  "state": "Pending",
+  "reason": "No source checked yet."
+ },
+ {
+  "slug": "spelunky-2",
+  "name": "Spelunky 2",
+  "state": "Pending",
+  "reason": "No source checked yet."
+ },
+ {
+  "slug": "darkest-dungeon",
+  "name": "Darkest Dungeon",
+  "state": "Pending",
+  "reason": "No source checked yet."
+ },
+ {
+  "slug": "darkest-dungeon-2",
+  "name": "Darkest Dungeon II",
+  "state": "Pending",
+  "reason": "No source checked yet."
+ },
+ {
+  "slug": "monster-train",
+  "name": "Monster Train",
+  "state": "Pending",
+  "reason": "No source checked yet."
+ },
+ {
+  "slug": "inscryption",
+  "name": "Inscryption",
+  "state": "Pending",
+  "reason": "No source checked yet."
+ },
+ {
+  "slug": "balatro",
+  "name": "Balatro",
+  "state": "Pending",
+  "reason": "No source checked yet."
+ },
+ {
+  "slug": "hearthstone",
+  "name": "Hearthstone",
+  "state": "Pending",
+  "reason": "No source checked yet."
+ },
+ {
+  "slug": "legends-of-runeterra",
+  "name": "Legends of Runeterra",
+  "state": "Pending",
+  "reason": "No source checked yet."
+ },
+ {
+  "slug": "magic-the-gathering-arena",
+  "name": "Magic: The Gathering Arena",
+  "state": "Source verified",
+  "reason": "Scryfall API."
+ },
+ {
+  "slug": "yugioh-master-duel",
+  "name": "Yu-Gi-Oh! Master Duel",
+  "state": "Pending",
+  "reason": "No source checked yet."
+ },
+ {
+  "slug": "yugioh-duel-links",
+  "name": "Yu-Gi-Oh! Duel Links",
+  "state": "Pending",
+  "reason": "No source checked yet."
+ },
+ {
+  "slug": "shadowverse",
+  "name": "Shadowverse",
+  "state": "Pending",
+  "reason": "No source checked yet."
+ },
+ {
+  "slug": "marvel-snap",
+  "name": "Marvel Snap",
+  "state": "Pending",
+  "reason": "No source checked yet."
+ },
+ {
+  "slug": "gwent-the-witcher-card-game",
+  "name": "Gwent: The Witcher Card Game",
+  "state": "Pending",
+  "reason": "No source checked yet."
+ },
+ {
+  "slug": "eternal-card-game",
+  "name": "Eternal Card Game",
+  "state": "Pending",
+  "reason": "No source checked yet."
+ },
+ {
+  "slug": "pokemon-trading-card-game-live",
+  "name": "Pokémon Trading Card Game Live",
+  "state": "Pending",
+  "reason": "No source checked yet."
+ },
+ {
+  "slug": "pokemon-tcg-pocket",
+  "name": "Pokémon Trading Card Game Pocket",
+  "state": "Pending",
+  "reason": "No source checked yet."
+ },
+ {
+  "slug": "elder-scrolls-legends",
+  "name": "The Elder Scrolls: Legends",
+  "state": "Pending",
+  "reason": "No source checked yet."
+ },
+ {
+  "slug": "sorcery-contested-realm",
+  "name": "Sorcery: Contested Realm",
+  "state": "Pending",
+  "reason": "No source checked yet."
+ },
+ {
+  "slug": "star-realms",
+  "name": "Star Realms",
+  "state": "Pending",
+  "reason": "No source checked yet."
+ },
+ {
+  "slug": "disney-lorcana",
+  "name": "Disney Lorcana",
+  "state": "Pending",
+  "reason": "No source checked yet."
+ },
+ {
+  "slug": "roguebook",
+  "name": "Roguebook",
+  "state": "Pending",
+  "reason": "No source checked yet."
+ },
+ {
+  "slug": "dicey-dungeons",
+  "name": "Dicey Dungeons",
+  "state": "Pending",
+  "reason": "No source checked yet."
+ },
+ {
+  "slug": "risk-of-rain",
+  "name": "Risk of Rain",
+  "state": "Pending",
+  "reason": "No source checked yet."
+ },
+ {
+  "slug": "risk-of-rain-2",
+  "name": "Risk of Rain 2",
+  "state": "Researching",
+  "reason": "Repository found has no licence."
+ },
+ {
+  "slug": "noita",
+  "name": "Noita",
+  "state": "Source found",
+  "reason": "A wiki.gg wiki has data tables under Creative Commons, but wiki.gg blocks AI agents in robots.txt. Needs the owner’s decision or the wiki’s permission."
+ },
+ {
+  "slug": "brotato",
+  "name": "Brotato",
+  "state": "Researching",
+  "reason": "Repository found has no licence."
+ },
+ {
+  "slug": "vampire-survivors",
+  "name": "Vampire Survivors",
+  "state": "Pending",
+  "reason": "No source checked yet."
+ },
+ {
+  "slug": "halls-of-torment",
+  "name": "Halls of Torment",
+  "state": "Pending",
+  "reason": "No source checked yet."
+ },
+ {
+  "slug": "wizard-of-legend",
+  "name": "Wizard of Legend",
+  "state": "Pending",
+  "reason": "No source checked yet."
+ },
+ {
+  "slug": "ftl-faster-than-light",
+  "name": "FTL: Faster Than Light",
+  "state": "Pending",
+  "reason": "No source checked yet."
+ },
+ {
+  "slug": "into-the-breach",
+  "name": "Into the Breach",
+  "state": "Pending",
+  "reason": "No source checked yet."
+ },
+ {
+  "slug": "griftlands",
+  "name": "Griftlands",
+  "state": "Pending",
+  "reason": "No source checked yet."
+ },
+ {
+  "slug": "one-step-from-eden",
+  "name": "One Step From Eden",
+  "state": "Pending",
+  "reason": "No source checked yet."
+ },
+ {
+  "slug": "peglin",
+  "name": "Peglin",
+  "state": "Pending",
+  "reason": "No source checked yet."
+ },
+ {
+  "slug": "cult-of-the-lamb",
+  "name": "Cult of the Lamb",
+  "state": "Pending",
+  "reason": "No source checked yet."
+ },
+ {
+  "slug": "dungeon-crawl-stone-soup",
+  "name": "Dungeon Crawl Stone Soup",
+  "state": "Pending",
+  "reason": "No source checked yet."
+ },
+ {
+  "slug": "caves-of-qud",
+  "name": "Caves of Qud",
+  "state": "Pending",
+  "reason": "No source checked yet."
+ },
+ {
+  "slug": "cataclysm-dark-days-ahead",
+  "name": "Cataclysm: Dark Days Ahead",
+  "state": "Pending",
+  "reason": "No source checked yet."
+ },
+ {
+  "slug": "nethack",
+  "name": "NetHack",
+  "state": "Pending",
+  "reason": "No source checked yet."
+ },
+ {
+  "slug": "shattered-pixel-dungeon",
+  "name": "Shattered Pixel Dungeon",
+  "state": "Pending",
+  "reason": "No source checked yet."
+ },
+ {
+  "slug": "dungeon-of-the-endless",
+  "name": "Dungeon of the Endless",
+  "state": "Pending",
+  "reason": "No source checked yet."
+ },
+ {
+  "slug": "returnal",
+  "name": "Returnal",
+  "state": "Pending",
+  "reason": "No source checked yet."
+ },
+ {
+  "slug": "minecraft",
+  "name": "Minecraft",
+  "state": "Pending",
+  "reason": "No source checked yet."
+ },
+ {
+  "slug": "valheim",
+  "name": "Valheim",
+  "state": "Researching",
+  "reason": "Repository found has no licence."
+ },
+ {
+  "slug": "the-forest",
+  "name": "The Forest",
+  "state": "Pending",
+  "reason": "No source checked yet."
+ },
+ {
+  "slug": "sons-of-the-forest",
+  "name": "Sons of the Forest",
+  "state": "Pending",
+  "reason": "No source checked yet."
+ },
+ {
+  "slug": "subnautica",
+  "name": "Subnautica",
+  "state": "Pending",
+  "reason": "No source checked yet."
+ },
+ {
+  "slug": "subnautica-below-zero",
+  "name": "Subnautica: Below Zero",
+  "state": "Pending",
+  "reason": "No source checked yet."
+ },
+ {
+  "slug": "the-long-dark",
+  "name": "The Long Dark",
+  "state": "Pending",
+  "reason": "No source checked yet."
+ },
+ {
+  "slug": "ark-survival-evolved",
+  "name": "ARK: Survival Evolved",
+  "state": "Pending",
+  "reason": "No source checked yet."
+ },
+ {
+  "slug": "ark-survival-ascended",
+  "name": "ARK: Survival Ascended",
+  "state": "Source found",
+  "reason": "A wiki.gg wiki has data tables under Creative Commons, but wiki.gg blocks AI agents in robots.txt. Needs the owner’s decision or the wiki’s permission."
+ },
+ {
+  "slug": "conan-exiles",
+  "name": "Conan Exiles",
+  "state": "Pending",
+  "reason": "No source checked yet."
+ },
+ {
+  "slug": "enshrouded",
+  "name": "Enshrouded",
+  "state": "Source found",
+  "reason": "A wiki.gg wiki has data tables under Creative Commons, but wiki.gg blocks AI agents in robots.txt. Needs the owner’s decision or the wiki’s permission."
+ },
+ {
+  "slug": "7-days-to-die",
+  "name": "7 Days to Die",
+  "state": "Source found",
+  "reason": "A wiki.gg wiki has data tables under Creative Commons, but wiki.gg blocks AI agents in robots.txt. Needs the owner’s decision or the wiki’s permission."
+ },
+ {
+  "slug": "dont-starve",
+  "name": "Don't Starve",
+  "state": "Pending",
+  "reason": "No source checked yet."
+ },
+ {
+  "slug": "dont-starve-together",
+  "name": "Don't Starve Together",
+  "state": "Pending",
+  "reason": "No source checked yet."
+ },
+ {
+  "slug": "rust",
+  "name": "Rust",
+  "state": "Researching",
+  "reason": "Repositories found have no licence."
+ },
+ {
+  "slug": "icarus",
+  "name": "ICARUS",
+  "state": "Pending",
+  "reason": "No source checked yet."
+ },
+ {
+  "slug": "once-human",
+  "name": "Once Human",
+  "state": "Pending",
+  "reason": "No source checked yet."
+ },
+ {
+  "slug": "core-keeper",
+  "name": "Core Keeper",
+  "state": "Pending",
+  "reason": "No source checked yet."
+ },
+ {
+  "slug": "stardew-valley",
+  "name": "Stardew Valley",
+  "state": "Pending",
+  "reason": "No source checked yet."
+ },
+ {
+  "slug": "no-mans-sky",
+  "name": "No Man's Sky",
+  "state": "Pending",
+  "reason": "No source checked yet."
+ },
+ {
+  "slug": "kenshi",
+  "name": "Kenshi",
+  "state": "Pending",
+  "reason": "No source checked yet."
+ },
+ {
+  "slug": "rimworld",
+  "name": "RimWorld",
+  "state": "Pending",
+  "reason": "No source checked yet."
+ },
+ {
+  "slug": "oxygen-not-included",
+  "name": "Oxygen Not Included",
+  "state": "Pending",
+  "reason": "No source checked yet."
+ },
+ {
   "slug": "project-zomboid",
-  "name": "project-zomboid",
-  "state": "Source Research",
+  "name": "Project Zomboid",
+  "state": "Researching",
   "reason": "MIT file mixes game and third-party mod weapons."
+ },
+ {
+  "slug": "dragon-quest-builders-2",
+  "name": "Dragon Quest Builders 2",
+  "state": "Pending",
+  "reason": "No source checked yet."
+ },
+ {
+  "slug": "dayz",
+  "name": "DayZ",
+  "state": "Pending",
+  "reason": "No source checked yet."
+ },
+ {
+  "slug": "grounded",
+  "name": "Grounded",
+  "state": "Pending",
+  "reason": "No source checked yet."
+ },
+ {
+  "slug": "raft",
+  "name": "Raft",
+  "state": "Pending",
+  "reason": "No source checked yet."
+ },
+ {
+  "slug": "green-hell",
+  "name": "Green Hell",
+  "state": "Pending",
+  "reason": "No source checked yet."
+ },
+ {
+  "slug": "the-isle",
+  "name": "The Isle",
+  "state": "Pending",
+  "reason": "No source checked yet."
+ },
+ {
+  "slug": "nightingale",
+  "name": "Nightingale",
+  "state": "Pending",
+  "reason": "No source checked yet."
+ },
+ {
+  "slug": "empyrion-galactic-survival",
+  "name": "Empyrion: Galactic Survival",
+  "state": "Pending",
+  "reason": "No source checked yet."
+ },
+ {
+  "slug": "medieval-dynasty",
+  "name": "Medieval Dynasty",
+  "state": "Pending",
+  "reason": "No source checked yet."
+ },
+ {
+  "slug": "stranded-deep",
+  "name": "Stranded Deep",
+  "state": "Pending",
+  "reason": "No source checked yet."
+ },
+ {
+  "slug": "astroneer",
+  "name": "ASTRONEER",
+  "state": "Pending",
+  "reason": "No source checked yet."
+ },
+ {
+  "slug": "scum",
+  "name": "SCUM",
+  "state": "Pending",
+  "reason": "No source checked yet."
+ },
+ {
+  "slug": "dinkum",
+  "name": "Dinkum",
+  "state": "Pending",
+  "reason": "No source checked yet."
+ },
+ {
+  "slug": "overwatch-2",
+  "name": "Overwatch 2",
+  "state": "Pending",
+  "reason": "No source checked yet."
+ },
+ {
+  "slug": "valorant",
+  "name": "VALORANT",
+  "state": "Pending",
+  "reason": "No source checked yet."
+ },
+ {
+  "slug": "apex-legends",
+  "name": "Apex Legends",
+  "state": "Pending",
+  "reason": "No source checked yet."
+ },
+ {
+  "slug": "fortnite",
+  "name": "Fortnite",
+  "state": "Pending",
+  "reason": "No source checked yet."
+ },
+ {
+  "slug": "call-of-duty-warzone",
+  "name": "Call of Duty: Warzone",
+  "state": "Pending",
+  "reason": "No source checked yet."
+ },
+ {
+  "slug": "call-of-duty-black-ops-6",
+  "name": "Call of Duty: Black Ops 6",
+  "state": "Pending",
+  "reason": "No source checked yet."
+ },
+ {
+  "slug": "call-of-duty-modern-warfare-iii",
+  "name": "Call of Duty: Modern Warfare III",
+  "state": "Pending",
+  "reason": "No source checked yet."
+ },
+ {
+  "slug": "call-of-duty-modern-warfare-2019",
+  "name": "Call of Duty: Modern Warfare (2019)",
+  "state": "Pending",
+  "reason": "No source checked yet."
+ },
+ {
+  "slug": "call-of-duty-black-ops-cold-war",
+  "name": "Call of Duty: Black Ops Cold War",
+  "state": "Pending",
+  "reason": "No source checked yet."
+ },
+ {
+  "slug": "call-of-duty-advanced-warfare",
+  "name": "Call of Duty: Advanced Warfare",
+  "state": "Pending",
+  "reason": "No source checked yet."
+ },
+ {
+  "slug": "call-of-duty-mobile",
+  "name": "Call of Duty: Mobile",
+  "state": "Pending",
+  "reason": "No source checked yet."
+ },
+ {
+  "slug": "team-fortress-2",
+  "name": "Team Fortress 2",
+  "state": "Pending",
+  "reason": "No source checked yet."
+ },
+ {
+  "slug": "titanfall-2",
+  "name": "Titanfall 2",
+  "state": "Pending",
+  "reason": "No source checked yet."
+ },
+ {
+  "slug": "bioshock",
+  "name": "BioShock",
+  "state": "Pending",
+  "reason": "No source checked yet."
+ },
+ {
+  "slug": "bioshock-2",
+  "name": "BioShock 2",
+  "state": "Pending",
+  "reason": "No source checked yet."
+ },
+ {
+  "slug": "bioshock-infinite",
+  "name": "BioShock Infinite",
+  "state": "Pending",
+  "reason": "No source checked yet."
+ },
+ {
+  "slug": "prey-2017",
+  "name": "Prey (2017)",
+  "state": "Pending",
+  "reason": "No source checked yet."
+ },
+ {
+  "slug": "deathloop",
+  "name": "Deathloop",
+  "state": "Pending",
+  "reason": "No source checked yet."
+ },
+ {
+  "slug": "crysis",
+  "name": "Crysis",
+  "state": "Pending",
+  "reason": "No source checked yet."
+ },
+ {
+  "slug": "splatoon",
+  "name": "Splatoon",
+  "state": "Pending",
+  "reason": "No source checked yet."
+ },
+ {
+  "slug": "splatoon-2",
+  "name": "Splatoon 2",
+  "state": "Pending",
+  "reason": "No source checked yet."
+ },
+ {
+  "slug": "splatoon-3",
+  "name": "Splatoon 3",
+  "state": "Pending",
+  "reason": "No source checked yet."
+ },
+ {
+  "slug": "marvel-rivals",
+  "name": "Marvel Rivals",
+  "state": "Pending",
+  "reason": "No source checked yet."
+ },
+ {
+  "slug": "rainbow-six-siege",
+  "name": "Tom Clancy's Rainbow Six Siege",
+  "state": "Pending",
+  "reason": "No source checked yet."
+ },
+ {
+  "slug": "battlefield-1",
+  "name": "Battlefield 1",
+  "state": "Pending",
+  "reason": "No source checked yet."
+ },
+ {
+  "slug": "battlefield-3",
+  "name": "Battlefield 3",
+  "state": "Pending",
+  "reason": "No source checked yet."
+ },
+ {
+  "slug": "battlefield-4",
+  "name": "Battlefield 4",
+  "state": "Pending",
+  "reason": "No source checked yet."
+ },
+ {
+  "slug": "battlefield-5",
+  "name": "Battlefield V",
+  "state": "Pending",
+  "reason": "No source checked yet."
+ },
+ {
+  "slug": "battlefield-2042",
+  "name": "Battlefield 2042",
+  "state": "Pending",
+  "reason": "No source checked yet."
+ },
+ {
+  "slug": "battlefield-6",
+  "name": "Battlefield 6",
+  "state": "Pending",
+  "reason": "No source checked yet."
+ },
+ {
+  "slug": "xdefiant",
+  "name": "XDefiant",
+  "state": "Pending",
+  "reason": "No source checked yet."
+ },
+ {
+  "slug": "rogue-company",
+  "name": "Rogue Company",
+  "state": "Pending",
+  "reason": "No source checked yet."
+ },
+ {
+  "slug": "quake-champions",
+  "name": "Quake Champions",
+  "state": "Pending",
+  "reason": "No source checked yet."
+ },
+ {
+  "slug": "garena-free-fire",
+  "name": "Garena Free Fire",
+  "state": "Pending",
+  "reason": "No source checked yet."
+ },
+ {
+  "slug": "pubg-battlegrounds",
+  "name": "PUBG: Battlegrounds",
+  "state": "Pending",
+  "reason": "No source checked yet."
+ },
+ {
+  "slug": "heroes-of-the-storm",
+  "name": "Heroes of the Storm",
+  "state": "Source verified",
+  "reason": "heroespatchnotes/heroes-talents, MIT, talents; last updated 2023."
+ },
+ {
+  "slug": "paragon",
+  "name": "Paragon",
+  "state": "Pending",
+  "reason": "No source checked yet."
+ },
+ {
+  "slug": "arena-of-valor",
+  "name": "Arena of Valor",
+  "state": "Pending",
+  "reason": "No source checked yet."
+ },
+ {
+  "slug": "dota-underlords",
+  "name": "Dota Underlords",
+  "state": "Pending",
+  "reason": "No source checked yet."
+ },
+ {
+  "slug": "teamfight-tactics",
+  "name": "Teamfight Tactics",
+  "state": "Pending",
+  "reason": "No source checked yet."
+ },
+ {
+  "slug": "vainglory",
+  "name": "Vainglory",
+  "state": "Pending",
+  "reason": "No source checked yet."
+ },
+ {
+  "slug": "paladins",
+  "name": "Paladins",
+  "state": "Pending",
+  "reason": "No source checked yet."
+ },
+ {
+  "slug": "eternal-return",
+  "name": "Eternal Return",
+  "state": "Pending",
+  "reason": "No source checked yet."
+ },
+ {
+  "slug": "pet-simulator-99",
+  "name": "Pet Simulator 99",
+  "state": "Pending",
+  "reason": "No source checked yet."
+ },
+ {
+  "slug": "pet-simulator-x",
+  "name": "Pet Simulator X",
+  "state": "Pending",
+  "reason": "No source checked yet."
+ },
+ {
+  "slug": "adopt-me",
+  "name": "Adopt Me!",
+  "state": "Pending",
+  "reason": "No source checked yet."
+ },
+ {
+  "slug": "arsenal",
+  "name": "Arsenal",
+  "state": "Pending",
+  "reason": "No source checked yet."
+ },
+ {
+  "slug": "phantom-forces",
+  "name": "Phantom Forces",
+  "state": "Pending",
+  "reason": "No source checked yet."
+ },
+ {
+  "slug": "bedwars",
+  "name": "Bedwars",
+  "state": "Pending",
+  "reason": "No source checked yet."
+ },
+ {
+  "slug": "murder-mystery-2",
+  "name": "Murder Mystery 2",
+  "state": "Pending",
+  "reason": "No source checked yet."
+ },
+ {
+  "slug": "dungeon-quest",
+  "name": "Dungeon Quest",
+  "state": "Pending",
+  "reason": "No source checked yet."
+ },
+ {
+  "slug": "anime-adventures",
+  "name": "Anime Adventures",
+  "state": "Pending",
+  "reason": "No source checked yet."
+ },
+ {
+  "slug": "all-star-tower-defense",
+  "name": "All Star Tower Defense",
+  "state": "Pending",
+  "reason": "No source checked yet."
+ },
+ {
+  "slug": "the-strongest-battlegrounds",
+  "name": "The Strongest Battlegrounds",
+  "state": "Pending",
+  "reason": "No source checked yet."
+ },
+ {
+  "slug": "jujutsu-shenanigans",
+  "name": "Jujutsu Shenanigans",
+  "state": "Pending",
+  "reason": "No source checked yet."
+ },
+ {
+  "slug": "a-universal-time",
+  "name": "A Universal Time",
+  "state": "Pending",
+  "reason": "No source checked yet."
+ },
+ {
+  "slug": "mad-city",
+  "name": "Mad City",
+  "state": "Pending",
+  "reason": "No source checked yet."
+ },
+ {
+  "slug": "tower-defense-simulator",
+  "name": "Tower Defense Simulator",
+  "state": "Pending",
+  "reason": "No source checked yet."
+ },
+ {
+  "slug": "king-legacy",
+  "name": "King Legacy",
+  "state": "Pending",
+  "reason": "No source checked yet."
+ },
+ {
+  "slug": "bee-swarm-simulator",
+  "name": "Bee Swarm Simulator",
+  "state": "Pending",
+  "reason": "No source checked yet."
+ },
+ {
+  "slug": "fisch",
+  "name": "Fisch",
+  "state": "Pending",
+  "reason": "No source checked yet."
+ },
+ {
+  "slug": "anime-fighting-simulator",
+  "name": "Anime Fighting Simulator",
+  "state": "Pending",
+  "reason": "No source checked yet."
+ },
+ {
+  "slug": "anime-defenders",
+  "name": "Anime Defenders",
+  "state": "Pending",
+  "reason": "No source checked yet."
+ },
+ {
+  "slug": "ro-ghoul",
+  "name": "Ro-Ghoul",
+  "state": "Pending",
+  "reason": "No source checked yet."
+ },
+ {
+  "slug": "project-slayers",
+  "name": "Project Slayers",
+  "state": "Pending",
+  "reason": "No source checked yet."
+ },
+ {
+  "slug": "combat-warriors",
+  "name": "Combat Warriors",
+  "state": "Pending",
+  "reason": "No source checked yet."
+ },
+ {
+  "slug": "rogue-lineage",
+  "name": "Rogue Lineage",
+  "state": "Pending",
+  "reason": "No source checked yet."
+ },
+ {
+  "slug": "rivals",
+  "name": "Rivals",
+  "state": "Pending",
+  "reason": "No source checked yet."
+ },
+ {
+  "slug": "universal-tower-defense",
+  "name": "Universal Tower Defense",
+  "state": "Pending",
+  "reason": "No source checked yet."
+ },
+ {
+  "slug": "heroes-battlegrounds",
+  "name": "Heroes Battlegrounds",
+  "state": "Pending",
+  "reason": "No source checked yet."
+ },
+ {
+  "slug": "tower-heroes",
+  "name": "Tower Heroes",
+  "state": "Pending",
+  "reason": "No source checked yet."
+ },
+ {
+  "slug": "deadcells",
+  "name": "deadcells",
+  "state": "Source found",
+  "reason": "A wiki.gg wiki has data tables under Creative Commons, but wiki.gg blocks AI agents in robots.txt. Needs the owner’s decision or the wiki’s permission."
+ },
+ {
+  "slug": "calamity",
+  "name": "calamity",
+  "state": "Source found",
+  "reason": "A wiki.gg wiki has data tables under Creative Commons, but wiki.gg blocks AI agents in robots.txt. Needs the owner’s decision or the wiki’s permission."
+ },
+ {
+  "slug": "backpack-battles",
+  "name": "backpack-battles",
+  "state": "Source found",
+  "reason": "A wiki.gg wiki has data tables under Creative Commons, but wiki.gg blocks AI agents in robots.txt. Needs the owner’s decision or the wiki’s permission."
+ },
+ {
+  "slug": "abiotic-factor",
+  "name": "abiotic-factor",
+  "state": "Source found",
+  "reason": "A wiki.gg wiki has data tables under Creative Commons, but wiki.gg blocks AI agents in robots.txt. Needs the owner’s decision or the wiki’s permission."
+ },
+ {
+  "slug": "battle-for-wesnoth",
+  "name": "battle-for-wesnoth",
+  "state": "Source verified",
+  "reason": "wesnoth/wesnoth, GPL-2.0, unit files."
+ },
+ {
+  "slug": "cataclysm-dda",
+  "name": "cataclysm-dda",
+  "state": "Source verified",
+  "reason": "CleverRaven/Cataclysm-DDA, CC BY-SA 3.0."
+ },
+ {
+  "slug": "yu-gi-oh-master-duel",
+  "name": "yu-gi-oh-master-duel",
+  "state": "Source verified",
+  "reason": "ygoprodeck API, free to use."
  }
 ]

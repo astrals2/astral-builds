@@ -39,7 +39,16 @@ Game names and game data belong to their publishers. A repository licence covers
 | palworld | [PalSphere data](https://palsphere.app) | PalSphere Data License: non-commercial use with credit and a link to palsphere.app. Palworld © Pocketpair | 2026-12-22 |
 | path-of-exile-2 | [Path of Building Community](https://github.com/PathOfBuildingCommunity/PathOfBuilding-PoE2) | MIT (code and files); game data © Grinding Gear Games | 2026-12-22 |
 | path-of-exile | [Path of Building Community](https://github.com/PathOfBuildingCommunity/PathOfBuilding) | MIT (code and files); game data © Grinding Gear Games | 2026-12-22 |
+| pokemon-black-white | [Pokémon Showdown data](https://github.com/smogon/pokemon-showdown) | MIT (repository). Pokémon © Nintendo, Creatures and GAME FREAK | 2026-12-22 |
+| pokemon-diamond-pearl-platinum | [Pokémon Showdown data](https://github.com/smogon/pokemon-showdown) | MIT (repository). Pokémon © Nintendo, Creatures and GAME FREAK | 2026-12-22 |
+| pokemon-gold-silver-crystal | [Pokémon Showdown data](https://github.com/smogon/pokemon-showdown) | MIT (repository). Pokémon © Nintendo, Creatures and GAME FREAK | 2026-12-22 |
+| pokemon-red-blue-yellow | [Pokémon Showdown data](https://github.com/smogon/pokemon-showdown) | MIT (repository). Pokémon © Nintendo, Creatures and GAME FREAK | 2026-12-22 |
+| pokemon-ruby-sapphire-emerald | [Pokémon Showdown data](https://github.com/smogon/pokemon-showdown) | MIT (repository). Pokémon © Nintendo, Creatures and GAME FREAK | 2026-12-22 |
+| pokemon-scarlet-violet | [Pokémon Showdown data](https://github.com/smogon/pokemon-showdown) | MIT (repository). Pokémon © Nintendo, Creatures and GAME FREAK | 2026-12-22 |
+| pokemon-sun-moon | [Pokémon Showdown data](https://github.com/smogon/pokemon-showdown) | MIT (repository). Pokémon © Nintendo, Creatures and GAME FREAK | 2026-12-22 |
+| pokemon-sword-shield | [Pokémon Showdown data](https://github.com/smogon/pokemon-showdown) | MIT (repository). Pokémon © Nintendo, Creatures and GAME FREAK | 2026-12-22 |
 | pokemon-unite | [PvPoke UNITE](https://github.com/pvpoke/pvpoke-unite) | MIT (code and files); game data © The Pokémon Company, TiMi Studio Group | 2026-12-22 |
+| pokemon-x-y | [Pokémon Showdown data](https://github.com/smogon/pokemon-showdown) | MIT (repository). Pokémon © Nintendo, Creatures and GAME FREAK | 2026-12-22 |
 | ragnarok-online | [rAthena renewal item database](https://github.com/rathena/rathena) | GPL-3.0 (rAthena). Ragnarok Online © Gravity and Lee Myoungjin | 2026-12-22 |
 | summoners-war-sky-arena | [SWARFARM bestiary](https://github.com/swarfarm/swarfarm) | Apache-2.0 (code and files); game data © Com2uS | 2026-12-22 |
 | summoners-war-sky-arena | [Summoners War Exporter](https://github.com/Xzandro/sw-exporter) | Apache-2.0 | 2026-12-22 |

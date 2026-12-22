@@ -7,13 +7,18 @@ import { catalog } from '../src/games/catalog'
 const dir = 'docs/progress', read = <T>(f: string) => JSON.parse(readFileSync(f, 'utf8')) as T
 const save = (name: string, value: unknown) => writeFileSync(`${dir}/${name}`, typeof value === 'string' ? value : JSON.stringify(value, null, 1) + '\n')
 /** Decisions about games without builds: state and reason. */
-const queue = read<Record<string, { state: 'Discovered' | 'Source Research' | 'License Verified' | 'Importer Ready' | 'Blocked'; reason: string }>>(`${dir}/queue.json`)
+type State = 'Pending' | 'Researching' | 'Source found' | 'Source verified' | 'Implementing' | 'Validating' | 'Completed' | 'Blocked'
+const queue = read<Record<string, { state: State; reason: string }>>(`${dir}/queue.json`)
+const candidates = read<{ slug: string; name: string }[]>(`${dir}/candidates.json`)
+const plain = (s: string) => s.normalize('NFKD').toLowerCase().replace(/[^a-z0-9]/g, '')
 const builds = Object.fromEntries(readdirSync('data/builds').map((f) => [f.slice(0, -5), read<unknown[]>(`data/builds/${f}`).length]))
 const sources = readdirSync('data/games').flatMap((f) => read<GameDataset>(`data/games/${f}`).sources.map((s) => ({ game: f.slice(0, -5), ...s })))
 const done = Object.entries(builds).filter(([, n]) => n > 0), total = done.reduce((n, [, b]) => n + b, 0)
-const waiting = catalog.filter((g) => !builds[g.slug]).map((g) => ({ slug: g.slug, name: g.name, ...(queue[g.slug] ?? { state: 'Discovered', reason: 'No source checked yet.' }) }))
-const extra = Object.entries(queue).filter(([slug]) => !catalog.some((g) => g.slug === slug)).map(([slug, q]) => ({ slug, name: slug, ...q }))
-const all = [...waiting, ...extra], blocked = all.filter((g) => g.state === 'Blocked'), head = execSync('git rev-parse --short HEAD').toString().trim()
+const listed = new Set(catalog.flatMap((g) => [g.slug, plain(g.name)]))
+const names = new Map([...candidates, ...catalog].map((g) => [g.slug, g.name]))
+const slugs = [...new Set([...catalog.map((g) => g.slug), ...candidates.filter((g) => !listed.has(g.slug) && !listed.has(plain(g.name))).map((g) => g.slug), ...Object.keys(queue)])]
+const waiting = slugs.filter((slug) => !builds[slug]).map((slug) => ({ slug, name: names.get(slug) ?? slug, ...(queue[slug] ?? { state: 'Pending' as State, reason: 'No source checked yet.' }) }))
+const all = waiting, blocked = all.filter((g) => g.state === 'Blocked'), head = execSync('git rev-parse --short HEAD').toString().trim()
 
 save('COMPLETED_GAMES.json', done.map(([slug, n]) => ({ slug, state: 'Completed', builds: n })))
 save('RESEARCH_QUEUE.json', all.filter((g) => g.state !== 'Blocked'))

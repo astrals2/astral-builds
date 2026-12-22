@@ -150,9 +150,54 @@
   "builds": 560
  },
  {
+  "slug": "pokemon-black-white",
+  "state": "Completed",
+  "builds": 343
+ },
+ {
+  "slug": "pokemon-diamond-pearl-platinum",
+  "state": "Completed",
+  "builds": 260
+ },
+ {
+  "slug": "pokemon-gold-silver-crystal",
+  "state": "Completed",
+  "builds": 134
+ },
+ {
+  "slug": "pokemon-red-blue-yellow",
+  "state": "Completed",
+  "builds": 80
+ },
+ {
+  "slug": "pokemon-ruby-sapphire-emerald",
+  "state": "Completed",
+  "builds": 211
+ },
+ {
+  "slug": "pokemon-scarlet-violet",
+  "state": "Completed",
+  "builds": 404
+ },
+ {
+  "slug": "pokemon-sun-moon",
+  "state": "Completed",
+  "builds": 437
+ },
+ {
+  "slug": "pokemon-sword-shield",
+  "state": "Completed",
+  "builds": 386
+ },
+ {
   "slug": "pokemon-unite",
   "state": "Completed",
   "builds": 150
+ },
+ {
+  "slug": "pokemon-x-y",
+  "state": "Completed",
+  "builds": 382
  },
  {
   "slug": "ragnarok-online",

@@ -1,11 +1,11 @@
 # Progress
 
-- Games with builds: 42
-- Builds: 10127
-- Games in the catalogue: 102
-- Waiting: 57
-- Blocked: 11
-- Last commit: d231b7c
+- Games with builds: 51
+- Builds: 12764
+- Games in the catalogue: 111
+- Waiting: 499
+- Blocked: 0
+- Last commit: bb21ccf
 
 ## Builds per game
 
@@ -39,7 +39,16 @@
 - palworld: 42
 - path-of-exile-2: 286
 - path-of-exile: 560
+- pokemon-black-white: 343
+- pokemon-diamond-pearl-platinum: 260
+- pokemon-gold-silver-crystal: 134
+- pokemon-red-blue-yellow: 80
+- pokemon-ruby-sapphire-emerald: 211
+- pokemon-scarlet-violet: 404
+- pokemon-sun-moon: 437
+- pokemon-sword-shield: 386
 - pokemon-unite: 150
+- pokemon-x-y: 382
 - ragnarok-online: 92
 - summoners-war-sky-arena: 1648
 - terraria: 12
@@ -54,14 +63,4 @@
 
 ## Blocked
 
-- final-fantasy-xiv: Datamining repository has no licence.
-- albion-online: ao-bin-dumps has no licence.
-- wuthering-waves: Data repositories found have no licence.
-- arknights: The client data dump has no licence.
-- fire-emblem-heroes: No source with a compatible licence.
-- blue-archive: SchaleDB has no licence.
-- heroes-of-the-storm: Parser is MIT; no permission found for the game data.
-- valheim: Repository found has no licence.
-- rust: Repositories found have no licence.
-- brotato: Repository found has no licence.
-- risk-of-rain-2: Repository found has no licence.
+

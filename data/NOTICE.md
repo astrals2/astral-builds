@@ -1,0 +1,20 @@
+# Licences of the files in this folder
+
+The files in `data/` hold facts about games. Game names and content belong to their publishers. These notices do not change the licence of the rest of the project. `docs/progress/LICENSES.md` lists every source.
+
+This project is free and non-commercial.
+
+| Files (`games/` and the matching `builds/`) | Source | Terms | What we do to comply |
+|---|---|---|---|
+| `ragnarok-online` | rAthena | GPL-3.0 | Stays under GPL-3.0 (`licences/GPL-3.0.txt`). Changed by us: fields selected and converted to JSON by `scripts/ingest/sources/ragnarok-online.ts`, which is the source form. |
+| `torchlight-ii` | Faust404/Torchlight-2-Database | GPL-3.0 | Same as above, with `scripts/ingest/sources/torchlight-ii.ts`. |
+| `terraria` | Official Terraria Wiki, through Terraria-Dataset | CC BY-NC-SA | Attribution to the wiki, non-commercial use, adapted data shared under the same licence. |
+| `palworld` | PalSphere | PalSphere Data License | Credit and link to https://palsphere.app, non-commercial use. |
+| `pokemon-*` | Pokémon Showdown | MIT | Copyright (c) 2011-2026 Guangcong Luo and other contributors. MIT permission notice applies. |
+| `lineage-ii` | pmbstyle/L2Solo | Apache-2.0 | Attribution. Changed by us: fields selected and converted to JSON. |
+
+## Open point
+L2Solo is a fork of an older emulator. Whether its item tables came from a GPL data pack was not established.
+
+## If the project ever becomes commercial
+`terraria` and `palworld` must be removed or licensed first.
