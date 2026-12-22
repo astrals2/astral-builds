@@ -1,0 +1,51 @@
+{
+  "batch": "b8-a",
+  "date": "2026-12-22",
+  "note": "Bash was denied in this run, so scripts/expansion/get.ts was not run and no files were downloaded to .cache/research. Findings come from WebFetch reads of the URLs below. Numbers were not verified against a local copy. No src/games/recipes/<slug>.json was written.",
+  "games": {
+    "final-fantasy-xi": {
+      "status": "source found, licence provisional, needs custom code",
+      "source": "LandSandBoat/server (private server emulator), sql/ directory on branch base",
+      "licence": "GNU GPL v3 for the LandSandBoat code (README: 'LandSandBoat is licensed under GNU GPL v3'). The SQL data is game data extracted from Square Enix's FFXI; the repo does not state a licence for that data, so the licence covers the data only if the GPL applies to it, which is not established. Needs review before use.",
+      "files": [
+        "https://raw.githubusercontent.com/LandSandBoat/server/base/sql/item_equipment.sql",
+        "https://raw.githubusercontent.com/LandSandBoat/server/base/sql/item_basic.sql",
+        "https://raw.githubusercontent.com/LandSandBoat/server/base/sql/item_mods.sql",
+        "https://raw.githubusercontent.com/LandSandBoat/server/base/sql/item_weapon.sql",
+        "https://raw.githubusercontent.com/LandSandBoat/server/base/sql/mob_pools.sql"
+      ],
+      "verified_structure": {
+        "item_equipment": "columns itemId, name, level, ilevel, jobs (bitmask), MId, shieldSize, scriptType, slot, rslot, rslotlook, su_level. Sample: (10240,'hexed_haubert',99,0,8641,5,0,0,32,0,0,0)",
+        "item_mods": "columns itemId, modId, value. modId is a numeric enum; the name mapping was not found (not in scripts/enum/, which has no modifier file)."
+      },
+      "custom_code_needed": "Yes. modId-to-stat mapping is missing; jobs is a bitmask; item names are internal ids, not display names. Display names would need another source.",
+      "unknown": "Ability and spell tables were not found in sql/ (only char_spells.sql, which is per character)."
+    },
+    "guild-wars": {
+      "status": "best candidate found, licence MIT for repo, content licence unclear, needs custom code",
+      "source": "build-wars/gw-skilldata (Guild Wars 1 skill data for template decoding)",
+      "licence": "MIT (LICENSE file at repo root). The skill text and numbers originate from ArenaNet's game; MIT by the repo author may not cover ArenaNet's content. Needs review.",
+      "files": [
+        "https://raw.githubusercontent.com/build-wars/gw-skilldata/master/data/json-full/skilldata.json",
+        "https://raw.githubusercontent.com/build-wars/gw-skilldata/master/data/json-full/skilldesc-en.json",
+        "https://raw.githubusercontent.com/build-wars/gw-skilldata/master/data/json-full/itemdata.json",
+        "https://raw.githubusercontent.com/build-wars/gw-skilldata/master/data/json-full/moddata.json"
+      ],
+      "verified_structure": {
+        "skilldata.json": "object keyed by string id under 'skilldata'. Fields: id, split_id, campaign, profession, attribute, type, is_elite, is_rp, is_pvp, pvp_split, energy, upkeep, activation, aftercast, recharge, adrenaline, adrenaline_precise, sacrifice, overcast. Numbers are present. Record 1: profession 1, attribute 21, type 21, activation 2, aftercast 0.75, recharge 4, energy 0. Visible part was about 270 records; total not confirmed.",
+        "skilldesc-en.json": "object keyed by string id under 'skilldesc', with id, name, description, concise. Names are only in this file."
+      },
+      "custom_code_needed": "Yes. Names live in skilldesc-en.json and must be joined to skilldata.json by id. profession and attribute are numeric ids; their name mapping was not checked (likely in the schemas folder). Because of the join, the recipe format (single table) does not fit without custom code, so no recipe was written."
+    },
+    "pvx-wiki": {
+      "status": "not used",
+      "source": "pvxwiki.com",
+      "robots": "robots.txt is comment-only content signals (search, ai-input, ai-train). No Disallow rules. The signals are not set, so no use is granted or denied. Table data licence was not checked."
+    },
+    "guild-wars-wiki": {
+      "status": "blocked",
+      "source": "wiki.guildwars.com",
+      "robots": "https://wiki.guildwars.com/robots.txt and Wiki:Copyrights returned HTTP 403 to WebFetch. Not worked around. Licence and robots status are unknown."
+    }
+  }
+}

@@ -390,5 +390,55 @@
   "state": "Researching",
   "reason": "Repositories found are unlicensed scripts; no weapon stat table with a licence found.",
   "attempts": 1
+ },
+ "final-fantasy-xi": {
+  "state": "Researching",
+  "reason": "LandSandBoat/server sql tables (code GPL-3.0; no stated licence for the game-derived data) lack modifier names and official item names. Needs a licence decision and custom code.",
+  "attempts": 1
+ },
+ "guild-wars": {
+  "state": "Researching",
+  "reason": "build-wars/gw-skilldata (MIT) has skills but no builds; PvXwiki licence unverified (Fandom robots.txt answered 403); wiki.guildwars.com answered 403.",
+  "attempts": 1
+ },
+ "black-desert-mobile": {
+  "state": "Researching",
+  "reason": "No licensed data found (web search only).",
+  "attempts": 1
+ },
+ "new-world": {
+  "state": "Blocked",
+  "reason": "Same game as new-world-aeternum, already in the catalogue queue.",
+  "attempts": 1
+ },
+ "runescape": {
+  "state": "Blocked",
+  "reason": "Same game as runescape-3, already in the catalogue queue.",
+  "attempts": 1
+ },
+ "lineage-2-revolution": {
+  "state": "Researching",
+  "reason": "No licensed data found (web search only).",
+  "attempts": 1
+ },
+ "lineage-m": {
+  "state": "Researching",
+  "reason": "No licensed data found (web search only).",
+  "attempts": 1
+ },
+ "blade-soul-2": {
+  "state": "Researching",
+  "reason": "No licensed data found (web search only).",
+  "attempts": 1
+ },
+ "tera": {
+  "state": "Researching",
+  "reason": "Repositories found hold packet definitions or tools, with no data licence.",
+  "attempts": 1
+ },
+ "dungeon-and-fighter": {
+  "state": "Researching",
+  "reason": "Neople API policy bars storing or distributing result data beyond the permitted scope.",
+  "attempts": 1
  }
 }

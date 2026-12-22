@@ -3,9 +3,9 @@
 - Games with builds: 61
 - Builds: 15523
 - Games in the catalogue: 115
-- Waiting: 487
-- Blocked: 0
-- Last commit: e881271
+- Waiting: 485
+- Blocked: 2
+- Last commit: f5b9771
 
 ## Builds per game
 
@@ -73,4 +73,5 @@
 
 ## Blocked
 
-
+- new-world: Same game as new-world-aeternum, already in the catalogue queue.
+- runescape: Same game as runescape-3, already in the catalogue queue.

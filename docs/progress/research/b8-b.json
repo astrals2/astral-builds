@@ -1,0 +1,54 @@
+{
+  "batch": "b8-b",
+  "date": "2026-12-22",
+  "outcome": "no usable source for tera or dungeon-and-fighter; no recipe written",
+  "tooling_note": "Bash was denied in this session, so scripts/expansion/get.ts was not run and no file was downloaded. Research used WebSearch and WebFetch only.",
+  "games": {
+    "tera": {
+      "status": "no licensed table source found",
+      "candidates_checked": [
+        {
+          "repo": "https://github.com/tera-toolbox/tera-data",
+          "licence": "none shown on page",
+          "content": "packet definitions (definitions/*.def), deprecated.json, whitelist.txt; no item, skill or class tables",
+          "usable": false
+        },
+        {
+          "repo": "https://github.com/trini0n/tera-data",
+          "licence": "none shown on page",
+          "content": "map/ (protocol.map, sysmsg.map), protocol/ packet definitions; no item, skill or class tables",
+          "usable": false
+        },
+        {
+          "repo": "https://github.com/Gl0/TeraDataTools",
+          "licence": "MIT only for DataCenterUnpack and GothosDC parts; remainder unclear per maintainer (search excerpt, not verified on page)",
+          "content": "parser tool, not a data table",
+          "usable": false
+        },
+        {
+          "repo": "https://github.com/vezel-dev/novadrop",
+          "licence": "0BSD per a fork's README (not verified on the repo itself)",
+          "content": "client modding toolkit, not a data table",
+          "usable": false
+        }
+      ],
+      "custom_code_needed": "n/a",
+      "recipe_written": false
+    },
+    "dungeon-and-fighter": {
+      "status": "rejected: Neople Open API terms do not grant a reuse licence for result data",
+      "terms_checked": "https://developers.neople.co.kr/contents/policy (Korean, translated)",
+      "findings": [
+        "Art. 6(1)-(2): copyright in result data belongs to the company or third parties; API approval gives only a limited licence to use the service and result data.",
+        "Art. 5(5): copying, storing, processing or distributing result data beyond the permitted scope needs company consent.",
+        "Art. 6(3): programs must state use of the Neople Open API service, in a format the company specifies (format not on the page).",
+        "Art. 5(3): no monetary or non-monetary consideration from users for API use.",
+        "Art. 11(3): on termination, API data and results must be deleted immediately.",
+        "Art. 4(2): rate limits are published separately (not checked)."
+      ],
+      "usable_for_free_public_site": false,
+      "custom_code_needed": "n/a",
+      "recipe_written": false
+    }
+  }
+}

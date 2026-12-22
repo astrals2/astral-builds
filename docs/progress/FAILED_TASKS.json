@@ -1,1 +1,16 @@
-[]
+[
+ {
+  "slug": "new-world",
+  "name": "New World",
+  "state": "Blocked",
+  "reason": "Same game as new-world-aeternum, already in the catalogue queue.",
+  "attempts": 1
+ },
+ {
+  "slug": "runescape",
+  "name": "RuneScape",
+  "state": "Blocked",
+  "reason": "Same game as runescape-3, already in the catalogue queue.",
+  "attempts": 1
+ }
+]

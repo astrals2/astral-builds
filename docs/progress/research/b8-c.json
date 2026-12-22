@@ -1,0 +1,109 @@
+{
+  "task": "Licensed build data: black-desert-mobile, lineage-2-revolution, lineage-m, blade-soul-2",
+  "date": "2026-12-22",
+  "notes": "Bash was denied (don't-ask mode), so scripts/expansion/get.ts was not run and no file was downloaded. Findings come from WebSearch only; no page was fetched in full. wiki.gg was not used. No recipe file was written because no table source with a stated licence and readable numbers was found. Each game's own publisher (Pearl Abyss, Netmarble/NCSoft, NCSoft, NCSoft) holds the game content, so a licence on a fan repo would not cover the data without a separate check.",
+  "games": {
+    "black-desert-mobile": {
+      "status": "no_licensed_source_found",
+      "searched": "WebSearch for a GitHub JSON data repo and datamine repos for Black Desert Mobile (blackdesertm, BDM).",
+      "candidate_sources_seen": [
+        {
+          "name": "ddoapps/data",
+          "url": "https://github.com/ddoapps/data",
+          "licence_for_data": "not shown in search snippet",
+          "status": "rejected",
+          "reason": "Data for another game (Dungeons and Dragons Online), not Black Desert Mobile."
+        },
+        {
+          "name": "emudevs/BDDatabase",
+          "url": "https://www.github.com/emudevs/BDDatabase",
+          "licence_for_data": "not shown in search snippet",
+          "status": "rejected",
+          "reason": "Desktop Black Desert Online database, not the mobile game. Licence not checked."
+        },
+        {
+          "name": "man90es/BDO-REST-API",
+          "url": "https://github.com/man90es/BDO-REST-API/",
+          "licence_for_data": "not shown in search snippet",
+          "status": "rejected",
+          "reason": "Scraper of PC Black Desert Online player data, a fan project, not mobile game data."
+        },
+        {
+          "name": "jiahchen/bdmauto",
+          "url": "https://github.com/jiahchen/bdmauto",
+          "licence_for_data": "not shown",
+          "status": "rejected",
+          "reason": "Automation tool, not game data."
+        }
+      ],
+      "build_fields_possible": "None confirmed.",
+      "recommendation": "Do not ingest. Pearl Abyss has publicly threatened legal action against datamining distribution (Massively OP, 2017). Drop from this batch unless an official data source with a licence appears."
+    },
+    "lineage-2-revolution": {
+      "status": "no_licensed_source_found",
+      "searched": "WebSearch for GitHub JSON data, datasets and licences for Lineage 2: Revolution.",
+      "candidate_sources_seen": [
+        {
+          "name": "l2query-api (tkovs)",
+          "url": "https://awesome.ecosyste.ms/projects/github.com%2Ftkovs%2Fl2query-api",
+          "licence_for_data": "gpl-3.0 (for the code, per listing)",
+          "status": "rejected",
+          "reason": "Lineage 2 Classic (PC) data, not Revolution."
+        },
+        {
+          "name": "NodeL2 / Lineage2JS server emulators",
+          "url": "https://www.github.com/NodeL2/NodeL2",
+          "licence_for_data": "Apache 2.0 for code (NodeL2)",
+          "status": "rejected",
+          "reason": "Server emulator for older Chronicles, not Revolution game data."
+        }
+      ],
+      "build_fields_possible": "None confirmed.",
+      "recommendation": "Do not ingest. Game is developed by Netmarble under licence from NCSoft. No open data found. Drop from this batch."
+    },
+    "lineage-m": {
+      "status": "no_licensed_source_found",
+      "searched": "WebSearch for GitHub JSON datasets and licences for Lineage M; wiki licence search.",
+      "candidate_sources_seen": [
+        {
+          "name": "l1j-en/classic",
+          "url": "https://github.com/l1j-en/classic",
+          "licence_for_data": "GPL-2.0 (per search snippet, for the code)",
+          "status": "rejected",
+          "reason": "Lineage 1 server emulator, not Lineage M data."
+        },
+        {
+          "name": "Wikipedia Lineage M article",
+          "url": "https://en.wikipedia.com/wiki/Lineage_M",
+          "licence_for_data": "Wikipedia text is CC BY-SA; game data is not covered",
+          "status": "rejected",
+          "reason": "Background article only, no stats or build data."
+        }
+      ],
+      "build_fields_possible": "None confirmed.",
+      "recommendation": "Do not ingest. No licensed game data found. Drop from this batch."
+    },
+    "blade-soul-2": {
+      "status": "no_licensed_source_found",
+      "searched": "WebSearch for GitHub datatable or JSON extracts and CC BY wikis for Blade & Soul 2.",
+      "candidate_sources_seen": [
+        {
+          "name": "Blade & Soul Wiki (Fandom)",
+          "url": "https://bladeandsoul.fandom.com/wiki/Blade_%26_Soul_Wiki",
+          "licence_for_data": "not checked; Fandom terms returned 402 in an earlier run and were not read here",
+          "status": "rejected",
+          "reason": "Covers the original Blade & Soul, and its licence was not verified."
+        },
+        {
+          "name": "Nexus Mods Blade and Soul 2 English mod",
+          "url": "https://www.nexusmods.com/bladeandsoul2/mods/1",
+          "licence_for_data": "not stated in snippet",
+          "status": "rejected",
+          "reason": "Language mod, not a data source."
+        }
+      ],
+      "build_fields_possible": "None confirmed.",
+      "recommendation": "Do not ingest. NCSoft holds the content. No licensed table source found. Drop from this batch."
+    }
+  }
+}

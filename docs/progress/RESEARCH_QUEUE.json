@@ -377,62 +377,58 @@
  {
   "slug": "final-fantasy-xi",
   "name": "Final Fantasy XI",
-  "state": "Pending",
-  "reason": "No source checked yet."
+  "state": "Researching",
+  "reason": "LandSandBoat/server sql tables (code GPL-3.0; no stated licence for the game-derived data) lack modifier names and official item names. Needs a licence decision and custom code.",
+  "attempts": 1
  },
  {
   "slug": "guild-wars",
   "name": "Guild Wars",
-  "state": "Pending",
-  "reason": "No source checked yet."
+  "state": "Researching",
+  "reason": "build-wars/gw-skilldata (MIT) has skills but no builds; PvXwiki licence unverified (Fandom robots.txt answered 403); wiki.guildwars.com answered 403.",
+  "attempts": 1
  },
  {
   "slug": "black-desert-mobile",
   "name": "Black Desert Mobile",
-  "state": "Pending",
-  "reason": "No source checked yet."
- },
- {
-  "slug": "new-world",
-  "name": "New World",
-  "state": "Pending",
-  "reason": "No source checked yet."
- },
- {
-  "slug": "runescape",
-  "name": "RuneScape",
-  "state": "Pending",
-  "reason": "No source checked yet."
+  "state": "Researching",
+  "reason": "No licensed data found (web search only).",
+  "attempts": 1
  },
  {
   "slug": "lineage-2-revolution",
   "name": "Lineage 2 Revolution",
-  "state": "Pending",
-  "reason": "No source checked yet."
+  "state": "Researching",
+  "reason": "No licensed data found (web search only).",
+  "attempts": 1
  },
  {
   "slug": "lineage-m",
   "name": "Lineage M",
-  "state": "Pending",
-  "reason": "No source checked yet."
+  "state": "Researching",
+  "reason": "No licensed data found (web search only).",
+  "attempts": 1
  },
  {
   "slug": "blade-soul-2",
   "name": "Blade & Soul 2",
-  "state": "Pending",
-  "reason": "No source checked yet."
+  "state": "Researching",
+  "reason": "No licensed data found (web search only).",
+  "attempts": 1
  },
  {
   "slug": "tera",
   "name": "TERA",
-  "state": "Pending",
-  "reason": "No source checked yet."
+  "state": "Researching",
+  "reason": "Repositories found hold packet definitions or tools, with no data licence.",
+  "attempts": 1
  },
  {
   "slug": "dungeon-and-fighter",
   "name": "Dungeon & Fighter",
-  "state": "Pending",
-  "reason": "No source checked yet."
+  "state": "Researching",
+  "reason": "Neople API policy bars storing or distributing result data beyond the permitted scope.",
+  "attempts": 1
  },
  {
   "slug": "archeage",

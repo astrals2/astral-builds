@@ -1,15 +1,15 @@
 {
- "number": 8,
+ "number": 9,
  "games": [
-  "final-fantasy-xi",
-  "guild-wars",
-  "black-desert-mobile",
-  "new-world",
-  "runescape",
-  "lineage-2-revolution",
-  "lineage-m",
-  "blade-soul-2",
-  "tera",
-  "dungeon-and-fighter"
+  "archeage",
+  "wildstar",
+  "everquest",
+  "everquest-2",
+  "dark-age-of-camelot",
+  "city-of-heroes",
+  "dc-universe-online",
+  "star-trek-online",
+  "warhammer-online",
+  "tree-of-savior"
  ]
 }
