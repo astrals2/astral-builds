@@ -1,15 +1,15 @@
 {
- "number": 10,
+ "number": 11,
  "games": [
-  "rift",
-  "age-of-conan",
-  "vindictus",
-  "toram-online",
-  "flyff",
-  "mu-online",
-  "silkroad-online",
-  "cabal-online",
-  "wizard101",
-  "pirate101"
+  "dragon-nest",
+  "elsword",
+  "shaiya",
+  "priston-tale",
+  "knight-online",
+  "metin2",
+  "tarisland",
+  "blue-protocol",
+  "ultima-online",
+  "phantasy-star-online-2"
  ]
 }

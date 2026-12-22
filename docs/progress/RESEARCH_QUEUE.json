@@ -503,56 +503,65 @@
  {
   "slug": "rift",
   "name": "RIFT",
-  "state": "Pending",
-  "reason": "No source checked yet."
+  "state": "Researching",
+  "reason": "Telara DB has no licence; Trion robots.txt and terms answer 403; GitHub search found nothing.",
+  "attempts": 2
  },
  {
   "slug": "age-of-conan",
   "name": "Age of Conan",
-  "state": "Pending",
-  "reason": "No source checked yet."
+  "state": "Researching",
+  "reason": "Only Fandom prose (CC BY-SA), and its robots.txt answers 403; no datamine repository found.",
+  "attempts": 2
  },
  {
   "slug": "vindictus",
   "name": "Vindictus",
-  "state": "Pending",
-  "reason": "No source checked yet."
+  "state": "Researching",
+  "reason": "Only an archive extractor (HFSExtract), with no permission for the data; Nexon has filed DMCA notices on datamines.",
+  "attempts": 2
  },
  {
   "slug": "toram-online",
   "name": "Toram Online",
-  "state": "Pending",
-  "reason": "No source checked yet."
+  "state": "Researching",
+  "reason": "Coryn Club has a JSON item API but states no licence. Needs the site's permission.",
+  "attempts": 2
  },
  {
   "slug": "flyff",
   "name": "FlyFF",
-  "state": "Pending",
-  "reason": "No source checked yet."
+  "state": "Researching",
+  "reason": "Flyff Universe terms forbid scraping and derivative works; official API terms not found.",
+  "attempts": 2
  },
  {
   "slug": "silkroad-online",
   "name": "Silkroad Online",
-  "state": "Pending",
-  "reason": "No source checked yet."
+  "state": "Researching",
+  "reason": "sokybot/silkroaddoc has no licence; no other data source found.",
+  "attempts": 2
  },
  {
   "slug": "cabal-online",
   "name": "Cabal Online",
-  "state": "Pending",
-  "reason": "No source checked yet."
+  "state": "Researching",
+  "reason": "Freya (MIT) and Minerva (GPL-3.0) emulators have data folders not yet opened; only mob data seen so far.",
+  "attempts": 2
  },
  {
   "slug": "wizard101",
   "name": "Wizard101",
-  "state": "Pending",
-  "reason": "No source checked yet."
+  "state": "Researching",
+  "reason": "Wiki-derived APIs rejected; Wizard101 Central blocks AI agents in robots.txt.",
+  "attempts": 2
  },
  {
   "slug": "pirate101",
   "name": "Pirate101",
-  "state": "Pending",
-  "reason": "No source checked yet."
+  "state": "Researching",
+  "reason": "No datamine with an explicit licence found; 101universe Fandom robots.txt answers 403.",
+  "attempts": 2
  },
  {
   "slug": "dragon-nest",

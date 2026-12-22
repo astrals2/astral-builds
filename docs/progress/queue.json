@@ -490,5 +490,50 @@
   "state": "Researching",
   "reason": "dalen/rorbuilder shows no data file or licence; ask the Return of Reckoning team about their data.",
   "attempts": 2
+ },
+ "rift": {
+  "state": "Researching",
+  "reason": "Telara DB has no licence; Trion robots.txt and terms answer 403; GitHub search found nothing.",
+  "attempts": 2
+ },
+ "age-of-conan": {
+  "state": "Researching",
+  "reason": "Only Fandom prose (CC BY-SA), and its robots.txt answers 403; no datamine repository found.",
+  "attempts": 2
+ },
+ "vindictus": {
+  "state": "Researching",
+  "reason": "Only an archive extractor (HFSExtract), with no permission for the data; Nexon has filed DMCA notices on datamines.",
+  "attempts": 2
+ },
+ "toram-online": {
+  "state": "Researching",
+  "reason": "Coryn Club has a JSON item API but states no licence. Needs the site's permission.",
+  "attempts": 2
+ },
+ "flyff": {
+  "state": "Researching",
+  "reason": "Flyff Universe terms forbid scraping and derivative works; official API terms not found.",
+  "attempts": 2
+ },
+ "silkroad-online": {
+  "state": "Researching",
+  "reason": "sokybot/silkroaddoc has no licence; no other data source found.",
+  "attempts": 2
+ },
+ "cabal-online": {
+  "state": "Researching",
+  "reason": "Freya (MIT) and Minerva (GPL-3.0) emulators have data folders not yet opened; only mob data seen so far.",
+  "attempts": 2
+ },
+ "wizard101": {
+  "state": "Researching",
+  "reason": "Wiki-derived APIs rejected; Wizard101 Central blocks AI agents in robots.txt.",
+  "attempts": 2
+ },
+ "pirate101": {
+  "state": "Researching",
+  "reason": "No datamine with an explicit licence found; 101universe Fandom robots.txt answers 403.",
+  "attempts": 2
  }
 }
