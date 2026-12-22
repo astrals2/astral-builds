@@ -5,7 +5,7 @@
 import { STEAM } from './steam'
 
 /** capsule: 2:3 cover. hero: 460x215 header. banner: wide art with no logo, or the header when the store has none. */
-export interface GameArt { capsule: string; hero: string; banner: string }
+export interface GameArt { capsule: string; hero?: string; banner?: string }
 
 const NO_BANNER = new Set<number>([])
 
