@@ -1,0 +1,50 @@
+# Licences of the data in use
+
+Game names and game data belong to their publishers. A repository licence covers what its author wrote.
+
+| Game | Source | Licence | Verified |
+|---|---|---|---|
+| arcane-odyssey | [Arcane Odyssey Armor Optimizer](https://github.com/gorewood/arcane-optimizer) | MIT (code and files); game data © Vetex | 2026-12-22 |
+| borderlands-2 | [bl2skills.com by Joshua Seigler](https://github.com/seigler/bl2skills.com) | MIT (code and files); game data © Gearbox Software | 2026-12-22 |
+| dark-souls-ii | [ds2-armor-optimizer](https://github.com/wuerges/ds2-armor-optimizer) | BSD-2-Clause (code and files); game data © FromSoftware / Bandai Namco | 2026-12-22 |
+| dark-souls-iii | [Ashen Build](https://github.com/corvinus2003/AshenBuild) | MIT (code and files); game data © FromSoftware / Bandai Namco | 2026-12-22 |
+| dark-souls | [dark-souls-armor-optimizer](https://github.com/nacitar/dark-souls-armor-optimizer) | Unlicense (code and files); game data © FromSoftware / Bandai Namco | 2026-12-22 |
+| destiny-2 | [Bungie.net Destiny 2 manifest](https://bungie-net.github.io/) | Bungie.net API terms of use | 2026-12-22 |
+| diablo-ii-resurrected | [d2data](https://github.com/blizzhackers/d2data) | MIT (code and files); game data © Blizzard Entertainment | 2026-12-22 |
+| diablo-iii | [d3planner](https://github.com/d07RiV/d3planner) | Apache-2.0 (code and files); game data © Blizzard Entertainment | 2026-12-22 |
+| diablo-iv | [Diablo4Companion](https://github.com/josdemmers/Diablo4Companion) | MIT (code and files); game data © Blizzard Entertainment | 2026-12-22 |
+| dofus | [Dofus Forge](https://github.com/Wembie/dofus-forge) | MIT (code and files); game data © Ankama | 2026-12-22 |
+| dota-2 | [OpenDota dotaconstants](https://github.com/odota/dotaconstants) | MIT (code and files); game data © Valve | 2026-12-22 |
+| elden-ring | [elden-ring-weapon-calculator regulation data](https://github.com/ThomasJClark/elden-ring-weapon-calculator) | MIT | 2026-12-22 |
+| elden-ring | [ERDB](https://github.com/EldenRingDatabase/erdb) | MIT | 2026-12-22 |
+| elden-ring | [Tarnished's Arsenal](https://github.com/FueledByRedBull/tarnisheds-arsenal) | MIT | 2026-12-22 |
+| epic-seven | [Epic7 Calc Mobile](https://github.com/dandancow874/epic7-calc-mobile) | MIT (code and files); game data © Smilegate | 2026-12-22 |
+| genshin-impact | [genshin-db](https://github.com/theBowja/genshin-db) | MIT (code); game text © HoYoverse | 2026-12-22 |
+| genshin-impact | [Genshin Optimizer](https://github.com/frzyc/genshin-optimizer) | MIT (code); game data © HoYoverse | 2026-12-22 |
+| helldivers-2 | [Helldivers Hub Loadout Data](https://github.com/damiascus/helldivers-hub-loadout-data) | MIT (code and files); game data © Arrowhead Game Studios / Sony Interactive Entertainment | 2026-12-22 |
+| helldivers-2 | [helldivers-2/json](https://github.com/helldivers-2/json) | MIT | 2026-12-22 |
+| honkai-star-rail | [Fribbels Honkai: Star Rail Optimizer](https://github.com/fribbels/hsr-optimizer) | MIT (code and files); game data © HoYoverse | 2026-12-22 |
+| last-epoch | [Last Epoch Planner](https://github.com/Musholic/LastEpochPlanner) | MIT (code and files); game data © Eleventh Hour Games | 2026-12-22 |
+| league-of-legends | [Riot Games Data Dragon](https://developer.riotgames.com/docs/lol#data-dragon) | Riot Games' Legal Jibber Jabber policy; game data © Riot Games | 2026-12-22 |
+| lords-of-the-fallen-2023 | [LOTFCalc](https://github.com/Slushie7/LOTFCalc) | MIT (code and files); game data © Hexworks / CI Games | 2026-12-22 |
+| mobile-legends-bang-bang | [MLBB-API](https://github.com/p3hndrx/MLBB-API) | MIT (code and files); game data © Moonton | 2026-12-22 |
+| monster-hunter-generations-ultimate | [MHGU Database](https://github.com/gatheringhallstudios/MHGenDatabase) | MIT (code and files); game data © Capcom | 2026-12-22 |
+| monster-hunter-rise | [MHR Build Planner](https://github.com/lunafoxfire/mhr-build-planner) | MIT (code and files); game data © Capcom | 2026-12-22 |
+| monster-hunter-wilds | [Monster Hunter Wilds API (mhdb.io)](https://docs.wilds.mhdb.io/) | GPL-3.0 (mhdb-wilds-data repository) | 2026-12-21 |
+| monster-hunter-world | [MHWorldData](https://github.com/gatheringhallstudios/MHWorldData) | MIT (code and spreadsheets); game data © Capcom | 2026-12-22 |
+| neverwinter | [Carlos Carlos NW Builder](https://github.com/doublecarlos/carlos-carlos-nw-builder) | MIT (code and files); game data © Cryptic Studios / Wizards of the Coast | 2026-12-22 |
+| old-school-runescape | [OSPulse equipment data](https://github.com/jonathanavis96/ospulse) | BSD-2-Clause (code and files); game data © Jagex | 2026-12-22 |
+| old-school-runescape | [RuneLite item names](https://github.com/runelite/runelite) | BSD-2-Clause | 2026-12-22 |
+| path-of-exile-2 | [Path of Building Community](https://github.com/PathOfBuildingCommunity/PathOfBuilding-PoE2) | MIT (code and files); game data © Grinding Gear Games | 2026-12-22 |
+| path-of-exile | [Path of Building Community](https://github.com/PathOfBuildingCommunity/PathOfBuilding) | MIT (code and files); game data © Grinding Gear Games | 2026-12-22 |
+| pokemon-unite | [PvPoke UNITE](https://github.com/pvpoke/pvpoke-unite) | MIT (code and files); game data © The Pokémon Company, TiMi Studio Group | 2026-12-22 |
+| summoners-war-sky-arena | [SWARFARM bestiary](https://github.com/swarfarm/swarfarm) | Apache-2.0 (code and files); game data © Com2uS | 2026-12-22 |
+| summoners-war-sky-arena | [Summoners War Exporter](https://github.com/Xzandro/sw-exporter) | Apache-2.0 | 2026-12-22 |
+| titan-quest | [Titan Quest Calculator by ByteSquire](https://github.com/ByteSquire/TitanQuestCalculator) | MIT (code and files); game data © THQ Nordic | 2026-12-22 |
+| tom-clancys-the-division-2 | [The Division 2 - Item database](https://github.com/faildruid/division-2-db) | MIT (code and files); game data © Ubisoft | 2026-12-22 |
+| tower-of-fantasy | [Tower of Fantasy damage tools by apache1123](https://github.com/apache1123/tof-tools) | MIT (code and files); game data © Hotta Studio | 2026-12-22 |
+| wakfu | [WakForge](https://github.com/Tmktahu/WakForge) | MIT (code and files); game data © Ankama | 2026-12-22 |
+| warframe | [WFCD warframe-items](https://github.com/WFCD/warframe-items) | MIT | 2026-12-22 |
+| warframe | [warframe-public-export-plus](https://github.com/calamity-inc/warframe-public-export-plus) | MIT | 2026-12-22 |
+| world-of-warcraft-classic | [WoWSims Classic](https://github.com/wowsims/classic) | MIT (code and files); game data © Blizzard Entertainment | 2026-12-22 |
+| zenless-zone-zero | [Zenless Optimizer (frzyc)](https://github.com/frzyc/genshin-optimizer) | MIT (code and files); game data © HoYoverse | 2026-12-22 |

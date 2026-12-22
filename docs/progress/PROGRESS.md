@@ -1,0 +1,53 @@
+# Progress
+
+- Games with builds: 37
+- Builds: 9817
+- Games in the catalogue: 100
+- Waiting: 64
+- Blocked: 2
+- Last commit: 38e9b14
+
+## Builds per game
+
+- arcane-odyssey: 200
+- borderlands-2: 136
+- dark-souls-ii: 112
+- dark-souls-iii: 303
+- dark-souls: 72
+- destiny-2: 46
+- diablo-ii-resurrected: 160
+- diablo-iii: 143
+- diablo-iv: 206
+- dofus: 100
+- dota-2: 356
+- elden-ring: 429
+- epic-seven: 788
+- genshin-impact: 126
+- helldivers-2: 156
+- honkai-star-rail: 248
+- last-epoch: 399
+- league-of-legends: 346
+- lords-of-the-fallen-2023: 336
+- mobile-legends-bang-bang: 266
+- monster-hunter-generations-ultimate: 93
+- monster-hunter-rise: 88
+- monster-hunter-wilds: 76
+- monster-hunter-world: 76
+- neverwinter: 60
+- old-school-runescape: 102
+- path-of-exile-2: 286
+- path-of-exile: 560
+- pokemon-unite: 150
+- summoners-war-sky-arena: 1648
+- titan-quest: 308
+- tom-clancys-the-division-2: 91
+- tower-of-fantasy: 240
+- wakfu: 150
+- warframe: 577
+- world-of-warcraft-classic: 240
+- zenless-zone-zero: 144
+
+## Blocked
+
+- arknights: The client data dump has no licence.
+- blue-archive: SchaleDB has no licence.

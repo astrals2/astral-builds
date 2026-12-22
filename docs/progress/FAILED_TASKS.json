@@ -1,0 +1,14 @@
+[
+ {
+  "slug": "arknights",
+  "name": "Arknights",
+  "state": "Blocked",
+  "reason": "The client data dump has no licence."
+ },
+ {
+  "slug": "blue-archive",
+  "name": "blue-archive",
+  "state": "Blocked",
+  "reason": "SchaleDB has no licence."
+ }
+]

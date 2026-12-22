@@ -1,0 +1,10 @@
+{
+ "torchlight-ii": { "state": "License Verified", "reason": "Faust404/Torchlight-2-Database, GPL-3.0, values read from the game files." },
+ "ragnarok-online": { "state": "License Verified", "reason": "rathena/rathena db, GPL-3.0." },
+ "palworld": { "state": "License Verified", "reason": "palsphere/palsphere-data, non-commercial use with attribution." },
+ "guild-wars-2": { "state": "Source Research", "reason": "Official API; terms of use still to read." },
+ "eve-online": { "state": "Source Research", "reason": "Official SDE; licence still to read." },
+ "dead-cells": { "state": "Source Research", "reason": "MIT repository last updated in 2023; weapon files not opened." },
+ "arknights": { "state": "Blocked", "reason": "The client data dump has no licence." },
+ "blue-archive": { "state": "Blocked", "reason": "SchaleDB has no licence." }
+}

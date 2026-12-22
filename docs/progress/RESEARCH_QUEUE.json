@@ -1,0 +1,386 @@
+[
+ {
+  "slug": "world-of-warcraft",
+  "name": "World of Warcraft",
+  "state": "Discovered",
+  "reason": "No source checked yet."
+ },
+ {
+  "slug": "final-fantasy-xiv",
+  "name": "Final Fantasy XIV",
+  "state": "Discovered",
+  "reason": "No source checked yet."
+ },
+ {
+  "slug": "the-elder-scrolls-online",
+  "name": "The Elder Scrolls Online",
+  "state": "Discovered",
+  "reason": "No source checked yet."
+ },
+ {
+  "slug": "guild-wars-2",
+  "name": "Guild Wars 2",
+  "state": "Source Research",
+  "reason": "Official API; terms of use still to read."
+ },
+ {
+  "slug": "black-desert-online",
+  "name": "Black Desert Online",
+  "state": "Discovered",
+  "reason": "No source checked yet."
+ },
+ {
+  "slug": "lost-ark",
+  "name": "Lost Ark",
+  "state": "Discovered",
+  "reason": "No source checked yet."
+ },
+ {
+  "slug": "albion-online",
+  "name": "Albion Online",
+  "state": "Discovered",
+  "reason": "No source checked yet."
+ },
+ {
+  "slug": "runescape-3",
+  "name": "RuneScape 3",
+  "state": "Discovered",
+  "reason": "No source checked yet."
+ },
+ {
+  "slug": "new-world-aeternum",
+  "name": "New World: Aeternum",
+  "state": "Discovered",
+  "reason": "No source checked yet."
+ },
+ {
+  "slug": "throne-and-liberty",
+  "name": "Throne and Liberty",
+  "state": "Discovered",
+  "reason": "No source checked yet."
+ },
+ {
+  "slug": "star-wars-the-old-republic",
+  "name": "Star Wars: The Old Republic",
+  "state": "Discovered",
+  "reason": "No source checked yet."
+ },
+ {
+  "slug": "maplestory",
+  "name": "MapleStory",
+  "state": "Discovered",
+  "reason": "No source checked yet."
+ },
+ {
+  "slug": "ragnarok-online",
+  "name": "Ragnarok Online",
+  "state": "License Verified",
+  "reason": "rathena/rathena db, GPL-3.0."
+ },
+ {
+  "slug": "eve-online",
+  "name": "EVE Online",
+  "state": "Source Research",
+  "reason": "Official SDE; licence still to read."
+ },
+ {
+  "slug": "blade-soul",
+  "name": "Blade & Soul",
+  "state": "Discovered",
+  "reason": "No source checked yet."
+ },
+ {
+  "slug": "aion",
+  "name": "Aion",
+  "state": "Discovered",
+  "reason": "No source checked yet."
+ },
+ {
+  "slug": "lineage-ii",
+  "name": "Lineage II",
+  "state": "Discovered",
+  "reason": "No source checked yet."
+ },
+ {
+  "slug": "the-lord-of-the-rings-online",
+  "name": "The Lord of the Rings Online",
+  "state": "Discovered",
+  "reason": "No source checked yet."
+ },
+ {
+  "slug": "adventurequest-worlds",
+  "name": "AdventureQuest Worlds",
+  "state": "Discovered",
+  "reason": "No source checked yet."
+ },
+ {
+  "slug": "mabinogi",
+  "name": "Mabinogi",
+  "state": "Discovered",
+  "reason": "No source checked yet."
+ },
+ {
+  "slug": "grim-dawn",
+  "name": "Grim Dawn",
+  "state": "Discovered",
+  "reason": "No source checked yet."
+ },
+ {
+  "slug": "torchlight-ii",
+  "name": "Torchlight II",
+  "state": "License Verified",
+  "reason": "Faust404/Torchlight-2-Database, GPL-3.0, values read from the game files."
+ },
+ {
+  "slug": "torchlight-infinite",
+  "name": "Torchlight: Infinite",
+  "state": "Discovered",
+  "reason": "No source checked yet."
+ },
+ {
+  "slug": "titan-quest-ii",
+  "name": "Titan Quest II",
+  "state": "Discovered",
+  "reason": "No source checked yet."
+ },
+ {
+  "slug": "undecember",
+  "name": "Undecember",
+  "state": "Discovered",
+  "reason": "No source checked yet."
+ },
+ {
+  "slug": "wolcen-lords-of-mayhem",
+  "name": "Wolcen: Lords of Mayhem",
+  "state": "Discovered",
+  "reason": "No source checked yet."
+ },
+ {
+  "slug": "bloodborne",
+  "name": "Bloodborne",
+  "state": "Discovered",
+  "reason": "No source checked yet."
+ },
+ {
+  "slug": "demons-souls",
+  "name": "Demon's Souls",
+  "state": "Discovered",
+  "reason": "No source checked yet."
+ },
+ {
+  "slug": "nioh",
+  "name": "Nioh",
+  "state": "Discovered",
+  "reason": "No source checked yet."
+ },
+ {
+  "slug": "nioh-2",
+  "name": "Nioh 2",
+  "state": "Discovered",
+  "reason": "No source checked yet."
+ },
+ {
+  "slug": "wo-long-fallen-dynasty",
+  "name": "Wo Long: Fallen Dynasty",
+  "state": "Discovered",
+  "reason": "No source checked yet."
+ },
+ {
+  "slug": "lies-of-p",
+  "name": "Lies of P",
+  "state": "Discovered",
+  "reason": "No source checked yet."
+ },
+ {
+  "slug": "remnant-ii",
+  "name": "Remnant II",
+  "state": "Discovered",
+  "reason": "No source checked yet."
+ },
+ {
+  "slug": "destiny",
+  "name": "Destiny",
+  "state": "Discovered",
+  "reason": "No source checked yet."
+ },
+ {
+  "slug": "helldivers",
+  "name": "Helldivers",
+  "state": "Discovered",
+  "reason": "No source checked yet."
+ },
+ {
+  "slug": "the-first-descendant",
+  "name": "The First Descendant",
+  "state": "Discovered",
+  "reason": "No source checked yet."
+ },
+ {
+  "slug": "tom-clancys-the-division",
+  "name": "Tom Clancy's The Division",
+  "state": "Discovered",
+  "reason": "No source checked yet."
+ },
+ {
+  "slug": "borderlands-3",
+  "name": "Borderlands 3",
+  "state": "Discovered",
+  "reason": "No source checked yet."
+ },
+ {
+  "slug": "borderlands-4",
+  "name": "Borderlands 4",
+  "state": "Discovered",
+  "reason": "No source checked yet."
+ },
+ {
+  "slug": "tiny-tinas-wonderlands",
+  "name": "Tiny Tina's Wonderlands",
+  "state": "Discovered",
+  "reason": "No source checked yet."
+ },
+ {
+  "slug": "outriders",
+  "name": "Outriders",
+  "state": "Discovered",
+  "reason": "No source checked yet."
+ },
+ {
+  "slug": "deep-rock-galactic",
+  "name": "Deep Rock Galactic",
+  "state": "Discovered",
+  "reason": "No source checked yet."
+ },
+ {
+  "slug": "warhammer-40-000-darktide",
+  "name": "Warhammer 40,000: Darktide",
+  "state": "Discovered",
+  "reason": "No source checked yet."
+ },
+ {
+  "slug": "warhammer-vermintide-2",
+  "name": "Warhammer: Vermintide 2",
+  "state": "Discovered",
+  "reason": "No source checked yet."
+ },
+ {
+  "slug": "wuthering-waves",
+  "name": "Wuthering Waves",
+  "state": "Discovered",
+  "reason": "No source checked yet."
+ },
+ {
+  "slug": "honkai-impact-3rd",
+  "name": "Honkai Impact 3rd",
+  "state": "Discovered",
+  "reason": "No source checked yet."
+ },
+ {
+  "slug": "punishing-gray-raven",
+  "name": "Punishing: Gray Raven",
+  "state": "Discovered",
+  "reason": "No source checked yet."
+ },
+ {
+  "slug": "fire-emblem-heroes",
+  "name": "Fire Emblem Heroes",
+  "state": "Discovered",
+  "reason": "No source checked yet."
+ },
+ {
+  "slug": "raid-shadow-legends",
+  "name": "Raid: Shadow Legends",
+  "state": "Discovered",
+  "reason": "No source checked yet."
+ },
+ {
+  "slug": "smite",
+  "name": "SMITE",
+  "state": "Discovered",
+  "reason": "No source checked yet."
+ },
+ {
+  "slug": "smite-2",
+  "name": "SMITE 2",
+  "state": "Discovered",
+  "reason": "No source checked yet."
+ },
+ {
+  "slug": "honor-of-kings",
+  "name": "Honor of Kings",
+  "state": "Discovered",
+  "reason": "No source checked yet."
+ },
+ {
+  "slug": "league-of-legends-wild-rift",
+  "name": "League of Legends: Wild Rift",
+  "state": "Discovered",
+  "reason": "No source checked yet."
+ },
+ {
+  "slug": "blox-fruits",
+  "name": "Blox Fruits",
+  "state": "Discovered",
+  "reason": "No source checked yet."
+ },
+ {
+  "slug": "deepwoken",
+  "name": "Deepwoken",
+  "state": "Discovered",
+  "reason": "No source checked yet."
+ },
+ {
+  "slug": "type-soul",
+  "name": "Type Soul",
+  "state": "Discovered",
+  "reason": "No source checked yet."
+ },
+ {
+  "slug": "peroxide",
+  "name": "Peroxide",
+  "state": "Discovered",
+  "reason": "No source checked yet."
+ },
+ {
+  "slug": "jujutsu-infinite",
+  "name": "Jujutsu Infinite",
+  "state": "Discovered",
+  "reason": "No source checked yet."
+ },
+ {
+  "slug": "grand-piece-online",
+  "name": "Grand Piece Online",
+  "state": "Discovered",
+  "reason": "No source checked yet."
+ },
+ {
+  "slug": "shindo-life",
+  "name": "Shindo Life",
+  "state": "Discovered",
+  "reason": "No source checked yet."
+ },
+ {
+  "slug": "anime-vanguards",
+  "name": "Anime Vanguards",
+  "state": "Discovered",
+  "reason": "No source checked yet."
+ },
+ {
+  "slug": "world-zero",
+  "name": "World // Zero",
+  "state": "Discovered",
+  "reason": "No source checked yet."
+ },
+ {
+  "slug": "palworld",
+  "name": "palworld",
+  "state": "License Verified",
+  "reason": "palsphere/palsphere-data, non-commercial use with attribution."
+ },
+ {
+  "slug": "dead-cells",
+  "name": "dead-cells",
+  "state": "Source Research",
+  "reason": "MIT repository last updated in 2023; weapon files not opened."
+ }
+]

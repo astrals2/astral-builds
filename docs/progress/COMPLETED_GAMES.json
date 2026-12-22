@@ -1,0 +1,187 @@
+[
+ {
+  "slug": "arcane-odyssey",
+  "state": "Completed",
+  "builds": 200
+ },
+ {
+  "slug": "borderlands-2",
+  "state": "Completed",
+  "builds": 136
+ },
+ {
+  "slug": "dark-souls-ii",
+  "state": "Completed",
+  "builds": 112
+ },
+ {
+  "slug": "dark-souls-iii",
+  "state": "Completed",
+  "builds": 303
+ },
+ {
+  "slug": "dark-souls",
+  "state": "Completed",
+  "builds": 72
+ },
+ {
+  "slug": "destiny-2",
+  "state": "Completed",
+  "builds": 46
+ },
+ {
+  "slug": "diablo-ii-resurrected",
+  "state": "Completed",
+  "builds": 160
+ },
+ {
+  "slug": "diablo-iii",
+  "state": "Completed",
+  "builds": 143
+ },
+ {
+  "slug": "diablo-iv",
+  "state": "Completed",
+  "builds": 206
+ },
+ {
+  "slug": "dofus",
+  "state": "Completed",
+  "builds": 100
+ },
+ {
+  "slug": "dota-2",
+  "state": "Completed",
+  "builds": 356
+ },
+ {
+  "slug": "elden-ring",
+  "state": "Completed",
+  "builds": 429
+ },
+ {
+  "slug": "epic-seven",
+  "state": "Completed",
+  "builds": 788
+ },
+ {
+  "slug": "genshin-impact",
+  "state": "Completed",
+  "builds": 126
+ },
+ {
+  "slug": "helldivers-2",
+  "state": "Completed",
+  "builds": 156
+ },
+ {
+  "slug": "honkai-star-rail",
+  "state": "Completed",
+  "builds": 248
+ },
+ {
+  "slug": "last-epoch",
+  "state": "Completed",
+  "builds": 399
+ },
+ {
+  "slug": "league-of-legends",
+  "state": "Completed",
+  "builds": 346
+ },
+ {
+  "slug": "lords-of-the-fallen-2023",
+  "state": "Completed",
+  "builds": 336
+ },
+ {
+  "slug": "mobile-legends-bang-bang",
+  "state": "Completed",
+  "builds": 266
+ },
+ {
+  "slug": "monster-hunter-generations-ultimate",
+  "state": "Completed",
+  "builds": 93
+ },
+ {
+  "slug": "monster-hunter-rise",
+  "state": "Completed",
+  "builds": 88
+ },
+ {
+  "slug": "monster-hunter-wilds",
+  "state": "Completed",
+  "builds": 76
+ },
+ {
+  "slug": "monster-hunter-world",
+  "state": "Completed",
+  "builds": 76
+ },
+ {
+  "slug": "neverwinter",
+  "state": "Completed",
+  "builds": 60
+ },
+ {
+  "slug": "old-school-runescape",
+  "state": "Completed",
+  "builds": 102
+ },
+ {
+  "slug": "path-of-exile-2",
+  "state": "Completed",
+  "builds": 286
+ },
+ {
+  "slug": "path-of-exile",
+  "state": "Completed",
+  "builds": 560
+ },
+ {
+  "slug": "pokemon-unite",
+  "state": "Completed",
+  "builds": 150
+ },
+ {
+  "slug": "summoners-war-sky-arena",
+  "state": "Completed",
+  "builds": 1648
+ },
+ {
+  "slug": "titan-quest",
+  "state": "Completed",
+  "builds": 308
+ },
+ {
+  "slug": "tom-clancys-the-division-2",
+  "state": "Completed",
+  "builds": 91
+ },
+ {
+  "slug": "tower-of-fantasy",
+  "state": "Completed",
+  "builds": 240
+ },
+ {
+  "slug": "wakfu",
+  "state": "Completed",
+  "builds": 150
+ },
+ {
+  "slug": "warframe",
+  "state": "Completed",
+  "builds": 577
+ },
+ {
+  "slug": "world-of-warcraft-classic",
+  "state": "Completed",
+  "builds": 240
+ },
+ {
+  "slug": "zenless-zone-zero",
+  "state": "Completed",
+  "builds": 144
+ }
+]
