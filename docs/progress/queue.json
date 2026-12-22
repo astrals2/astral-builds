@@ -837,32 +837,32 @@
  "the-outer-worlds-2": {
   "state": "Researching",
   "reason": "No licensed data table found. See research/b17-a.json.",
-  "attempts": 1
+  "attempts": 2
  },
  "avowed": {
   "state": "Researching",
   "reason": "Only mods, cheats, unlicensed repositories and guide pages found. See research/b17-b.json.",
-  "attempts": 1
+  "attempts": 2
  },
  "star-wars-jedi-fallen-order": {
   "state": "Researching",
   "reason": "No licensed numeric table found. See research/b17-c.json.",
-  "attempts": 1
+  "attempts": 2
  },
  "star-wars-jedi-survivor": {
   "state": "Researching",
   "reason": "No licensed numeric table found. See research/b17-c.json.",
-  "attempts": 1
+  "attempts": 2
  },
  "hogwarts-legacy": {
   "state": "Researching",
   "reason": "Sites with gear data forbid copying; open repositories hold no numbers. See research/b17-d.json.",
-  "attempts": 1
+  "attempts": 2
  },
  "assassins-creed-origins": {
   "state": "Researching",
   "reason": "The CC BY-SA weapon tables read for Odyssey and Valhalla also cover Origins, but its attributes are tiers without numbers, so only damage could be compared and builds would repeat. Armor and jewellery not checked. See research/b17-e.json.",
-  "attempts": 1
+  "attempts": 2
  },
  "assassins-creed-odyssey": {
   "state": "Completed",
@@ -875,11 +875,11 @@
  "assassins-creed-shadows": {
   "state": "Source found",
   "reason": "The same weapon tables have Shadows (damage and perk percentages). They do not say which character uses which weapon, needed to avoid impossible builds; katana is used by both Naoe and Yasuke. The next step is a character table from a licensed page. See research/b17-g.json.",
-  "attempts": 1
+  "attempts": 2
  },
  "god-of-war-2018": {
   "state": "Researching",
   "reason": "No licensed armor or enchantment numbers found; the Fandom wiki was not read. See research/b17-h.json.",
-  "attempts": 1
+  "attempts": 2
  }
 }
