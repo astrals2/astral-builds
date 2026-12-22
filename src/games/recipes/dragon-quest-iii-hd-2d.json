@@ -1,0 +1,51 @@
+{
+  "slug": "dragon-quest-iii-hd-2d",
+  "name": "Dragon Quest III HD-2D Remake",
+  "section": "RPG",
+  "source": {
+    "name": "Dragon Quest Wiki (dragon-quest.org), HD-2D Remake weapon, armour and shield lists",
+    "url": "https://dragon-quest.org/wiki/List_of_weapons_in_Dragon_Quest_III_HD-2D_Remake",
+    "licence": "CC BY-SA 3.0 (wiki footer: 'Text content is available under Creative Commons Attribution-ShareAlike License', linking to https://creativecommons.org/licenses/by-sa/3.0/). Dragon Quest is the property of its publisher and developer.",
+    "reliability": "medium",
+    "notes": "Community wiki tables, read from the page HTML. Robots.txt checked: only Special pages are disallowed for all other bots. Values are base numbers as listed; revision dates not checked and values not checked against the game."
+  },
+  "stats": {
+    "attack": "Attack",
+    "defence": "Defence"
+  },
+  "tables": [
+    {
+      "kind": "vocation", "label": "Vocations", "url": [], "format": "json", "id": "code", "name": "name", "stats": {},
+      "rows": [
+        { "code": "Hero (Dragon Quest III)", "name": "Hero" }, { "code": "Warrior", "name": "Warrior" }, { "code": "Mage", "name": "Mage" }, { "code": "Priest", "name": "Priest" },
+        { "code": "Martial artist", "name": "Martial artist" }, { "code": "Merchant", "name": "Merchant" }, { "code": "Gadabout", "name": "Gadabout" }, { "code": "Thief", "name": "Thief" },
+        { "code": "Sage", "name": "Sage" }, { "code": "Monster wrangler", "name": "Monster wrangler" }
+      ]
+    },
+    {
+      "kind": "weapon", "label": "Weapons", "url": "https://dragon-quest.org/wiki/List_of_weapons_in_Dragon_Quest_III_HD-2D_Remake", "format": "html",
+      "id": "Name", "name": "Name", "stats": { "attack": "Attack" }, "classes": "Equip", "effects": ["Notes"], "acquisition": "Location"
+    },
+    {
+      "kind": "armour", "label": "Armour", "url": "https://dragon-quest.org/wiki/List_of_armour_in_Dragon_Quest_III_HD-2D_Remake", "format": "html",
+      "id": "Name", "name": "Name", "stats": { "defence": "Defence" }, "classes": "Equip", "effects": ["Notes"], "acquisition": "Location"
+    },
+    {
+      "kind": "shield", "label": "Shields", "url": "https://dragon-quest.org/wiki/List_of_shields_in_Dragon_Quest_III_HD-2D_Remake", "format": "html",
+      "id": "Name", "name": "Name", "stats": { "defence": "Defence" }, "classes": "Equip", "effects": ["Notes"], "acquisition": "Location"
+    }
+  ],
+  "subject": "vocation",
+  "slots": [
+    { "id": "vocation", "label": "Vocation", "kind": "vocation", "required": true },
+    { "id": "weapon", "label": "Weapon", "kind": "weapon", "required": true },
+    { "id": "armour", "label": "Armour", "kind": "armour", "required": true },
+    { "id": "shield", "label": "Shield", "kind": "shield" }
+  ],
+  "limitations": [
+    "Only attack (weapons) and defence (armour and shields) are added. Helmets and accessories are not in this recipe.",
+    "Vocations follow the icons of the Equip column. Restrictions by character gender and two-handed weapons are not checked.",
+    "Upgrades, spells, skills and character base stats are not counted.",
+    "The source does not state the game version of its values; they are not checked against the game."
+  ]
+}
