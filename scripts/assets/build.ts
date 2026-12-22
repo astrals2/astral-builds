@@ -3,13 +3,11 @@ import { readFileSync, writeFileSync } from 'node:fs'
 // @ts-expect-error -- the package types do not declare a module
 import genshin from 'genshin-db'
 
-type Any = any // eslint-disable-line @typescript-eslint/no-explicit-any
-type Lookup = (item: { kind: string; name: string }) => string | undefined
+import { json, key, table } from './lib'
+import { MORE } from './more'
+import type { Item, Lookup, Source } from './lib'
 
-const json = async (url: string): Promise<Any> => { const r = await fetch(url); if (!r.ok) throw new Error(`${r.status} ${url}`); return r.json() }
-export const key = (name: string) => name.normalize('NFD').toLowerCase().replace(/[^a-z0-9]/g, '')
-/** Several kinds can share a name, so each kind reads only its own table. */
-const table = (rows: [string, string][]) => new Map(rows.map(([name, url]) => [key(name), url]))
+type Any = any // eslint-disable-line @typescript-eslint/no-explicit-any
 
 async function league(): Promise<Lookup> {
   const cdn = 'https://ddragon.leagueoflegends.com/cdn', v = (await json('https://ddragon.leagueoflegends.com/api/versions.json'))[0]
@@ -50,17 +48,26 @@ async function impact(): Promise<Lookup> {
   }
 }
 
-const SOURCES = { 'league-of-legends': league, 'dota-2': dota, warframe, 'genshin-impact': impact }
+const SOURCES: Record<string, Source> = { 'league-of-legends': league, 'dota-2': dota, warframe, 'genshin-impact': impact, ...MORE }
 
+/** Only addresses that answer 200 themselves: the content policy judges the address after a redirect. */
+const answers = async (url: string) => { try { return (await fetch(url, { method: 'HEAD', redirect: 'manual', signal: AbortSignal.timeout(20_000) })).status === 200 } catch { return false } }
+async function alive(urls: string[]) {
+  const good = new Set<string>(), queue = [...new Set(urls)]
+  await Promise.all(Array.from({ length: 12 }, async () => { for (let u = queue.pop(); u; u = queue.pop()) if (await answers(u)) good.add(u) }))
+  return good
+}
+
+const only = process.argv.slice(2)
 for (const [slug, source] of Object.entries(SOURCES)) {
-  const items: { id: string; kind: string; name: string }[] = JSON.parse(readFileSync(`data/games/${slug}.json`, 'utf8')).items
-  const find = await source()
-  const found = items.flatMap((i): [string, string][] => { const u = find(i); return u ? [[i.id, u]] : [] })
-  writeFileSync(`data/assets/${slug}.json`, JSON.stringify(Object.fromEntries(found.sort(([a], [b]) => a.localeCompare(b))), null, 0) + '\n')
-  const missing = items.filter((i) => !found.some(([id]) => id === i.id))
-  // A sample, to catch a moved folder without asking the server for every file.
-  const sample = found.filter((_, n) => n % Math.ceil(found.length / 12) === 0)
-  const broken = (await Promise.all(sample.map(async ([, u]) => ((await fetch(u, { method: 'HEAD', redirect: 'manual' })).status === 200 ? null : u)))).filter(Boolean)
-  console.log(`${slug}: ${found.length}/${items.length} pictures; ${broken.length}/${sample.length} sampled broken ${broken.slice(0, 3).join(' ')}`)
-  console.log('  no picture:', Object.entries(Object.groupBy(missing, (i) => i.kind)).map(([k, v]) => `${k} ${v!.length}`).join(', '))
+  if (only.length && !only.includes(slug)) continue
+  try {
+    const items: Item[] = JSON.parse(readFileSync(`data/games/${slug}.json`, 'utf8')).items
+    const find = await source(items)
+    const found = items.flatMap((i): [string, string][] => { const u = find(i); return u ? [[i.id, u]] : [] })
+    const good = await alive(found.map(([, u]) => u)), kept = found.filter(([, u]) => good.has(u))
+    console.log(`${slug}: ${kept.length}/${items.length} pictures (${found.length - kept.length} did not answer)`)
+    // A server that is down today must not erase what was found before.
+    if (kept.length) writeFileSync(`data/assets/${slug}.json`, JSON.stringify(Object.fromEntries(kept.sort(([a], [b]) => a.localeCompare(b)))) + '\n')
+  } catch (e) { console.log(`${slug}: FAILED ${(e as Error).message.slice(0, 160)}`) }
 }

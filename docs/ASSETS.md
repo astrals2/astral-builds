@@ -8,8 +8,12 @@ No picture is stored in this repository or re-hosted. Pages link to these server
 | cdn.cloudflare.steamstatic.com | Dota 2 heroes and items | Valve's art; no written licence for third parties. Common practice for fan tools |
 | shared.akamai.steamstatic.com | Covers of games sold on Steam | Publishers' store art; no written licence for third parties |
 | raw.githubusercontent.com/wfcd/warframe-items | Warframe weapons, frames, mods, arcanes | Digital Extremes' art from the community WFCD repository; DE allows non-commercial fan sites |
-| enka.network | Genshin Impact characters, weapons, artifacts | HoYoverse's art through a community service; no written licence |
+| enka.network | Genshin Impact and Zenless Zone Zero | HoYoverse's art through a community service; no written licence |
+| static-cdn.jtvnw.net | Covers of games not sold on Steam | Twitch's box art; no written licence for third parties |
+| raw.githubusercontent.com | Warframe (WFCD), Pokémon (PokeAPI sprites), Heroes of the Storm (heroes-talents), Isaac (RebirthItemTracker), Crawl, Wesnoth, Honkai: Star Rail (StarRailRes), Arknights | Each repository's licence covers its code and files, not the publisher's rights in the art |
+| static.runelite.net, static.divine-pride.net, api.dofusdb.fr, swarfarm.com, palsphere.app, eldenring.fanapis.com, repoe-fork.github.io, akmweb.youngjoygame.com | Old School RuneScape, Ragnarok Online, Dofus, Summoners War, Palworld, Elden Ring, Path of Exile 1 and 2, Mobile Legends | Publishers' art through community services; no written licence |
+| wow.zamimg.com, www.bungie.net | World of Warcraft icons; Destiny 2 icons | Blizzard art served by Wowhead; Bungie's own public files |
 
 The project is free and non-commercial. A rights holder's request removes the pictures: delete the game's line in `src/assets/steam.ts` or its file in `data/assets`.
 
-`npx tsx scripts/assets/build.ts` rebuilds item manifests; `npx tsx scripts/assets/steam.ts` rebuilds covers.
+`npx tsx scripts/assets/build.ts` rebuilds item manifests; `npx tsx scripts/assets/steam.ts` then `npx tsx scripts/assets/covers.ts` rebuild covers. `build.ts` takes game slugs to rebuild only those.
