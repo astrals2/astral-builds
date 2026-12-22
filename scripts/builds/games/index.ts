@@ -31,6 +31,7 @@ import { lastEpoch } from './last-epoch'
 import { towerOfFantasy } from './tower-of-fantasy'
 import { pokemonUnite } from './pokemon-unite'
 import { titanQuest } from './titan-quest'
+import { borderlands2 } from './borderlands-2'
 
 export type Quick = Pick<Spec, 'title' | 'category' | 'objective' | 'equip' | 'summary' | 'when'> & Partial<Pick<Spec, 'avoid' | 'adapt' | 'inputs' | 'slots' | 'pool' | 'allocate' | 'limits'>>
 export interface GameBuilds {
@@ -71,4 +72,5 @@ export const GAMES: Record<string, GameBuilds> = {
   'tower-of-fantasy': towerOfFantasy,
   'pokemon-unite': pokemonUnite,
   'titan-quest': titanQuest,
+  'borderlands-2': borderlands2,
 }

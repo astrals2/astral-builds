@@ -506,3 +506,17 @@ describe('Titan Quest', () => {
     expect(tq({ 'mastery-2': 'warfare', main: 'warfare-onslaught', weapon: 'bow' }, { weapon_damage: 100 }).result.metrics.damage).toBeCloseTo(152, 6)
   })
 })
+
+describe('Borderlands 2', () => {
+  const bl2 = (slots: Record<string, string>, inputs = {}) => run('borderlands-2', { character: 'commando', ...slots }, inputs)
+  it('adds the full rank of each skill and reads conditions', () => {
+    expect(bl2({ 'skill-1': 'commando-impact' }).result.metrics).toMatchObject({ gun_output: 120, melee_output: 115 })
+    const all = { 'skill-1': 'commando-impact', 'skill-2': 'commando-metal-storm' }
+    expect(bl2(all).result.metrics.gun_output).toBeCloseTo(100 * 1.2 * 1.6, 6); expect(bl2(all, { kill: false }).result.metrics.gun_output).toBeCloseTo(120, 6)
+    expect(run('borderlands-2', { character: 'mechromancer', 'skill-1': 'mechromancer-close-enough', 'skill-2': 'mechromancer-smaller-lighter-faster', 'skill-3': 'mechromancer-anarchy' }, { anarchy: 400 }).result.metrics.gun_output).toBeCloseTo(100 + 1.75 * 150, 6)
+  })
+  it('opens a tier with five points for each tier above and keeps to the points of the level', () => {
+    expect(errors(bl2({ 'skill-1': 'commando-metal-storm' }))).toEqual(['skill-1']); expect(errors(bl2({ 'skill-1': 'commando-ready', 'skill-2': 'commando-metal-storm' }))).toEqual(['skill-2'])
+    expect(errors(bl2({ 'skill-1': 'commando-impact', 'skill-2': 'commando-ready' }, { level: 9 }))).not.toEqual([]); expect(errors(bl2({ 'skill-1': 'siren-ward' }))).toEqual(['skill-1'])
+  })
+})
