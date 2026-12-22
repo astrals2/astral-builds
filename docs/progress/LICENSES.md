@@ -66,6 +66,7 @@ Game names and game data belong to their publishers. A repository licence covers
 | tom-clancys-the-division-2 | [The Division 2 - Item database](https://github.com/faildruid/division-2-db) | MIT (code and files); game data © Ubisoft | 2026-12-22 |
 | torchlight-ii | [Torchlight-2-Database by Faust404](https://github.com/Faust404/Torchlight-2-Database) | GPL-3.0 (repository). Values are read from the game files; Torchlight II © Runic Games | 2026-12-22 |
 | tower-of-fantasy | [Tower of Fantasy damage tools by apache1123](https://github.com/apache1123/tof-tools) | MIT (code and files); game data © Hotta Studio | 2026-12-22 |
+| ultima-online | [ServUO](https://github.com/ServUO/ServUO/tree/d76bf4443cf76d081ddaf8f57c87ff33749256af/Scripts/Items/Equipment) | GPL-2.0 (repository). Ultima Online © Electronic Arts | 2026-12-22 |
 | wakfu | [WakForge](https://github.com/Tmktahu/WakForge) | MIT (code and files); game data © Ankama | 2026-12-22 |
 | warframe | [WFCD warframe-items](https://github.com/WFCD/warframe-items) | MIT | 2026-12-22 |
 | warframe | [warframe-public-export-plus](https://github.com/calamity-inc/warframe-public-export-plus) | MIT | 2026-12-22 |

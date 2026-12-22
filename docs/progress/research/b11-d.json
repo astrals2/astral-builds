@@ -1,0 +1,93 @@
+{
+  "batch": "b11-d",
+  "date": "2026-12-22",
+  "note": "Bash was denied in this session, so scripts/expansion/get.ts was not run. No files were downloaded and no sizes or checksums were measured. Pages were read with WebFetch and WebSearch only. No recipe was written, because no licensed table with summable numbers was found. wiki.gg was not used. wiki.priston.com.br returned HTTP 403 to page fetch and its robots.txt is a content-signal policy, not a standard robots file, so it was not used.",
+  "games": {
+    "shaiya": {
+      "state": "Researching, no usable source",
+      "sources": [
+        {
+          "name": "7Power/Origin (GitHub)",
+          "url": "https://github.com/7Power/Origin",
+          "format": "C# source tree (src/, Origin.sln); no JSON, CSV or YAML data files in the root listing; src/ not expanded",
+          "licence": "MIT, Copyright (c) 2018 Isac Sund (LICENSE.txt read via raw.githubusercontent.com)",
+          "robots_txt": "not checked (github.com)",
+          "assessment": "Rejected for data. The MIT licence covers the author's code, not Shaiya item data. It is a server emulator, and the README does not say where item or equipment data comes from (client extraction or leak)."
+        },
+        {
+          "name": "kurtekat/shaiya-episode-6 (GitHub)",
+          "url": "https://github.com/kurtekat/shaiya-episode-6",
+          "format": "C++ solution (sdev, sdev-db, sdev-login, shaiya, util); no data files in the root listing",
+          "licence": "not stated (no LICENSE visible in the root listing; listing was truncated)",
+          "robots_txt": "not checked (github.com)",
+          "assessment": "Rejected. No licence visible, and it is server code, not an item dataset."
+        },
+        {
+          "name": "Shaiya Skill and Build Planner (SourceForge)",
+          "url": "https://sourceforge.net/projects/shaiyaplanner/",
+          "format": "program; the page names no data files",
+          "licence": "GPLv2 (stated on the project page)",
+          "robots_txt": "not checked (sourceforge.net)",
+          "assessment": "Rejected for now. Licence is clear, but the page does not name any item or equipment data files or their origin. The Code tab was not read. A later session can open the repository and check whether its data files are the author's own work."
+        },
+        {
+          "name": "Camelot Herald item database download",
+          "url": "https://www.camelotherald.com/article/official-item-database-download",
+          "format": "zip of JSON files (per search snippet)",
+          "licence": "not stated",
+          "robots_txt": "not checked",
+          "assessment": "Rejected. The snippet describes an item database for Dark Age of Camelot, not Shaiya. The page redirects to a malformed URL, so it was not followed further."
+        },
+        {
+          "name": "Shaiya item data in other repositories (search)",
+          "url": null,
+          "format": null,
+          "licence": "none found",
+          "robots_txt": null,
+          "assessment": "No Shaiya repository with item JSON, CSV or YAML and a stated licence was found. A 'shaiya-data' repository was searched for and not found."
+        }
+      ],
+      "recipe": null,
+      "reason": "No Shaiya dataset with a stated licence covering item or equipment numbers was found. The MIT emulator is code only, and the planner's data origin is not stated. Next steps: open the LICENSE and src/ tree of 7Power/Origin and the Code tab of the planner to see whether the data files are the authors' own work, and ask the owner whether data from the client or a leak is excluded (it is, under current policy)."
+    },
+    "priston-tale": {
+      "state": "Researching, no usable source",
+      "sources": [
+        {
+          "name": "Priston Tale Blueprint (itch.io, oepatsim)",
+          "url": "https://oepatsim.itch.io/priston-tale-blueprint",
+          "format": "Godot project; item database said to exist, format not stated; no source link on the page",
+          "licence": "none stated on the page",
+          "robots_txt": "not checked (itch.io)",
+          "assessment": "Rejected. No licence, no source repository, and the item data is said to come from the Brazilian Priston Tale wiki, whose licence is not stated."
+        },
+        {
+          "name": "Priston Tale Brazilian wiki (wiki.priston.com.br)",
+          "url": "https://wiki.priston.com.br/",
+          "format": "wiki pages (HTML), item guide 'Guia dos Itens (Armas, Defesas e Acessórios)' per the itch.io page",
+          "licence": "not verified; page fetch returned HTTP 403",
+          "robots_txt": "content-signal policy (search, ai-input, ai-train), not a standard robots file; no ClaudeBot or Claude-User rule visible, but the signals are not granted for AI use and the page could not be read",
+          "assessment": "Not fetched. The page refused access, and the signal policy does not grant AI input or training. Off limits for this agent."
+        },
+        {
+          "name": "Open-source Priston Tale emulators (search)",
+          "url": null,
+          "format": null,
+          "licence": "none found for a Priston Tale project",
+          "robots_txt": null,
+          "assessment": "Searched for Priston Tale server emulators with items.txt under MIT or similar. None found. Results were for other games (rAthena, Melia, l1j-en, Saga Revised)."
+        },
+        {
+          "name": "Priston Tale fandom wiki (pristontale.fandom.com)",
+          "url": "https://pristontale.fandom.com/wiki/File:Placeholder_other.png",
+          "format": "wiki pages",
+          "licence": "not verified",
+          "robots_txt": "not checked",
+          "assessment": "Not fetched. Fandom wiki content is not a licensed dataset, and its terms were not verified."
+        }
+      ],
+      "recipe": null,
+      "reason": "No Priston Tale dataset with a stated licence and numeric item data was found. The only item database found comes from a wiki with no stated licence, and that wiki refused access. Next steps: search for a Priston Tale project on GitHub with a LICENSE file, and ask the owner whether wiki-derived data may be used."
+    }
+  }
+}

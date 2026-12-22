@@ -1,0 +1,76 @@
+{
+  "batch": "11",
+  "group": "c",
+  "date": "2026-12-22",
+  "games": [
+    {
+      "slug": "elsword",
+      "status": "no_usable_source",
+      "recipe": null,
+      "reason": "No licensed source with item, skill or stat tables was found. Elwiki (elwiki.net) returned HTTP 403 to the fetch tool for robots.txt, Elwiki:About and the licence pages, so its robots rules and content licence could not be read and nothing was collected. Bash was denied in this session, so scripts/expansion/get.ts could not be run.",
+      "candidates": [
+        {
+          "name": "Elwiki (elwiki.net)",
+          "url": "https://elwiki.net/wiki/index.php",
+          "licence": "not verified; the licence page was not reachable",
+          "contains_numbers": "yes, per its own description (multilingual game database); not read",
+          "decision": "excluded: robots.txt and About page returned HTTP 403 to the fetch tool, so robots and terms could not be confirmed"
+        },
+        {
+          "name": "Elsword datamine repositories (GitHub search)",
+          "url": "https://github.com/ddoapps/data",
+          "licence": "not applicable",
+          "contains_numbers": "no Elsword repository was found by search; results were for other games",
+          "decision": "excluded: no Elsword data repository with a licence was found"
+        }
+      ]
+    },
+    {
+      "slug": "dragon-nest",
+      "status": "no_usable_source",
+      "recipe": null,
+      "reason": "Only tools that read the game's DNT/PAK files were found, not published item or skill tables. The tools' licences cover their code, not the game's extracted data, which belongs to the publisher. Bash was denied, so no download was run.",
+      "candidates": [
+        {
+          "name": "ben-lei/dn-tools",
+          "url": "https://github.com/ben-lei/dn-tools",
+          "licence": "MIT (LICENSE file present)",
+          "contains_numbers": "no data files visible: folders common, dnt, pak hold Java source and pom.xml; dnss.ini not read",
+          "decision": "excluded: code only, no committed item or skill table verified"
+        },
+        {
+          "name": "veirt/dnutils",
+          "url": "https://github.com/veirt/dnutils",
+          "licence": "GPL-3.0",
+          "contains_numbers": "no data files visible at top level (Rust code, scripts/, src/bin/ not expanded)",
+          "decision": "excluded: code only, no data table verified"
+        },
+        {
+          "name": "spacem/dngearsim",
+          "url": "https://github.com/spacem/dngearsim",
+          "licence": "none shown on the repository page",
+          "contains_numbers": "README says game data is hosted separately on Firebase, not in the repo",
+          "decision": "excluded: no licence and no data in the repository"
+        },
+        {
+          "name": "Dragon Nest Fandom wiki",
+          "url": "https://dragonnest.fandom.com/",
+          "licence": "not verified",
+          "contains_numbers": "yes, per its topic; not read",
+          "decision": "excluded: robots.txt returned HTTP 403 to the fetch tool, so robots and terms could not be confirmed"
+        }
+      ]
+    }
+  ],
+  "robots_and_terms": {
+    "elwiki.net": "robots.txt and Elwiki:About returned HTTP 403 to the fetch tool. No terms confirmed.",
+    "dragonnest.fandom.com": "robots.txt returned HTTP 403 to the fetch tool. No terms confirmed.",
+    "github.com": "Repository pages read only through the fetch tool. No tree or raw file was downloaded.",
+    "wiki.gg": "not fetched (off limits)."
+  },
+  "next_steps": [
+    "Allow Bash, so scripts/expansion/get.ts can run and the dn-tools dnt/ and common/ folders can be listed in full.",
+    "Ask the owner whether Elwiki and Dragon Nest Fandom may be read by automated clients; both refused the fetch tool.",
+    "Check the dn-tools LICENSE and whether committed data exists. Even under MIT, game-extracted tables need a clear right to publish; decide that before use."
+  ]
+}

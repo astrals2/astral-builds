@@ -566,62 +566,65 @@
  {
   "slug": "dragon-nest",
   "name": "Dragon Nest",
-  "state": "Pending",
-  "reason": "No source checked yet."
+  "state": "Researching",
+  "reason": "Repositories found are tools (dn-tools MIT, dnutils GPL-3.0) with no data tables seen; Fandom answered 403.",
+  "attempts": 1
  },
  {
   "slug": "elsword",
   "name": "Elsword",
-  "state": "Pending",
-  "reason": "No source checked yet."
+  "state": "Researching",
+  "reason": "Elwiki answered 403 for robots.txt and licence pages; no licensed data repository found.",
+  "attempts": 1
  },
  {
   "slug": "shaiya",
   "name": "Shaiya",
-  "state": "Pending",
-  "reason": "No source checked yet."
+  "state": "Researching",
+  "reason": "7Power/Origin (MIT) does not state the origin of its item data; its src/ and the GPLv2 skill planner were not opened.",
+  "attempts": 1
  },
  {
   "slug": "priston-tale",
   "name": "Priston Tale",
-  "state": "Pending",
-  "reason": "No source checked yet."
+  "state": "Researching",
+  "reason": "Only item database found (itch.io blueprint) has no licence and copies wiki.priston.com.br, which answered 403.",
+  "attempts": 1
  },
  {
   "slug": "knight-online",
   "name": "Knight Online",
-  "state": "Pending",
-  "reason": "No source checked yet."
+  "state": "Researching",
+  "reason": "Open-KO answered HTTP 451; KOServer and fan sites have no licence.",
+  "attempts": 1
  },
  {
   "slug": "metin2",
   "name": "Metin2",
-  "state": "Pending",
-  "reason": "No source checked yet."
+  "state": "Researching",
+  "reason": "Gameforge wiki states no licence; no licensed item table found.",
+  "attempts": 1
  },
  {
   "slug": "tarisland",
   "name": "Tarisland",
-  "state": "Pending",
-  "reason": "No source checked yet."
+  "state": "Researching",
+  "reason": "No datamine, fan wiki or open data export found.",
+  "attempts": 1
  },
  {
   "slug": "blue-protocol",
   "name": "Blue Protocol",
-  "state": "Pending",
-  "reason": "No source checked yet."
- },
- {
-  "slug": "ultima-online",
-  "name": "Ultima Online",
-  "state": "Pending",
-  "reason": "No source checked yet."
+  "state": "Researching",
+  "reason": "No datamine, fan wiki or open data export found.",
+  "attempts": 1
  },
  {
   "slug": "phantasy-star-online-2",
   "name": "Phantasy Star Online 2",
-  "state": "Pending",
-  "reason": "No source checked yet."
+  "state": "Researching",
+  "reason": "No repository with a licensed item table found; Fandom robots.txt answered 403.",
+  "attempts": 1
  },
  {
   "slug": "crowfall",

@@ -727,6 +727,17 @@
   "notes": "Damage buffs typed in by the author of the tool. Some entries carry no buff because the author has not modelled it yet."
  },
  {
+  "game": "ultima-online",
+  "id": "servuo",
+  "name": "ServUO",
+  "url": "https://github.com/ServUO/ServUO/tree/d76bf4443cf76d081ddaf8f57c87ff33749256af/Scripts/Items/Equipment",
+  "type": "public_dataset",
+  "licence": "GPL-2.0 (repository). Ultima Online © Electronic Arts",
+  "reliability": "medium",
+  "verifiedAt": "2026-12-22",
+  "notes": "Item classes of an open-source server emulator at commit d76bf4443c. They are not official game files."
+ },
+ {
   "game": "wakfu",
   "id": "wakforge",
   "name": "WakForge",

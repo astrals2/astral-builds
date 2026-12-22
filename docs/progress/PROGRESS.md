@@ -1,11 +1,11 @@
 # Progress
 
-- Games with builds: 62
-- Builds: 15536
-- Games in the catalogue: 116
-- Waiting: 484
+- Games with builds: 63
+- Builds: 15551
+- Games in the catalogue: 117
+- Waiting: 483
 - Blocked: 2
-- Last commit: 8e5d5d4
+- Last commit: d2affa2
 
 ## Builds per game
 
@@ -65,6 +65,7 @@
 - tom-clancys-the-division-2: 91
 - torchlight-ii: 93
 - tower-of-fantasy: 240
+- ultima-online: 15
 - wakfu: 150
 - warframe: 577
 - world-of-warcraft-classic: 240

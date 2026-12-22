@@ -1,0 +1,100 @@
+{
+  "batch": "b11-a",
+  "date": "2026-12-22",
+  "note": "Bash was denied in this run, so scripts/expansion/get.ts was not run and nothing was downloaded to .cache/research. Sizes are null. Findings come from WebFetch (raw GitHub URLs and repo pages) and WebSearch only. No src/games/recipes/<slug>.json was written: the UO sources are C# source files, which recipe.ts does not read (json, csv, yaml only). wiki.gg was not used. Where a site returned HTTP 403, 404 or 451 it was not worked around.",
+  "games": {
+    "ultima-online": {
+      "status": "licensed open emulators found; data is C# code, not a table; no recipe",
+      "licences": {
+        "ServUO": { "repo": "https://github.com/ServUO/ServUO", "licence": "GPL-2.0 (LICENSE at https://raw.githubusercontent.com/ServUO/ServUO/master/LICENSE)", "branch_seen": "pub57" },
+        "ModernUO": { "repo": "https://github.com/modernuo/ModernUO", "licence": "GPL-3.0 (LICENSE at https://raw.githubusercontent.com/modernuo/ModernUO/main/LICENSE)" },
+        "RunUO": { "repo": "https://github.com/runuo/runuo", "licence": "GPL-2.0 with 'any later version' wording (LICENSE at https://raw.githubusercontent.com/runuo/runuo/master/LICENSE)" }
+      },
+      "data_locations": {
+        "ServUO_weapons": "https://raw.githubusercontent.com/ServUO/ServUO/pub57/Scripts/Items/Equipment/Weapons/Katana.cs (folder: https://github.com/ServUO/ServUO/tree/pub57/Scripts/Items/Equipment/Weapons)",
+        "ServUO_armour": "https://raw.githubusercontent.com/ServUO/ServUO/pub57/Scripts/Items/Equipment/Armor/ChainChest.cs (folder: https://github.com/ServUO/ServUO/tree/pub57/Scripts/Items/Equipment/Armor)",
+        "ModernUO_weapons": "https://raw.githubusercontent.com/modernuo/ModernUO/main/Projects/UOContent/Items/Weapons/Swords/Katana.cs",
+        "ModernUO_armour": "https://raw.githubusercontent.com/modernuo/ModernUO/main/Projects/UOContent/Items/Armor/Chain/ChainChest.cs (folder: https://github.com/modernuo/ModernUO/tree/main/Projects/UOContent/Items/Armor)",
+        "RunUO_weapons": "https://raw.githubusercontent.com/runuo/runuo/master/Scripts/Items/Weapons/Swords/Katana.cs (folder: https://github.com/runuo/runuo/tree/master/Scripts/Items/Weapons)",
+        "RunUO_armour": "https://raw.githubusercontent.com/runuo/runuo/master/Scripts/Items/Armor/Chain/ChainChest.cs (folder: https://github.com/runuo/runuo/tree/master/Scripts/Items/Armor)"
+      },
+      "values_confirmed": {
+        "katana_ServUO_pub57": { "AosMinDamage": 10, "AosMaxDamage": 14, "OldMinDamage": 5, "OldMaxDamage": 26, "AosSpeed": 46, "MlSpeed": 2.5, "OldSpeed": 58, "InitMinHits": 31, "InitMaxHits": 90, "Weight": 6.0 },
+        "katana_ModernUO_main": { "AosMinDamage": 11, "AosMaxDamage": 13, "AosSpeed": 46, "OldMinDamage": 5, "OldMaxDamage": 26, "OldSpeed": 58, "InitMinHits": 31, "InitMaxHits": 90 },
+        "katana_RunUO_master": { "AosMinDamage": 11, "AosMaxDamage": 13, "AosSpeed": 46, "OldMinDamage": 5, "OldMaxDamage": 26, "OldSpeed": 58, "Weight": 6.0 },
+        "chainchest_ServUO_pub57": { "ArmorBase": 28, "BasePhysicalResistance": 4, "BaseFireResistance": 4, "BaseColdResistance": 4, "BasePoisonResistance": 1, "BaseEnergyResistance": 2, "InitMinHits": 45, "InitMaxHits": 60, "AosStrReq": 60, "OldStrReq": 20, "OldDexBonus": -5, "Weight": 7.0 },
+        "chainchest_ModernUO_main": { "ArmorBase": 28, "BasePhysicalResistance": 4, "InitMinHits": 45, "AosStrReq": 60, "DefaultWeight": 7.0 },
+        "chainchest_RunUO_master": { "ArmorBase": 28 }
+      },
+      "discrepancy": "ServUO and ModernUO differ on Katana AosMinDamage/AosMaxDamage (10-14 vs 11-13). The three emulators are forks with different tuning, so one must be chosen per adapter and the choice stated in provenance. ServUO's ChainChest numbers match ModernUO's on the fields both show.",
+      "provenance_caveat": "The licences cover each project's authored code. The numbers are literal constants in code. Whether the numbers themselves are covered by the GPL is not established; they originate from the original Ultima Online by Electronic Arts / Origin and were re-entered by the emulator teams. Class should be community reverse-engineered, not official.",
+      "not_confirmed": "Only Katana and ChainChest were read. Other weapon and armour files were not opened. Weight and layer values for armour were not all checked. RunUO's Katana Weight 6.0 was confirmed in its constructor text, and ServUO's pub57 Weight 6.0 in the same way.",
+      "recipe": null,
+      "recipe_reason": "C# source, and recipe.ts supports json, csv and yaml only. An export step, which needs Bash, would be needed first."
+    },
+    "metin2": {
+      "status": "blocked, no licensed table source found",
+      "candidates": [
+        {
+          "name": "metin2-dev wiki, Item proto page",
+          "url": "https://metin2-dev.github.io/wiki-beta/pages/Topics/Formats/Protos/Item.html",
+          "licence": "not stated on the page. Footer reads only '© Copyright 2018-2023'. The Licensing page linked in navigation returned HTTP 404 and could not be read.",
+          "problem": "Format description only. No item records or numbers on the page."
+        },
+        {
+          "name": "Metin2 official English wiki (en-wiki.metin2.gameforge.com)",
+          "url": "https://en-wiki.metin2.gameforge.com/index.php/Bonuses",
+          "licence": "none stated. Footer shows 'Privacy policy', 'About Metin2 Wiki', 'Disclaimers' only. The Disclaimers page returned HTTP 404.",
+          "problem": "Operated by Gameforge, a publisher. No CC licence and no reuse grant visible, so treated as all rights reserved. Not collected. Its robots.txt returned HTTP 404 and a third-party Metin2 wiki returned HTTP 403, so neither was crawled."
+        },
+        {
+          "name": "Gameforge guide pages (gameforge.com/en-GB/games/metin2-*)",
+          "problem": "Promotional pages from the publisher with no licence. Not collected."
+        },
+        {
+          "name": "Open-source Metin2 tooling (LibLyketo, ycm2.api, mt2-cms, Metin2Client)",
+          "problem": "Tools or client code, not item data. Licences found for mt2-cms are MIT but cover the CMS only. No licence seen for the item_proto contents. Item protos are part of the proprietary client and server data."
+        }
+      ],
+      "next_step": "Ask the owner whether to request permission from Gameforge, or look for a Metin2 data project whose licence explicitly covers item data."
+    },
+    "knight-online": {
+      "status": "blocked, no licensed data source found",
+      "candidates": [
+        {
+          "name": "Open-KO/KnightOnline",
+          "url": "https://github.com/Open-KO/KnightOnline",
+          "licence": "a License section exists, type not confirmed",
+          "problem": "Returned HTTP 451 (unavailable for legal reasons) to WebFetch. Not worked around. Not collected."
+        },
+        {
+          "name": "RBACS/KOServer",
+          "url": "https://github.com/RBACS/KOServer",
+          "licence": "none named on the page",
+          "problem": "Server emulator with no licence, so its code and any data are unlicensed. No item table visible in the top-level listing. Not collected."
+        },
+        {
+          "name": "r1errico/koserver",
+          "url": "https://github.com/r1errico/koserver",
+          "problem": "Returned HTTP 404. Not collected."
+        },
+        {
+          "name": "kingofknight.com item encyclopedia",
+          "url": "https://kingofknight.com/resources.html",
+          "licence": "not stated",
+          "problem": "Fan site with no licence. Not collected."
+        },
+        {
+          "name": "Knight Online Fandom wiki",
+          "problem": "No wiki URL or licence found in search. Fandom robots.txt has returned HTTP 403 to WebFetch in earlier batches, so it is not crawled."
+        },
+        {
+          "name": "Knight Online Source on SourceForge (kosource, version 1534)",
+          "problem": "No licence stated in search results. Not downloaded."
+        }
+      ],
+      "next_step": "Ask the owner whether a permission request to MGame or the Open-KO maintainers is worthwhile, or find a project whose licence states that it covers item data."
+    }
+  },
+  "recipes_written": []
+}

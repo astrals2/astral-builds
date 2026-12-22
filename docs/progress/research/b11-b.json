@@ -1,0 +1,78 @@
+{
+  "batch": "b11-b",
+  "date": "2026-12-22",
+  "status": "no licensed table source found for phantasy-star-online-2, blue-protocol or tarisland; no downloads, no recipes written",
+  "blocker_note": "Bash was denied in this session, so scripts/expansion/get.ts could not be run. Research used WebSearch and WebFetch only. No file was downloaded and no numbers were confirmed from a raw file. wiki.gg was not used.",
+  "robots": {
+    "github.com/topics/pso2ngs": "page read, no robots restriction seen for topic pages; raw files would fall under Disallow: /*/raw/ and were not fetched",
+    "phantasystar.fandom.com/robots.txt": "HTTP 403 to WebFetch. Not worked around. Fandom wikis are not collected in this batch.",
+    "wikiwiki.jp (PSO2NGS wiki)": "robots and licence not read; not collected"
+  },
+  "games": {
+    "phantasy-star-online-2": {
+      "verdict": "no usable licensed source",
+      "searched": "GitHub topic pso2ngs; general web searches for a PSO2 New Genesis weapon or item dataset with an open licence (MIT, CC0, CC BY).",
+      "candidates_rejected": [
+        {
+          "name": "GitHub topic pso2ngs",
+          "url": "https://github.com/topics/pso2ngs",
+          "reason": "Of 20 repositories listed, none states a licence on the topic page, and none is described as an item or weapon table. Repos such as NgsPacker and PhotonBlue unpack or index PSO2 game data, so their outputs belong to SEGA. Excluded."
+        },
+        {
+          "name": "ngs-augment-calc",
+          "url": "https://github.com/topics/ngs-augment-calc",
+          "reason": "The topic page links to no repository, so no licence or data files could be checked. Excluded."
+        },
+        {
+          "name": "Phantasy Star Wiki (Fandom)",
+          "url": "https://phantasystar.fandom.com/wiki/Phantasy_Star_Online_2",
+          "reason": "Fandom robots.txt returned HTTP 403. Not collected."
+        },
+        {
+          "name": "PSO2NGS 攻略Wiki (wikiwiki.jp) and Visiphone wiki",
+          "reason": "Volunteer fan wikis. No licence was confirmed in search results and the terms were not read. Excluded."
+        },
+        {
+          "name": "SEGA PSO2 New Genesis EULA",
+          "url": "https://cdn1.epicgames.com/eulatracking-download/phantasystaronline2/en/v1/r1/07096e6745f2ec70e55eed681a0aa50c.pdf",
+          "reason": "Grants a personal, non-commercial use licence for the client. It does not cover data taken from the game. Not a data licence."
+        }
+      ],
+      "recipe": null,
+      "recipe_reason": "No licensed table source."
+    },
+    "blue-protocol": {
+      "verdict": "no usable licensed source",
+      "searched": "GitHub datamine and general web searches for Blue Protocol or Star Resonance item data under an open licence.",
+      "candidates_rejected": [
+        {
+          "name": "Blue Protocol / Star Resonance datamine search",
+          "reason": "No GitHub repository or datamine found in results. Results were store pages and news only."
+        },
+        {
+          "name": "Blue Protocol wiki search",
+          "reason": "No Blue Protocol wiki or equipment database found in results. Excluded."
+        }
+      ],
+      "recipe": null,
+      "recipe_reason": "No licensed table source was found."
+    },
+    "tarisland": {
+      "verdict": "no usable licensed source",
+      "searched": "GitHub and web searches for a Tarisland equipment dataset or fan wiki with an open licence.",
+      "candidates_rejected": [
+        {
+          "name": "Tarisland wiki search",
+          "reason": "No dedicated fan wiki or open data export found. Only the Wikipedia article and guide sites (BlueStacks, Pocket Gamer, Millenium, mein-mmo, wotpack.ru). Guide sites are prose, not item tables, and carry no open licence. Excluded."
+        },
+        {
+          "name": "GitHub search for Tarisland data",
+          "reason": "No Tarisland repository found in results."
+        }
+      ],
+      "recipe": null,
+      "recipe_reason": "No licensed table source was found."
+    }
+  },
+  "recipes_written": []
+}

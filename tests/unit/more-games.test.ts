@@ -727,6 +727,31 @@ describe('MU Online', () => {
   })
 })
 
+describe('Ultima Online', () => {
+  const file = (name: string, parent: string, body = '') => ({ name, code: `public class ${name} : ${parent} {\n [Constructable]\n public ${name}() : base(1) { }\n ${body} }` })
+  const prop = (n: string, v: string) => `public override int ${n} { get { return ${v}; } }\n`
+  it('reads weapons and armour from the C# classes', async () => {
+    const { uoItems } = await import('../../scripts/ingest/sources/ultima-online')
+    const items = uoItems([
+      file('Katana', 'BaseSword', prop('AosMinDamage', '10') + prop('AosMaxDamage', '14') + 'public override float MlSpeed { get { return 2.50f; } }'),
+      file('Kryss', 'BaseSword', prop('AosMinDamage', '10') + prop('AosMaxDamage', '12') + 'public override float MlSpeed { get { return 2.0f; } }\npublic override SkillName DefSkill { get { return SkillName.Fencing; } }'),
+      file('PlateChest', 'BaseArmor', prop('BasePhysicalResistance', '5')),
+      file('WoodlandArms', 'BaseArmor', 'public override Race RequiredRace { get { return Race.Elf; } }'),
+      file('HeaterShield', 'BaseShield'),
+      file('FemalePlateChest', 'BaseArmor', prop('BasePhysicalResistance', '5') + 'public override bool AllowMaleWearer\n        {\n            get\n            {\n                return false;\n            }\n        }'),
+    ], 'u').filter((i) => i.kind !== 'skill')
+    expect(items.map((i) => [i.kind, i.name, i.stats, i.data!.classes])).toEqual([
+      ['weapon', 'Katana', { damage_min: 10, damage_max: 14, swing_seconds: 2.5 }, ['swordsmanship']],
+      ['weapon', 'Kryss', { damage_min: 10, damage_max: 12, swing_seconds: 2 }, ['fencing']],
+      ['chest', 'Plate Chest', { physical: 5 }, ['swordsmanship', 'fencing', 'mace-fighting', 'archery']],
+    ])
+  })
+  it('publishes builds for all five weapon skills', () => {
+    const builds = JSON.parse(readFileSync('data/builds/ultima-online.json', 'utf8')) as { config: { slots: Record<string, string> } }[]
+    expect(new Set(builds.map((b) => b.config.slots.class)).size).toBe(5)
+  })
+})
+
 describe('Demon’s Souls', () => {
   it('reads plain tables and script tables', async () => {
     const { tableRows, demonsSoulsItem } = await import('../../scripts/ingest/sources/demons-souls')

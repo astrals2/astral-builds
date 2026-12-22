@@ -535,5 +535,54 @@
   "state": "Researching",
   "reason": "No datamine with an explicit licence found; 101universe Fandom robots.txt answers 403.",
   "attempts": 2
+ },
+ "ultima-online": {
+  "state": "Completed",
+  "reason": "15 weapon skill builds from ServUO item classes (GPL-2.0)."
+ },
+ "dragon-nest": {
+  "state": "Researching",
+  "reason": "Repositories found are tools (dn-tools MIT, dnutils GPL-3.0) with no data tables seen; Fandom answered 403.",
+  "attempts": 1
+ },
+ "elsword": {
+  "state": "Researching",
+  "reason": "Elwiki answered 403 for robots.txt and licence pages; no licensed data repository found.",
+  "attempts": 1
+ },
+ "shaiya": {
+  "state": "Researching",
+  "reason": "7Power/Origin (MIT) does not state the origin of its item data; its src/ and the GPLv2 skill planner were not opened.",
+  "attempts": 1
+ },
+ "priston-tale": {
+  "state": "Researching",
+  "reason": "Only item database found (itch.io blueprint) has no licence and copies wiki.priston.com.br, which answered 403.",
+  "attempts": 1
+ },
+ "knight-online": {
+  "state": "Researching",
+  "reason": "Open-KO answered HTTP 451; KOServer and fan sites have no licence.",
+  "attempts": 1
+ },
+ "metin2": {
+  "state": "Researching",
+  "reason": "Gameforge wiki states no licence; no licensed item table found.",
+  "attempts": 1
+ },
+ "tarisland": {
+  "state": "Researching",
+  "reason": "No datamine, fan wiki or open data export found.",
+  "attempts": 1
+ },
+ "blue-protocol": {
+  "state": "Researching",
+  "reason": "No datamine, fan wiki or open data export found.",
+  "attempts": 1
+ },
+ "phantasy-star-online-2": {
+  "state": "Researching",
+  "reason": "No repository with a licensed item table found; Fandom robots.txt answered 403.",
+  "attempts": 1
  }
 }
