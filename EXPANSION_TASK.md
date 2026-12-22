@@ -8,8 +8,8 @@ Passar de 51 para 300 jogos com builds (mínimo 200), aproveitando a fila de 521
 
 ## Como trabalhar
 
-- Lotes de 10 jogos.
-- Até quatro subagentes Haiku simultâneos.
+- Lotes de 20 jogos.
+- Até oito subagentes Haiku simultâneos.
 - Primeiro, 10 a 30 builds úteis e verificáveis por jogo. Profundidade vem depois.
 - Priorize importadores genéricos, scripts assíncronos e cache. Reutilize o que existe.
 - Busque fontes alternativas legítimas antes de desistir de um jogo.

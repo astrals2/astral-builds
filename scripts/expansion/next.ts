@@ -16,7 +16,7 @@ if (current && process.argv.includes('--close')) {
   queue = queue.map((g) => ({ ...g, ...closed.queue[g.slug] }))
   current = closed.batch
 }
-const batch = nextBatch(queue, current)
+const batch = nextBatch(queue, current, 20)
 save('BATCH.json', batch)
 console.log(`batch ${batch.number}`)
 for (const slug of batch.games) { const g = queue.find((x) => x.slug === slug)!; console.log(`${slug}\t${g.state}`) }
