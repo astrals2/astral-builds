@@ -367,6 +367,31 @@ describe('Destiny 2', () => {
     expect(destiny2.calculate(c).metrics.stat_class).toBe(110)
     expect(destiny2.validate(c).some((i) => /fragment/i.test(i.message))).toBe(true)
   })
+  it('offers every class and subclass a choice for each ability', () => {
+    for (const cls of ['Titan', 'Hunter', 'Warlock']) for (const subclass of ['Prismatic', 'Solar', 'Arc', 'Void', 'Stasis', 'Strand']) {
+      const c = ctx(destiny2, {}, { class: cls, subclass })
+      for (const id of ['super', 'class-ability', 'movement', 'melee', 'grenade']) {
+        const slot = destiny2.slots.find((s) => s.id === id)!
+        expect(items.filter((i) => slot.kinds.includes(i.kind) && destiny2.accepts!(c, slot, i)).length, `${cls} ${subclass} ${id}`).toBeGreaterThan(0)
+      }
+    }
+  })
+  it('keeps abilities to the classes and subclasses that have them', () => {
+    const errors = (slots: Record<string, string>, inputs: Record<string, string>) => destiny2.validate(ctx(destiny2, slots, inputs)).filter((i) => i.level === 'error').map((i) => i.slot)
+    expect(errors({ grenade: 'storm-grenade' }, { class: 'Titan', subclass: 'Arc' })).toEqual([])
+    expect(errors({ grenade: 'storm-grenade' }, { class: 'Warlock', subclass: 'Prismatic' })).toEqual([])
+    expect(errors({ grenade: 'storm-grenade' }, { class: 'Titan', subclass: 'Prismatic' })).toEqual(['grenade'])
+    expect(errors({ melee: 'thunderclap' }, { class: 'Hunter', subclass: 'Arc' })).toEqual(['melee'])
+  })
+  it('adds stat mods, and allows the same one on several pieces', () => {
+    const c = ctx(destiny2, { 'stat-mod-1': 'grenade-mod', 'stat-mod-2': 'grenade-mod', 'stat-mod-3': 'minor-super-mod' }, { stat_grenade: 70, stat_super: 70 })
+    expect(destiny2.validate(c)).toEqual([])
+    expect(destiny2.calculate(c).metrics).toMatchObject({ stat_grenade: 90, stat_super: 75 })
+  })
+  it('counts equipped pieces whose text names the focus', () => {
+    const count = (focus: string) => destiny2.calculate(ctx(destiny2, { grenade: 'storm-grenade', 'stat-mod-1': 'grenade-mod' }, { class: 'Warlock', subclass: 'Arc', focus })).metrics.focus_matches
+    expect([count('none'), count('grenade'), count('melee')]).toEqual([0, 1, 0])
+  })
   it('offers Prismatic aspects to every class', () => {
     for (const c of ['Titan', 'Hunter', 'Warlock']) expect(items.filter((i) => i.kind === 'aspect' && i.data?.element === 'Prismatic' && i.data.cls === c).length, c).toBeGreaterThanOrEqual(2)
   })

@@ -8,6 +8,7 @@ const CLASS = ['Titan', 'Hunter', 'Warlock']
 const BUCKET: Record<number, string> = { 1498876634: 'kinetic', 2465295065: 'energy', 953998645: 'power', 3448274439: 'helmet', 3551918588: 'gauntlets', 14239492: 'chest', 20886954: 'legs', 1585787867: 'class-item' }
 const DAMAGE: Record<number, string> = { 1: 'Kinetic', 2: 'Arc', 3: 'Solar', 4: 'Void', 6: 'Stasis', 7: 'Strand' }
 const AMMO = ['', 'Primary', 'Special', 'Heavy']
+const ABILITY: Record<string, string> = { class_abilities: 'class-ability', movement: 'movement', melee: 'melee', grenades: 'grenade' }
 const root = 'https://www.bungie.net'
 
 export async function destiny2(): Promise<GameDataset> {
@@ -21,6 +22,20 @@ export async function destiny2(): Promise<GameDataset> {
   for (const d of Object.values(defs) as Any[]) {
     const name = d.displayProperties?.name as string
     if (!name || d.redacted) continue
+    const [, owner, school, group] = /^(titan|hunter|warlock|shared)\.(prism|solar|arc|void|stasis|strand)\.(\w+)$/.exec(d.plug?.plugCategoryIdentifier ?? '') ?? []
+    if (owner && ABILITY[group!]) {
+      // One entry per ability, listing every class and subclass that can use it.
+      const kind = ABILITY[group!]!, old = items.get(`${kind}|${name}`), element = school === 'prism' ? 'Prismatic' : school![0]!.toUpperCase() + school!.slice(1)
+      const uses = [...new Set([...((old?.data?.uses as string[] | undefined) ?? []), ...CLASS.filter((c) => owner === 'shared' || c.toLowerCase() === owner).map((c) => `${c} ${element}`)])].sort()
+      put({ id: slugify(name), kind, name, stats: {}, effects: [clean(d.displayProperties.description, 700)].filter(Boolean), tags: [...new Set(uses.map((u) => u.split(' ')[1]!))], data: { hash: d.hash, uses } })
+      continue
+    }
+    if (d.plug?.plugCategoryIdentifier === 'enhancements.v2_general') {
+      const gives = (d.investmentStats ?? []).map((s: Any) => [statName(s.statTypeHash), s.value]).filter(([n]: Any) => n && !/Cost/.test(n))
+      // Old copies of these mods are still listed, with a cost and no stat.
+      if (gives.length === 1) put({ id: slugify(name), kind: 'stat-mod', name, stats: { [`stat_${slugify(gives[0][0])}`]: gives[0][1], energy: d.plug.energyCost?.energyCost ?? 0 }, effects: [], tags: [], data: { hash: d.hash } })
+      continue
+    }
     const type = String(d.itemTypeDisplayName ?? ''), slot = BUCKET[d.inventory?.bucketTypeHash], exotic = d.inventory?.tierType === 6
     if (exotic && slot && (d.itemType === 3 || d.itemType === 2)) {
       const intrinsic = (d.sockets?.socketEntries ?? []).map((s: Any) => defs[s.singleInitialItemHash]).find((p: Any) => p && (p.itemTypeDisplayName === 'Intrinsic' || /intrinsic/i.test(p.plug?.plugCategoryIdentifier ?? '')))
@@ -48,6 +63,6 @@ export async function destiny2(): Promise<GameDataset> {
   }
   return {
     game: 'destiny-2', version: `Manifest ${manifest.version}`, generatedAt: today(), items: [...items.values()], aux: {},
-    sources: [{ id: 'bungie-manifest', name: 'Bungie.net Destiny 2 manifest', url: 'https://bungie-net.github.io/', type: 'official_api', licence: 'Bungie.net API terms of use', reliability: 'high', verifiedAt: today(), notes: 'Official definitions. Exotic gear, supers, aspects and fragments only.' }],
+    sources: [{ id: 'bungie-manifest', name: 'Bungie.net Destiny 2 manifest', url: 'https://bungie-net.github.io/', type: 'official_api', licence: 'Bungie.net API terms of use', reliability: 'high', verifiedAt: today(), notes: 'Official definitions. Exotic gear, abilities, aspects, fragments and armour stat mods.' }],
   }
 }

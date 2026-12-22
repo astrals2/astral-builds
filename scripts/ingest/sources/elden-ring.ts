@@ -17,7 +17,8 @@ const STATUS_FIELDS = { vigor: 'LifeForce', mind: 'Willpower', endurance: 'Endur
 /** The part of an equipment effect that is always active, in numbers. Anything with a condition is left out. */
 function passive(rows: (Row | undefined)[]) {
   const out: Any = {}
-  const times = (key: string, v: number) => { if (v !== 1) out[key] = round((out[key] ?? 1) * v, 6) }
+  // A multiplier of 0 is an unset field in these tables, not "none at all".
+  const times = (key: string, v: number) => { if (v > 0 && v !== 1) out[key] = round((out[key] ?? 1) * v, 6) }
   for (const e of rows) {
     if (!e || !['0', '71'].includes(e.stateInfo!) || e.conditionHp !== '-1' || e.conditionHpRate !== '-1' || e.invocationConditionsStateChange1 !== '0') continue
     const kinds = [e.magicSubCategoryChange1, e.magicSubCategoryChange2, e.magicSubCategoryChange3].filter((k) => k !== '0'), attack = Number(e.physicsAttackRate)
@@ -31,7 +32,7 @@ function passive(rows: (Row | undefined)[]) {
     times('hp', Number(e.maxHpRate)); times('load', Number(e.equipWeightChangeRate)); times('poise', Number(e.toughnessDamageCutRate)); times('attack_physical', Number(e.physicsAttackPowerRate))
     for (const [t, f] of Object.entries(ELEMENTS)) {
       const v = Number(e[`${f}DamageCutRate`]) * Number(e[`defEnemyDmgCorrectRate_${PVE[t as 'fire']}`])
-      if (v !== 1) (out.taken ??= {})[t] = round((out.taken[t] ?? 1) * v, 6)
+      if (v > 0 && v !== 1) (out.taken ??= {})[t] = round((out.taken[t] ?? 1) * v, 6)
     }
   }
   return out
