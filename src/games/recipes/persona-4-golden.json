@@ -1,0 +1,71 @@
+{
+  "slug": "persona-4-golden",
+  "name": "Persona 4 Golden",
+  "section": "Tactics and CRPGs",
+  "source": {
+    "name": "megaten-fusion-tool, Persona 4 Golden demon data (src/app/p4/data/golden-demon-data.json)",
+    "url": "https://github.com/aqiu384/megaten-fusion-tool",
+    "licence": "The Unlicense, public domain dedication (https://github.com/aqiu384/megaten-fusion-tool/blob/master/LICENSE.md). Persona 4 Golden is the property of Atlus and SEGA.",
+    "reliability": "medium",
+    "notes": "Data file of a community fusion tool, read from the raw repository file. Not checked against the game. The file does not state the game version."
+  },
+  "stats": {
+    "strength": "Strength",
+    "magic": "Magic",
+    "endurance": "Endurance",
+    "agility": "Agility",
+    "luck": "Luck"
+  },
+  "tables": [
+    {
+      "kind": "arcana",
+      "label": "Arcana",
+      "url": "https://raw.githubusercontent.com/aqiu384/megaten-fusion-tool/master/src/app/p4/data/golden-demon-data.json",
+      "format": "json",
+      "id": "race",
+      "name": "race",
+      "stats": {}
+    },
+    {
+      "kind": "persona",
+      "label": "Personas",
+      "url": "https://raw.githubusercontent.com/aqiu384/megaten-fusion-tool/master/src/app/p4/data/golden-demon-data.json",
+      "format": "json",
+      "id": "key",
+      "name": "key",
+      "stats": {
+        "strength": "stats.0",
+        "magic": "stats.1",
+        "endurance": "stats.2",
+        "agility": "stats.3",
+        "luck": "stats.4"
+      },
+      "classes": "race",
+      "effects": [
+        "skills"
+      ]
+    }
+  ],
+  "slots": [
+    {
+      "id": "arcana",
+      "label": "Arcana",
+      "kind": "arcana",
+      "required": true
+    },
+    {
+      "id": "persona",
+      "label": "Persona",
+      "kind": "persona",
+      "required": true
+    }
+  ],
+  "subject": "arcana",
+  "limitations": [
+    "A build is one Persona of one arcana, with the skills it learns on its own. It is not a party or a stock of Personas.",
+    "Only the five base stats are compared. Skills, inherited skills, resistances, fusion recipes and Social Link bonuses are not scored.",
+    "Base stats differ with base level, so a higher-level Persona usually ranks first. Level is not adjusted for.",
+    "Story, downloadable and otherwise locked Personas are not marked or removed.",
+    "The source does not state the game version. The order of the stats was checked against one Persona 4 Golden entry only."
+  ]
+}
