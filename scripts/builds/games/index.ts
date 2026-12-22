@@ -21,6 +21,8 @@ import { pathOfExile2 } from './path-of-exile-2'
 import { diablo3 } from './diablo-iii'
 import { diablo4 } from './diablo-iv'
 import { division2 } from './tom-clancys-the-division-2'
+import { darkSouls } from './dark-souls'
+import { darkSouls2 } from './dark-souls-ii'
 
 export type Quick = Pick<Spec, 'title' | 'category' | 'objective' | 'equip' | 'summary' | 'when'> & Partial<Pick<Spec, 'avoid' | 'adapt' | 'inputs' | 'slots' | 'pool' | 'allocate' | 'limits'>>
 export interface GameBuilds {
@@ -51,4 +53,6 @@ export const GAMES: Record<string, GameBuilds> = {
   'diablo-iii': diablo3,
   'diablo-iv': diablo4,
   'tom-clancys-the-division-2': division2,
+  'dark-souls': darkSouls,
+  'dark-souls-ii': darkSouls2,
 }

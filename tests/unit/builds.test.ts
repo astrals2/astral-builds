@@ -27,9 +27,9 @@ describe.each(games)('%s published builds', (game) => {
     const gaps: string[] = []
     for (const b of mine) for (const slot of adapter.slots) {
       if (b.config.slots[slot.id]) continue
-      const ctx = contextFrom(b.config, index, d.aux)
+      const ctx = contextFrom(b.config, index, d.aux), limits = SPECS.find((s) => s.game === game && s.slug === b.slug)?.limits?.filter((l) => l.max != null) ?? []
       const fit = d.items.find((i) => slot.kinds.includes(i.kind) && (adapter.accepts?.(ctx, slot, i) ?? true)
-        && !evaluateContext(adapter, contextFrom({ ...b.config, slots: { ...b.config.slots, [slot.id]: i.id } }, index, d.aux)).issues.some((x) => x.level === 'error'))
+        && ((e) => !e.issues.some((x) => x.level === 'error') && limits.every((l) => (e.result.metrics[l.metric] ?? 0) <= l.max! + 1e-9))(evaluateContext(adapter, contextFrom({ ...b.config, slots: { ...b.config.slots, [slot.id]: i.id } }, index, d.aux))))
       if (fit) gaps.push(`${b.slug} ${slot.id}: ${fit.id}`)
     }
     expect(gaps.slice(0, 5), `${gaps.length} open slots`).toEqual([])
@@ -45,4 +45,16 @@ it('builds whose title names a level are at that level', () => {
   const named = all.filter((b) => b.game === 'elden-ring').flatMap((b) => { const m = /level (\d+)/.exec(b.title); return m ? [{ title: b.title, says: Number(m[1]), is: b.metrics.level }] : [] })
   expect(named.length).toBeGreaterThan(400)
   expect(named.filter((b) => b.says !== b.is)).toEqual([])
+})
+
+describe('armour within a weight budget', () => {
+  it('is the best there is', () => {
+    const { items } = dataset('dark-souls'), builds = publishedBuilds().filter((b) => b.game === 'dark-souls')
+    for (const [slug, stat, max] of [['physical-defence-up-to-5-weight', 'physical', 5], ['poison-resistance-up-to-15-weight', 'poison', 15], ['poise-up-to-25-weight', 'poise', 25]] as const) {
+      const [a, b, c, e] = ['head', 'chest', 'arms', 'legs'].map((k) => [[0, 0], ...items.filter((i) => i.kind === k).map((i) => [i.stats[stat]!, i.stats.weight!])]) as [number, number][][]
+      let best = 0
+      for (const w of a!) for (const x of b!) { const left = max - w[1] - x[1]; if (left < -1e-9) continue; for (const y of c!) for (const z of e!) if (y[1] + z[1] <= left + 1e-9) best = Math.max(best, w[0] + x[0] + y[0] + z[0]) }
+      expect(builds.find((q) => q.slug === slug)!.metrics![stat], slug).toBeCloseTo(best, 4)
+    }
+  })
 })

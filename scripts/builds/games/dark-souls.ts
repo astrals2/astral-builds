@@ -1,0 +1,3 @@
+import { armourBuilds } from '../souls-armour'
+
+export const darkSouls = armourBuilds([['physical', 'Physical defence', 'You want one set for everything.'], ['poise', 'Poise', 'You trade hits and do not want to be staggered.'], ['elemental', 'Elemental defence', 'Enemies mix magic, fire and lightning.'], ['magic', 'Magic defence', 'You face sorcerers or crystal enemies.'], ['fire', 'Fire defence', 'You face demons or dragons.'], ['lightning', 'Lightning defence', 'You face lightning.'], ['bleed', 'Bleed resistance', 'Enemies make you bleed.'], ['poison', 'Poison resistance', 'You cross swamps or fight poisonous enemies.'], ['curse', 'Curse resistance', 'You face basilisks or Seath.']], [5, 10, 15, 20, 25, 30, 40, Infinity], 'physical')

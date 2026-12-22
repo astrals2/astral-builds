@@ -329,3 +329,16 @@ describe('The Division 2', () => {
     expect(dataset('tom-clancys-the-division-2').items.some((i) => /Best Buds|Blessed/.test(i.name))).toBe(false)
   })
 })
+
+describe('Dark Souls and Dark Souls II', () => {
+  it('adds the armour pieces at their highest upgrade', () => {
+    const d = dataset('dark-souls'), pick = (k: string, n: RegExp) => d.items.find((i) => i.kind === k && n.test(i.name))!, h = pick('head', /^Witch Hat/), c = pick('chest', /^Witch Cloak/)
+    const m = run('dark-souls', { head: h.id, chest: c.id }).result.metrics
+    expect(m.physical).toBeCloseTo(65.1, 6); expect(m.weight).toBeCloseTo(5.1, 6); expect(m.elemental).toBeCloseTo((18.6 + 66.7 + 9.3 + 31 + 10.8 + 40.3) / 3, 6)
+  })
+  it('keeps only the highest upgrade of a piece', () => {
+    const names = dataset('dark-souls-ii').items.map((i) => i.name)
+    expect(names).toContain('Minotaur Helm'); expect(names.some((n) => /\+\d/.test(n))).toBe(false); expect(new Set(names).size).toBe(names.length)
+    expect(dataset('dark-souls-ii').items.find((i) => i.name === 'Minotaur Helm')!.stats).toMatchObject({ physical: 122, strike: 128, weight: 9.8, poise: 30 })
+  })
+})

@@ -1,0 +1,3 @@
+import { armourGame } from './shared/souls-armour'
+
+export const darkSouls = armourGame({ slug: 'dark-souls', url: 'https://github.com/nacitar/dark-souls-armor-optimizer', physical: ['physical'], elements: ['magic', 'fire', 'lightning'], stats: [['physical', 'Physical defence'], ['magic', 'Magic defence'], ['fire', 'Fire defence'], ['lightning', 'Lightning defence'], ['poise', 'Poise'], ['bleed', 'Bleed resistance'], ['poison', 'Poison resistance'], ['curse', 'Curse resistance']], load: 'How fast you roll depends on the weight of everything you carry. Subtract your weapons and shield from the budget first.' })
