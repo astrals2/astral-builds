@@ -18,6 +18,8 @@ const SOURCES: Record<string, () => Promise<GameDataset>> = {
   'zenless-zone-zero': async () => (await import('./sources/zenless-zone-zero')).zenlessZoneZero(),
   'summoners-war-sky-arena': async () => (await import('./sources/summoners-war-sky-arena')).summonersWar(),
   'epic-seven': async () => (await import('./sources/epic-seven')).epicSeven(),
+  'dark-souls-iii': async () => (await import('./sources/dark-souls-iii')).darkSouls3(),
+  'lords-of-the-fallen-2023': async () => (await import('./sources/lords-of-the-fallen-2023')).lordsOfTheFallen(),
   'destiny-2': async () => (await import('./sources/destiny')).destiny2(),
 }
 

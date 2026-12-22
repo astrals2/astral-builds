@@ -106,3 +106,34 @@ describe('Epic Seven', () => {
     expect(errors(run('epic-seven', { hero: 'renoa', artifact: wrong.id }))).toEqual(['artifact'])
   })
 })
+
+describe('Dark Souls III', () => {
+  const ds3 = (slots: Record<string, string>, inputs = {}) => run('dark-souls-iii', { weapon: 'longsword', ...slots }, { str: 40, dex: 40, ...inputs })
+  it('matches the attack rating shown in the game', () => {
+    // +10 Longsword: 416 at 40 Strength and 40 Dexterity; Sharp gives 406 at 18 and 40.
+    expect(Math.floor(ds3({}).result.metrics.ar_total!)).toBe(416)
+    expect(Math.floor(ds3({}, { str: 18, luck: 7, infusion: 'Sharp' }).result.metrics.ar_total!)).toBe(406)
+  })
+  it('combines absorption by multiplying, not by adding', () => {
+    const items = dataset('dark-souls-iii').items, h = items.find((i) => i.kind === 'head')!, c = items.find((i) => i.kind === 'chest')!
+    expect(ds3({ head: h.id, chest: c.id }).result.metrics.standard).toBeCloseTo((1 - (1 - h.stats.standard! / 100) * (1 - c.stats.standard! / 100)) * 100, 6)
+  })
+  it('refuses two versions of one ring and a weapon you cannot wield', () => {
+    expect(errors(ds3({ 'ring-1': 'life-ring', 'ring-2': 'life-ring-3' }))).toEqual(['ring-2'])
+    expect(errors(ds3({}, { str: 1 }))).toEqual(['weapon'])
+  })
+})
+describe('Lords of the Fallen (2023)', () => {
+  const lotf = (slots: Record<string, string>, inputs = {}) => run('lords-of-the-fallen-2023', slots, { strength: 25, agility: 8, endurance: 8, vitality: 8, radiance: 8, inferno: 8, ...inputs })
+  it('gives the base character the values of the game curves', () => {
+    const m = lotf({}).result.metrics
+    expect(m.hp).toBe(350); expect(m.level).toBe(12)
+  })
+  it('only takes a rune that fits the socket', () => {
+    // Ancestor's Sword has three Strength sockets.
+    const w = { weapon: 'ancestors-sword' }, plain = lotf(w).result.metrics, ativ = lotf({ ...w, 'weapon-rune-1': 'weapon-ativ' })
+    expect(errors(ativ)).toEqual([]); expect(ativ.result.metrics.ar_total).toBeGreaterThan(plain.ar_total!)
+    expect(errors(lotf({ ...w, 'weapon-rune-1': 'weapon-velox' }))).toEqual(['weapon-rune-1'])
+  })
+  it('refuses a shield while two-handing', () => expect(errors(lotf({ weapon: 'ancestors-sword', shield: dataset('lords-of-the-fallen-2023').items.find((i) => i.kind === 'shield')!.id }, { two_handed: true }))).toEqual(['shield']))
+})
