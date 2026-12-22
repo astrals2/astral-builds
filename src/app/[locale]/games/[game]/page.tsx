@@ -19,7 +19,7 @@ export default async function Game({ params }: { params: Params<'game'> }) {
     <div className="mt-7 grid grid-cols-[minmax(0,1fr)] items-start gap-10 lg:grid-cols-[minmax(0,2fr)_minmax(0,1fr)]">
       <div className="flex min-w-0 flex-col gap-10">
         <section><div className="mb-3 flex items-baseline justify-between"><h2>{t('Builds')}</h2><Link className="link" href={t.href(`${base}/builds`)}>{t('See all builds')}</Link></div>{builds.rows.length ? <BuildTable t={t} rows={builds.rows.slice(0, 10)} showGame={false} /> : <Empty title={t('No builds yet')} action={<Link className="btn btn-main" href={t.href(`${base}/builder`)}>{t('Create the first one')}</Link>} />}</section>
-        <section><h2 className="mb-3">{t('Tools')}</h2><dl className="divide-y border-y">{tools.map(([h, l, d]) => <div key={h} className="grid gap-x-6 py-3 sm:grid-cols-[9rem_1fr]"><dt><Link className="link font-semibold" href={t.href(base + h)}>{t(l)}</Link></dt><dd className="muted">{t(d)}</dd></div>)}</dl></section>
+        <section><h2 className="mb-3">{t('Tools')}</h2><dl className="hub-tools">{tools.map(([h, l, d]) => <div key={h} className="relative"><dt><Link className="link font-semibold" href={t.href(base + h)}>{t(l)}</Link></dt><dd className="muted">{t(d)}</dd></div>)}</dl></section>
         {guides.length > 0 && <section><h2 className="mb-3">{t('Guides')}</h2><ul className="flex flex-col gap-3">{guides.map((x) => <li key={x.slug}><Link className="link font-semibold" href={t.href(`${base}/guides/${x.slug}`)}>{x.title}</Link><p className="muted">{x.summary}</p></li>)}</ul></section>}
       </div>
       <aside className="flex min-w-0 flex-col gap-8">

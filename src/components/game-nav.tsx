@@ -1,16 +1,46 @@
 'use client'
 import { useEffect, useRef } from 'react'
 import Link from 'next/link'
-import { usePathname } from 'next/navigation'
+import { usePathname, useRouter } from 'next/navigation'
 import { useT } from './i18n'
 
-const TABS = [['', 'Overview'], ['/builds', 'Builds'], ['/builder', 'Builder'], ['/simulator', 'Simulator'], ['/optimizer', 'Optimizer'], ['/compare', 'Compare'], ['/tier-list', 'Tier list'], ['/items', 'Items'], ['/guides', 'Guides'], ['/patches', 'Data updates']] as const
+const groups = [
+  ['Explore', [['', 'Overview'], ['/builds', 'Builds'], ['/guides', 'Guides']]],
+  ['Create and test', [['/builder', 'Builder'], ['/simulator', 'Simulator'], ['/optimizer', 'Optimizer'], ['/compare', 'Compare']]],
+  ['Reference', [['/items', 'Items'], ['/tier-list', 'Tier list'], ['/patches', 'Data updates']]],
+] as const
+
 export function GameNav({ game }: { game: string }) {
   const t = useT(), path = usePathname(), base = t.href(`/games/${game}`)
-  const nav = useRef<HTMLElement>(null)
+  const nav = useRef<HTMLElement>(null), router = useRouter()
+  const finish = useRef<(() => void) | undefined>(undefined)
+  function changeTab(event: { preventDefault(): void }, href: string) {
+    if (!document.startViewTransition || matchMedia('(prefers-reduced-motion: reduce)').matches || href === path) return
+    event.preventDefault()
+    document.startViewTransition(() => new Promise<void>((resolve) => {
+      finish.current = resolve
+      router.push(href)
+      // A delayed route must never leave the previous page frozen.
+      window.setTimeout(resolve, 400)
+    }))
+  }
   useEffect(() => {
+    finish.current?.()
+    finish.current = undefined
     const active = nav.current?.querySelector<HTMLElement>('[aria-current="page"]')
-    if (active?.parentElement?.parentElement) active.parentElement.parentElement.scrollLeft = active.parentElement.offsetLeft - 12
+    if (active && nav.current) {
+      const track = nav.current
+      track.scrollLeft = active.offsetLeft - (track.clientWidth - active.offsetWidth) / 2
+    }
   }, [path])
-  return <nav ref={nav} aria-label={t('Game sections')} className="sections mb-6"><ul className="scroll-x relative flex gap-1">{TABS.map(([p, label]) => { const href = base + p, on = p ? path.startsWith(href) : path === href || path === `/en/games/${game}`; return <li key={p}><Link href={href} aria-current={on ? 'page' : undefined} className="muted block border-b-2 border-transparent px-2.5 py-2 font-medium whitespace-nowrap no-underline hover:text-ink aria-[current=page]:border-accent aria-[current=page]:text-ink">{t(label)}</Link></li> })}</ul></nav>
+  return <nav ref={nav} aria-label={t('Game sections')} className="sections scroll-x mb-6">
+    {groups.map(([intent, links]) => <div key={intent} role="group" aria-label={t(intent)}>
+      <span aria-hidden>{t(intent)}</span>
+      <div>{links.map(([segment, label]) => {
+        const href = base + segment
+        const active = segment ? path.startsWith(href) : path === href || path === `/en/games/${game}`
+        return <Link key={href} href={href} onNavigate={(event) => changeTab(event, href)} aria-current={active ? 'page' : undefined}>{t(label)}</Link>
+      })}</div>
+    </div>)}
+  </nav>
 }

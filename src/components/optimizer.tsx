@@ -43,7 +43,7 @@ function Panel({ game, data }: { game: string; data: GameData }) {
   const groups = [...new Set(free.map((s) => s.group))]
   return <div className="grid grid-cols-[minmax(0,1fr)] items-start gap-8 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.05fr)]">
     <div className="flex min-w-0 flex-col gap-6">
-      <section className="panel flex flex-col gap-4 p-4"><h2>{t('Search settings')}</h2>
+      <section className="optimization panel flex flex-col gap-4 p-4"><h2>{t('Search settings')}</h2>
         <div><label className="label" htmlFor="goal">{t('Goal')}</label><select id="goal" className="field" value={goal} onChange={(e) => setGoal(e.target.value)}>{adapter.metrics.filter((m) => m.objective).map((m) => <option key={m.id} value={m.id}>{t.any(m.label)}</option>)}</select></div>
         <fieldset><legend className="label">{t('Slots the search may change')}</legend><div className="flex flex-wrap gap-x-5 gap-y-1">{groups.map((g) => { const ids = free.filter((s) => s.group === g).map((s) => s.id), on = ids.every((i) => slots.includes(i)); return <label key={g} className="flex min-h-9 items-center gap-2"><input type="checkbox" className="size-4" checked={on} onChange={() => setSlots(on ? slots.filter((s) => !ids.includes(s)) : [...new Set([...slots, ...ids])])} />{t.any(g)}</label> })}
           {adapter.slots.filter((s) => s.required).map((s) => <label key={s.id} className="flex min-h-9 items-center gap-2"><input type="checkbox" className="size-4" checked={slots.includes(s.id)} onChange={() => setSlots(slots.includes(s.id) ? slots.filter((x) => x !== s.id) : [...slots, s.id])} />{t.any(s.label)}</label>)}
@@ -57,7 +57,7 @@ function Panel({ game, data }: { game: string; data: GameData }) {
       <section><h2 className="mb-3">{t('Starting build')}</h2><ConfigEditor data={data} config={config} metric={metric} onChange={setConfig} /></section>
     </div>
     <div className="readout flex min-w-0 flex-col gap-5 lg:sticky lg:top-4" aria-live="polite" aria-busy={busy}>
-      {!out || !after ? <div className="panel p-5"><h2>{busy ? t('Searching…') : t('No search yet')}</h2><p className="muted mt-1 max-w-[60ch]">{t('Choose a goal and what may change, then start the search. It runs on your device, so nothing is uploaded.')}</p></div> : <>
+      {!out || !after ? <div className="empty-state"><h2>{busy ? t('Searching…') : t('No search yet')}</h2><p className="muted mt-1 max-w-[60ch]">{t('Choose a goal and what may change, then start the search. It runs on your device, so nothing is uploaded.')}</p></div> : <>
         <section><h2>{t.any(metric.label)}: {fmt(t, out.r.score, metric)}</h2><p className="muted mt-1">{t('{n} combinations checked in {s} s.', { n: t.num(out.r.evaluations, 0), s: t.num(out.ms / 1000, 2) })}</p>
           <div className="mt-3"><Note>{!out.r.feasible ? (out.r.exhaustive ? t('Every combination was checked and none meets these settings. This is the closest one.') : t('The search found no setup that meets these settings. This is the closest one it found.')) : out.r.exhaustive ? t('Every combination was checked. This is the best one under these settings.') : t('This is the best result found, not a proven maximum. The search checks a small part of all combinations.')}</Note></div></section>
         <Issues issues={after.issues} />

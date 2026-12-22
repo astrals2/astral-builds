@@ -27,16 +27,25 @@ export function ItemPicker({ data, config, slot, metric, onPick, onClose }: { da
     rows.sort((a, b) => (b.v ?? -Infinity) - (a.v ?? -Infinity) || a.item.name.localeCompare(b.item.name))
     return { rows, now, types: [...new Set(fits.flatMap((i) => (i.type ? [i.type] : [])))].sort() }
   }, [data, config, slot, metric])
+  const current = data.index.get(config.slots[slot.id] ?? '')
+  const [hovered, setHovered] = useState<string>()
   const shown = rows.filter((r) => (!type || r.item.type === type) && (!find || r.text.includes(find)))
+  const candidate = shown.find(({item}) => item.id === hovered)
   return <Dialog title={`${t('Choose')}: ${t.any(slot.label)}`} onClose={onClose} wide>
+    <div className="picker-top">
+      <div className="picker-compare">
+        <div>{current && <ItemArt data={data} item={current} />}<span><small>{t('Current setup')}</small><strong>{current?.name ?? t('Empty')}</strong></span></div>
+        {metric && <div><span><small>{t.any(metric.label)}</small><strong>{fmt(t, now, metric)}{candidate && <> {'\u2192'} {fmt(t, candidate.v, metric)}</>}</strong></span><Prov t={t} p={metric.provenance} /></div>}
+      </div>
     <div className="grid gap-2 sm:grid-cols-[1fr_14rem]">
       <input autoFocus className="field" value={q} onChange={(e) => setQ(e.target.value)} placeholder={t('Filter by name or effect')} aria-label={t('Filter by name or effect')} />
       {types.length > 1 && <select className="field" aria-label={t('Type')} value={type} onChange={(e) => setType(e.target.value)}><option value="">{t('All types')}</option>{types.map((x) => <option key={x}>{x}</option>)}</select>}
     </div>
+    </div>
     <p className="muted mt-2 text-sm" role="status">{t('{n} items', { n: shown.length })}{metric && <> · {t('Sorted by {metric} in your current build', { metric: t.any(metric.label) })}</>}{shown.length > 80 && <> · {t('Showing the first 80')}</>}</p>
     <ul className="inventory">
       {!slot.required && config.slots[slot.id] && <li><button type="button" className="choice justify-center" onClick={() => onPick(null)}>{t('Leave empty')}</button></li>}
-      {shown.slice(0, 80).map(({ item, v }) => <li key={item.id}><Inspect data={data} item={item}><button type="button" aria-current={config.slots[slot.id] === item.id || undefined} className="choice" onClick={() => onPick(item.id)}>
+      {shown.slice(0, 80).map(({ item, v }) => <li key={item.id}><Inspect data={data} item={item}><button type="button" aria-current={config.slots[slot.id] === item.id || undefined} className="choice" onFocus={() => setHovered(item.id)} onBlur={() => setHovered(undefined)} onPointerEnter={() => setHovered(item.id)} onPointerLeave={() => setHovered(undefined)} onClick={() => onPick(item.id)}>
         <ItemArt data={data} item={item} className="slot-art" />
         <span className="min-w-0 w-full flex-1"><span className="font-semibold">{item.name}</span>{item.type && <span className="muted block text-sm">{item.type}</span>}<span className="muted line-clamp-2 text-sm">{item.effects.join(' · ') || statLine(t, data, item)}</span></span>
         {metric && v != null && <span className="flex w-full justify-between gap-1 text-end text-sm tabular-nums"><span className="block">{fmt(t, v, metric)}</span>{now ? <Delta t={t} v={(v - now) / Math.abs(now)} better={v > now === metric.higherIsBetter} /> : null}</span>}
@@ -85,8 +94,18 @@ export function ConfigEditor({ data, config, metric, onChange, locked }: { data:
   const costs = layout === 'arsenal' ? adapter.metrics.filter((m) => m.group === 'cost') : []
   const values = costs.length ? evaluateContext(adapter, contextFrom(config, data.index, data.aux)).result.metrics : {}
   const slot = adapter.slots.find((s) => s.id === open)
-  const set = (id: string, v: string | null) => onChange({ ...config, slots: { ...config.slots, [id]: v } })
+  const [change, setChange] = useState<{ slot: string; config: BuildConfig; before: number; after: number; goal: string }>()
+  function set(id: string, v: string | null) {
+    const next = { ...config, slots: { ...config.slots, [id]: v } }
+    if (metric) {
+      const score = (c: BuildConfig) => evaluateContext(adapter, contextFrom(c, data.index, data.aux)).result.metrics[metric!.id]
+      const before = score(config), after = score(next)
+      if (before != null && after != null) setChange({ slot:id, config:next, before, after, goal:metric.id })
+    }
+    onChange(next)
+  }
   return <div className="flex min-w-0 flex-col gap-6" data-layout={layout}>
+    <p className="equip-hint">{t('Select a slot to equip or replace an item.')}</p>
     <div className="equipment-stage" data-fitted={fitted}>
     {groups.map(({ name: g, slots, placement }) => <section key={g} data-zone={placement} aria-label={t.any(g)}>
       {placement === 'armour' && <Mannequin />}
@@ -106,10 +125,16 @@ export function ConfigEditor({ data, config, metric, onChange, locked }: { data:
         <Inspect data={data} item={item}>
           <button type="button" disabled={locked?.(s.id)} className="slot-trigger" aria-haspopup="dialog" onClick={() => setOpen(s.id)}>
             <span className="muted text-sm">{t.any(s.label)}</span>
-            {item ? <Art key={item.id} kind={item.kind} src={portrait ?? icon} fallback={portrait ? icon : undefined} eager={placement === 'centre' || placement === 'portrait'} className="slot-art signal" /> : <Art kind="" className="slot-art" />}
-            <span>{item ? <><strong>{item.name}</strong><span className="muted mt-1 line-clamp-2 text-sm">{item.effects.join(' ') || statLine(t, data, item)}</span></> : <span className={id ? 'text-bad' : 'sr-only'}>{id ? t('No longer in the data') : t('Empty')}</span>}</span>
+            {item ? <Art key={item.id} kind={item.kind} src={portrait ?? icon} fallback={portrait ? icon : undefined} eager={placement === 'centre' || placement === 'portrait'} className="slot-art signal" /> : <Art key="vacant" kind="" className="slot-art vacant" />}
+            <span>{item ? <><strong>{item.name}</strong><span className="muted mt-1 line-clamp-2 text-sm">{item.effects.join(' ') || statLine(t, data, item)}</span></> : <span className={id ? 'text-bad' : 'slot-prompt'}>{id ? t('No longer in the data') : t('Choose item')}</span>}</span>
           </button>
         </Inspect>
+        {metric && change?.config === config && change.slot === s.id && change.goal === metric.id &&
+          <div role="status" className="slot-change" key={id ?? 'empty'}>
+            <span>{t.any(metric.label)}</span>
+            <strong>{fmt(t, change.before, metric)} {'\u2192'} {fmt(t, change.after, metric)}</strong>
+            {change.before !== 0 && <Delta t={t} v={(change.after-change.before)/Math.abs(change.before)} better={(change.after > change.before) === metric.higherIsBetter} />}
+          </div>}
         {id && <div className="socket-actions">
         {item && <a className="btn btn-quiet btn-sm" target="_blank" href={t.href(`/games/${adapter.slug}/items/${item.id}`)} aria-label={t('Open {name} in a new tab', { name: item.name })}><ArrowSquareOut size={16} aria-hidden /></a>}
         {id && !s.required && <button type="button" className="btn btn-quiet btn-sm" onClick={() => set(s.id, null)} aria-label={t('Remove {name}', { name: item?.name ?? id })}><X size={16} aria-hidden /></button>}

@@ -9,7 +9,7 @@ import { SITE_URL } from '@/lib/url'
 import { loc } from '@/server/page'
 
 export const metadata: Metadata = { metadataBase: new URL(SITE_URL), title: { default: 'Astral Builds', template: '%s | Astral Builds' } }
-export const viewport: Viewport = { themeColor: '#0f1c21' }
+export const viewport: Viewport = { themeColor: '#0b0d10' }
 /** Pages are built on first visit and then cached. The build itself never touches the database. */
 export const generateStaticParams = () => []
 export const revalidate = 3600

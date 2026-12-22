@@ -9,7 +9,7 @@ import { useMe, useT } from './i18n'
 const val = (f: FormData, k: string) => String(f.get(k) ?? '')
 export function AuthForm({ mode, next }: { mode: 'login' | 'register'; next: string }) {
   const t = useT(), [error, setError] = useState(''), [busy, go] = useTransition()
-  return <form className="flex max-w-sm flex-col gap-4" onSubmit={(e) => { e.preventDefault(); const f = new FormData(e.currentTarget); go(async () => {
+  return <form className="auth-form flex max-w-sm flex-col gap-4" onSubmit={(e) => { e.preventDefault(); const f = new FormData(e.currentTarget); go(async () => {
     const r = mode === 'login' ? await api.signIn(val(f, 'email'), val(f, 'password')) : await api.signUp({ email: val(f, 'email'), password: val(f, 'password'), handle: val(f, 'handle'), displayName: val(f, 'handle') })
     if (!r.ok) { setError(t.any(r.error)); return }
     const to = next ? safeNext(next) : t.href('/my-builds'), pending = to.endsWith('/builder') ? sessionStorage.getItem('pending-build') : null

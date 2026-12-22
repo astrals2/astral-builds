@@ -1,10 +1,22 @@
 'use client'
+import { useState } from 'react'
 import { formatValue, type Evaluation } from '@/core/engine'
 import type { GameAdapter } from '@/core/types'
 import { getAdapter } from '@/games/registry'
 import { HTML_LANG } from '@/lib/i18n'
 import { useT } from './i18n'
 import { Delta, fmt, Prov } from './ui'
+
+/** Only the final formatted value is text. Decorative frames never enter the accessible name. */
+function Counter({ value, format }: { value: number; format: (n: number) => string }) {
+  const [range, setRange] = useState([value, value] as const)
+  if (range[1] !== value) setRange([range[1], value])
+  const output = format(value)
+  return <strong className="counter" key={value}>{output}
+    {range[0] !== value && <span aria-hidden className="count-frames">{Array.from({length:9}, (_, i) =>
+      <i key={i} data-value={format(range[0] + (value - range[0]) * i / 8)} />)}</span>}
+  </strong>
+}
 
 export const METRIC_GROUPS = { offence: 'Offence', defence: 'Defence', utility: 'Utility', cost: 'Cost' } as const
 /** Takes the game's address, not the adapter: adapters hold functions, which a server page cannot pass down. */
@@ -16,7 +28,7 @@ export function MetricTable({ game, now, base, goal }: { game: string; goal?: st
     {highlights.length > 0 && <dl className="objectives">{highlights.map((m) =>
       <div key={m.id}>
         <dt>{t.any(m.label)}</dt>
-        <dd><strong className="signal" key={now.metrics[m.id]}>{fmt(t, now.metrics[m.id], m)}</strong>
+        <dd><Counter value={now.metrics[m.id]!} format={(n) => fmt(t, n, m)} />
           <Prov t={t} p={m.provenance} /></dd>
       </div>)}</dl>}
     <div className="scroll-x"><table className="data">
