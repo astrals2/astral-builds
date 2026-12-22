@@ -831,6 +831,17 @@
   "notes": "Data file of a community fusion tool, read from the raw repository file. The order of the seven stat values is taken from comp-config.json in the same folder (HP, MP, St, Vi, Ma, Ag, Lu). Not checked against the game. The file does not state the game version."
  },
  {
+  "game": "sorcery-contested-realm",
+  "id": "sorcery-api",
+  "name": "Sorcery: Contested Realm card API",
+  "url": "https://sorcerytcg.com/community-use",
+  "type": "official_api",
+  "licence": "Community Use & Copyright Policy: free, non-commercial fan works, marked unofficial, revocable. © Erik's Curiosa Limited",
+  "reliability": "high",
+  "verifiedAt": "2026-12-22",
+  "notes": "Unofficial fan use. Names, types, elements and numbers only; no card text or images."
+ },
+ {
   "game": "soul-hackers-2",
   "id": "recipe",
   "name": "megaten-fusion-tool, Soul Hackers 2 demon data (src/app/sh2/data/demon-data.json)",
@@ -1035,6 +1046,17 @@
   "reliability": "medium",
   "verifiedAt": "2026-12-22",
   "notes": "Cards marked as part of Master Duel. The Master Duel forbidden and limited list is not in this data."
+ },
+ {
+  "game": "yugioh-duel-links",
+  "id": "ygoprodeck",
+  "name": "YGOPRODeck API",
+  "url": "https://ygoprodeck.com/api-guide/",
+  "type": "community_reference",
+  "licence": "Free to use (YGOPRODeck API guide). Card names and text © Konami",
+  "reliability": "medium",
+  "verifiedAt": "2026-12-22",
+  "notes": "Cards marked as part of Duel Links. The Duel Links Limit List and the Skills are not in this data."
  },
  {
   "game": "zenless-zone-zero",

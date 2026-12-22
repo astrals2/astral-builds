@@ -1,0 +1,25 @@
+{
+  "slug": "gwent-the-witcher-card-game",
+  "state": "Researching",
+  "recipe": "not written",
+  "reason": "Card data exists, but a Gwent deck is about 25 cards chosen from many, so a one-slot-per-card recipe would produce arbitrary decks. Not forced. Usable only as a grouping source for a synergy-core study, which needs a code adapter and the licence question resolved first.",
+  "source": {
+    "name": "GwentCommunityDevelopers/gwent-data-release (community export of card data, repo marked deprecated)",
+    "url": "https://raw.githubusercontent.com/GwentCommunityDevelopers/gwent-data-release/master/cards.json",
+    "repo_page": "https://github.com/GwentCommunityDevelopers/gwent-data-release",
+    "licence": "No LICENSE shown on the repo page. README says use is allowed 'as long as you make sure to conform to the Gwent Fan Content Guidelines' (https://cdprojektred.com/fan-content/, last updated 2020-12-10, informal guidance). Gwent user agreement binds players to those guidelines. Game is CD PROJEKT RED property; the Steam EULA claims database rights (https://store.steampowered.com//eula/1284410_eula_0). Licence for the data is unclear: needs main-session review before any ingest.",
+    "robots_txt": "Downloaded through scripts/expansion/get.ts, which checked robots.txt for raw.githubusercontent.com and allowed it. Host is already on ALLOWED_HOSTS.",
+    "download": ".cache/research/gwent-cards.json, 8,690,983 bytes",
+    "new_hosts": []
+  },
+  "format": "json keyed object: key is the card id (e.g. \"112101\"); 736 cards in this snapshot",
+  "fields_seen": ["name (per language, en-US)", "cardType (Unit, Leader, Special, Weather, Artifact)", "faction", "categories (names, e.g. Witcher)", "categoryIds", "loyalties (e.g. Loyal)", "positions (Melee, Ranged, Siege)", "strength (power)", "provision", "armor", "type (e.g. Gold)", "keywords", "related", "released", "variations (per art: availability, collectible, craft and mill costs, art URLs)", "info (ability text, per language)"],
+  "counts_checked": {"cards_with_cardType": 736, "leaders": 36, "released_false": 0, "faction_in_7_named_factions": 677},
+  "synergy_groupings": "categories, categoryIds, loyalties, positions and faction are the groups a deck core could be built from. Only a partial count was taken (428 cards with exactly one category); a full per-category count was not finished.",
+  "limitations": [
+    "Snapshot is deprecated. Image paths say v5.2, so later sets may be missing. Not verified against the live game.",
+    "Power is one number per unit; ability text is free text and cannot be added together.",
+    "Weather and special cards have no strength, so a sum of power would ignore them.",
+    "No deck-size rule (about 22 to 25 cards plus a leader) is in the data; an adapter would have to supply it."
+  ]
+}

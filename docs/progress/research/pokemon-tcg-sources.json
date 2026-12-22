@@ -1,0 +1,62 @@
+{
+  "researchedOn": "2026-12-22",
+  "games": {
+    "pokemon-tcg-pocket": {
+      "state": "Source found, no recipe",
+      "reason": "Usable source exists, but its format is TypeScript files (one per card), which no recipe format reads (json, csv, yaml, wikitable, html, page). The page format parses HTML only. A deck-level build would also be an arbitrary pick, which the task forbids. Offensive Pokemon suggestions would need a dedicated importer, which is code.",
+      "bestSource": {
+        "name": "TCGdex cards-database, series Pokémon TCG Pocket",
+        "urls": [
+          "https://raw.githubusercontent.com/tcgdex/cards-database/master/data/Pok%C3%A9mon%20TCG%20Pocket/Genetic%20Apex/001.ts",
+          "https://raw.githubusercontent.com/tcgdex/cards-database/master/data/Pok%C3%A9mon%20TCG%20Pocket/Genetic%20Apex/020.ts",
+          "https://api.github.com/repos/tcgdex/cards-database/contents/data/Pok%C3%A9mon%20TCG%20Pocket/Genetic%20Apex?ref=master"
+        ],
+        "layout": "data/Pokémon TCG Pocket/<Set name>/<NNN>.ts, one card per file; set files are data/Pokémon TCG Pocket/<Set name>.ts; series list via contents API",
+        "licence": "MIT License, Copyright (c) 2021 TCGdex",
+        "licenceUrl": "https://raw.githubusercontent.com/tcgdex/cards-database/master/LICENSE",
+        "repoUrl": "https://github.com/tcgdex/cards-database",
+        "notes": "The MIT licence covers the database files. Card names, text and images stay Pokémon Company / Nintendo IP; the repo says it is not affiliated with them. Use numbers and names only, no images.",
+        "fields": {
+          "types": "types: [\"Grass\"] (array, one or two)",
+          "stage": "stage: \"Basic\" | \"Stage1\" | \"Stage2\" | \"Ex\" | \"Mega\" (check values in other files)",
+          "evolutionLine": "evolveFrom: { en: \"Weepinbell\", ... } on the evolved card; no explicit chain, so a line is built by following evolveFrom names",
+          "hp": "hp: 70 (number)",
+          "retreat": "retreat: 1 (number)",
+          "weakness": "weaknesses: [{ type: \"Fire\", value: \"+20\" }]",
+          "attacks": "attacks: [{ cost: [\"Grass\", \"Colorless\"], name: {en: ...}, damage: \"40\" }]; damage is a string and may hold suffixes such as + or x (not checked in every file)",
+          "abilities": "abilities: [{ name, effect }] (text only)",
+          "rarity": "rarity: \"One Diamond\" (text)",
+          "set": "set: Set (imported object with id \"A1\" and boosters)"
+        },
+        "sampled": "Genetic Apex 001 Bulbasaur (Basic, 70 HP, Attack Vine Whip cost Grass+Colorless damage 40, weakness Fire +20, retreat 1) and 020 Victreebel (Stage2, 140 HP, evolveFrom Weepinbell, damage 60). Full set not counted.",
+        "cannotUse": "Files are TypeScript, not JSON. Dedicated code would be needed. Each set page lists cardCount.official (A1 = 226)."
+      },
+      "alternatives": {
+        "flibustier/pokemon-tcg-pocket-database": {
+          "licence": "MIT License, Copyright (c) 2025 Jon (flibustier); https://raw.githubusercontent.com/flibustier/pokemon-tcg-pocket-database/main/LICENSE",
+          "url": "https://raw.githubusercontent.com/flibustier/pokemon-tcg-pocket-database/main/dist/cards.extra.json",
+          "format": "JSON array, downloaded 1,407,441 bytes",
+          "fields": "set, number, name, rarity, image, packs, element, type (pokemon/trainer/energy), stage (basic / 1 / 2 / ex / mega), health, retreatCost, weakness, evolvesFrom",
+          "missing": "No attacks, no attack damage, no energy costs. Cannot give offensive numbers alone.",
+          "usable": "Evolution lines (evolvesFrom) and types/HP are present. Good for a Pokemon-level table without attacks, not for damage builds."
+        }
+      },
+      "robots": "raw.githubusercontent.com and github.com/robots.txt: no rule disallows these raw card paths for automated fetching (only /*/raw/ on github.com pages is disallowed). api.github.com not checked against robots.txt; it is not in the allowlist as a data host for this use.",
+      "newHosts": ["raw.githubusercontent.com (already allowed)", "api.github.com (already allowed)"],
+      "tcgdexApi": "https://api.tcgdex.net/v2/en/sets/A1 and /v2/en/series/tcgp exist. Not on ALLOWED_HOSTS. Licence/terms page has no licence text, so it was not used."
+    },
+    "pokemon-trading-card-game-live": {
+      "state": "Source found, no recipe",
+      "reason": "Same TCGdex cards-database covers the physical Pokemon TCG card pool used in TCG Live (Scarlet & Violet, Sword & Shield, Sun & Moon folders etc.). Same TypeScript per-card format, so no recipe. Not sampled, inferred from the folder listing. A deck in TCG Live is an arbitrary 60-card list, so there is no build to make from it.",
+      "bestSource": {
+        "name": "TCGdex cards-database, data folders for Scarlet & Violet, Sword & Shield, etc.",
+        "url": "https://github.com/tcgdex/cards-database/tree/master/data",
+        "licence": "MIT License, Copyright (c) 2021 TCGdex",
+        "licenceUrl": "https://raw.githubusercontent.com/tcgdex/cards-database/master/LICENSE"
+      },
+      "rejected": {
+        "PokemonTCG/pokemon-tcg-data": "No licence stated on the GitHub page or in the README, so it stays out. The repo says the Pokemon TCG API is scheduled to go offline on 2027-03-01."
+      }
+    }
+  }
+}

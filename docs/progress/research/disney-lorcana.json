@@ -1,0 +1,57 @@
+{
+  "slug": "disney-lorcana",
+  "verdict": "Conditional. Data is fetchable and complete; the licence is not an open licence and needs an owner decision before any recipe or ingest.",
+  "source": {
+    "name": "Lorcast API (community card API for Disney Lorcana)",
+    "docs": "https://lorcast.com/docs/api",
+    "sets_endpoint": "https://api.lorcast.com/v0/sets",
+    "cards_endpoint": "https://api.lorcast.com/v0/sets/{set_id}/cards",
+    "checked": {
+      "sets_endpoint_returned": "JSON, 30 sets, e.g. Winterspell code 11 with id set_c794231df3e14fce9f63c19c59241ee3",
+      "cards_endpoint_returned": "JSON array, Winterspell set, about 243 cards, cached at .cache/research/lorcast-winterspell-cards.json (302071 bytes)"
+    }
+  },
+  "licence_and_terms": {
+    "page": "https://lorcast.com/docs/api",
+    "quoted": [
+      "Lorcast uses Disney Lorcana trademarks and copyrights \"used under Ravensburger's Community Code Policy\"",
+      "\"We are expressly prohibited from charging you to use or access this content.\"",
+      "\"All other content © 2025 Lorcast.\"",
+      "\"Lorcast is not published, endorsed, or specifically approved by Disney or Ravensburger.\""
+    ],
+    "assessment": "No software or data licence is named. The free-of-charge wording and the Community Code reference are not a content licence. The Ravensburger Community Code (https://cdn.ravensburger.com/lorcana/community-code-en) governs community conduct; a search did not find a Ravensburger text granting fan use of card data. A free, non-commercial site may fit the spirit of this, but this is an owner decision. Lorcast also asks that data be cached for at least 24 hours."
+  },
+  "robots": {
+    "url": "https://lorcast.com/robots.txt",
+    "result": "No User-agent, Allow or Disallow lines. Only content-signal comments. Nothing is disallowed for api.lorcast.com or lorcast.com."
+  },
+  "rate_limits": "About 10 requests per second (50-100 ms between requests); HTTP 429 on overload; cache at least 24 hours. Prices update daily.",
+  "new_hosts": ["api.lorcast.com"],
+  "fields_seen": {
+    "identity": ["id", "name", "version (the variant name, e.g. Lilo 'Snow Artist')", "collector_number", "lang", "layout", "released_at"],
+    "gameplay": ["cost (ink)", "inkwell (bool)", "ink (single, can be null on some dual cards)", "inks (array)", "type (Character, Action, Item, Location; Song is an extra type entry)", "classifications (array, e.g. Storyborn, Dreamborn, Floodborn, Hero, Villain, Ally, Princess, Alien)", "text", "keywords (e.g. Shift, Singer, Support, Evasive, Rush, Boost, Ward, Challenger, Resist)", "move_cost", "strength", "willpower", "lore", "rarity (Common, Uncommon, Rare, Super_rare, Legendary, Epic, Enchanted, Iconic)"],
+    "set_and_legality": ["set.id", "set.code", "set.name", "legalities.core", "legalities.infinity"],
+    "other": ["flavor_text", "illustrators", "prices (usd, usd_foil; may be missing)", "tcgplayer_id (may be null)", "image_uris (images, not needed)"]
+  },
+  "groupings_for_synergy": {
+    "classifications": "Per-card tribes/roles such as Hero, Villain, Princess, Ally, Alien, Dragon, Detective. Usable for cores.",
+    "keywords": "Shared keyword tags such as Shift, Singer, Support, Evasive, Boost, Ward. Usable for cores.",
+    "ink_pair": "ink and inks give the colour pair for a deck (two inks, max 2).",
+    "names_in_text": "Card text names other cards (e.g. 'While you have a character named Stitch in play'). A synergy core can be taken from those references; this needs text parsing and is not a number.",
+    "same_name_versions": "Cards sharing a name (e.g. Lilo, Stitch, Pocahontas) are versions; Shift lets one version replace another."
+  },
+  "limitations": [
+    "Only set endpoints per set are confirmed; a whole-catalogue endpoint was not checked.",
+    "Card text is English only here (lang en); other languages not checked.",
+    "Prices and tcgplayer fields are not gameplay data and should not be shown as community value.",
+    "Legal-format data is per format (core, infinity); decks should use the chosen format."
+  ],
+  "lorcanajson_org": {
+    "status": "Blocked by robots.txt for this tool. Its robots.txt refused to be read by our downloader (assertRobots refused /robots.txt on lorcanajson.org). Note: a WebFetch of lorcanajson.org returned content earlier, before the robots check; nothing from it was downloaded or stored. The LorcanaJSON code repo (https://github.com/LorcanaJSON/LorcanaJSON) is MIT on the code; the datafiles licence is not stated there and it refers to lorcanajson.org for data."
+  },
+  "recipe": "Not written. A recipe for Lorcana would rank characters by stats, which gives arbitrary decks. Synergy cores need classifications and keywords, which the code would have to group; that is code, not a recipe.",
+  "next_steps": [
+    "Owner or main session: confirm Lorcast data use with Lorcast (site credits 'Lorcast' copyright) or with Ravensburger (LorcanaOP@ravensburger.com per the Community Code page) before ingest.",
+    "If approved: add api.lorcast.com to ALLOWED_HOSTS and build an ingest that caches by set and respects 24 h caching."
+  ]
+}

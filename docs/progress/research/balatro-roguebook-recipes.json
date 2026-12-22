@@ -1,0 +1,66 @@
+{
+  "date": "2026-12-22",
+  "note": "Recipe attempt for two games. Bash was denied in this session, so get.ts and try.ts could not run; no recipe file was written. Findings come from WebFetch and WebSearch only, not from downloaded and tested data.",
+  "games": [
+    {
+      "game": "Balatro",
+      "slug": "balatro",
+      "verdict": "not usable as a recipe",
+      "candidates": [
+        {
+          "repo": "https://github.com/EFHIII/balatro-calculator",
+          "file": "cards.js",
+          "licence": "MIT (https://raw.githubusercontent.com/EFHIII/balatro-calculator/master/LICENSE)",
+          "shape": "A block comment 'LUA joker definitions' holds Lua-style tables, one per joker (150 jokers, order 1 to 150). Keys include name, rarity, cost, cost_mult, config, pos. Lua inside a JS file: no JSON, CSV or YAML, so the recipe pipeline cannot read it. An importer would need code.",
+          "problem": "The MIT licence covers the calculator's files. The joker data is transcribed from the game by LocalThunk, and no licence for that game data is shown. The licence does not clearly cover the data."
+        },
+        {
+          "repo": "https://github.com/saschb2b/game-mechanics",
+          "file": "docs/games/balatro/jokers.md",
+          "licence": "root LICENSE reported as MIT in search results, not opened",
+          "shape": "Markdown prose about jokers, not a data file.",
+          "problem": "No table format the pipeline reads."
+        },
+        {
+          "repo": "https://github.com/jie65535/awesome-balatro",
+          "licence": "CC0-1.0",
+          "problem": "A list of mods and tools. It has no joker numbers."
+        }
+      ],
+      "tried": [
+        "GitHub repository search for balatro+jokers+json: 0 results",
+        "GitHub repository search for balatro, top 18 by stars: mods and tools, most under GPL-3.0 or with no licence; none is a data file",
+        "Web search for a balatro wiki: the wiki.gg wiki is off limits; the Fandom wiki and the Bloxodes wiki are not on the ingestion allowlist and their terms were not checked"
+      ],
+      "hosts_needed": "none for the recipe; a Bloxodes or Fandom wiki would need new hosts after terms and robots.txt are checked by the main session"
+    },
+    {
+      "game": "Roguebook",
+      "slug": "roguebook",
+      "verdict": "no usable source found",
+      "candidates": [
+        {
+          "source": "https://roguebook.fandom.com (per-hero card pages such as Sharra_Cards)",
+          "result": "robots.txt returned HTTP 403; a card page returned HTTP 402. Automated access is refused, so the pages cannot be read. The host is not on the allowlist either.",
+          "problem": "Fandom blocks automated access."
+        },
+        {
+          "source": "GitHub repository search for roguebook",
+          "result": "8 repositories, none is a card data source: a card-game template (MIT), a save editor (no licence), and unrelated projects with no licence."
+        },
+        {
+          "source": "GitHub code search for roguebook cards json",
+          "result": "HTTP 401; not retried."
+        },
+        {
+          "source": "Web search for a data mine or JSON export",
+          "result": "Nothing found. The game is Unity-based, and its data is in packed assets, not plain JSON."
+        }
+      ],
+      "tried": [
+        "Five web searches on wiki, card list, relics, gems and data mining",
+        "Gematsu and Steam store pages give counts only: about 200 cards, 80 relics, 30 gems. These are counts, not usable numbers for builds."
+      ]
+    }
+  ]
+}

@@ -1,0 +1,55 @@
+{
+  "date": "2026-12-22",
+  "hearthstone": {
+    "status": "usable-with-licence-caveat",
+    "source": "HearthstoneJSON (https://hearthstonejson.com/, API https://api.hearthstonejson.com/v1/latest/)",
+    "docs": "https://hearthstonejson.com/docs/cards.html",
+    "robots_txt": "https://hearthstonejson.com/robots.txt: User-Agent: * / Allow: /",
+    "licence_stated": "Site 'is licensed CC0'; JSON files 'contain data that is Copyright (c) Blizzard Entertainment - All Rights Reserved'; 'This website is not affiliated with Blizzard Entertainment.'",
+    "licence_covers_data": false,
+    "licence_note": "CC0 applies to the site, not to the Blizzard data. Non-commercial fan use is not stated in writing. Blizzard fan-content policy not found. Needs a written ok from HearthSim (contact@hearthsim.net, named on the image docs for commercial use) or from Blizzard before the build site depends on it.",
+    "fields_useful_for_synergy": {
+      "race": "tribe (minion type); enum Race, values not on the docs page (see python-hearthstone enums.py)",
+      "mechanics": "sorted list of GameTag names, e.g. BATTLECRY, CHARGE",
+      "playRequirements": "PlayReq keys",
+      "entourage": "card ids created randomly",
+      "cardClass": "hero class (was playerClass)",
+      "set": "CardSet; collectible sets listed on the docs page",
+      "type": "CardType: HERO, MINION, SPELL, ENCHANTMENT, WEAPON, HERO_POWER",
+      "collectible": "bool",
+      "rarity": "Rarity",
+      "cost, attack, health, durability, armor": "ints"
+    },
+    "fields_missing": "spellSchool, classes, multiClassGroup, referencedTags are not documented on the docs page",
+    "other_hosts": ["api.hearthstonejson.com", "art.hearthstonejson.com"],
+    "rejected": {
+      "blizzard_battle_net_game_data_api": "Requires OAuth client key; developer terms not readable; forum threads show commercial-use uncertainty. Page https://community.developer.battle.net/documentation/hearthstone/game-data-api had no terms text.",
+      "HearthSim/hs-data": "No LICENSE file found; README points to HearthstoneJSON for JSON"
+    }
+  },
+  "shadowverse": {
+    "status": "no-usable-recipe",
+    "original_game_status": "Original Shadowverse service ended 2026-06-30 (gematsu, siliconera, saiganak announcements).",
+    "shadowverse_portal": {
+      "url": "https://shadowverse-portal.com/",
+      "api_documented_in": "https://gist.github.com/danieltanfh95/d05fa7e8210a3946e1c32ab4c7d95e8c (unofficial, no licence stated)",
+      "api_base": "https://shadowverse-portal.com/api/v1/cards?format=json&lang=en&clan=N",
+      "fields_per_gist": "card_id, card_name, clan, cost, atk, life, tribe_name, card_set_id, rarity, char_type, description, skill_disc, evo_skill_disc, base_card_id",
+      "current_state": "Redirects (302) to https://maintenance.cygames.co.jp/shadowverse/ : 'The website is temporarily down while we work to archive its content.' No live data."
+    },
+    "fandom_wiki": {
+      "url": "https://shadowverse.fandom.com/",
+      "result": "HTTP 402 on /wiki/Cards and HTTP 403 on /robots.txt. Not fetched further (access refused)."
+    },
+    "shadowverse_evolve": {
+      "rules_pdf": "https://en.shadowverse-evolve.com/wordpress/uploads/2025/11/14115915/SVEE-Comprehensive-Rules_v1.18.0_251111.pdf (v1.18.0, keywords and trait appendix; fetch failed on this link, the same name appeared under shadowverse-evolve.com)",
+      "terms": "https://app.shadowverse-evolve.com/en/terms: no clause on card data, databases, fan sites or non-commercial use; prohibits 'technical means not provided by the Company' and reproducing or adapting content (Art. 10(1)(15)-(16)).",
+      "card_database": "Not found. https://shadowverse-evolve.com/cardlist/ returned 404."
+    },
+    "fan_kit": {
+      "url": "https://shadowverse.com/special/fankit/",
+      "result": "Redirects to maintenance page. Earlier snippet: fan sites must carry Cygames copyright and trademark notices and must not imply endorsement; no stated permission for card images or data."
+    },
+    "other_hosts_none": true
+  }
+}

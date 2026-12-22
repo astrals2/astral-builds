@@ -1,4 +1,102 @@
 {
+ "yugioh-duel-links": {
+  "state": "Completed",
+  "reason": "YGOPRODeck API, cards marked Duel Links. 117 archetype cores; Skills and Limit List are not in the data."
+ },
+ "sorcery-contested-realm": {
+  "state": "Completed",
+  "reason": "Official card API under the Community Use policy (non-commercial, unofficial, revocable). 22 tribe cores."
+ },
+ "balatro": {
+  "state": "Researching",
+  "reason": "Only joker table found is JavaScript in EFHIII/balatro-calculator; its MIT licence covers the code, not the game data. See research/balatro-roguebook-recipes.json.",
+  "attempts": 2
+ },
+ "roguebook": {
+  "state": "Researching",
+  "reason": "Only Fandom has card lists, and it refuses automated access. See research/balatro-roguebook-recipes.json.",
+  "attempts": 2
+ },
+ "risk-of-rain": {
+  "state": "Researching",
+  "reason": "Fandom refuses automated access; no data repository for the 2013 game. TCRF has no item numbers.",
+  "attempts": 2
+ },
+ "vampire-survivors": {
+  "state": "Researching",
+  "reason": "Fandom refuses automated access; vampire.survivors.wiki blocks AI crawlers. See research/vampire-survivors.json.",
+  "attempts": 2
+ },
+ "halls-of-torment": {
+  "state": "Researching",
+  "reason": "Fandom refuses automated access (402); no data dump found.",
+  "attempts": 2
+ },
+ "wizard-of-legend": {
+  "state": "Researching",
+  "reason": "Fandom and Gamepedia refuse automated access; no licensed data. See research/recipes-wizard-dicey.json.",
+  "attempts": 2
+ },
+ "dicey-dungeons": {
+  "state": "Researching",
+  "reason": "TerryCavanagh/diceymodgeons (MIT) has schemas but not the equipment table. See research/recipes-wizard-dicey.json.",
+  "attempts": 2
+ },
+ "hearthstone": {
+  "state": "Source found",
+  "reason": "HearthstoneJSON has tribes and mechanics, but its CC0 does not cover Blizzard's data. Needs an owner decision.",
+  "attempts": 2
+ },
+ "shadowverse": {
+  "state": "Researching",
+  "reason": "The game ended on 2026-06-30 and the card portal is down; Fandom refuses automated access.",
+  "attempts": 2
+ },
+ "marvel-snap": {
+  "state": "Researching",
+  "reason": "snap.fan discourages scraping, marvelsnapzone JSON is disallowed by robots.txt, Fandom refuses. See research/marvel-snap.json.",
+  "attempts": 2
+ },
+ "gwent-the-witcher-card-game": {
+  "state": "Source found",
+  "reason": "GwentCommunityDevelopers/gwent-data-release has categories for cores, but no licence and is deprecated. Needs an owner decision.",
+  "attempts": 2
+ },
+ "eternal-card-game": {
+  "state": "Researching",
+  "reason": "danzel/eternaljson has no licence; no permitted source found.",
+  "attempts": 2
+ },
+ "elder-scrolls-legends": {
+  "state": "Researching",
+  "reason": "UESP blocks ClaudeBot; the public API answers 503 and states no licence.",
+  "attempts": 2
+ },
+ "pokemon-trading-card-game-live": {
+  "state": "Source found",
+  "reason": "tcgdex/cards-database (MIT), TypeScript files per card. A 60-card deck cannot be derived from them.",
+  "attempts": 2
+ },
+ "pokemon-tcg-pocket": {
+  "state": "Source found",
+  "reason": "tcgdex/cards-database (MIT) has attacks, one TypeScript file per card; flibustier's JSON (MIT) has evolution but no attacks. Needs an importer and a deck rule.",
+  "attempts": 2
+ },
+ "disney-lorcana": {
+  "state": "Source found",
+  "reason": "Lorcast API has classifications for cores, but names no data licence. Needs an owner decision. See research/disney-lorcana.json.",
+  "attempts": 2
+ },
+ "star-realms": {
+  "state": "Researching",
+  "reason": "No reuse policy or readable card table found. See research/star-realms.json.",
+  "attempts": 2
+ },
+ "legends-of-runeterra": {
+  "state": "Source found",
+  "reason": "Riot Data Dragon bundles (dd.b.pvp.net). Subtype cores are few and must respect the two-region rule; needs an importer.",
+  "attempts": 2
+ },
  "diablo": {
   "state": "Completed",
   "reason": "DevilutionX item tables (Sustainable Use License 1.0, non-commercial). 15 builds."

@@ -1,11 +1,11 @@
 # Progress
 
-- Games with builds: 84
-- Builds: 15799
-- Games in the catalogue: 138
-- Waiting: 455
+- Games with builds: 86
+- Builds: 15938
+- Games in the catalogue: 140
+- Waiting: 453
 - Blocked: 9
-- Last commit: 0ee9f4e
+- Last commit: b5a2234
 
 ## Builds per game
 
@@ -76,6 +76,7 @@
 - shin-megami-tensei-iv: 12
 - shin-megami-tensei-v-vengeance: 12
 - shin-megami-tensei-v: 10
+- sorcery-contested-realm: 22
 - soul-hackers-2: 14
 - summoners-war-sky-arena: 1648
 - terraria: 12
@@ -92,6 +93,7 @@
 - world-of-warcraft-classic: 240
 - world-of-warcraft: 47
 - yu-gi-oh-master-duel: 247
+- yugioh-duel-links: 117
 - zenless-zone-zero: 144
 
 ## Blocked

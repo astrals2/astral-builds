@@ -1,0 +1,56 @@
+{
+  "slug": "sorcery-contested-realm",
+  "verdict": "Conditional. The official API returns a complete, JSON card list with groupings. Its terms are a fan-content policy (non-commercial, free, marked unofficial, revocable), not an open licence. Owner decision needed. No recipe written: the fields give stats, not decks.",
+  "source": {
+    "name": "Sorcery: Contested Realm official API",
+    "docs_page": "https://api.sorcerytcg.com",
+    "endpoint": "GET https://api.sorcerytcg.com/api/cards",
+    "checked": "Downloaded to .cache/research/sorcery-cards.json (1686140 bytes). Returns one JSON array of all cards in alphabetical order, with printings. No authentication. No pagination documented."
+  },
+  "licence_and_terms": {
+    "api_page": "https://api.sorcerytcg.com (no licence, attribution or terms stated)",
+    "community_policy": "https://sorcerytcg.com/community-use",
+    "quoted": [
+      "\"you are welcome to create and share non-commercial fan works that support and celebrate the game.\"",
+      "\"provided it is freely available and clearly identified as unofficial.\"",
+      "\"We may choose to revoke permission to use Sorcery assets at any time for any reason.\"",
+      "Prohibited: use of Sorcery assets in \"commercial projects, like services, games, apps, merchandise, NFTs, or AI training datasets\"; restricting access through \"paywalls, subscriptions, memberships\"."
+    ],
+    "footer": "\"© 2026 Erik's Curiosa Limited. Sorcery: Contested Realm and its associated names and marks are trademarks of Erik's Curiosa Limited. All rights reserved.\"",
+    "assessment": "Free, non-commercial, clearly marked unofficial use of the fan-works kind is covered by the community policy. The API page itself says 'Fields and data may change without notice' and advises keeping your own copy rather than live calls. Card text and images are owned by Erik's Curiosa; the policy does not name card data specifically. The owner should confirm this use, and the site must say the data is unofficial and must not gate it behind a paywall. Attribution is required in the form of 'clearly identified as unofficial'."
+  },
+  "robots": {
+    "url": "https://api.sorcerytcg.com/robots.txt",
+    "result": "404 (no robots file), so nothing is disallowed; the download succeeded through the shared downloader."
+  },
+  "site_robots": {
+    "url": "https://www.sorcerytcg.com/robots.txt",
+    "result": "User-agent: * ; Allow: /; Disallow only on /api/, /account, /auth/, /decks/create, /decks/edit/, /events/create, /stores/create, and similar account paths. The /api/ path on the main site is disallowed; the API host is separate and is the one used."
+  },
+  "rate_limits": "30 requests per minute per user (documented on the API page). One call per download is enough; poll rarely and keep a copy.",
+  "new_hosts": ["api.sorcerytcg.com"],
+  "fields_seen": {
+    "top_level": ["id", "name", "slug", "engine", "printings", "back (double-sided cards only)"],
+    "engine": ["type (Avatar, Minion, Magic, Aura, Artifact, Site)", "category", "elements (Earth, Fire, Water, Air, None)", "water, earth, fire, air (per-element values)", "cost", "attack", "life", "defense (spelled 'defense')", "rarity", "slot", "rules (card text)", "subtypes (e.g. Beast, Spirit, Demon, Relic)", "keywords", "umbrellas (e.g. Evil)"],
+    "printings": ["id", "slug", "set {name, code, releasedAt}", "finish", "product", "artist", "flavor"]
+  },
+  "groupings_for_synergy": {
+    "subtypes": "Creature/relic tribes such as Beast, Spirit, Demon. Usable for cores.",
+    "umbrellas": "Shared theme tags (e.g. Evil). Often empty, so not complete.",
+    "elements": "Element sets for a deck (Earth, Fire, Water, Air) and element values on each card. Usable to pick a deck's two elements.",
+    "type_and_slot": "type (Avatar, Minion, Magic, Aura, Artifact, Site) and slot give the deck's required parts: one avatar, sites, and spells. These are the building rules, not numbers.",
+    "keywords": "Shared keyword tags on the card."
+  },
+  "limitations": [
+    "Only the single /api/cards endpoint is documented; sets and search endpoints do not exist.",
+    "The API does not include card images; the public image folder is the route for images, and the policy's image rules apply.",
+    "Umbrella and keyword groupings are sparse in the sample; the number of cores that can be built from them was not counted.",
+    "Card text (engine.rules) is in the API; it is not parsed here, so synergy cores beyond subtypes and elements need text work by code.",
+    "A deck needs building rules (avatar, site, spell counts) which are not in the API; the recipe format cannot express them."
+  ],
+  "recipe": "Not written. Stats (cost, attack, defense, life) ranked per slot would give arbitrary decks. A useful build needs an avatar and its element, sites that match the elements, and spells that share subtypes or keywords; that is code, not a recipe.",
+  "next_steps": [
+    "Owner: confirm the fan-use reading of https://sorcerytcg.com/community-use and whether to ask Erik's Curiosa for written permission for a free site.",
+    "Main session: add api.sorcerytcg.com to ALLOWED_HOSTS if approved, and keep the 30-per-minute rate limit."
+  ]
+}

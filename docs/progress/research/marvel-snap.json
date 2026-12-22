@@ -1,0 +1,33 @@
+{
+  "slug": "marvel-snap",
+  "state": "Researching",
+  "recipe": "not written",
+  "reason": "No licensed, fetchable card database found. Candidates are blocked by terms or robots.txt, or have no licence.",
+  "sources_checked": [
+    {
+      "name": "snap.fan (fan site)",
+      "url": "https://snap.fan/terms/",
+      "result": "Terms say automated scraping is discouraged and bulk card data needs a request to the site. No open licence stated. robots.txt (https://snap.fan/robots.txt) has Allow: / for all, but the terms rule out bulk use without permission. Not used."
+    },
+    {
+      "name": "marvelsnapzone.com card JSON endpoint (used by vlmaier/marvel-snap-scrapr, MIT licence on the repo)",
+      "url": "https://marvelsnapzone.com/getinfo/?searchtype=cards&searchcardstype=true",
+      "result": "robots.txt disallows /getinfo/ and /msz-api/ for all user agents, and fully blocks ClaudeBot-style AI crawlers via named rules. The site's own terms were not retrievable (403). The scraper's MIT licence covers code, not the card data. Not used."
+    },
+    {
+      "name": "oanor.com Marvel Snap API",
+      "url": "https://oanor.com/api/marvelsnap-api",
+      "result": "Commercial API (free tier 100 calls a month, paid plans) built on 'the open snap.fan dataset'. Upstream licence not shown. Not used."
+    },
+    {
+      "name": "marvelsnap.fandom.com",
+      "url": "https://marvelsnap.fandom.com/robots.txt",
+      "result": "Returned 403 to the research fetch; fandom terms returned 402. robots and terms could not be read, so not used."
+    }
+  ],
+  "new_hosts": [],
+  "limitations": [
+    "Card data and images are Second Dinner / Marvel property; no licence covers reuse of card data found so far.",
+    "Marvel Snap has no official public card API found in search."
+  ]
+}

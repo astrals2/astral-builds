@@ -1,0 +1,29 @@
+{
+  "slug": "star-realms",
+  "verdict": "Blocked on licence. No licensed or open card database was found. The official site shows a card table, but its terms only carry a copyright notice; no permission for fan reuse was found. Needs permission from Wise Wizard Games, or a source they license.",
+  "checked": {
+    "official_card_gallery": "https://www.starrealms.com/card-gallery (and https://www.starrealms.com/?p=1687) showed navigation only to the downloader's fetch; no card rows were readable.",
+    "official_table_page": "https://www.starrealms.com/?p=4636 is listed in search with the heading 'Image | Set | Name | Text | Faction | Type | Cost | Defense | Role | Qty |', but the page fetched showed news and product tiles, not the table. The table may be loaded by script; the owner should check it in a browser.",
+    "github_sr_stats": "https://github.com/dhaven/sr-stats: GPL-3.0 licence on the code (battle-log parser). It has lib/card_data/<extension>.js. The data's origin is not stated and is the publisher's card text, so the code licence does not license the data. Not used.",
+    "fandom_or_other_wiki": "No Star Realms fandom or other wiki page with a card list was confirmed by search. wiki.gg was not used."
+  },
+  "licence_and_terms": {
+    "site_copyright": "\"© 2026 Wise Wizard Games LLC\" (footer of https://www.starrealms.com/?p=4636 and https://www.starrealms.com/)",
+    "fan_policy": "No fan-content or data-reuse policy for Star Realms was found. The company's community guidelines (search result) bar commercial use of its images, artwork, logos or intellectual property without written permission, and do not mention card data.",
+    "assessment": "Card names, text and stats are Wise Wizard Games' copyright. Without a stated permission, a build site should not copy them. Ask the publisher for written permission for a free, non-commercial build site."
+  },
+  "robots": {
+    "url": "https://www.starrealms.com/robots.txt",
+    "result": "404. No robots file. Nothing checked for a recipe, because the licence blocks use first."
+  },
+  "new_hosts": [],
+  "recipe": "Not written. No fetchable, licensed table was confirmed.",
+  "limitations": [
+    "The card table columns are only known from a search snippet; they were not read from the page.",
+    "Factions named in search: Blob, Trade Federation, Star Empire, Machine Cult. Role and Qty columns may give deck-building groupings, but they are unverified."
+  ],
+  "next_steps": [
+    "Owner: decide whether to ask Wise Wizard Games for written permission for a free, non-commercial build site.",
+    "If permission is given, the table on https://www.starrealms.com/?p=4636 could be an html source, after robots and terms are checked."
+  ]
+}

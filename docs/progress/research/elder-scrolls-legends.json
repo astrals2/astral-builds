@@ -1,0 +1,32 @@
+{
+  "slug": "elder-scrolls-legends",
+  "name": "The Elder Scrolls: Legends",
+  "date": "2026-12-22",
+  "verdict": "no usable licensed card data source; no recipe written",
+  "checked": [
+    {
+      "source": "https://api.elderscrollslegends.io/v1/cards and /v1/sets",
+      "what": "Card and set API (fan-run or community API; documented by ElderScrollsLegends org)",
+      "fields_seen_in_sdk_readme": ["name", "rarity", "type", "subtypes", "cost", "power", "health", "soul_summon", "soul_trap", "text", "unique", "collectible", "image_url", "id", "set", "attributes", "keywords"],
+      "licence": "No data licence stated in the API or docs. Only the SDK and docs repos carry MIT, which covers code and docs, not the card data.",
+      "outcome": "API returned HTTP 503 at check time; no terms found; not usable as a licensed source"
+    },
+    {
+      "source": "https://github.com/ElderScrollsLegends/elder-scrolls-legends-sdk-ruby, elder-scrolls-legends-sdk-python, elder-scrolls-legends-docs",
+      "what": "MIT-licensed SDKs and API docs of the ElderScrollsLegends organisation",
+      "outcome": "code and documentation only; no card data files in the repositories"
+    },
+    {
+      "source": "https://en.uesp.net/wiki/Legends:Cards and UESPWiki:Legends_Raw_Data",
+      "what": "UESP wiki card table (about 1499 cards per search snippet) and raw-data page",
+      "licence": "CC BY-SA 2.5 per UESP copyright page (verified by search snippet only)",
+      "outcome": "rejected: https://en.uesp.net/robots.txt blocks ClaudeBot with Disallow: / and sets Crawl-delay 10 for generic bots; wiki pages return HTTP 403 to the fetch tool. Raw-data page warns the files are outdated and no longer yield new information."
+    },
+    {
+      "source": "https://eternalcardgame.fandom.com and other fan wikis",
+      "outcome": "not relevant to this game"
+    }
+  ],
+  "usable_groupings_if_a_source_appeared": "The card fields above include set, keywords, type, subtypes and cost, which would let builds group by keyword, race and cost curve. Unverified until a licensed download exists.",
+  "next_step": "Ask the owner whether the ElderScrollsLegends API may be used, and in writing whether its card data may be stored. Alternatively ask UESP for permission, since its robots.txt refuses ClaudeBot. Do not write a recipe until a licensed table exists."
+}

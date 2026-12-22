@@ -1,0 +1,37 @@
+{
+  "slug": "eternal-card-game",
+  "name": "Eternal Card Game",
+  "date": "2026-12-22",
+  "verdict": "no usable licensed source; no recipe written",
+  "checked": [
+    {
+      "source": "https://github.com/danzel/eternaljson",
+      "what": "Community JSON of all Eternal cards (file eternal-1.18.json, README, 3 commits)",
+      "fields": ["set", "name", "text", "cost", "influence", "colors", "rarity", "attack", "health", "type", "subtypes", "num", "__id"],
+      "licence": "None shown on the repository page. No LICENSE file was visible; without a licence the data is not licensed for reuse.",
+      "outcome": "rejected: no licence"
+    },
+    {
+      "source": "https://www.direwolfdigital.com/eternal/",
+      "what": "Publisher/developer Dire Wolf Digital. Page links only EULA (/eternal/eula/), privacy, newsletter, support.",
+      "licence": "No data or fan-content licence found. Footer: 'All other trademarks, logos and copyrights are property of their respective owners.'",
+      "outcome": "no data licence"
+    },
+    {
+      "source": "https://direwolfdigital.com/fan-art-policy/",
+      "what": "Fan art policy. Says nothing about card data, card text or databases. Excludes non-commercial personal use from its restrictions; grants no licence.",
+      "outcome": "not a data licence"
+    },
+    {
+      "source": "https://eternalcardgame.fandom.com/wiki/Glossary and /wiki/Cards",
+      "what": "Fan wiki with card tables",
+      "outcome": "HTTP 402 to the fetch tool; robots.txt HTTP 403. Not fetched, cannot verify robots.txt, so not used."
+    },
+    {
+      "source": "https://www.eternalcardgame.com/terms",
+      "outcome": "redirects to https://www.direwolfdigital.com/eternal; no terms text retrieved"
+    }
+  ],
+  "usable_groupings_if_a_source_appeared": "Fields listed for danzel/eternaljson suggest colours, influence, cost, type and subtypes could build synergy cores, but these are unverified and cannot be used without a licence.",
+  "next_step": "Ask the owner to decide, or ask Dire Wolf Digital for permission to use card data. Do not use danzel/eternaljson until its licence is confirmed in writing."
+}

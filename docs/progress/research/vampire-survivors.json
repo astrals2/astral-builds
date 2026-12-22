@@ -1,0 +1,41 @@
+{
+  "slug": "vampire-survivors",
+  "state": "Researching",
+  "reason": "No source with a permitted licence and a readable numbers table was found. No recipe written.",
+  "tried": [
+    {
+      "source": "vampire-survivors.fandom.com/wiki/Weapons",
+      "result": "HTTP 402 Payment Required on fetch; robots.txt returned HTTP 403. Not used."
+    },
+    {
+      "source": "vampire.survivors.wiki (community/official wiki) robots.txt",
+      "result": "Blocks GPTBot, CCBot, ClaudeBot, PerplexityBot and other AI crawlers from the whole site; disallows API paths. Not fetched for data. Licence is only described as 'usually a Creative Commons license' in robots.txt; no explicit licence page found."
+    },
+    {
+      "source": "github.com/Celiken/VP-Weapon-System",
+      "result": "Repository shows no licence and no data files. Unlicensed, not used."
+    },
+    {
+      "source": "en.wikipedia.org Vampire_Survivors (wikitext via api.php)",
+      "result": "CC BY-SA, but no weapon statistics table; only an Accolades table. Not usable for numbers."
+    },
+    {
+      "source": "GitHub repository search for vampire survivors weapon JSON",
+      "result": "0 results via web fetch. Bash gh CLI was denied in this session."
+    },
+    {
+      "source": "Kaggle, Hugging Face, Zenodo dataset search",
+      "result": "No dataset found."
+    },
+    {
+      "source": "rogueranker.com, gamerant, digitaltrends, keengamer, game8 and similar guides",
+      "result": "Editorial articles with no data licence. Not used."
+    }
+  ],
+  "licences_found": [
+    "vampire.survivors.wiki: robots.txt blocks AI crawlers; no explicit licence page located.",
+    "Wikipedia Vampire Survivors article: CC BY-SA, no weapon numbers.",
+    "Rogue Ranker guide says wiki sprites are CC BY-NC-SA 3.0 (secondary claim, images only)."
+  ],
+  "next_step": "Owner decision needed: a permitted dump of weapon numbers, or permission from the wiki operator. Do not scrape vampire.survivors.wiki while it blocks AI agents."
+}

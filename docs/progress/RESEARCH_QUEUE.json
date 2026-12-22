@@ -1946,56 +1946,56 @@
   "name": "The Legend of Heroes: Trails of Cold Steel",
   "state": "Researching",
   "reason": "The only numeric table found requires permission from Falcom; no licensed source. See research/trails-of-cold-steel.json.",
-  "attempts": 1
+  "attempts": 2
  },
  {
   "slug": "trails-of-cold-steel-iv",
   "name": "The Legend of Heroes: Trails of Cold Steel IV",
   "state": "Researching",
   "reason": "Same as Trails of Cold Steel: no licensed source. See research/trails-of-cold-steel.json.",
-  "attempts": 1
+  "attempts": 2
  },
  {
   "slug": "bravely-default",
   "name": "Bravely Default",
   "state": "Researching",
   "reason": "Sources give letter grades only, not numbers; Fandom robots.txt answers 403; no dataset found.",
-  "attempts": 1
+  "attempts": 2
  },
  {
   "slug": "bravely-default-ii",
   "name": "Bravely Default II",
   "state": "Researching",
   "reason": "Sources give letter grades only, not numbers; no licensed dataset found.",
-  "attempts": 1
+  "attempts": 2
  },
  {
   "slug": "sea-of-stars",
   "name": "Sea of Stars",
   "state": "Researching",
   "reason": "Fandom robots.txt answers 403; no licensed table. See research/sea-of-stars.json.",
-  "attempts": 1
+  "attempts": 2
  },
  {
   "slug": "chained-echoes",
   "name": "Chained Echoes",
   "state": "Researching",
   "reason": "Fandom robots.txt answers 403; no licensed table. See research/chained-echoes.json.",
-  "attempts": 1
+  "attempts": 2
  },
  {
   "slug": "live-a-live",
   "name": "Live A Live",
   "state": "Researching",
   "reason": "Tables found reserve all rights; wiki.gg excluded. See research/live-a-live.json.",
-  "attempts": 1
+  "attempts": 2
  },
  {
   "slug": "yakuza-like-a-dragon",
   "name": "Yakuza: Like a Dragon",
   "state": "Researching",
   "reason": "Fandom robots.txt answers 403; other tables have no reuse terms. See research/yakuza-like-a-dragon.json.",
-  "attempts": 1
+  "attempts": 2
  },
  {
   "slug": "fire-emblem-shadow-dragon",
@@ -2077,7 +2077,7 @@
   "name": "Hades II",
   "state": "Researching",
   "reason": "Fandom robots.txt answers 403; no licensed table. See research/batch28-hades-2-inscryption.json.",
-  "attempts": 1
+  "attempts": 2
  },
  {
   "slug": "dead-cells",
@@ -2091,81 +2091,84 @@
   "name": "Rogue Legacy",
   "state": "Researching",
   "reason": "No licensed table found. See research/rogue-legacy.json.",
-  "attempts": 1
+  "attempts": 2
  },
  {
   "slug": "rogue-legacy-2",
   "name": "Rogue Legacy 2",
   "state": "Researching",
   "reason": "Only unlicensed prose guides found. See research/rogue-legacy-2.json.",
-  "attempts": 1
+  "attempts": 2
  },
  {
   "slug": "enter-the-gungeon",
   "name": "Enter the Gungeon",
   "state": "Researching",
   "reason": "Fandom robots.txt answers 403; repositories unlicensed or built on wiki.gg. See research/enter-the-gungeon.json.",
-  "attempts": 1
+  "attempts": 2
  },
  {
   "slug": "nuclear-throne",
   "name": "Nuclear Throne",
   "state": "Researching",
   "reason": "Fandom robots.txt answers 403; no licensed table. See research/nuclear-throne.json.",
-  "attempts": 1
+  "attempts": 2
  },
  {
   "slug": "spelunky-2",
   "name": "Spelunky 2",
   "state": "Researching",
   "reason": "Fandom robots.txt answers 403; spelunky-fyi/s2-data has only leaderboards and saves.",
-  "attempts": 1
+  "attempts": 2
  },
  {
   "slug": "darkest-dungeon",
   "name": "Darkest Dungeon",
   "state": "Researching",
   "reason": "Fandom robots.txt answers 403; other sources forbid reuse or have no licence. See research/darkest-dungeon.json.",
-  "attempts": 1
+  "attempts": 2
  },
  {
   "slug": "darkest-dungeon-2",
   "name": "Darkest Dungeon II",
   "state": "Researching",
   "reason": "Sources forbid reuse or have no licence. See research/darkest-dungeon-2.json.",
-  "attempts": 1
+  "attempts": 2
  },
  {
   "slug": "monster-train",
   "name": "Monster Train",
   "state": "Researching",
   "reason": "Fandom robots.txt answers 403; no card dataset found on GitHub or the official site.",
-  "attempts": 1
+  "attempts": 2
  },
  {
   "slug": "inscryption",
   "name": "Inscryption",
   "state": "Researching",
   "reason": "Fandom robots.txt answers 403; no licensed table. See research/batch28-hades-2-inscryption.json.",
-  "attempts": 1
+  "attempts": 2
  },
  {
   "slug": "balatro",
   "name": "Balatro",
-  "state": "Pending",
-  "reason": "No source checked yet."
+  "state": "Researching",
+  "reason": "Only joker table found is JavaScript in EFHIII/balatro-calculator; its MIT licence covers the code, not the game data. See research/balatro-roguebook-recipes.json.",
+  "attempts": 1
  },
  {
   "slug": "hearthstone",
   "name": "Hearthstone",
-  "state": "Pending",
-  "reason": "No source checked yet."
+  "state": "Source found",
+  "reason": "HearthstoneJSON has tribes and mechanics, but its CC0 does not cover Blizzard's data. Needs an owner decision.",
+  "attempts": 1
  },
  {
   "slug": "legends-of-runeterra",
   "name": "Legends of Runeterra",
-  "state": "Pending",
-  "reason": "No source checked yet."
+  "state": "Source found",
+  "reason": "Riot Data Dragon bundles (dd.b.pvp.net). Subtype cores are few and must respect the two-region rule; needs an importer.",
+  "attempts": 1
  },
  {
   "slug": "magic-the-gathering-arena",
@@ -2175,88 +2178,88 @@
   "attempts": 1
  },
  {
-  "slug": "yugioh-duel-links",
-  "name": "Yu-Gi-Oh! Duel Links",
-  "state": "Pending",
-  "reason": "No source checked yet."
- },
- {
   "slug": "shadowverse",
   "name": "Shadowverse",
-  "state": "Pending",
-  "reason": "No source checked yet."
+  "state": "Researching",
+  "reason": "The game ended on 2026-06-30 and the card portal is down; Fandom refuses automated access.",
+  "attempts": 1
  },
  {
   "slug": "marvel-snap",
   "name": "Marvel Snap",
-  "state": "Pending",
-  "reason": "No source checked yet."
+  "state": "Researching",
+  "reason": "snap.fan discourages scraping, marvelsnapzone JSON is disallowed by robots.txt, Fandom refuses. See research/marvel-snap.json.",
+  "attempts": 1
  },
  {
   "slug": "gwent-the-witcher-card-game",
   "name": "Gwent: The Witcher Card Game",
-  "state": "Pending",
-  "reason": "No source checked yet."
+  "state": "Source found",
+  "reason": "GwentCommunityDevelopers/gwent-data-release has categories for cores, but no licence and is deprecated. Needs an owner decision.",
+  "attempts": 1
  },
  {
   "slug": "eternal-card-game",
   "name": "Eternal Card Game",
-  "state": "Pending",
-  "reason": "No source checked yet."
+  "state": "Researching",
+  "reason": "danzel/eternaljson has no licence; no permitted source found.",
+  "attempts": 1
  },
  {
   "slug": "pokemon-trading-card-game-live",
   "name": "Pokémon Trading Card Game Live",
-  "state": "Pending",
-  "reason": "No source checked yet."
+  "state": "Source found",
+  "reason": "tcgdex/cards-database (MIT), TypeScript files per card. A 60-card deck cannot be derived from them.",
+  "attempts": 1
  },
  {
   "slug": "pokemon-tcg-pocket",
   "name": "Pokémon Trading Card Game Pocket",
-  "state": "Pending",
-  "reason": "No source checked yet."
+  "state": "Source found",
+  "reason": "tcgdex/cards-database (MIT) has attacks, one TypeScript file per card; flibustier's JSON (MIT) has evolution but no attacks. Needs an importer and a deck rule.",
+  "attempts": 1
  },
  {
   "slug": "elder-scrolls-legends",
   "name": "The Elder Scrolls: Legends",
-  "state": "Pending",
-  "reason": "No source checked yet."
- },
- {
-  "slug": "sorcery-contested-realm",
-  "name": "Sorcery: Contested Realm",
-  "state": "Pending",
-  "reason": "No source checked yet."
+  "state": "Researching",
+  "reason": "UESP blocks ClaudeBot; the public API answers 503 and states no licence.",
+  "attempts": 1
  },
  {
   "slug": "star-realms",
   "name": "Star Realms",
-  "state": "Pending",
-  "reason": "No source checked yet."
+  "state": "Researching",
+  "reason": "No reuse policy or readable card table found. See research/star-realms.json.",
+  "attempts": 1
  },
  {
   "slug": "disney-lorcana",
   "name": "Disney Lorcana",
-  "state": "Pending",
-  "reason": "No source checked yet."
+  "state": "Source found",
+  "reason": "Lorcast API has classifications for cores, but names no data licence. Needs an owner decision. See research/disney-lorcana.json.",
+  "attempts": 1
  },
  {
   "slug": "roguebook",
   "name": "Roguebook",
-  "state": "Pending",
-  "reason": "No source checked yet."
+  "state": "Researching",
+  "reason": "Only Fandom has card lists, and it refuses automated access. See research/balatro-roguebook-recipes.json.",
+  "attempts": 1
  },
  {
   "slug": "dicey-dungeons",
   "name": "Dicey Dungeons",
-  "state": "Pending",
-  "reason": "No source checked yet."
+  "state": "Researching",
+  "reason": "TerryCavanagh/diceymodgeons (MIT) has schemas but not the equipment table. See research/recipes-wizard-dicey.json.",
+  "attempts": 1
  },
  {
   "slug": "risk-of-rain",
   "name": "Risk of Rain",
-  "state": "Pending",
-  "reason": "No source checked yet."
+  "state": "Researching",
+  "reason": "Fandom refuses automated access; no data repository for the 2013 game. TCRF has no item numbers.",
+  "attempts": 1
  },
  {
   "slug": "risk-of-rain-2",
@@ -2281,20 +2284,23 @@
  {
   "slug": "vampire-survivors",
   "name": "Vampire Survivors",
-  "state": "Pending",
-  "reason": "No source checked yet."
+  "state": "Researching",
+  "reason": "Fandom refuses automated access; vampire.survivors.wiki blocks AI crawlers. See research/vampire-survivors.json.",
+  "attempts": 1
  },
  {
   "slug": "halls-of-torment",
   "name": "Halls of Torment",
-  "state": "Pending",
-  "reason": "No source checked yet."
+  "state": "Researching",
+  "reason": "Fandom refuses automated access (402); no data dump found.",
+  "attempts": 1
  },
  {
   "slug": "wizard-of-legend",
   "name": "Wizard of Legend",
-  "state": "Pending",
-  "reason": "No source checked yet."
+  "state": "Researching",
+  "reason": "Fandom and Gamepedia refuse automated access; no licensed data. See research/recipes-wizard-dicey.json.",
+  "attempts": 1
  },
  {
   "slug": "ftl-faster-than-light",

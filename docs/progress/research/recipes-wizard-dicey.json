@@ -1,0 +1,32 @@
+{
+  "date": "2026-12-22",
+  "games": {
+    "dicey-dungeons": {
+      "state": "Researching",
+      "recipe": null,
+      "reason": "No source with item numbers under a licence that covers reuse.",
+      "tried": [
+        "paradice-wiki.neocities.org: equipment wiki (518 pieces), no licence or reuse terms stated.",
+        "tcrf.net/Dicey_Dungeons: no licence stated and no item tables; the page holds text addressed to AI agents, ignored.",
+        "bloxodes.com/wiki/dicey-dungeons: no licence, only 'Terms of Service' links, no item tables.",
+        "dicey-dungeons.fandom.com/wiki/Equipment: HTTP 402 to the fetch tool, not retried.",
+        "github.com/TerryCavanagh/diceymodgeons: MIT (Copyright 2019 Terry Cavanagh, Justo Delgado Baudi and Dicey Modgeons contributors; graphics return*.png and trashcanOpen*.png CC0). Contains the mod editor and api_1.0.0 schemas (equipment_schema.json lists field names only, no values); gamedata.json holds innates and script names, no equipment numbers. The equipment.csv holding the stats is not in the repository.",
+        "Searches for equipment.csv or JSON exports in GitHub repositories: only itch.io mod posts, no licensed data file found."
+      ],
+      "next": "Needs a licensed data export of equipment.csv (for example, by the owner's permission from the developer) or a site that states a reuse licence."
+    },
+    "wizard-of-legend": {
+      "state": "Researching",
+      "recipe": null,
+      "reason": "The only sources with arcana numbers are the Fandom or Gamepedia wiki, which blocks the agent (robots.txt 403 on the Gamepedia host; HTTP 402 on Fandom), and guide sites with no reuse licence.",
+      "tried": [
+        "wizardoflegend.gamepedia.com/Arcana via get.ts: robots.txt answered 403, refused by the script.",
+        "wizardoflegend.fandom.com/wiki/Arcana: HTTP 402 to the fetch tool, not retried.",
+        "gist.github.com/eefret/a6b6362e2c5ff3ee81027e746ea2d6bd: no licence; scrapes the Gamepedia Pools page, keys damage, cooldown, knockback, duration, costGems, costGold. Not used.",
+        "github.com/WoL-Modding-Extravaganza/WoLWiki: no licence, README only, no data.",
+        "Guide sites (maxroll.gg, gameskinny.com, magicgameworld.com): no reuse licence; their figures conflict with each other."
+      ],
+      "next": "Needs a licensed arcana data export or a Fandom/Gamepedia permission from the site or the owner."
+    }
+  }
+}

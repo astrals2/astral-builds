@@ -335,6 +335,11 @@
   "builds": 10
  },
  {
+  "slug": "sorcery-contested-realm",
+  "state": "Completed",
+  "builds": 22
+ },
+ {
   "slug": "soul-hackers-2",
   "state": "Completed",
   "builds": 14
@@ -413,6 +418,11 @@
   "slug": "yu-gi-oh-master-duel",
   "state": "Completed",
   "builds": 247
+ },
+ {
+  "slug": "yugioh-duel-links",
+  "state": "Completed",
+  "builds": 117
  },
  {
   "slug": "zenless-zone-zero",
