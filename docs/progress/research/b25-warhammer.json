@@ -1,0 +1,82 @@
+{
+  "batch": "b25",
+  "researched_on": "2026-12-22",
+  "games": {
+    "warhammer-40-000-darktide": {
+      "state": "Researching",
+      "usable_source": null,
+      "checked": [
+        {
+          "url": "https://bloxodes.com/wiki/darktide/weapons",
+          "licence": "none stated; footer says '© 2026 Bloxodes' and links Terms of Service (contents not read)",
+          "verified": "WebFetch of page",
+          "why_rejected": "Card layout, not an HTML table; only numeric field is Dodge Limit as ranges. No reuse licence."
+        },
+        {
+          "url": "https://darktide.gameslantern.com/weapons",
+          "licence": "none stated",
+          "verified": "search result only",
+          "why_rejected": "Games Lantern data already rejected for hadrons-blessing (no licence)."
+        },
+        {
+          "url": "https://primagames.com/tips/warhammer-40k-darktide-weapon-stats-explained",
+          "licence": "commercial copyright (assumed, not read)",
+          "verified": "search result only",
+          "why_rejected": "Prose guide, commercial site, no reuse licence."
+        },
+        {
+          "url": "https://www.gamerguides.com/warhammer-40000-darktide/guide/classes/information/darktide-weapons-list-all-melee-and-ranged-weapons",
+          "licence": "commercial copyright (assumed, not read)",
+          "verified": "search result only",
+          "why_rejected": "Commercial guide site, no reuse licence."
+        }
+      ],
+      "notes": "No Darktide wiki with a CC or similar licence was found. Fandom and wiki.gg excluded. Darktide data repositories are decompiled game scripts without a licence."
+    },
+    "warhammer-vermintide-2": {
+      "state": "Researching",
+      "usable_source": null,
+      "checked": [
+        {
+          "url": "https://whfb.lexicanum.com/wiki/Vermintide_2",
+          "licence": "not read (site footer not reached)",
+          "verified": "WebFetch returned HTTP 403",
+          "why_rejected": "Blocked to automated reading; not retried."
+        },
+        {
+          "url": "https://manshanko.github.io",
+          "licence": "none stated for Vermintools",
+          "verified": "WebFetch of page",
+          "why_rejected": "Calculator whose data is parsed from the game files ('with only a handful of exceptions'). No licence, no source repository linked."
+        },
+        {
+          "url": "https://github.com/uladz/vermintide",
+          "licence": "no LICENSE file in the listing",
+          "verified": "WebFetch of repo page",
+          "why_rejected": "Quality-of-life mod pack for Vermintide 1; no weapon data tables."
+        },
+        {
+          "url": "https://www.vermintide.com/news/patch-31",
+          "licence": "'Warhammer: Vermintide 2 © Copyright Games Workshop Limited 2026', all rights reserved by owners",
+          "verified": "WebFetch of page",
+          "why_rejected": "Copyright notice reserves rights; numbers are in prose, not a table."
+        },
+        {
+          "url": "https://docs.google.com/spreadsheets/d/1n8fq0MF6xvZlwSSM__O6N8mEsgHbPKbrBWA8NJOSPx8/export?format=pdf",
+          "licence": "none stated",
+          "verified": "search result only",
+          "why_rejected": "Community damage sheet, no licence, PDF export."
+        },
+        {
+          "url": "https://vermintide.fandom.com/wiki/Vermintide_Wiki",
+          "licence": "not read",
+          "verified": "403 in batch 6; not retried",
+          "why_rejected": "Fandom blocks automated reading."
+        }
+      ],
+      "notes": "No Vermintide 2 wiki or data table with a clear reuse licence was found. Games Workshop and Fatshark copyright notices reserve rights."
+    }
+  },
+  "recipes_written": [],
+  "reason_no_recipe": "No table source with a verified licence and additive numbers exists for either game. Games Workshop and Fatshark content is not licensed for reuse; community wikis are blocked (Fandom 403, Lexicanum 403) or unlicensed."
+}

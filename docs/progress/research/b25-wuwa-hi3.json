@@ -1,0 +1,63 @@
+{
+  "task": "Lote 25: wuthering-waves, honkai-impact-3rd",
+  "date": "2026-12-22",
+  "notes": "No recipe written: no source found that has a licence covering the data and readable numbers. wiki.gg not used. Fandom not used (402/403 earlier). Moegirlpedia not used.",
+  "games": {
+    "wuthering-waves": {
+      "status": "no_usable_source",
+      "tried": [
+        {
+          "source": "Wuthering Waves BWIKI (wiki.biligame.com/wutheringwaves)",
+          "licence": "Editor-original content CC BY-NC-SA 4.0 (disclaimer section 2.5), but section 2.4 forbids copying, scraping or mirroring original content without written permission. Official material belongs to Kuro Games and is for non-commercial discussion only.",
+          "result": "rejected: terms prohibit scraping"
+        },
+        {
+          "source": "Wuthering Waves Miraheze wiki (wutheringwaves.miraheze.org)",
+          "licence": "CC BY-SA 4.0 (footer, 'unless otherwise noted'). robots.txt: Disallow /w/ (api.php blocked, only mobileview allowed, and mobileview is not enabled on this wiki). /wiki/ pages are allowed.",
+          "result": "rejected for now: Weapons, Echoes and Resonator pages are icon tabs with names only; no ATK or stat numbers found. Yangyang and Broadblade pages 404 or show no stats. Only Weapons list text is readable."
+        },
+        {
+          "source": "Prydwen, Game8, GameWith, GenshinBuilds, Sportskeeda, Theria",
+          "licence": "No reuse licence found; Prydwen returned 403.",
+          "result": "rejected: all rights reserved or no licence"
+        },
+        {
+          "source": "Kuro Games derivative-works guidelines",
+          "licence": "Kuro retains all IP and forbids sharing IP in any form.",
+          "result": "rejected"
+        }
+      ],
+      "recommendation": "Re-check if the Miraheze wiki adds numeric weapon or echo tables on /wiki/ pages, or if it enables a readable export path permitted by robots.txt."
+    },
+    "honkai-impact-3rd": {
+      "status": "no_usable_source",
+      "tried": [
+        {
+          "source": "Biligame BWIKI bh3 (wiki.biligame.com/bh3)",
+          "licence": "Footer: COPYRIGHT 2009-2026 BILIBILI ALL RIGHTS RESERVED. No CC licence.",
+          "result": "rejected: no reuse licence. Weapon catalogue page has no table."
+        },
+        {
+          "source": "HoYoverse Universe Index (hoyodex.miraheze.org)",
+          "licence": "CC BY-SA 4.0 (footer). robots.txt: /w/ disallowed, /wiki/ allowed.",
+          "result": "rejected: lore only. Item infoboxes (Core of Fire) and character infoboxes (Kiana) have no ATK, HP or stat numbers. Divine Key page has no stat columns. Category Honkai Impact 3rd Items has 29 lore pages."
+        },
+        {
+          "source": "honkaiimpact3.gamepedia.com",
+          "licence": "Redirects to honkaiimpact3.fandom.com (Fandom, blocked). Not followed.",
+          "result": "rejected: Fandom"
+        },
+        {
+          "source": "honkaiimpact3.miraheze.org",
+          "result": "404, no wiki at that address"
+        },
+        {
+          "source": "HoYoLAB guides and Hyperion substack",
+          "licence": "No reuse licence; personal guides.",
+          "result": "rejected"
+        }
+      ],
+      "recommendation": "No CC or open source with weapon or Valkyrie numbers found. Leave Researching. Check later for a Miraheze or other wiki that has HI3 weapon stat tables with a footer licence."
+    }
+  }
+}

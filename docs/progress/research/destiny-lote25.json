@@ -1,0 +1,41 @@
+{
+  "game": "destiny",
+  "verdict": "none",
+  "recipe_written": false,
+  "date": "2026-12-22",
+  "sources_checked": [
+    {
+      "name": "Destiny Game Wiki (destinygamewiki.com), Destiny 1 weapon tables",
+      "url": "https://destinygamewiki.com/wiki/The_Dark_Below_Weapons",
+      "licence": "none stated; footer says 'a read-only archive of the community wiki'",
+      "result": "Rejected. Tables are clean D1 numbers, but no licence is stated. robots.txt disallows ClaudeBot, GPTBot, CCBot and other AI crawlers entirely. Not downloaded."
+    },
+    {
+      "name": "Destinypedia (destinypedia.com), weapon pages",
+      "url": "https://www.destinypedia.com/Ace_of_Spades",
+      "licence": "CC BY-SA 4.0 for edits from 2026-02-26; CC BY-SA 3.0 for earlier edits (https://www.destinypedia.com/Destinypedia:Copyrights)",
+      "result": "Rejected for now. Licence fits, but weapon stats are infobox fields with mixed values such as '81 (D1), 84 (D2)' and ranges such as '13-58 (D1)'. The recipe number parser (scripts/ingest/sources/recipe.ts) reads these as NaN and drops them. Weapon list and category pages give names only, with no numbers. Destinypedia's Weapon page and Auto_Rifle page have no stat tables. robots.txt allows reading (Crawl-delay 1)."
+    },
+    {
+      "name": "Destiny Fandom wiki (destiny.fandom.com)",
+      "url": "https://destiny.fandom.com/wiki/Auto_Rifle",
+      "licence": "not verified",
+      "result": "Rejected. Page returned HTTP 402 and robots.txt returned HTTP 403, so the site could not be read or its terms checked."
+    },
+    {
+      "name": "Bungie API docs, DestinyItemManager d2-additional-info, brunnopleffken/destiny-weapons-comparison, Camelot Herald",
+      "url": "https://github.com/Bungie-net/api",
+      "licence": "see earlier notes in destiny.json",
+      "result": "Earlier run rejected these: Bungie API terms, Destiny 2 data, or no licence. Not repeated."
+    },
+    {
+      "name": "Prima Games eGuides armory",
+      "url": "https://primagames.com/eguides/destiny-signature-series-strategy-guide/armory/weapon-stats",
+      "licence": "not open (commercial strategy guide)",
+      "result": "Rejected. No open licence."
+    }
+  ],
+  "items_count": null,
+  "reason": "The only open-licence Destiny 1 wiki (Destinypedia, CC BY-SA) has no tables and its infobox values mix D1 and D2 numbers in one cell, which the recipe parser cannot read. The Destiny 1 wiki with clean tables blocks AI crawlers and states no licence. Fandom returned 402 and 403.",
+  "next_steps": ["Find a Destiny 1 table under an open licence with one number per cell, or ask the owner whether Destinypedia's mixed D1/D2 infobox may be parsed by a code adapter that reads only the (D1) values. Not done in this run."]
+}

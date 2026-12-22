@@ -1,0 +1,30 @@
+{
+  "batch": "b25",
+  "date": "2026-12-22",
+  "games": [
+    {
+      "slug": "honor-of-kings",
+      "verdict": "blocked: no verified licensed source; recipe not written",
+      "checked": [
+        {"url": "https://namu.wiki/robots.txt", "result": "Disallow: / for all agents, with Allow for /w/ and other paths. Not on ALLOWED_HOSTS. The en.namu.wiki item page answered HTTP 403 to WebFetch. Licence page not read (expected CC BY-NC-SA 2.0 KR, unverified)."},
+        {"url": "https://hokmeta.com/items/, https://hokbuild.com/items/, https://hokstats.gg/tools/, zilliongamer.com HoK lists", "result": "Item stat tables, but no licence or reuse terms found; not fetched."},
+        {"url": "https://pvp.qq.com/robots.txt", "result": "HTTP 404; official equipment pages not evaluated."},
+        {"url": "GitHub / open-data search", "result": "No Honor of Kings equipment dataset with a licence. p3hndrx/MLBB-API is Mobile Legends; tencent-ailab/hok_env is an RL environment."}
+      ],
+      "blocked_by": "Bash denied in this session, so get.ts and try.ts could not run and no page was downloaded."
+    },
+    {
+      "slug": "league-of-legends-wild-rift",
+      "verdict": "blocked: no source whose licence covers the data; recipe not written",
+      "checked": [
+        {"url": "https://liquipedia.net/robots.txt", "result": "ClaudeBot and GPTBot are Disallow: /. The Wild Rift items page answered HTTP 403. Not used."},
+        {"url": "https://wildrift.leagueoflegends.com/robots.txt", "result": "User-agent * Allow: /. Permitted, but the site has no full item stat table; the patch notes list only changed items."},
+        {"url": "https://www.riotgames.com/en/legal", "result": "Licence for noncommercial community use of Riot's IP. It does not name game data or statistics, and says nothing about automated collection."},
+        {"url": "https://zilliongamer.com, https://wr-meta.com/items", "result": "Item stat pages, no licence or reuse terms found; not fetched."}
+      ],
+      "blocked_by": "Bash denied in this session, so get.ts and try.ts could not run. Riot licence scope is unclear and needs a decision by the owner."
+    }
+  ],
+  "new_hosts": [],
+  "new_hosts_note": "None recommended. namu.wiki would need the main session to check its licence page and robots.txt first; the item page returned 403, so it may not be usable even then."
+}

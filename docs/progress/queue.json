@@ -93,8 +93,8 @@
  },
  "wuthering-waves": {
   "state": "Researching",
-  "reason": "Data repositories have no licence; Fandom answers 402/403; Moegirlpedia refuses unauthorised API calls.",
-  "attempts": 1
+  "reason": "Data repositories have no licence; Fandom answers 402/403; Moegirlpedia refuses unauthorised API calls. Batch 25: wutheringwaves.miraheze.org (CC BY-SA) has names only in icon tabs; BWIKI forbids scraping.",
+  "attempts": 2
  },
  "fire-emblem-heroes": {
   "state": "Completed",
@@ -284,8 +284,8 @@
  },
  "bloodborne": {
   "state": "Researching",
-  "reason": "No dataset with a data licence found; datamine sheet and Paramdex have none; Fandom terms could not be read (402/403).",
-  "attempts": 1
+  "reason": "No dataset with a data licence found; datamine sheet and Paramdex have none; Fandom terms could not be read (402/403). Batch 25: no openly licensed table on Miraheze, Wikidot or GitHub; Fextralife blocks AI agents.",
+  "attempts": 2
  },
  "magic-the-gathering-arena": {
   "state": "Source verified",
@@ -298,48 +298,48 @@
  },
  "nioh": {
   "state": "Researching",
-  "reason": "No dataset or openly licensed table found; guides, wikis and sheets state no licence.",
-  "attempts": 1
+  "reason": "No dataset or openly licensed table found; guides, wikis and sheets state no licence. Batch 25: nothing new.",
+  "attempts": 2
  },
  "nioh-2": {
   "state": "Researching",
-  "reason": "No dataset or openly licensed table found. Kenja-mc/nioh4p is a mod with no item data.",
-  "attempts": 1
+  "reason": "No dataset or openly licensed table found. Kenja-mc/nioh4p is a mod with no item data. Batch 25: alfizari/Nioh-2-Save-Editor (Apache-2.0) has item names and types but no item numbers.",
+  "attempts": 2
  },
  "wo-long-fallen-dynasty": {
   "state": "Researching",
-  "reason": "No dataset or openly licensed table found.",
-  "attempts": 1
+  "reason": "No dataset or openly licensed table found. Batch 25: nothing new on Miraheze, Wikidot or GitHub.",
+  "attempts": 2
  },
  "lies-of-p": {
   "state": "Researching",
-  "reason": "No data repository found; the tables on Fextralife and Samurai Gamers are not openly licensed.",
-  "attempts": 1
+  "reason": "No data repository found; the tables on Fextralife and Samurai Gamers are not openly licensed. Batch 25: nothing new.",
+  "attempts": 2
  },
  "destiny": {
   "state": "Researching",
-  "reason": "No open Destiny 1 equipment table; Bungie API terms apply and community data found is for Destiny 2 or has no licence.",
-  "attempts": 1
+  "reason": "No open Destiny 1 equipment table; Bungie API terms apply and community data found is for Destiny 2 or has no licence. Batch 25: destinypedia.com (CC BY-SA 4.0) has D1 weapon infoboxes, but the bars are relative to each weapon type and exotic effects are text, so adding them across slots gives no useful build.",
+  "attempts": 2
  },
  "the-first-descendant": {
   "state": "Researching",
-  "reason": "Nexon's static files are the only structured source and its API terms forbid storage and redistribution.",
-  "attempts": 1
+  "reason": "Nexon's static files are the only structured source and its API terms forbid storage and redistribution. Batch 25: other sites answer 403 or are all rights reserved.",
+  "attempts": 2
  },
  "tom-clancys-the-division": {
   "state": "Researching",
-  "reason": "The scraped data of the builds project has no licence; Fandom robots.txt answered 403.",
-  "attempts": 1
+  "reason": "The scraped data of the builds project has no licence; Fandom robots.txt answered 403. Batch 25: Fextralife and Gamepressure forbid copying.",
+  "attempts": 2
  },
  "borderlands-3": {
   "state": "Researching",
-  "reason": "Data repositories license code only or have no licence; Fandom robots.txt answered 403.",
-  "attempts": 1
+  "reason": "Data repositories license code only or have no licence; Fandom robots.txt answered 403. Batch 25: nothing licensed on Miraheze, gists or sheets.",
+  "attempts": 2
  },
  "borderlands-4": {
   "state": "Researching",
-  "reason": "monokrome/bl4 (BSD-2 for code) was not opened past share/manifest; the owner should decide whether game-derived data in such repositories is acceptable.",
-  "attempts": 1
+  "reason": "monokrome/bl4 (BSD-2 for code) was not opened past share/manifest; the owner should decide whether game-derived data in such repositories is acceptable. Batch 25: no other source found.",
+  "attempts": 2
  },
  "punishing-gray-raven": {
   "state": "Completed",
@@ -347,33 +347,33 @@
  },
  "tiny-tinas-wonderlands": {
   "state": "Researching",
-  "reason": "No licensed item or build table found; the GitHub tools found are extraction code. Fandom not read.",
-  "attempts": 1
+  "reason": "No licensed item or build table found; the GitHub tools found are extraction code. Fandom not read. Batch 25: nothing new.",
+  "attempts": 2
  },
  "outriders": {
   "state": "Researching",
-  "reason": "No repository found; Fandom robots.txt answered 403.",
-  "attempts": 1
+  "reason": "No repository found; Fandom robots.txt answered 403. Batch 25: Fextralife has weapon tables but its terms forbid scraping.",
+  "attempts": 2
  },
  "warhammer-40-000-darktide": {
   "state": "Researching",
-  "reason": "Data repositories are decompiled scripts without a licence; hadrons-blessing (MIT) takes builds from Games Lantern, which has no licence.",
-  "attempts": 1
+  "reason": "Data repositories are decompiled scripts without a licence; hadrons-blessing (MIT) takes builds from Games Lantern, which has no licence. Batch 25: nothing new.",
+  "attempts": 2
  },
  "warhammer-vermintide-2": {
   "state": "Researching",
-  "reason": "Fandom answered 403; no data repository with a clear licence found.",
-  "attempts": 1
+  "reason": "Fandom answered 403; no data repository with a clear licence found. Batch 25: nothing new.",
+  "attempts": 2
  },
  "honkai-impact-3rd": {
   "state": "Researching",
-  "reason": "No data repository found; Fandom licence and robots.txt could not be read (403/402).",
-  "attempts": 1
+  "reason": "No data repository found; Fandom licence and robots.txt could not be read (403/402). Batch 25: hoyodex.miraheze.org has no numbers; BWIKI is all rights reserved.",
+  "attempts": 2
  },
  "raid-shadow-legends": {
   "state": "Researching",
-  "reason": "raid-data (npm) answered 403 and Da-Teach/RaidStaticData 404; licences unknown, and the data appears to come from the game.",
-  "attempts": 1
+  "reason": "raid-data (npm) answered 403 and Da-Teach/RaidStaticData 404; licences unknown, and the data appears to come from the game. Batch 25: Plarium terms forbid reproduction; guide sites are all rights reserved.",
+  "attempts": 2
  },
  "smite": {
   "state": "Source found",
@@ -382,18 +382,18 @@
  },
  "smite-2": {
   "state": "Researching",
-  "reason": "wiki.smite2.com robots.txt blocks AI agents (ClaudeBot); no other licensed item table found.",
-  "attempts": 1
+  "reason": "wiki.smite2.com robots.txt blocks AI agents (ClaudeBot); no other licensed item table found. Batch 25: nothing new.",
+  "attempts": 2
  },
  "honor-of-kings": {
   "state": "Researching",
-  "reason": "No licensed item data found; MLBB-API is another game and hok_env is a training environment.",
-  "attempts": 1
+  "reason": "No licensed item data found; MLBB-API is another game and hok_env is a training environment. Batch 25: guide sites state no licence; namu.wiki refuses the English pages.",
+  "attempts": 2
  },
  "league-of-legends-wild-rift": {
   "state": "Researching",
-  "reason": "Riot wiki robots.txt blocks AI agents; Fandom robots.txt answered 403; repositories found have no item stats; Data Dragon does not cover Wild Rift.",
-  "attempts": 1
+  "reason": "Riot wiki robots.txt blocks AI agents; Fandom robots.txt answered 403; repositories found have no item stats; Data Dragon does not cover Wild Rift. Batch 25: Liquipedia blocks ClaudeBot; whether Riot's fan policy covers item numbers from its site is the owner's decision.",
+  "attempts": 2
  },
  "blox-fruits": {
   "state": "Researching",

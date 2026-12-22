@@ -1,0 +1,41 @@
+{
+  "game": "lies-of-p",
+  "verdict": "none",
+  "recipe_written": false,
+  "date": "2026-12-22",
+  "sources_checked": [
+    {
+      "name": "Fextralife Lies of P wiki (liesofp.wiki.fextralife.com, blades and weapon tables)",
+      "url": "https://liesofp.wiki.fextralife.com/Blades",
+      "licence": "not open (commercial wiki; no open licence found)",
+      "result": "Rejected. Tables are not openly licensed. Not downloaded."
+    },
+    {
+      "name": "Samurai Gamers weapons and blades lists",
+      "url": "https://samurai-gamers.com/lies-of-p/weapons-list-17/",
+      "licence": "not stated; full-site guide",
+      "result": "Rejected. No open licence. Not downloaded."
+    },
+    {
+      "name": "Exputer, TheLoadout, GamesRadar, PC Gamer guides",
+      "url": "https://exputer.com/guides/tier-lists/lies-of-p-weapons",
+      "licence": "not open",
+      "result": "Rejected. Commercial editorial guides with no open licence."
+    },
+    {
+      "name": "GitHub and datamine search for Lies of P data",
+      "url": "https://github.com",
+      "licence": "n/a",
+      "result": "No Lies of P datamine or JSON weapon repository found in search. Only an Elden Ring data API surfaced, which is another game."
+    },
+    {
+      "name": "Independent wikis (Miraheze, Wikidot, Fandom) search",
+      "url": "https://liesofp.wiki.fextralife.com/",
+      "licence": "n/a",
+      "result": "No Lies of P wiki on Miraheze, Wikidot or Fandom appeared in search. Nexus Mods entry is a mod page, not item data."
+    }
+  ],
+  "items_count": null,
+  "reason": "No openly licensed Lies of P item table found. Every table found sits on a commercial site without an open licence. Nothing was downloaded from those sites.",
+  "next_steps": ["Look for a Lies of P data-mining project or community wiki under CC BY-SA, GPL or CC0 with a robots.txt that allows reading. Not found in this run."]
+}

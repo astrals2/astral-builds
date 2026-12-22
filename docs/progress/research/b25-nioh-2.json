@@ -1,0 +1,21 @@
+{
+  "slug": "nioh-2",
+  "state": "Blocked",
+  "source": {
+    "name": "alfizari/Nioh-2-Save-Editor (GitHub)",
+    "url": "https://github.com/alfizari/Nioh-2-Save-Editor",
+    "licence": "Apache-2.0 (LICENSE file at repository root, checked via the GitHub API)",
+    "checked": "items.json and effects.json downloaded from raw.githubusercontent.com/alfizari/Nioh-2-Save-Editor/main"
+  },
+  "date": "2026-12-22",
+  "tried": [
+    "WebSearch: Nioh 2 wiki miraheze/wikidot/CC licence (only Fextralife results). Rejected: no open licence.",
+    "get: nioh.fandom.com/wiki/Weapons, robots.txt answered 403. Not fetched.",
+    "get: nioh.miraheze.org/wiki/Main_Page, 404. No such wiki.",
+    "WebSearch: Nioh 2 Fandom and GitHub datamine terms. Found liukang1080/gamewiki temper tables page: no licence stated. Rejected.",
+    "GitHub API: alfizari/Nioh-2-Save-Editor (Apache-2.0). items.json has about 2,500 items with only name and type (no attack, defence or other numbers). effects.json has effect name, CAP, rarity and id, with no link to items. Not usable for item builds.",
+    "GitHub API: mi5hmash/KatanaSaveDataResigner (MIT, topic nioh2): a save decryptor with no item stats. Rejected."
+  ],
+  "blocker": "The only open dataset with Nioh 2 item names (alfizari, Apache-2.0) has no numeric stats per item, and its effect table cannot be linked to items. No other openly licensed source with item numbers was found. Fextralife, Google Sheets and guide sites have no open licence.",
+  "next": "Look for an openly licensed item-stat table or a parser that reads the game's own data files and states a licence."
+}

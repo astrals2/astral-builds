@@ -1,0 +1,41 @@
+{
+  "game": "the-first-descendant",
+  "batch": 25,
+  "verdict": "none",
+  "recipe_written": false,
+  "date": "2026-12-22",
+  "sources_checked": [
+    {
+      "name": "Nexon Open API static data (already rejected in earlier run)",
+      "url": "https://open.api.nexon.com/static/tfd/meta/en/weapon.json",
+      "result": "Not used again. Nexon terms forbid storage and redistribution of game data."
+    },
+    {
+      "name": "Gameslantern TFD wiki and database",
+      "url": "https://tfd.gameslantern.com/",
+      "licence": "not found; robots.txt blocks several sections for generic crawlers",
+      "result": "Rejected. Home page returns HTTP 403 to the fetch tool, so the terms could not be read."
+    },
+    {
+      "name": "Alcast HQ TFD weapons database",
+      "url": "https://tfd.alcasthq.com/weapons",
+      "licence": "not found",
+      "result": "Rejected. HTTP 403 to the fetch tool; no reuse terms visible."
+    },
+    {
+      "name": "Community GitHub API clients (go-tfd-client, the-first-descendant-open-community-api)",
+      "url": "https://awesome.ecosyste.ms/projects/github.com%2Fsuppierk%2Fthe-first-descendant-open-community-api",
+      "licence": "MIT / Apache-2.0 for code",
+      "result": "Rejected. Code licences, not data; they query Nexon's API."
+    },
+    {
+      "name": "Fextralife TFD and commercial guides (Game8, Dexerto, Sportskeeda, GamesRadar)",
+      "url": "https://tfd.nexon.com/en/guide/2594331",
+      "licence": "copyright, no reuse licence",
+      "result": "Rejected. Commercial guide sites, not openly licensed."
+    }
+  ],
+  "items_count": null,
+  "reason": "No independent wiki or dataset with a licence covering the stat numbers was reachable. The database sites refuse access, and the only structured data is Nexon's.",
+  "next_steps": ["Ask the owner whether Nexon permission exists. Otherwise leave as Blocked."]
+}

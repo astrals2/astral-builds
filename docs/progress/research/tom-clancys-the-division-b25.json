@@ -1,0 +1,41 @@
+{
+  "game": "tom-clancys-the-division",
+  "batch": 25,
+  "verdict": "none",
+  "recipe_written": false,
+  "date": "2026-12-22",
+  "sources_checked": [
+    {
+      "name": "Fextralife Division wiki (thedivision.wiki.fextralife.com/Weapons)",
+      "url": "https://thedivision.wiki.fextralife.com/Weapons",
+      "licence": "Valnet 'Custom License' (https://fextralife.com/wiki-license/); Terms https://www.valnetinc.com/en/terms-of-use",
+      "result": "Rejected. Terms allow only personal, non-commercial reproduction with credit. They forbid scraping, automated downloading, data mining and redistribution, and AI training. The page has a Pistols table (DAM, RPM, MAG, Accuracy, Reload Speed, Range, Stability, Mods) but reuse is not allowed."
+    },
+    {
+      "name": "Gamepressure Division weapon parameters",
+      "url": "https://www.gamepressure.com/tomclancysdivision/weapon-parameters/zb877e",
+      "licence": "copyright, footer: 'You are not permitted to copy any image, text or info from this page.'",
+      "result": "Rejected. Copying forbidden; no table."
+    },
+    {
+      "name": "Fandom Division wikis (thedivision.fandom.com, thedivision-archive.fandom.com)",
+      "url": "https://thedivision.fandom.com/wiki/Weapons_in_Tom_Clancy%27s_The_Division",
+      "licence": "CC BY-SA (default, not confirmed per wiki)",
+      "result": "Not used. robots.txt returns HTTP 403 to the fetch tool, and the Fandom terms page returns HTTP 402, so the scraping rules could not be read. Same blocker as the earlier run."
+    },
+    {
+      "name": "division.zone weapon list",
+      "url": "https://division.zone/",
+      "licence": "not found",
+      "result": "Not used. Redirects http to https in a loop with the fetch tool; robots.txt and terms could not be read. Host is not on the ingestion allowlist."
+    },
+    {
+      "name": "ln2r/division-builds-scrapper, faildruid/division-2-db, community sheets (earlier run)",
+      "url": "https://github.com/ln2r/division-builds-scrapper",
+      "result": "Rejected in the earlier run (no data licence; Division 2 data)."
+    }
+  ],
+  "items_count": null,
+  "reason": "The only structured Division 1 weapon tables are on Fextralife, whose terms forbid scraping and redistribution, or on Fandom, whose robots.txt could not be read. No CC-licensed wiki with a readable robots.txt was found.",
+  "next_steps": ["Ask the owner for permission to use a licensed source, or check the Fandom robots.txt from a browser and record it before reuse."]
+}

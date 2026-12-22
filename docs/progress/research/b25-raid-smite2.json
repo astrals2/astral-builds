@@ -1,0 +1,86 @@
+{
+  "task": "Batch 25: raid-shadow-legends, smite-2. Recipes requested only if a source covers the data.",
+  "games": [
+    {
+      "game": "Raid: Shadow Legends",
+      "slug": "raid-shadow-legends",
+      "verdict": "none",
+      "recipe_written": false,
+      "searched": [
+        "WebSearch for champion stat tables and wikis",
+        "raidshadowlegends.fandom.com robots.txt and champion pages",
+        "registry.npmjs.org metadata for raid-data",
+        "plarium terms of use",
+        "inteleria.com champion list"
+      ],
+      "rejected": [
+        {
+          "url": "https://ayumilove.net/",
+          "status": "not usable",
+          "reason": "Footer reads 'Copyright 2000-2026 AyumiLove. All Rights Reserved.' No reuse licence. Stats are text lines, not a table."
+        },
+        {
+          "url": "https://registry.npmjs.org/raid-data",
+          "status": "not usable",
+          "reason": "Package metadata says MIT, but the README says the data comes from the game (Plarium) and from Ayumilove. A repackager's MIT does not grant rights in data it does not own. Latest version 4.10.1 dates from April 2021. Left for the main session to decide."
+        },
+        {
+          "url": "https://company.plarium.com/en/terms/terms-of-use/",
+          "status": "blocks reuse",
+          "reason": "Section 11: the Service and its content are owned by Plarium; no use, reproduction or publication without prior written authorization. Official pages are therefore not usable."
+        },
+        {
+          "url": "https://raidshadowlegends.fandom.com/",
+          "status": "blocked_by_access",
+          "reason": "robots.txt answered 403 to the download script; a wiki champion page answered 402."
+        },
+        {
+          "url": "https://www.inteleria.com/champion-list/",
+          "status": "no licence",
+          "reason": "Copyright line only (2020-2026 InTeleria). No reuse statement. The stat table was not visible in the text conversion."
+        }
+      ],
+      "robots": "raidshadowlegends.com robots.txt allows all, but the terms above still forbid reuse."
+    },
+    {
+      "game": "SMITE 2",
+      "slug": "smite-2",
+      "verdict": "none",
+      "recipe_written": false,
+      "searched": [
+        "WebSearch for SMITE 2 god and item stats, official and community",
+        "smite2.com/gods (no stat table in HTML)",
+        "smite2.com/items (404)",
+        "smite2.com/legal (404)",
+        "itemlevel.net alpha item list",
+        "itemlevel.net robots.txt"
+      ],
+      "rejected": [
+        {
+          "url": "https://www.smite2.com/gods",
+          "status": "no data",
+          "reason": "No stats in the page text or tables. Copyright: 'SMITE and SMITE 2 are registered trademarks of Hi-Rez Studios, Inc. All Rights Reserved.'"
+        },
+        {
+          "url": "https://itemlevel.net/smite-2-all-items-in-the-game-list-alpha-version/",
+          "status": "not usable",
+          "reason": "Has 156 items with numbers, but it covers the alpha only (updated 2024-08-29), with no version number. Copyright 'All Rights Reserved'. No reuse licence. robots.txt refuses the download script."
+        },
+        {
+          "url": "https://smite.fandom.com/",
+          "status": "blocked_by_access",
+          "reason": "Fandom access blocked (as in other games). It covers SMITE 1, not SMITE 2."
+        },
+        {
+          "url": "https://wiki.smite2.com",
+          "status": "not used",
+          "reason": "robots.txt blocks AI agents (per the task brief)."
+        }
+      ]
+    }
+  ],
+  "notes": [
+    "No recipe written for either game. Neither has a source whose licence covers the data.",
+    "queue.json was not edited; the main session records the states."
+  ]
+}

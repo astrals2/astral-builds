@@ -1,0 +1,26 @@
+{
+  "task": "Batch 25: Bloodborne and Nioh (Nioh 1), other sources after earlier failures",
+  "date": "2026-12-22",
+  "notes": "No file was downloaded and no recipe was written. Searches only (WebSearch, WebFetch). No numbers were confirmed.",
+  "games": {
+    "bloodborne": {
+      "state": "Researching",
+      "tried": [
+        "WebSearch for miraheze/wikidot Bloodborne wikis: none found; results were Fandom, Fextralife and guide sites.",
+        "WebSearch for Bloodborne CSV/JSON datasets with CC0/MIT: none with attack or scaling numbers. The Google Sheets ID dump has no licence shown.",
+        "Bloodborne Wiki (formerly gamepedia, now bloodborne-archive.fandom.com): text licence CC BY-NC-SA 3.0 per search snippet, but Fandom answered 403/402 in earlier attempts (research/b4-e.json)."
+      ],
+      "reason": "No openly licensed, machine-readable Bloodborne weapon table found. Fextralife blocks ClaudeBot and its terms forbid copying; Fandom refuses automated reading."
+    },
+    "nioh": {
+      "state": "Researching",
+      "tried": [
+        "WebSearch for Nioh CSV/JSON datasets with CC0/CC BY: none found. A Google Sheets armour list and a Nexus Nioh 3 sheet show no licence.",
+        "WebSearch for Nioh wikidot/miraheze/wikia: none found; only Fextralife (Nioh 1 and 2) and guide sites.",
+        "github.com/liukang1080/gamewiki: no licence file; covers Nioh 2 and 3 only.",
+        "github.com/liukang1080/Nioh_Website: fetch returned 404."
+      ],
+      "reason": "No licensed Nioh 1 table found. Fextralife tables have no reuse licence; guide sites and sheets state none. Nioh 2 has the same gap (see queue.json)."
+    }
+  }
+}

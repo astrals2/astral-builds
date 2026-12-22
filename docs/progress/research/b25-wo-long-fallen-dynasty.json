@@ -1,0 +1,16 @@
+{
+  "slug": "wo-long-fallen-dynasty",
+  "state": "Blocked",
+  "source": null,
+  "date": "2026-12-22",
+  "tried": [
+    "WebSearch: Wo Long wiki miraheze/fandom/wikidot with Creative Commons. Only Fextralife results. Rejected: no open licence.",
+    "get: wolong.fandom.com/wiki/Weapons, robots.txt answered 403. Not fetched.",
+    "get: wolong.miraheze.org/wiki/Main_Page, 404. No such wiki.",
+    "get: wolong.wikidot.com/start and wolongfallendynasty.wikidot.com/start, both 404.",
+    "WebSearch: Wo Long randomizer, modding or GitHub data repositories. No item data found.",
+    "GitHub API: mi5hmash/SavePandaWolongEdition redirects to KatanaSaveDataResigner (MIT, save decryptor). No item stats. Rejected."
+  ],
+  "blocker": "No openly licensed Wo Long item-stat source found. Fextralife, Prima, Game8, Gamezebo and Gamer Guides have no open licence. Fandom robots.txt refuses access, and no Miraheze or Wikidot wiki exists at the tested addresses.",
+  "next": "Only revisit if an openly licensed dataset or a Wo Long wiki on Miraheze or Wikidot appears."
+}
