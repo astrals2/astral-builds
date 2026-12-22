@@ -20,7 +20,7 @@ export function ygoItems(cards: Card[]): GameItem[] {
     out.push({ id, kind: 'archetype', name: clean(name, 80), stats: {}, effects: [], tags: [], sourceUrl: GUIDE })
     for (const c of list.sort((a, b) => a.name.localeCompare(b.name))) {
       const type = c.frameType === 'spell' || c.frameType === 'trap' ? c.frameType : 'monster'
-      out.push({ id: slugify(c.name), kind: extra(c) ? 'extra' : 'main', name: clean(c.name, 120), type: clean(c.type, 60), stats: { [`${type}s`]: 1 }, effects: c.desc ? [clean(c.desc, 1500)] : [], tags: [], ...(c.ygoprodeck_url && { sourceUrl: c.ygoprodeck_url }), data: { classes: [id] } })
+      out.push({ id: slugify(c.name), kind: extra(c) ? 'extra' : 'main', name: clean(c.name, 120), type: clean(c.type, 60), stats: { [`${type}s`]: 1 }, effects: c.desc ? [clean(c.desc, 1500)] : [], tags: [], ...(c.ygoprodeck_url && { sourceUrl: c.ygoprodeck_url }), data: { classes: [id], unique: String(c.id) } })
     }
   }
   return uniqueIds(out)

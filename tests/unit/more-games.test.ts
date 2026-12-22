@@ -560,7 +560,9 @@ describe('Yu-Gi-Oh! Master Duel', () => {
     const items = ygoItems([...small, card(20, 'Alpha', 'link'), card(21, 'Alpha', 'effect', ['TCG']), card(22, 'Beta'), card(23, 'Alpha', 'token')])
     expect(items.filter((i) => i.kind === 'archetype').map((i) => i.id)).toEqual(['alpha'])
     expect(items.filter((i) => i.kind === 'main')).toHaveLength(8)
-    expect(items.filter((i) => i.kind === 'extra').map((i) => i.data)).toEqual([{ classes: ['alpha'] }])
+    expect(items.filter((i) => i.kind === 'extra').map((i) => i.data)).toEqual([{ classes: ['alpha'], unique: '20' }])
+    const real = dataset('yu-gi-oh-master-duel').items.find((i) => i.kind === 'main')!
+    expect(errors(run('yu-gi-oh-master-duel', { class: (real.data!.classes as string[])[0]!, 'main-1': real.id, 'main-2': real.id }))).toContain('main-2')
   })
   it('publishes one copy of each card', () => {
     const builds = JSON.parse(readFileSync('data/builds/yu-gi-oh-master-duel.json', 'utf8')) as { config: { slots: Record<string, string | null> } }[]

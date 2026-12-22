@@ -12,5 +12,5 @@ export const yuGiOhMasterDuel = statGame({
   slots: [{ id: 'class', label: 'Archetype', kinds: ['archetype'], group: 'Archetype', required: true }, ...numbered('main', 'Main Deck card', 20, ['main'], 'Main Deck'), ...numbered('extra', 'Extra Deck card', 15, ['extra'], 'Extra Deck')],
   kinds: { archetype: 'Archetypes', main: 'Main Deck cards', extra: 'Extra Deck cards' },
   categories: [{ id: 'core', label: 'Archetype core' }],
-  limitations: ['This is a core, not a full deck: it holds one copy of each card. A Main Deck needs 40 to 60 cards, so add copies and support cards.', 'The Master Duel forbidden and limited list is not in the data: a card here may be restricted.', 'Card effects are not simulated and these cores are not proven by players.', 'Cards that support an archetype without belonging to it are not listed.'],
+  limitations: ['This is a core, not a full deck. A Main Deck needs 40 to 60 cards, so add copies and support cards.', 'Each card takes one slot: second and third copies cannot be entered here.', 'The Master Duel forbidden and limited list is not in the data: a card here may be restricted.', 'Card effects are not simulated and these cores are not proven by players.', 'Cards that support an archetype without belonging to it are not listed.'],
 })
