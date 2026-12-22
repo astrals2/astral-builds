@@ -1,0 +1,79 @@
+{
+  "slug": "borderlands-4",
+  "date": "2026-12-22",
+  "state": "Researching",
+  "recipe": null,
+  "reason": "No source found that is both licensed for reuse and contains numeric per-item stats. Bash was denied in this session, so no file was downloaded through scripts/expansion/get.ts; checks were made by reading pages only.",
+  "sources": [
+    {
+      "name": "monokrome/bl4 (Borderlands 4 Toolkit), share/manifest",
+      "url": "https://github.com/monokrome/bl4/tree/main/share/manifest",
+      "raw_checked": "https://raw.githubusercontent.com/monokrome/bl4/main/share/manifest/weapon_base_stats.tsv",
+      "licence": "BSD-2-Clause (LICENSE text covers redistribution only; does not mention data or game content)",
+      "licence_covers_data": false,
+      "data_found": "20 files incl. drops.json, gear_types.json, manufacturers.json, rarity.json, skill_params.json, skill_trees.tsv, status_effects.json, weapon_base_stats.tsv, weapon_types.json, part_pools.tsv, drop_pools.tsv. Subfolders balance/, data_tables/, missions/, parts/ (not opened).",
+      "weapon_base_stats_tsv": {
+        "header": "weapon_class, parent, stat, data_table, row, column",
+        "rows": 538,
+        "value_column": false,
+        "note": "Maps stat names to data-table cells; the header has no numeric value column, so it cannot be used as stats alone."
+      },
+      "usable": false,
+      "why_not": "Data licence not stated (BSD covers code). Values not present in the mapping file; the numbers would sit in the data_tables/ subfolder, not opened."
+    },
+    {
+      "name": "superexboom/Borderlands4-SaveEditor",
+      "url": "https://github.com/superexboom/Borderlands4-SaveEditor",
+      "licence": "AGPL-3.0 (repo LICENSE; page does not show whether it covers data/)",
+      "data_found": "data/ described as game data tables for weapon, equipment and class mod parts (files not listed).",
+      "usable": false,
+      "why_not": "Game-derived data licence not confirmed. AGPL is copyleft and needs a decision by the owner before use."
+    },
+    {
+      "name": "DaRealHansForSure/bl4-dps-tracker",
+      "url": "https://github.com/DaRealHansForSure/bl4-dps-tracker",
+      "licence": "MIT",
+      "data_found": "No data committed. README says it contains no code or data from the game and reads runtime memory.",
+      "usable": false
+    },
+    {
+      "name": "jlangowells/bl4_loot_filter",
+      "url": "https://github.com/jlangowells/bl4_loot_filter",
+      "licence": "GPL-3.0 (per search result; not opened)",
+      "data_found": "legendaries.json (per search result; author says incomplete; not opened)",
+      "usable": false,
+      "why_not": "Not opened. Incomplete by the author's own statement."
+    },
+    {
+      "name": "Nicnl/borderlands4-serials",
+      "url": "https://github.com/Nicnl/borderlands4-serials",
+      "licence": "not checked",
+      "usable": false,
+      "why_not": "Serial code library, not a stats table. Not opened."
+    },
+    {
+      "name": "borderlands.fandom.com (CC BY-SA wiki)",
+      "url": "https://borderlands.fandom.com/robots.txt",
+      "licence": "CC BY-SA (expected; not confirmed)",
+      "robots_check": "Failed. robots.txt returned HTTP 403 to the fetch tool.",
+      "usable": false
+    },
+    {
+      "name": "mobalytics.gg Borderlands 4 database",
+      "url": "https://mobalytics.gg/borderlands-4/database",
+      "licence": "none stated; proprietary site",
+      "usable": false,
+      "why_not": "No open licence. Not used."
+    }
+  ],
+  "item_count": null,
+  "limitations": [
+    "No licensed numeric dataset for Borderlands 4 was confirmed.",
+    "monokrome/bl4 data_tables/ (where values would sit) was not opened; its data licence is unstated."
+  ],
+  "next_steps": [
+    "Open https://github.com/monokrome/bl4/tree/main/share/manifest/data_tables and check for numeric weapon tables.",
+    "Ask the owner whether game-derived data under BSD or AGPL repos may be used.",
+    "Check Fandom robots.txt from a session that can read it."
+  ]
+}

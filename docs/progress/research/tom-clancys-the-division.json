@@ -1,0 +1,35 @@
+{
+  "game": "tom-clancys-the-division",
+  "verdict": "none",
+  "recipe_written": false,
+  "date": "2026-12-22",
+  "sources_checked": [
+    {
+      "name": "ln2r/division-builds-scrapper",
+      "url": "https://github.com/ln2r/division-builds-scrapper",
+      "licence": "MIT for code; data is scraped from division-builds.com with no stated data licence",
+      "result": "Rejected. Data terms unknown; a site account is required. Output folder exists but contents are not confirmed."
+    },
+    {
+      "name": "faildruid/division-2-db",
+      "url": "https://github.com/faildruid/division-2-db",
+      "licence": "LICENCE file linked but not read; LICENSES.md notes game data is Ubisoft's",
+      "result": "Rejected for this game. Division 2 data, not Division 1."
+    },
+    {
+      "name": "thedivision.fandom.com",
+      "url": "https://thedivision.fandom.com/wiki/Weapons_in_Tom_Clancy%27s_The_Division",
+      "licence": "CC BY-SA (fandom default, not verified)",
+      "result": "Not used. robots.txt returned 403 to the fetch tool, so AI-agent access could not be confirmed."
+    },
+    {
+      "name": "Community Google Sheets (gear and weapon values)",
+      "url": "https://docs.google.com/spreadsheets/d/1JTLivI7FDB0HeHIX0GePMLJd4bD-xarH3ZpNxPCX218/pubhtml",
+      "licence": "not stated",
+      "result": "Rejected. Datamined values, no licence."
+    }
+  ],
+  "items_count": null,
+  "reason": "No openly licensed, structured Division 1 equipment table with numeric stats was found. The scraper's data source has no stated licence. The fandom wiki robots.txt could not be read.",
+  "next_steps": ["Re-check fandom robots.txt from a browser or another fetch path before any use. Ask the owner for permission to use division-builds.com data."]
+}

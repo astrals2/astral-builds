@@ -1,0 +1,17 @@
+{
+  "slug": "nioh-2",
+  "state": "Researching",
+  "source": null,
+  "recipe_written": false,
+  "date": "2026-12-22",
+  "tried": [
+    "WebSearch: Nioh 2 weapons armor stats dataset JSON github license (no dataset found)",
+    "WebSearch: github nioh2 datamine json weapons items repository (no datamine repo found)",
+    "GitHub topic page github.com/topics/nioh (no Nioh 2 item-stat dataset)",
+    "Fextralife Nioh 2 wiki (Stats, Weapons, Sets, Special Effects): HTML only, wiki licence not open. Rejected.",
+    "Google Sheets Nioh 2 star stats and equipment ID sheets: no licence stated. Rejected.",
+    "Gamer and guide sites (rpgsite, gamingbolt): not open data. Rejected."
+  ],
+  "blocker": "No openly licensed structured item data with numeric stats found for Nioh 2.",
+  "next": "Look for a community datamine on GitHub that states a licence; try search terms such as 'Nioh 2 save editor data' or 'Nioh 2 item ID list'."
+}

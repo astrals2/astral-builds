@@ -1,0 +1,72 @@
+{
+  "slug": "borderlands-3",
+  "date": "2026-12-22",
+  "state": "Researching",
+  "recipe": null,
+  "reason": "No source found that is both licensed for reuse and contains numeric per-item stats. Bash was denied in this session, so no file was downloaded through scripts/expansion/get.ts; checks were made by reading repository pages only.",
+  "sources": [
+    {
+      "name": "apocalyptech/bl3data",
+      "url": "https://github.com/apocalyptech/bl3data",
+      "licence": "New/Modified (3-Clause) BSD, stated for code only",
+      "licence_covers_data": false,
+      "data_found": "No item-stat tables. Only crypto.json.sample (contents not visible) and checksum .txt files. pak-* folders are pakfile dumps, not verified.",
+      "usable": false
+    },
+    {
+      "name": "sandsmark/borderlands3-save-editor",
+      "url": "https://github.com/sandsmark/borderlands3-save-editor/tree/master/data",
+      "licence": "none stated",
+      "data_found": "data/item-data.json, data/weapon-parts.tsv, data/shield-parts.tsv, data/classmod-parts.tsv, data/grenade-parts.tsv, data/artifact-parts.tsv, data/balance_to_inv_key.json, data/english-names.json, data/inventory-serials.json, data/missions.json (contents not read)",
+      "usable": false,
+      "why_not": "No licence file or licence note, so reuse is not permitted by default."
+    },
+    {
+      "name": "gist trittimo/f3541dd6cd87d82bd11e15d6edc79f36 (BL3 Data)",
+      "url": "https://gist.github.com/trittimo/f3541dd6cd87d82bd11e15d6edc79f36",
+      "licence": "none stated",
+      "data_found": "artifacts.csv, class-mods.csv, grenades.csv, guns.csv, shields.csv, tier-list.txt",
+      "usable": false,
+      "why_not": "No licence. Stats are free text summaries, not numeric columns."
+    },
+    {
+      "name": "gist h8rt3rmin8r/551e53b9e95732d738f85ecb0e65df5c",
+      "url": "https://gist.github.com/h8rt3rmin8r/551e53b9e95732d738f85ecb0e65df5c",
+      "licence": "none stated",
+      "data_found": "borderlands3-dps.sh only; writes bl3-dps.csv at runtime. No data rows.",
+      "usable": false
+    },
+    {
+      "name": "gibbed/Gibbed.Borderlands3",
+      "url": "https://github.com/gibbed/Gibbed.Borderlands3",
+      "licence": "not visible on the page",
+      "data_found": "Not confirmed. Repo is tooling; projects/ not expanded.",
+      "usable": false,
+      "why_not": "Licence not confirmed; no data file confirmed."
+    },
+    {
+      "name": "borderlands.fandom.com (CC BY-SA wiki)",
+      "url": "https://borderlands.fandom.com/robots.txt",
+      "licence": "CC BY-SA (expected for Fandom wikis; not confirmed on the page)",
+      "robots_check": "Failed. robots.txt returned HTTP 403 to the fetch tool. Weapon page returned HTTP 402. Robots permission for AI agents cannot be confirmed.",
+      "usable": false
+    },
+    {
+      "name": "mobalytics.gg Borderlands database",
+      "url": "https://mobalytics.gg/borderlands-4/database",
+      "licence": "none stated; proprietary site",
+      "usable": false,
+      "why_not": "No open licence. Not used."
+    }
+  ],
+  "item_count": null,
+  "limitations": [
+    "No licensed numeric dataset for Borderlands 3 was confirmed.",
+    "Fandom robots.txt could not be read, so the wiki route is closed until checked."
+  ],
+  "next_steps": [
+    "Ask the owner whether a licence can be obtained from the sandsmark repo, or whether a licence-clear source exists.",
+    "Download and inspect data/item-data.json from sandsmark only if its licence is confirmed.",
+    "Check Fandom robots.txt from a session that can read it."
+  ]
+}

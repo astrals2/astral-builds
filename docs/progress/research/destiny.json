@@ -1,0 +1,35 @@
+{
+  "game": "destiny",
+  "verdict": "none",
+  "recipe_written": false,
+  "date": "2026-12-22",
+  "sources_checked": [
+    {
+      "name": "Bungie.net API schema docs (github.com/Bungie-net/api)",
+      "url": "https://github.com/Bungie-net/api",
+      "licence": "Other (not an open licence)",
+      "result": "Rejected. Documentation of the API, not an item dataset. Bungie API terms apply and an API key is needed."
+    },
+    {
+      "name": "DestinyItemManager d2-additional-info",
+      "url": "https://github.com/DestinyItemManager/d2-additional-info",
+      "licence": "MIT",
+      "result": "Rejected. Destiny 2 data, not Destiny 1."
+    },
+    {
+      "name": "brunnopleffken/destiny-weapons-comparison",
+      "url": "https://github.com/brunnopleffken/destiny-weapons-comparison",
+      "licence": "not stated on the page",
+      "result": "Rejected. No licence found. No clear data file; data comes from the Destiny API at run time."
+    },
+    {
+      "name": "Camelot Herald item database (zip of JSON)",
+      "url": "https://camelotherald.com/node/1498",
+      "licence": "not stated",
+      "result": "Rejected. No licence; last updated 2019; not downloaded."
+    }
+  ],
+  "items_count": null,
+  "reason": "No openly licensed, structured Destiny 1 equipment table with numeric stats was found. Bungie data is under the Bungie API terms. Destiny 1 datasets found have no licence.",
+  "next_steps": ["Look for a Destiny 1 dataset under an explicit open licence (e.g. CC0/MIT/CC BY-SA with robots.txt check). Not found in this run."]
+}

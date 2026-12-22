@@ -242,5 +242,54 @@
   "state": "Source verified",
   "reason": "Scryfall API (terms allow reuse). Needs api.scryfall.com on the allowlist and a way to group decks that the data itself supports; cards have no archetype field.",
   "attempts": 1
+ },
+ "demons-souls": {
+  "state": "Completed",
+  "reason": "33 builds from the Demon's Souls English Wiki on Wikidot (CC BY-SA 3.0). Catalysts, talismans and rings are not included."
+ },
+ "nioh": {
+  "state": "Researching",
+  "reason": "No dataset or openly licensed table found; guides, wikis and sheets state no licence.",
+  "attempts": 1
+ },
+ "nioh-2": {
+  "state": "Researching",
+  "reason": "No dataset or openly licensed table found. Kenja-mc/nioh4p is a mod with no item data.",
+  "attempts": 1
+ },
+ "wo-long-fallen-dynasty": {
+  "state": "Researching",
+  "reason": "No dataset or openly licensed table found.",
+  "attempts": 1
+ },
+ "lies-of-p": {
+  "state": "Researching",
+  "reason": "No data repository found; the tables on Fextralife and Samurai Gamers are not openly licensed.",
+  "attempts": 1
+ },
+ "destiny": {
+  "state": "Researching",
+  "reason": "No open Destiny 1 equipment table; Bungie API terms apply and community data found is for Destiny 2 or has no licence.",
+  "attempts": 1
+ },
+ "the-first-descendant": {
+  "state": "Researching",
+  "reason": "Nexon's static files are the only structured source and its API terms forbid storage and redistribution.",
+  "attempts": 1
+ },
+ "tom-clancys-the-division": {
+  "state": "Researching",
+  "reason": "The scraped data of the builds project has no licence; Fandom robots.txt answered 403.",
+  "attempts": 1
+ },
+ "borderlands-3": {
+  "state": "Researching",
+  "reason": "Data repositories license code only or have no licence; Fandom robots.txt answered 403.",
+  "attempts": 1
+ },
+ "borderlands-4": {
+  "state": "Researching",
+  "reason": "monokrome/bl4 (BSD-2 for code) was not opened past share/manifest; the owner should decide whether game-derived data in such repositories is acceptable.",
+  "attempts": 1
  }
 }

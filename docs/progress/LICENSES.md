@@ -13,6 +13,7 @@ Game names and game data belong to their publishers. A repository licence covers
 | dark-souls-ii | [ds2-armor-optimizer](https://github.com/wuerges/ds2-armor-optimizer) | BSD-2-Clause (code and files); game data © FromSoftware / Bandai Namco | 2026-12-22 |
 | dark-souls-iii | [Ashen Build](https://github.com/corvinus2003/AshenBuild) | MIT (code and files); game data © FromSoftware / Bandai Namco | 2026-12-22 |
 | dark-souls | [dark-souls-armor-optimizer](https://github.com/nacitar/dark-souls-armor-optimizer) | Unlicense (code and files); game data © FromSoftware / Bandai Namco | 2026-12-22 |
+| demons-souls | [Demon's Souls English Wiki (Wikidot)](https://demonssouls.wikidot.com/weapons) | CC BY-SA 3.0. Demon's Souls © Sony Interactive Entertainment and FromSoftware | 2026-12-22 |
 | destiny-2 | [Bungie.net Destiny 2 manifest](https://bungie-net.github.io/) | Bungie.net API terms of use | 2026-12-22 |
 | diablo-ii-resurrected | [d2data](https://github.com/blizzhackers/d2data) | MIT (code and files); game data © Blizzard Entertainment | 2026-12-22 |
 | diablo-iii | [d3planner](https://github.com/d07RiV/d3planner) | Apache-2.0 (code and files); game data © Blizzard Entertainment | 2026-12-22 |

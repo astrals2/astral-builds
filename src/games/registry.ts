@@ -52,10 +52,11 @@ import { recipeGame } from './recipe'
 import { recipes } from './recipes'
 import { warframe } from './warframe'
 import { adventureQuestWorlds } from './adventurequest-worlds'
+import { demonsSouls } from './demons-souls'
 
 /** The only place that lists adapters. Adding a game means adding a line here. */
 export const adapters: Record<string, GameAdapter> = Object.fromEntries(
-  [eldenRing, monsterHunterWorld, monsterHunterWilds, warframe, genshinImpact, destiny2, helldivers2, leagueOfLegends, dota2, mobileLegends, honkaiStarRail, zenlessZoneZero, summonersWar, epicSeven, darkSouls3, lordsOfTheFallen, dofus, wakfu, monsterHunterRise, monsterHunterGenerationsUltimate, diablo2Resurrected, worldOfWarcraftClassic, pathOfExile, pathOfExile2, diablo3, diablo4, division2, darkSouls, darkSouls2, arcaneOdyssey, neverwinter, oldSchoolRunescape, lastEpoch, towerOfFantasy, pokemonUnite, titanQuest, borderlands2, torchlight2, ragnarokOnline, palworld, terraria, lineage2, battleForWesnoth, heroesOfTheStorm, cataclysmDda, yuGiOhMasterDuel, fireEmblemHeroes, arknights, worldOfWarcraft, adventureQuestWorlds, ...pokemonGames, ...recipes.map(recipeGame)].map((a) => [a.slug, a]),
+  [eldenRing, monsterHunterWorld, monsterHunterWilds, warframe, genshinImpact, destiny2, helldivers2, leagueOfLegends, dota2, mobileLegends, honkaiStarRail, zenlessZoneZero, summonersWar, epicSeven, darkSouls3, lordsOfTheFallen, dofus, wakfu, monsterHunterRise, monsterHunterGenerationsUltimate, diablo2Resurrected, worldOfWarcraftClassic, pathOfExile, pathOfExile2, diablo3, diablo4, division2, darkSouls, darkSouls2, arcaneOdyssey, neverwinter, oldSchoolRunescape, lastEpoch, towerOfFantasy, pokemonUnite, titanQuest, borderlands2, torchlight2, ragnarokOnline, palworld, terraria, lineage2, battleForWesnoth, heroesOfTheStorm, cataclysmDda, yuGiOhMasterDuel, fireEmblemHeroes, arknights, worldOfWarcraft, adventureQuestWorlds, demonsSouls, ...pokemonGames, ...recipes.map(recipeGame)].map((a) => [a.slug, a]),
 )
 export const getAdapter = (slug: string): GameAdapter | undefined => (Object.hasOwn(adapters, slug) ? adapters[slug] : undefined)
  

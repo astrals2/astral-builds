@@ -670,6 +670,22 @@ describe('AdventureQuest Worlds', () => {
   })
 })
 
+describe('Demon’s Souls', () => {
+  it('reads plain tables and script tables', async () => {
+    const { tableRows, demonsSoulsItem } = await import('../../scripts/ingest/sources/demons-souls')
+    const [plain] = tableRows('<tr><th>name</th><th>damage</th><th>wt</th><th>Stats Needed<br/>Stat Bonuses</th></tr><tr><td><a>Sword</a></td><td>100/20/0<br/>(Normal)</td><td>2.0</td><td>10*/12/0/0<br/>D/E/-/-</td></tr>')
+    expect(demonsSoulsItem(plain!, 'weapon', 'Dagger', 'u')).toMatchObject({ stats: { physical_attack: 100, magic_attack: 20, weight: 2 }, data: { required: { str: 10, dex: 12, magic: 0, faith: 0 } } })
+    const [scripted] = tableRows("data.addColumn('string','Name');data.addColumn('number','Phys');data.addColumn('number','Wt');data.addColumn('number','Gender');data.setCell(0, 0, 'A', '<a href=x>King`s Plate</a>', {});data.setCell(0, 1, 31, '31 / 30', {});data.setCell(0, 2, 7.1, '7.1', {});data.setCell(0, 3, 1, 'Male Only', {});")
+    expect(demonsSoulsItem(scripted!, 'chest', 'chest', 'u')).toMatchObject({ name: 'King’s Plate', stats: { physical_defence: 31, weight: 7.1 }, data: { only: 'male' } })
+  })
+  it('refuses a weapon the class cannot wield', () => {
+    const data = dataset('demons-souls'), royalty = data.items.find((i) => i.kind === 'class' && i.name === 'Royalty')!
+    const heavy = data.items.find((i) => i.kind === 'weapon' && (i.data!.required as { str: number }).str > royalty.stats.str!)!
+    expect(errors(run('demons-souls', { class: royalty.id, weapon: heavy.id }))).toContain('weapon')
+    expect(run('demons-souls', { weapon: heavy.id }).result.metrics.physical_attack).toBe(heavy.stats.physical_attack)
+  })
+})
+
 describe('Cataclysm: Dark Days Ahead', () => {
   it('gives a weapon the styles that accept it, following copy-from', async () => {
     const { cddaItems } = await import('../../scripts/ingest/sources/cataclysm-dda')

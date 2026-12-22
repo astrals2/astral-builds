@@ -95,93 +95,91 @@
   "name": "Aion",
   "state": "Researching",
   "reason": "No licence or permission for reuse of Aion data found; the official legal page was not read (redirect). Ask NCSoft/PLAYNC.",
-  "attempts": 2
+  "attempts": 3
  },
  {
   "slug": "the-lord-of-the-rings-online",
   "name": "The Lord of the Rings Online",
   "state": "Researching",
   "reason": "LotroCompanion repositories show no data licence (SourceForge lists Apache-2.0, for code); lotro-wiki licence unread behind a bot check.",
-  "attempts": 2
+  "attempts": 3
  },
  {
   "slug": "mabinogi",
   "name": "Mabinogi",
   "state": "Researching",
   "reason": "Nexon Open API terms bar transfer of derived data and it has no build data; Mabinogi World Wiki robots.txt blocks AI agents.",
-  "attempts": 2
+  "attempts": 3
  },
  {
   "slug": "grim-dawn",
   "name": "Grim Dawn",
   "state": "Researching",
   "reason": "No Crate licence or policy for game data; community item dumps and repositories state no licence.",
-  "attempts": 2
+  "attempts": 3
  },
  {
   "slug": "torchlight-infinite",
   "name": "Torchlight: Infinite",
   "state": "Researching",
   "reason": "XD EULA bars copying and redistribution (not confirmed to cover this game); the TLI Builder data licence bars rehosting.",
-  "attempts": 2
+  "attempts": 3
  },
  {
   "slug": "titan-quest-ii",
   "name": "Titan Quest II",
   "state": "Researching",
   "reason": "No open dataset found, only press and commercial guide sites. fonsleenaars/tqdb (MIT) covers Titan Quest Anniversary Edition, not this game.",
-  "attempts": 2
+  "attempts": 3
  },
  {
   "slug": "undecember",
   "name": "Undecember",
   "state": "Researching",
   "reason": "No data repository found; the Fandom wiki licence and robots.txt could not be read (402/403).",
-  "attempts": 2
+  "attempts": 3
  },
  {
   "slug": "wolcen-lords-of-mayhem",
   "name": "Wolcen: Lords of Mayhem",
   "state": "Researching",
   "reason": "Wolcen EULA art. 13.2(b) forbids copying or exporting game components; no licensed dataset found.",
-  "attempts": 2
+  "attempts": 3
  },
  {
   "slug": "bloodborne",
   "name": "Bloodborne",
   "state": "Researching",
   "reason": "No dataset with a data licence found; datamine sheet and Paramdex have none; Fandom terms could not be read (402/403).",
-  "attempts": 2
- },
- {
-  "slug": "demons-souls",
-  "name": "Demon's Souls",
-  "state": "Pending",
-  "reason": "No source checked yet."
+  "attempts": 3
  },
  {
   "slug": "nioh",
   "name": "Nioh",
-  "state": "Pending",
-  "reason": "No source checked yet."
+  "state": "Researching",
+  "reason": "No dataset or openly licensed table found; guides, wikis and sheets state no licence.",
+  "attempts": 1
  },
  {
   "slug": "nioh-2",
   "name": "Nioh 2",
-  "state": "Pending",
-  "reason": "No source checked yet."
+  "state": "Researching",
+  "reason": "No dataset or openly licensed table found. Kenja-mc/nioh4p is a mod with no item data.",
+  "attempts": 1
  },
  {
   "slug": "wo-long-fallen-dynasty",
   "name": "Wo Long: Fallen Dynasty",
-  "state": "Pending",
-  "reason": "No source checked yet."
+  "state": "Researching",
+  "reason": "No dataset or openly licensed table found.",
+  "attempts": 1
  },
  {
   "slug": "lies-of-p",
   "name": "Lies of P",
-  "state": "Pending",
-  "reason": "No source checked yet."
+  "state": "Researching",
+  "reason": "No data repository found; the tables on Fextralife and Samurai Gamers are not openly licensed.",
+  "attempts": 1
  },
  {
   "slug": "remnant-ii",
@@ -192,8 +190,9 @@
  {
   "slug": "destiny",
   "name": "Destiny",
-  "state": "Pending",
-  "reason": "No source checked yet."
+  "state": "Researching",
+  "reason": "No open Destiny 1 equipment table; Bungie API terms apply and community data found is for Destiny 2 or has no licence.",
+  "attempts": 1
  },
  {
   "slug": "helldivers",
@@ -204,26 +203,30 @@
  {
   "slug": "the-first-descendant",
   "name": "The First Descendant",
-  "state": "Pending",
-  "reason": "No source checked yet."
+  "state": "Researching",
+  "reason": "Nexon's static files are the only structured source and its API terms forbid storage and redistribution.",
+  "attempts": 1
  },
  {
   "slug": "tom-clancys-the-division",
   "name": "Tom Clancy's The Division",
-  "state": "Pending",
-  "reason": "No source checked yet."
+  "state": "Researching",
+  "reason": "The scraped data of the builds project has no licence; Fandom robots.txt answered 403.",
+  "attempts": 1
  },
  {
   "slug": "borderlands-3",
   "name": "Borderlands 3",
-  "state": "Pending",
-  "reason": "No source checked yet."
+  "state": "Researching",
+  "reason": "Data repositories license code only or have no licence; Fandom robots.txt answered 403.",
+  "attempts": 1
  },
  {
   "slug": "borderlands-4",
   "name": "Borderlands 4",
-  "state": "Pending",
-  "reason": "No source checked yet."
+  "state": "Researching",
+  "reason": "monokrome/bl4 (BSD-2 for code) was not opened past share/manifest; the owner should decide whether game-derived data in such repositories is acceptable.",
+  "attempts": 1
  },
  {
   "slug": "tiny-tinas-wonderlands",

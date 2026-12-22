@@ -48,6 +48,7 @@ import { recipeBuilds } from './recipe'
 import { pokemonBuilds } from './pokemon'
 import { worldOfWarcraft } from './world-of-warcraft'
 import { adventureQuestWorlds } from './adventurequest-worlds'
+import { demonsSouls } from './demons-souls'
 
 export type Quick = Pick<Spec, 'title' | 'category' | 'objective' | 'equip' | 'summary' | 'when'> & Partial<Pick<Spec, 'avoid' | 'adapt' | 'inputs' | 'slots' | 'pool' | 'allocate' | 'limits'>>
 export interface GameBuilds {
@@ -104,6 +105,7 @@ export const GAMES: Record<string, GameBuilds> = {
   arknights,
   'world-of-warcraft': worldOfWarcraft,
   'adventurequest-worlds': adventureQuestWorlds,
+  'demons-souls': demonsSouls,
   ...pokemonBuilds,
   ...recipeBuilds,
 }

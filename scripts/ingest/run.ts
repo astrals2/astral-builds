@@ -58,6 +58,7 @@ const SOURCES: Record<string, () => Promise<GameDataset>> = {
   arknights: async () => (await import('./sources/arknights')).arknights(),
   'world-of-warcraft': async () => (await import('./sources/world-of-warcraft')).worldOfWarcraft(),
   'adventurequest-worlds': async () => (await import('./sources/adventurequest-worlds')).adventureQuestWorlds(),
+  'demons-souls': async () => (await import('./sources/demons-souls')).demonsSouls(),
   ...pokemonSources,
   ...recipeSources,
   'destiny-2': async () => (await import('./sources/destiny')).destiny2(),

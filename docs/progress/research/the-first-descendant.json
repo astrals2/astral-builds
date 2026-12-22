@@ -1,0 +1,30 @@
+{
+  "game": "the-first-descendant",
+  "verdict": "rejected-licence",
+  "recipe_written": false,
+  "date": "2026-12-22",
+  "sources_checked": [
+    {
+      "name": "Nexon Open API static weapon data",
+      "url": "https://open.api.nexon.com/static/tfd/meta/en/weapon.json",
+      "licence": "Nexon API Terms (https://openapi.nexon.com/support/terms/)",
+      "fields_seen": "weapon list, about 1.4 MB; field names not inspected in this run",
+      "result": "Rejected. Terms s.8.2 forbid transfer of Nexon Game Data, including derived data; s.8.7 requires a 30-day TTL; s.8.4 requires attribution; s.8.13 forbids commercial use; s.8.15 forbids scraping. Committing a recipe JSON would redistribute it, so it cannot go in the repo. Download was made to .cache/research only and must not be used."
+    },
+    {
+      "name": "http-kennedy/dev_tfd_search",
+      "url": "https://awesome.ecosyste.ms/projects/github.com%2Fhttp-kennedy%2Fdev_tfd_search",
+      "licence": "CC0-1.0 per awesome.ecosyste.ms (repo itself not reachable at the guessed raw URLs; 404)",
+      "result": "Rejected for data. CC0 would cover the tool's code, not Nexon's data it fetches."
+    },
+    {
+      "name": "Alcast HQ, Gameslantern, game8, Google Sheets",
+      "url": "https://tfd.alcasthq.com/weapons",
+      "licence": "not stated",
+      "result": "Rejected. No open licence found."
+    }
+  ],
+  "items_count": null,
+  "reason": "Only structured TFD weapon data found is Nexon's, and Nexon's terms forbid redistribution and storage beyond 30 days. The GitHub repo's CC0 does not extend to that data.",
+  "next_steps": ["Ask the owner whether Nexon permission exists, or leave as Blocked. Do not scrape the wiki sites."]
+}

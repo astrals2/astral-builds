@@ -1,11 +1,11 @@
 # Progress
 
-- Games with builds: 59
-- Builds: 15375
+- Games with builds: 60
+- Builds: 15408
 - Games in the catalogue: 115
-- Waiting: 489
+- Waiting: 488
 - Blocked: 0
-- Last commit: 343066b
+- Last commit: 201b9de
 
 ## Builds per game
 
@@ -18,6 +18,7 @@
 - dark-souls-ii: 112
 - dark-souls-iii: 303
 - dark-souls: 72
+- demons-souls: 33
 - destiny-2: 46
 - diablo-ii-resurrected: 160
 - diablo-iii: 143

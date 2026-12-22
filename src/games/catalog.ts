@@ -62,7 +62,7 @@ export const catalog: CatalogGame[] = [
   g("Action RPGs and Soulslikes", "dark-souls-ii", "Dark Souls II", ["ds2"], "available", ""),
   g("Action RPGs and Soulslikes", "dark-souls-iii", "Dark Souls III", ["ds3"], "available", ""),
   g("Action RPGs and Soulslikes", "bloodborne", "Bloodborne", ["bb"]),
-  g("Action RPGs and Soulslikes", "demons-souls", "Demon's Souls", []),
+  g("Action RPGs and Soulslikes", "demons-souls", "Demon's Souls", [], "available", ""),
   g("Action RPGs and Soulslikes", "nioh", "Nioh", []),
   g("Action RPGs and Soulslikes", "nioh-2", "Nioh 2", []),
   g("Action RPGs and Soulslikes", "wo-long-fallen-dynasty", "Wo Long: Fallen Dynasty", []),

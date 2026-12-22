@@ -1,0 +1,16 @@
+{
+  "slug": "wo-long-fallen-dynasty",
+  "state": "Researching",
+  "source": null,
+  "recipe_written": false,
+  "date": "2026-12-22",
+  "tried": [
+    "WebSearch: Wo Long equipment stats data github json csv (guides and wiki pages only)",
+    "WebSearch: github wo long fallen dynasty datamine json items repository (none found)",
+    "GitHub topic page github.com/topics/wo-long: one repo, ren-/KTFileLoaderLogger, a resource-logging tool with no item data. Rejected.",
+    "Fextralife Wo Long wiki (Weapons, Armor, Equipment): HTML only, wiki licence not open. Rejected.",
+    "Prima Games, Game8, Gamer Guides, Gamertweak: guide pages, not open data. Rejected."
+  ],
+  "blocker": "No openly licensed structured item data with numeric stats found for Wo Long: Fallen Dynasty.",
+  "next": "Search for a datamine repository with an explicit licence; otherwise leave for another round."
+}

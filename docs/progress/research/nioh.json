@@ -1,0 +1,18 @@
+{
+  "slug": "nioh",
+  "state": "Researching",
+  "source": null,
+  "recipe_written": false,
+  "date": "2026-12-22",
+  "tried": [
+    "WebSearch: Nioh 1 weapon armor data github json repository open source (no data repo found)",
+    "WebSearch: Creative Commons Nioh wiki data CSV (none found)",
+    "GitHub topic page github.com/topics/nioh (6 repos listed; none is an item-stat dataset)",
+    "github.com/mwindecker/nioh-skills: Ruby skill planner, no licence shown, no data files, README links a Google Drive folder. Rejected: no licence.",
+    "github.com/Kenja-mc/nioh4p: MIT licence, but a co-op multiplayer mod with no visible item data. Rejected: no item stats.",
+    "Fextralife Nioh wiki and samurai-gamers.com armor lists: HTML only, licence not open. Rejected under the wiki rule and licence policy.",
+    "Google Sheets armor/weapon guides: no licence stated. Rejected."
+  ],
+  "blocker": "No openly licensed structured (JSON/CSV/YAML) item data with numeric stats found for Nioh 1.",
+  "next": "Search for a GitHub data dump or datamine with an explicit licence; otherwise leave the game as Researching for another round."
+}
