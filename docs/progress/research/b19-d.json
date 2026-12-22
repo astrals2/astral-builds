@@ -1,0 +1,55 @@
+{
+  "batch": "b19-d",
+  "games": ["remnant-from-the-ashes", "remnant-2"],
+  "date": "2026-12-22",
+  "method": "WebSearch, GitHub public API via WebFetch (repository search, git trees, repository metadata), raw.githubusercontent downloads with scripts/expansion/get.ts, licence and terms pages checked before reuse. No wiki.gg page was queried. No recipe was written.",
+  "results": {
+    "remnant-from-the-ashes": {
+      "state": "Rejected",
+      "source": "https://github.com/CoffeeAndCode/remnant-checklist (src/data/*.csv)",
+      "licence": "Apache-2.0 on the repository (GitHub API). The numbers are not covered: the CSV Url column points to remnantfromtheashes.wiki.fextralife.com, and Fextralife content is copyright Valnet Inc. under a custom licence with no reuse grant (https://fextralife.com/wiki-license/ and the wiki footer).",
+      "recipe_written": false,
+      "numbers_found": "Weapon CSVs have Base Damage, Max Damage, RPS, Magazine, Ideal Range, Max Ammo and Crit Chance (checked: hand_guns.csv, long_guns.csv). Hunting Rifle base 55, max 165 matches the Fextralife page.",
+      "reason": "The repository licence does not cover third-party wiki content, and the numbers are scraped from a wiki whose terms grant no reuse. Other hits were GPL-3.0 tools (RemnantSaveManager, which holds only RemnantItem.cs with no numbers; RemnantInspector; kotae4 mod menu) and mods or cheats with no licence. Remnant From the Ashes has no openly licensed numeric source found."
+    },
+    "remnant-2": {
+      "state": "Rejected",
+      "source": "https://github.com/AndrewShade/remnant2-character-editor (items_db.json), https://github.com/razeedazee/lib.remnant2.analyzer (db.json)",
+      "licence": "MIT for both (LICENSE files read; the editor's LICENSE names Andrew Savinykh's MIT terms for items_db.json from lib.remnant2.analyzer). Remnant 2 is a trademark of Gunfire Games.",
+      "recipe_written": false,
+      "numbers_found": "None. Checked the downloaded items_db.json (637,907 bytes) and db.json (457,766 bytes): fields are Id, ProfileId, Type, World, Name, Difficulty, DropType, DropReference, Prerequisite and Note. No damage, armour, stat or weight values. Matches for 'Health' and 'Armor' are item names.",
+      "reason": "Licensed item lists with drop locations but no numbers, so no additive stats to build from. joshpayette/remnant2-toolkit (GPL-3.0) holds no data files in its tree (only code and a hit-location CSV for enemies); its wiki scraper is not used. Other Remnant 2 repositories are MIT or unlicensed mods, cheats and save editors."
+    }
+  },
+  "urls_checked": [
+    "https://api.github.com/search/repositories?q=remnant+in:name,description&per_page=30",
+    "https://api.github.com/search/repositories?q=remnant2&per_page=50",
+    "https://api.github.com/search/repositories?q=remnant+from+the+ashes&per_page=50",
+    "https://api.github.com/repos/touchportyl/remnant-2-trait-planner",
+    "https://api.github.com/repos/joshpayette/remnant2-toolkit",
+    "https://api.github.com/repos/joshpayette/remnant2-toolkit/git/trees/HEAD?recursive=1",
+    "https://api.github.com/repos/Razzmatazzz/RemnantSaveManager/git/trees/HEAD?recursive=1",
+    "https://api.github.com/repos/Angelore/remnant-two-overseer/git/trees/HEAD?recursive=1",
+    "https://api.github.com/repos/razeedazee/lib.remnant2.analyzer/git/trees/HEAD?recursive=1",
+    "https://raw.githubusercontent.com/razeedazee/lib.remnant2.analyzer/master/db.json",
+    "https://raw.githubusercontent.com/razeedazee/lib.remnant2.analyzer/master/LICENSE",
+    "https://api.github.com/repos/CoffeeAndCode/remnant-checklist",
+    "https://api.github.com/repos/CoffeeAndCode/remnant-checklist/git/trees/HEAD?recursive=1",
+    "https://raw.githubusercontent.com/CoffeeAndCode/remnant-checklist/master/src/data/hand_guns.csv",
+    "https://raw.githubusercontent.com/CoffeeAndCode/remnant-checklist/master/src/data/long_guns.csv",
+    "https://raw.githubusercontent.com/CoffeeAndCode/remnant-checklist/master/src/data/traits.csv",
+    "https://api.github.com/repos/AndrewShade/remnant2-character-editor/git/trees/HEAD?recursive=1",
+    "https://raw.githubusercontent.com/AndrewShade/remnant2-character-editor/main/LICENSE",
+    "https://raw.githubusercontent.com/AndrewShade/remnant2-character-editor/main/items_db.json",
+    "https://api.github.com/repos/AndrewSav/lib.remnant2.saves/git/trees/HEAD?recursive=1",
+    "https://remnantfromtheashes.wiki.fextralife.com/Hunting+Rifle",
+    "https://fextralife.com/wiki-license/"
+  ],
+  "policy_notes": [
+    "wiki.gg was not used or fetched.",
+    "Fextralife wikis were read only to check their licence terms and one value; their content was not collected.",
+    "Remnant is a trademark of Gunfire Games and Remnant 2 of Gunfire Games; no game files were extracted.",
+    "Apache-2.0 or MIT on a repository does not cover third-party wiki text or numbers copied from it."
+  ],
+  "next": "No openly licensed numeric source for either game. Options for the owner: permission from Valnet (Fextralife) to reuse its numbers, or a Remnant data set released under an open licence. Otherwise both games stay out of the catalogue."
+}

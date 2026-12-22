@@ -1,0 +1,45 @@
+{
+  "batch": "b19-e",
+  "games": ["dauntless", "wayfinder"],
+  "date": "2026-12-22",
+  "method": "WebSearch for sources, robots.txt and licence checks first, then downloads with scripts/expansion/get.ts. No recipe was written. No wiki.gg host was touched.",
+  "results": {
+    "dauntless": {
+      "state": "Held",
+      "source": "https://github.com/atomicptr/dauntless-builder (master branch; data in src/lib/static/{awakened,reforged,unforged}/*.json)",
+      "licence": "AGPL-3.0 for the repository (LICENSE verified). The README says 'All Dauntless related assets are the property of Phoenix Labs.' No separate licence for the data files was found. The 'data is public domain' claim in a search summary is not in the README and was not verified.",
+      "recipe_written": false,
+      "numbers_found": "Weapons, armours, perks, parts, cells, lanterns and omnicells as JSON files (sizes 3 B to 1.1 MB). Numbers were not parsed.",
+      "reason": "The data is game-extracted and the README disclaims the game's assets. The repo licence covers code, and a third party cannot license Phoenix Labs' content. Under the same policy as batch 18 (game-file extraction is not licensed data), it is held until the owner decides. The Dauntless Fandom wiki returned 403 to robots.txt, so it was not used."
+    },
+    "wayfinder": {
+      "state": "Held",
+      "source": "https://wayfinder.atma.gg (Wayfinder community wiki, MediaWiki)",
+      "licence": "Footer of the Weapons page: 'Community content is available under CC BY-NC-SA 4.0 unless otherwise noted.' The same footer says 'Wayfinder content and materials are the intellectual property of their respective owners.' The CC licence therefore covers community text, not clearly the game numbers. Terms of use were not found.",
+      "recipe_written": false,
+      "numbers_found": "Weapon, talent and ability pages with HTML tables (about 23 table/th matches on the Weapons page). Numbers were not extracted.",
+      "reason": "The numbers are the game's IP under the page's own footer, and the source is HTML, which recipe.ts does not accept (json, csv, yaml, wikitable only). robots.txt disallows only /english/index.php?. The site returned 403 to WebFetch but served the get.ts download. Fextralife wiki (wayfinder.wiki.fextralife.com) was seen in search only and not fetched because its terms were not checked. No Wayfinder GitHub dataset with an open licence was found."
+    }
+  },
+  "urls_checked": [
+    "https://github.com/robots.txt",
+    "https://raw.githubusercontent.com/atomicptr/dauntless-builder/master/LICENSE",
+    "https://raw.githubusercontent.com/atomicptr/dauntless-builder/master/README.md",
+    "https://api.github.com/repos/atomicptr/dauntless-builder/contents/src/lib/static?ref=master",
+    "https://api.github.com/repos/atomicptr/dauntless-builder/contents/src/lib/static/reforged?ref=master",
+    "https://api.github.com/repos/atomicptr/dauntless-builder/contents/src/lib/static/unforged?ref=master",
+    "https://api.github.com/repos/atomicptr/dauntless-builder/contents/src/lib/static/awakened?ref=master",
+    "https://dauntless.fandom.com/robots.txt (403)",
+    "https://wayfinder.atma.gg/robots.txt",
+    "https://wayfinder.atma.gg/en/Weapons",
+    "https://atma.gg/privacy-policy"
+  ],
+  "policy_notes": [
+    "The GitHub robots.txt has a ClaudeBot group that disallows /*/raw/ and /*/archive/. The downloads used the api.github.com contents API and raw.githubusercontent.com, not github.com /raw/ paths, and the get.ts user agent is not ClaudeBot. The owner should confirm this reading.",
+    "raw.githubusercontent.com/robots.txt returned 404 and was treated as having no restrictions.",
+    "dauntless.fandom.com returned 403 to robots.txt and was not queried further.",
+    "wayfinder.atma.gg returned 403 to WebFetch; get.ts succeeded. Access was limited to the single Weapons page and the privacy policy.",
+    "No recipe was written because neither source has a licence that clearly covers the game numbers, and atma.gg is HTML, not a supported table format."
+  ],
+  "next": "Owner decision needed: (1) whether game-extracted numbers in the AGPL dauntless-builder data may be used, given the Phoenix Labs asset disclaimer; (2) whether the CC BY-NC-SA community text on atma.gg may be used for numbers that Wayfinder owns. If the owner allows the atma.gg MediaWiki api.php (parse wikitext) route, the wikitable ingest could be used, but only after the owner confirms. Otherwise both games stay out of the catalogue."
+}

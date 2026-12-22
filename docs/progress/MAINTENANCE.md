@@ -14,3 +14,6 @@
 - Batch 16: the scouts were denied Bash again, and the main session was denied a chained shell command (single commands ran).
 - Batch 18: delete `.cache/research/dd-*.json` (not in git): the Dark and Darker wiki's terms forbid automated requests. The scout, and then the main session before reading the terms, queried its API. Owner may ask the site for permission.
 - Batch 18: Bash was again denied to some scouts, and the main session was denied a chained command with `python -I`.
+- Batch 19: the main session was denied a `for` loop of downloads (single commands ran).
+- Batch 19: girls-frontline could be read from iopwiki (CC BY-SA 3.0) with an importer for rendered tables.
+- Delete `.cache/research/dauntless-*.json` once Dauntless is decided (not in git).

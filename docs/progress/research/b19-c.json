@@ -1,0 +1,59 @@
+{
+  "batch": "b19-c",
+  "games": ["the-finals", "minecraft-dungeons", "ghost-recon-breakpoint"],
+  "date": "2026-12-22",
+  "method": "WebSearch, WebFetch, and get.ts downloads of robots.txt, GitHub API metadata and listings, README files, and HTML pages. No recipe was written: none of the three games has a machine-readable table under an accepted licence at a URL the recipe format can read.",
+  "results": {
+    "the-finals": {
+      "state": "Rejected",
+      "source": "https://www.thefinals.wiki/wiki/Weapons",
+      "licence": "CC BY-SA 4.0 (site footer: 'Content is available under Creative Commons Attribution-ShareAlike ... unless otherwise noted'), verified on https://www.thefinals.wiki/wiki/Main_Page",
+      "robots": "robots.txt (downloaded) disallows /w/api.php and /w/rest.php for all agents, and sets crawl-delay 5. Only /wiki/ pages are open to general crawlers.",
+      "recipe_written": false,
+      "numbers_found": "Yes, in HTML infobox tables on individual weapon pages (checked https://www.thefinals.wiki/wiki/SR-84: damage, magazine and similar values). The weapons index page has names only.",
+      "reason": "The numbers are only in HTML. The recipe format needs a JSON, CSV, YAML or wikitext table at a URL, and the wikitext route goes through api.php, which robots.txt disallows. Transcribing HTML into a local file would not give a source URL the recipe can read. Also rejected: adelks/The-Finals-DPS-Sheet (GitHub licence null, no LICENSE file, last push 2024-12-12), and a Google Sheets DPS sheet that asks for credit but states no open licence."
+    },
+    "minecraft-dungeons": {
+      "state": "Rejected",
+      "source": "https://github.com/uxillary/mcdungeons-data",
+      "licence": "None. GitHub API reports license: null; the repository has no LICENSE file (root listing: .github, CONTRIBUTING.md, README.md, data/). The README lists a LICENSE in its tree diagram, but the file is absent. The repo description says 'use freely', which is not a licence.",
+      "robots": "helpwanted.dev robots.txt allows / but disallows /api/. GitHub robots.txt disallows /*/raw/ and /*/tree/ on github.com; the data was read via the API and raw.githubusercontent.com.",
+      "recipe_written": false,
+      "numbers_found": "None usable. items.json and enchants.json schemas hold names, types, enchant lists and subjective metaRating/synergyScore values. They have no game stats.",
+      "reason": "No licence, and the numbers are the author's ratings rather than game data. Also checked: minecraft.wiki Dungeons:Weapons (CC BY-NC-SA per project policy, but the weapons table has no damage or durability columns, only combo length). The wiki's robots.txt disallows the Bucket: extension and api.php, so no structured export is possible."
+    },
+    "ghost-recon-breakpoint": {
+      "state": "Rejected",
+      "source": null,
+      "licence": null,
+      "recipe_written": false,
+      "numbers_found": "None under an open licence.",
+      "reason": "Fandom (ghostrecon.fandom.com) returned HTTP 403 to the robots.txt download and HTTP 402 to a WebFetch of Weapons_of_Breakpoint, so it was not used and no workaround was tried. Nexus Mods stats, GameSkinny, GameWith, PC Gamer and IMFDB are articles or guides with no reuse terms. OpenCritic export holds review data and asks for credit. No GitHub or community dataset under an open licence was found."
+    }
+  },
+  "urls_checked": [
+    "https://helpwanted-dev.pages.dev/robots.txt",
+    "https://github.com/robots.txt",
+    "https://helpwanted-dev.pages.dev/projects/uxillary/mcdungeons-data",
+    "https://api.github.com/repos/uxillary/mcdungeons-data",
+    "https://api.github.com/repos/uxillary/mcdungeons-data/contents",
+    "https://api.github.com/repos/uxillary/mcdungeons-data/contents/data",
+    "https://raw.githubusercontent.com/uxillary/mcdungeons-data/main/README.md",
+    "https://api.github.com/repos/adelks/the-finals-dps-sheet",
+    "https://thefinals.wiki/robots.txt",
+    "https://www.thefinals.wiki/wiki/Main_Page",
+    "https://www.thefinals.wiki/wiki/Weapons",
+    "https://www.thefinals.wiki/wiki/SR-84",
+    "https://minecraft.wiki/robots.txt",
+    "https://minecraft.wiki/w/Dungeons:Weapons",
+    "https://ghostrecon.fandom.com/robots.txt (403)",
+    "https://ghostrecon.fandom.com/wiki/Weapons_of_Breakpoint (402)"
+  ],
+  "policy_notes": [
+    "wiki.gg was not used at all.",
+    "Fandom was refused at robots.txt and on a page fetch, and was not retried.",
+    "Downloads are in .cache/research and were not committed.",
+    "Community ratings in a data repo (metaRating, synergyScore) were not treated as game data."
+  ],
+  "next": "Ask the owner whether a machine-readable copy of the THE FINALS wiki weapon tables (CC BY-SA, e.g. a permitted export) or a licensed dataset exists. Minecraft Dungeons needs a licensed item-stat source. Ghost Recon Breakpoint needs a source outside Fandom, or the owner's permission to use Fandom."
+}

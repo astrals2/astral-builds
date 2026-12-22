@@ -1,0 +1,57 @@
+{
+  "batch": "b19-a",
+  "games": ["hunt-showdown", "payday-2", "payday-3"],
+  "date": "2026-12-22",
+  "method": "WebSearch, then GitHub public API via WebFetch (repository search and repo tree reads). robots.txt checked first: github.com disallows /search and /*/raw/ for generic crawlers, so no github.com pages were read; api.github.com/robots.txt returned 404 and raw.githubusercontent.com/robots.txt returned 404. Downloads with scripts/expansion/get.ts from raw.githubusercontent.com. wiki.gg not used. No recipe written for any game.",
+  "results": {
+    "hunt-showdown": {
+      "state": "Source found; held for the owner. No recipe written.",
+      "source": "https://github.com/dearvoodoo/Hunt-Showdown-API",
+      "licence": "GPL-3.0, verified from the LICENSE file downloaded with get.ts (GNU GPL v3 text). Under the owner's policy GPL data is acceptable with attribution.",
+      "recipe_written": false,
+      "files_checked": ["api/weaponinfo.json (34 weapons, flat stats object with damage, effective_range, rate_of_fire, capacity, handling, reload_speed, muzzle_velocity, melee_damage, heavy_melee_damage, cost, category)", "api/weapons.json (weapon ids grouped as large, medium, small)", "api/weapon.json (one weapon, same schema)", "README.md"],
+      "numbers_found": "34 weapons with stats, each with a value in the game's own units; cost and unlock fields.",
+      "reason_no_recipe": "The numbers are per-weapon figures (damage at 10 m, rate of fire, range). Adding the numbers of two weapons does not describe a loadout, so the recipe's sum would be meaningless. Only one weapon is in hand at a time. The owner should decide whether a non-additive build format is wanted.",
+      "reason_held": "README credits say images are Crytek property and point to Crytek's and Hunt's legal and terms pages. The stat values are extracted from the game, so the GPL on the repository may not cover the underlying game facts. Owner to decide.",
+      "other_candidates_seen": ["tot50stopme/hunt-showdown-project (no licence, cheats)", "Zaxiure/HuntStats (AGPL, match tracker, no weapon table)", "majikat768/HuntStatsLogger (MIT, stats logger, no weapon table seen)"]
+    },
+    "payday-2": {
+      "state": "Rejected",
+      "source": null,
+      "recipe_written": false,
+      "numbers_found": "None under an open licence.",
+      "reason": "GitHub search results are mods, trainers and decompiled Lua with no licence or with GPL/AGPL code licences that cover mod code, not the game's weapon numbers (Kamikaze94/WolfHUD, AzureeDev/payday-2-luajit, payday-restoration/restoration-mod AGPL-3.0, KarateF22/pd2-better-weapon-stats-gui, nunokingler/PD2-Weapon-Stat-Randomizer-Java, all no licence). Wiki results are Fandom (payday.fandom.com) pages, not fetched; no licence stated in results."
+    },
+    "payday-3": {
+      "state": "Rejected",
+      "source": null,
+      "recipe_written": false,
+      "numbers_found": "None under an open licence.",
+      "reason": "puppy-girl/payday-weapon-bench is the only weapon-stat tool found; it has no LICENSE file and its README says the data is exported from the game's files with FModel. Other hits are cheats, trainers, server emulators or mods with no licence (SlejmUr/PayCheck3 MIT is a server emulator; LinkReproduce/Payday3HelperOverlay MIT is a cheat). Skills 3.0 and weapon data are Starbreeze's (PAYDAY is a Starbreeze trademark) and no open dataset was found."
+    }
+  },
+  "urls_checked": [
+    "https://api.github.com/robots.txt",
+    "https://github.com/robots.txt",
+    "https://raw.githubusercontent.com/robots.txt",
+    "https://api.github.com/search/repositories?q=hunt+showdown+in:name,description",
+    "https://api.github.com/search/repositories?q=payday+2+in:name,description",
+    "https://api.github.com/search/repositories?q=payday+3+in:name,description",
+    "https://api.github.com/search/repositories?q=payday+2+weapons+json+in:name,description,readme",
+    "https://api.github.com/search/repositories?q=pd2+weapon+stats+in:name,description",
+    "https://api.github.com/repos/dearvoodoo/Hunt-Showdown-API/git/trees/HEAD?recursive=1",
+    "https://api.github.com/repos/puppy-girl/payday-weapon-bench/git/trees/HEAD?recursive=1",
+    "https://api.github.com/repos/puppy-girl/payday-weapon-bench/readme",
+    "https://raw.githubusercontent.com/dearvoodoo/Hunt-Showdown-API/HEAD/LICENSE",
+    "https://raw.githubusercontent.com/dearvoodoo/Hunt-Showdown-API/HEAD/api/weapons.json",
+    "https://raw.githubusercontent.com/dearvoodoo/Hunt-Showdown-API/HEAD/api/weapon.json",
+    "https://raw.githubusercontent.com/dearvoodoo/Hunt-Showdown-API/HEAD/api/weaponinfo.json",
+    "https://raw.githubusercontent.com/dearvoodoo/Hunt-Showdown-API/HEAD/README.md"
+  ],
+  "policy_notes": [
+    "No build count reached for any game: 10 to 30 builds per game need a licensed table, and none was accepted.",
+    "Game-file extraction (FModel exports, decompiled Lua) was not treated as licensed data.",
+    "Cheats, trainers and server emulators were not used, even where they carry an MIT licence."
+  ],
+  "next": "Owner to decide whether the Hunt Showdown API (GPL-3.0, derived from game data, Crytek terms referenced) may be used, and whether a non-additive weapon format is wanted. Payday 2 and Payday 3 stay out of the catalogue unless a licensed table or the owner's permission turns up."
+}

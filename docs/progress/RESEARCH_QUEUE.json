@@ -1035,157 +1035,183 @@
   "slug": "god-of-war-ragnarok",
   "name": "God of War Ragnarök",
   "state": "Researching",
-  "reason": "No licensed table found; GitHub results are mods and save editors. See research/b18-b.json."
+  "reason": "No licensed table found; GitHub results are mods and save editors. See research/b18-b.json.",
+  "attempts": 1
  },
  {
   "slug": "dying-light",
   "name": "Dying Light",
   "state": "Researching",
-  "reason": "No data table found in mods, cheats or save editors; wiki.gg not used. See research/b18-a.json."
+  "reason": "No data table found in mods, cheats or save editors; wiki.gg not used. See research/b18-a.json.",
+  "attempts": 1
  },
  {
   "slug": "dying-light-2",
   "name": "Dying Light 2 Stay Human",
   "state": "Researching",
-  "reason": "Lomeli12/DL2IDScript (MIT) is a mod script with no item numbers. See research/b18-a.json."
+  "reason": "Lomeli12/DL2IDScript (MIT) is a mod script with no item numbers. See research/b18-a.json.",
+  "attempts": 1
  },
  {
   "slug": "stellar-blade",
   "name": "Stellar Blade",
   "state": "Researching",
-  "reason": "No licensed table found; the Fandom wiki refused access. See research/b18-b.json."
+  "reason": "No licensed table found; the Fandom wiki refused access. See research/b18-b.json.",
+  "attempts": 1
  },
  {
   "slug": "middle-earth-shadow-of-war",
   "name": "Middle-earth: Shadow of War",
   "state": "Researching",
-  "reason": "No open dataset found; the Fandom wiki refused access. See research/b18-h.json."
+  "reason": "No open dataset found; the Fandom wiki refused access. See research/b18-h.json.",
+  "attempts": 1
  },
  {
   "slug": "kingdoms-of-amalur-reckoning",
   "name": "Kingdoms of Amalur: Reckoning",
   "state": "Researching",
-  "reason": "No licensed table with weapon numbers found. See research/b18-b.json."
+  "reason": "No licensed table with weapon numbers found. See research/b18-b.json.",
+  "attempts": 1
  },
  {
   "slug": "mount-and-blade-warband",
   "name": "Mount & Blade: Warband",
   "state": "Researching",
-  "reason": "first-point/MountAndBlade-Data (tagged MIT) is an unattributed dump of wiki pages, so the tag may not cover the text; not a structured table. See research/b18-c.json."
+  "reason": "first-point/MountAndBlade-Data (tagged MIT) is an unattributed dump of wiki pages, so the tag may not cover the text; not a structured table. See research/b18-c.json.",
+  "attempts": 1
  },
  {
   "slug": "mount-and-blade-ii-bannerlord",
   "name": "Mount & Blade II: Bannerlord",
   "state": "Researching",
-  "reason": "Same unattributed wiki dump as Warband; no other licensed item table found. See research/b18-c.json."
+  "reason": "Same unattributed wiki dump as Warband; no other licensed item table found. See research/b18-c.json.",
+  "attempts": 1
  },
  {
   "slug": "dragons-crown",
   "name": "Dragon's Crown",
   "state": "Researching",
-  "reason": "No open dataset found; the Fandom wiki refused access. See research/b18-h.json."
+  "reason": "No open dataset found; the Fandom wiki refused access. See research/b18-h.json.",
+  "attempts": 1
  },
  {
   "slug": "monster-hunter-generations",
   "name": "Monster Hunter Generations",
   "state": "Researching",
-  "reason": "MHGenDatabase's MIT licence covers the app code; its data has no stated licence. See research/b18-d.json."
+  "reason": "MHGenDatabase's MIT licence covers the app code; its data has no stated licence. See research/b18-d.json.",
+  "attempts": 1
  },
  {
   "slug": "monster-hunter-4-ultimate",
   "name": "Monster Hunter 4 Ultimate",
   "state": "Researching",
-  "reason": "No licensed weapon, armour or skill table found. See research/b18-d.json."
+  "reason": "No licensed weapon, armour or skill table found. See research/b18-d.json.",
+  "attempts": 1
  },
  {
   "slug": "monster-hunter-frontier",
   "name": "Monster Hunter Frontier",
   "state": "Researching",
-  "reason": "Wycademy and EZlion are MIT tooling; the numbers are extracts from the game with no licence. See research/b18-d.json."
+  "reason": "Wycademy and EZlion are MIT tooling; the numbers are extracts from the game with no licence. See research/b18-d.json.",
+  "attempts": 1
  },
  {
   "slug": "monster-hunter-stories-2",
   "name": "Monster Hunter Stories 2: Wings of Ruin",
   "state": "Researching",
-  "reason": "te1/monsterbuddy is MIT for code; its data comes from unlicensed sheets, Reddit and Kiranico. See research/b18-e.json."
+  "reason": "te1/monsterbuddy is MIT for code; its data comes from unlicensed sheets, Reddit and Kiranico. See research/b18-e.json.",
+  "attempts": 1
  },
  {
   "slug": "monster-hunter-now",
   "name": "Monster Hunter Now",
   "state": "Researching",
-  "reason": "Only a gist without a licence. See research/b18-e.json."
+  "reason": "Only a gist without a licence. See research/b18-e.json.",
+  "attempts": 1
  },
  {
   "slug": "borderlands",
   "name": "Borderlands",
   "state": "Researching",
-  "reason": "No licensed table; available tools only dump the running game. See research/b18-f.json."
+  "reason": "No licensed table; available tools only dump the running game. See research/b18-f.json.",
+  "attempts": 1
  },
  {
   "slug": "borderlands-the-pre-sequel",
   "name": "Borderlands: The Pre-Sequel",
   "state": "Researching",
-  "reason": "No licensed table; available tools only dump the running game. See research/b18-f.json."
+  "reason": "No licensed table; available tools only dump the running game. See research/b18-f.json.",
+  "attempts": 1
  },
  {
   "slug": "anthem",
   "name": "Anthem",
   "state": "Researching",
-  "reason": "ianmitchell/anthem-builds (MIT) ships no weapon or javelin numbers. See research/b18-a.json."
+  "reason": "ianmitchell/anthem-builds (MIT) ships no weapon or javelin numbers. See research/b18-a.json.",
+  "attempts": 1
  },
  {
   "slug": "fallout-76",
   "name": "Fallout 76",
   "state": "Researching",
-  "reason": "FWDekker/fo76-dumps has no licence and says Bethesda owns the contents; the wikis refuse automated access. See research/b18-g.json."
+  "reason": "FWDekker/fo76-dumps has no licence and says Bethesda owns the contents; the wikis refuse automated access. See research/b18-g.json.",
+  "attempts": 1
  },
  {
   "slug": "defiance",
   "name": "Defiance",
   "state": "Researching",
-  "reason": "No dataset; fan sites disallow AI crawlers and show no reuse licence. See research/b18-g.json."
+  "reason": "No dataset; fan sites disallow AI crawlers and show no reuse licence. See research/b18-g.json.",
+  "attempts": 1
  },
  {
   "slug": "hunt-showdown",
   "name": "Hunt: Showdown",
-  "state": "Pending",
-  "reason": "No source checked yet."
+  "state": "Researching",
+  "reason": "dearvoodoo/Hunt-Showdown-API (GPL-3.0) has per-weapon numbers only; they do not add up into a loadout. See research/b19-a.json.",
+  "attempts": 1
  },
  {
   "slug": "payday-2",
   "name": "PAYDAY 2",
-  "state": "Pending",
-  "reason": "No source checked yet."
+  "state": "Researching",
+  "reason": "Only mods, trainers and decompiled scripts; no licensed item table. See research/b19-a.json.",
+  "attempts": 1
  },
  {
   "slug": "payday-3",
   "name": "PAYDAY 3",
-  "state": "Pending",
-  "reason": "No source checked yet."
+  "state": "Researching",
+  "reason": "payday-weapon-bench has no licence; the rest are cheats and trainers. See research/b19-a.json.",
+  "attempts": 1
  },
  {
   "slug": "dead-by-daylight",
   "name": "Dead by Daylight",
-  "state": "Pending",
-  "reason": "No source checked yet."
+  "state": "Researching",
+  "reason": "Open repositories hold perk text only, with no numbers to compare. See research/b19-b.json.",
+  "attempts": 1
  },
  {
   "slug": "back-4-blood",
   "name": "Back 4 Blood",
-  "state": "Pending",
-  "reason": "No source checked yet."
+  "state": "Researching",
+  "reason": "b0wter/b4b (AGPL-3.0) keeps card numbers inside text, so a build needs a custom text parser; data dated 2021-12. See research/b19-b.json.",
+  "attempts": 1
  },
  {
   "slug": "killing-floor-2",
   "name": "Killing Floor 2",
-  "state": "Pending",
-  "reason": "No source checked yet."
+  "state": "Researching",
+  "reason": "Only eight base damage values and one perk, without a stated source. See research/b19-b.json.",
+  "attempts": 1
  },
  {
   "slug": "the-finals",
   "name": "THE FINALS",
-  "state": "Pending",
-  "reason": "No source checked yet."
+  "state": "Researching",
+  "reason": "thefinals.wiki (CC BY-SA 4.0) keeps numbers in HTML infoboxes and disallows api.php. See research/b19-c.json.",
+  "attempts": 1
  },
  {
   "slug": "escape-from-tarkov",
@@ -1197,80 +1223,93 @@
  {
   "slug": "minecraft-dungeons",
   "name": "Minecraft Dungeons",
-  "state": "Pending",
-  "reason": "No source checked yet."
+  "state": "Researching",
+  "reason": "No licensed table with item statistics. See research/b19-c.json.",
+  "attempts": 1
  },
  {
   "slug": "ghost-recon-breakpoint",
   "name": "Tom Clancy's Ghost Recon Breakpoint",
-  "state": "Pending",
-  "reason": "No source checked yet."
+  "state": "Researching",
+  "reason": "No open dataset; the Fandom wiki refused access. See research/b19-c.json.",
+  "attempts": 1
  },
  {
   "slug": "remnant-from-the-ashes",
   "name": "Remnant: From the Ashes",
-  "state": "Pending",
-  "reason": "No source checked yet."
+  "state": "Researching",
+  "reason": "The only table (CoffeeAndCode/remnant-checklist) takes its rows from Fextralife, which grants no reuse. See research/b19-d.json.",
+  "attempts": 1
  },
  {
   "slug": "remnant-2",
   "name": "Remnant 2",
-  "state": "Pending",
-  "reason": "No source checked yet."
+  "state": "Researching",
+  "reason": "Open item lists hold names and locations, no statistics. See research/b19-d.json.",
+  "attempts": 1
  },
  {
   "slug": "dauntless",
   "name": "Dauntless",
-  "state": "Pending",
-  "reason": "No source checked yet."
+  "state": "Researching",
+  "reason": "atomicptr/dauntless-builder (AGPL-3.0) has armour perk points and weapons. Not implemented: the servers closed in May 2025, and builds would need perk thresholds, which recipes cannot express. See research/b19-e.json.",
+  "attempts": 1
  },
  {
   "slug": "wayfinder",
   "name": "Wayfinder",
-  "state": "Pending",
-  "reason": "No source checked yet."
+  "state": "Researching",
+  "reason": "wayfinder.atma.gg states CC BY-NC-SA 4.0 for community content only, has HTML tables and refused one page reader. See research/b19-e.json.",
+  "attempts": 1
  },
  {
   "slug": "fate-grand-order",
   "name": "Fate/Grand Order",
-  "state": "Pending",
-  "reason": "No source checked yet."
+  "state": "Researching",
+  "reason": "Atlas Academy licenses its code (AGPL-3.0) and states no terms for the data. See research/b19-f.json.",
+  "attempts": 1
  },
  {
   "slug": "azur-lane",
   "name": "Azur Lane",
-  "state": "Pending",
-  "reason": "No source checked yet."
+  "state": "Researching",
+  "reason": "AzurAPI (MIT) takes its ship data from a repository with no licence. See research/b19-f.json.",
+  "attempts": 1
  },
  {
   "slug": "granblue-fantasy",
   "name": "Granblue Fantasy",
-  "state": "Pending",
-  "reason": "No source checked yet."
+  "state": "Researching",
+  "reason": "hoshimi/motocal (MIT) copies its numbers from gbf-wiki, whose terms were not checked; a grid ranked by raw attack would ignore weapon skills. See research/b19-g.json.",
+  "attempts": 1
  },
  {
   "slug": "brown-dust-2",
   "name": "Brown Dust 2",
-  "state": "Pending",
-  "reason": "No source checked yet."
+  "state": "Researching",
+  "reason": "tylim88/bd2-wiki (MIT) has character statistics, names no source and stopped in May 2024. No equipment table was checked. See research/b19-g.json.",
+  "attempts": 1
  },
  {
   "slug": "nikke-goddess-of-victory",
   "name": "NIKKE: Goddess of Victory",
-  "state": "Pending",
-  "reason": "No source checked yet."
+  "state": "Researching",
+  "reason": "No licensed statistics found. See research/b19-g.json.",
+  "attempts": 1
  },
  {
   "slug": "girls-frontline",
   "name": "Girls' Frontline",
-  "state": "Pending",
-  "reason": "No source checked yet."
+  "state": "Researching",
+  "reason": "iopwiki (CC BY-SA 3.0) has maximum doll statistics only as rendered HTML, not in wikitext; needs a custom importer and an equipment table. See research/b19-h.json.",
+  "attempts": 1
  },
  {
   "slug": "girls-frontline-2-exilium",
   "name": "Girls' Frontline 2: Exilium",
-  "state": "Pending",
-  "reason": "No source checked yet."
+  "state": "Researching",
+  "reason": "iopwiki has no base-statistic table; bonuses are free text. See research/b19-h.json.",
+  "attempts": 1
  },
  {
   "slug": "reverse-1999",

@@ -1,0 +1,56 @@
+{
+  "batch": "b19-g",
+  "games": ["granblue-fantasy", "brown-dust-2", "nikke-goddess-of-victory"],
+  "date": "2026-12-22",
+  "method": "WebSearch for candidates; robots.txt for github.com and huggingface.co read via get.ts; LICENSE files, repo trees, README and one data file downloaded with get.ts. No recipe was written. wiki.gg not used.",
+  "results": {
+    "granblue-fantasy": {
+      "state": "Held for owner decision",
+      "source": "https://github.com/hoshimi/motocal (armData.json, charaData.json at repo root; the MIT licence is in the repo)",
+      "licence": "MIT (Copyright (c) 2016 hoshimi), verified from the LICENSE file",
+      "recipe_written": false,
+      "numbers_found": "armData.json (about 800 KB) holds weapon ATK and HP values; charaData.json holds character stats. Numbers were not counted.",
+      "reason": "The MIT licence covers the author's repository. The README says the data was produced by scripts from gbf-wiki pages (gbf-wiki.com), and the game's stats belong to Cygames. The repository does not state that the data itself is licensed, so it is not clear the licence covers the game data. Not used until the owner decides."
+    },
+    "brown-dust-2": {
+      "state": "Held for owner decision",
+      "source": "https://github.com/tylim88/bd2-wiki (data/characters/*.json, data/costumes, data/recipes)",
+      "licence": "MIT (Copyright (c) 2024 Acid Coder), verified from the LICENSE file",
+      "recipe_written": false,
+      "numbers_found": "data/characters/rafina.json downloaded: attributes with min and max HP and ATK, crit, DEF; one file checked. Sample numbers were read, not counted across the set.",
+      "reason": "The MIT licence covers the repository, but the README gives no source for the numbers, and the stats belong to Neowiz. Last pushed May 2024 and the author has stopped work (README: 'I quit the game'), so the data may be out of date. Not used until the owner decides."
+    },
+    "nikke-goddess-of-victory": {
+      "state": "Rejected",
+      "source": null,
+      "recipe_written": false,
+      "numbers_found": "None under a clear licence.",
+      "reason": "huggingface.co/datasets/deepghs/game_characters is Apache-2.0 on its dataset card, but the card lists only Arknights, FGO, Azur Lane, Girls' Front-Line and Genshin Impact, and the data is crawled from wiki sites. NIKKE data there is character metadata (names, rarity, class), not stats. hibikidesu/nikke-data, Zekareisoujin/nikke-pvp and coolguydlm123/nikke-library returned 404 for LICENSE on main, so they have no licence. Mi2O-nikke/Nikke-db says the assets belong to SHIFT UP and Level Infinite."
+    }
+  },
+  "urls_checked": [
+    "https://github.com/robots.txt",
+    "https://huggingface.co/robots.txt",
+    "https://raw.githubusercontent.com/hoshimi/motocal/master/LICENSE",
+    "https://raw.githubusercontent.com/hoshimi/motocal/master/armData.json",
+    "https://raw.githubusercontent.com/hoshimi/motocal/master/README.md",
+    "https://api.github.com/repos/hoshimi/motocal/git/trees/HEAD?recursive=1",
+    "https://raw.githubusercontent.com/tylim88/bd2-wiki/main/LICENSE",
+    "https://raw.githubusercontent.com/tylim88/bd2-wiki/main/README.md",
+    "https://raw.githubusercontent.com/tylim88/bd2-wiki/main/data/characters/rafina.json",
+    "https://api.github.com/repos/tylim88/bd2-wiki/git/trees/HEAD?recursive=1",
+    "https://raw.githubusercontent.com/59naga/gbf-data/master/LICENSE (404)",
+    "https://raw.githubusercontent.com/Zauvohi/gbf-info/master/LICENSE (404)",
+    "https://huggingface.co/datasets/deepghs/game_characters/raw/main/README.md",
+    "https://raw.githubusercontent.com/hibikidesu/nikke-data/main/LICENSE (404)",
+    "https://raw.githubusercontent.com/Zekareisoujin/nikke-pvp/main/LICENSE (404)",
+    "https://raw.githubusercontent.com/coolguydlm123/nikke-library/main/LICENSE (404)"
+  ],
+  "policy_notes": [
+    "wiki.gg was not used. gbf-wiki.com and the Granblue fandom were only named in search results and READMEs, not fetched.",
+    "robots.txt was read for github.com and huggingface.co only. raw.githubusercontent.com and api.github.com were not checked separately.",
+    "A repository's MIT licence is read as covering the author's code and files. It is not treated as a licence for the underlying game stats, which the owner must decide.",
+    "No recipe was written, because neither held source has a confirmed data licence."
+  ],
+  "next": "Owner to decide whether MIT-licensed repositories that hold game-derived stats (motocal for Granblue Fantasy, bd2-wiki for Brown Dust 2) may be used. If yes, write recipes from armData.json and bd2-wiki character files. NIKKE needs a source with an explicit data licence."
+}

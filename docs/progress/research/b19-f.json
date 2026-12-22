@@ -1,0 +1,45 @@
+{
+  "batch": "b19-f",
+  "games": ["fate-grand-order", "azur-lane"],
+  "date": "2026-12-22",
+  "method": "WebSearch, WebFetch of repository pages and LICENSE files, and robots.txt checks. No API was queried for data and nothing was downloaded with scripts/expansion/get.ts, because no source passed the licence check first. No recipe was written. wiki.gg was not used.",
+  "results": {
+    "fate-grand-order": {
+      "state": "Rejected",
+      "source": null,
+      "recipe_written": false,
+      "numbers_found": "None under a licence that covers the game data.",
+      "reason": "Atlas Academy fgo-game-data-api is AGPL-3.0 for the code only; its README and repo page state no licence or terms for the game data, and the game data belongs to the publisher (Aniplex / Type-Moon / Delightworks). mitsunee/fgo-api-playground is MIT for its code, does not state terms for the cached Atlas data, and redistributes nothing. FZFalzar/FGOData (JP_tables, US_tables) has no licence and no README statement on origin or use. deepghs/game_characters (Apache-2.0 packaging) is crawled from fgo.wiki, so the upstream terms apply. The fandom wiki robots.txt returned HTTP 403 to the fetch tool, so it was not used and no workaround was attempted."
+    },
+    "azur-lane": {
+      "state": "Rejected",
+      "source": "https://github.com/AzurAPI/azurapi-data",
+      "licence": "MIT (Copyright (c) 2020 AzurAPI), verified from the LICENSE file. This covers the repository's own processing code, not the game numbers.",
+      "recipe_written": false,
+      "numbers_found": "None used.",
+      "reason": "Its ships/ data is processed from the AzurLaneData submodule, which is AzurLaneTools/AzurLaneData: 'Raw data extracted from AzurLane.' That repository has no licence, and its README states no origin, ownership or permitted use. The MIT licence of the wrapper does not license the extracted game numbers. Other candidates were not checked for data: azurlane-api/azurlane-api (MIT listing), AzurAPI/azurapi-js-setup (AGPL-3.0, data said to come from the Azur Lane Wiki), and alg-wiki/wikia (licence not shown). The Azur Lane Wiki on Koumakan returned HTTP 403 to the fetch tool for robots.txt, and its text licence was not confirmed, so it was not used."
+    }
+  },
+  "urls_checked": [
+    "WebSearch: Fate/Grand Order servant data open source JSON licence",
+    "WebSearch: Azur Lane ship stats data JSON licence",
+    "https://github.com/AzurAPI/azurapi-data",
+    "https://raw.githubusercontent.com/AzurAPI/azurapi-data/master/LICENSE",
+    "https://api.atlasacademy.io/robots.txt (HTTP 404)",
+    "https://github.com/atlasacademy/fgo-game-data-api",
+    "https://github.com/AzurLaneTools/AzurLaneData",
+    "https://azurlane.koumakan.jp/robots.txt (HTTP 403, not retried)",
+    "https://github.com/FZFalzar/FGOData",
+    "https://fategrandorder.fandom.com/robots.txt (HTTP 403, not retried)",
+    "https://github.com/mitsunee/fgo-api-playground",
+    "WebSearch: Atlas Academy terms of use and publisher fan-use policy",
+    "WebSearch: Azur Lane Wiki koumakan licence"
+  ],
+  "policy_notes": [
+    "Game data copyright sits with the publishers, and an MIT or AGPL licence on a wrapper or API does not license the data inside it.",
+    "Atlas Academy's own pages state no usage or licensing policy for the data; the publisher's NA terms limit use of the game data to personal, non-commercial use, which is not a licence for third-party redistribution.",
+    "wiki.gg was not used.",
+    "No HTTP 403 or 404 response was worked around."
+  ],
+  "next": "Ask the owner for permission from Atlas Academy or the AzurLaneTools maintainers, or from the Azur Lane Wiki (Koumakan) and Fandom FGO wiki, to use their data. Confirm the Koumakan text licence from its own licensing page before any further attempt. Otherwise these two games stay out of the catalogue."
+}
