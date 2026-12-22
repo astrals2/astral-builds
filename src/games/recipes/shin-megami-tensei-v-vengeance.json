@@ -1,0 +1,88 @@
+{
+  "slug": "shin-megami-tensei-v-vengeance",
+  "name": "Shin Megami Tensei V: Vengeance",
+  "section": "Tactics and CRPGs",
+  "source": {
+    "name": "megaten-fusion-tool, Shin Megami Tensei V: Vengeance demon data (src/app/smt5/data/ven-demon-data.json, with the base demon-data.json for demons Vengeance keeps)",
+    "url": "https://github.com/aqiu384/megaten-fusion-tool",
+    "licence": "The Unlicense, public domain dedication (https://github.com/aqiu384/megaten-fusion-tool/blob/master/LICENSE.md). Shin Megami Tensei V: Vengeance is the property of Atlus and SEGA.",
+    "reliability": "medium",
+    "notes": "Data files of a community fusion tool, read from the raw repository files. Where a demon is in both files, the Vengeance entry is used. The order of the seven stat values is taken from comp-config.json in the same folder (HP, MP, St, Vi, Ma, Ag, Lu). Not checked against the game. The files do not state the game version."
+  },
+  "stats": {
+    "hp": "HP",
+    "mp": "MP",
+    "strength": "Strength",
+    "vitality": "Vitality",
+    "magic": "Magic",
+    "agility": "Agility",
+    "luck": "Luck"
+  },
+  "tables": [
+    {
+      "kind": "race",
+      "label": "Race",
+      "url": [
+        "https://raw.githubusercontent.com/aqiu384/megaten-fusion-tool/master/src/app/smt5/data/ven-demon-data.json",
+        "https://raw.githubusercontent.com/aqiu384/megaten-fusion-tool/master/src/app/smt5/data/demon-data.json"
+      ],
+      "format": "json",
+      "id": "race",
+      "name": "race",
+      "stats": {}
+    },
+    {
+      "kind": "demon",
+      "label": "Demons",
+      "url": [
+        "https://raw.githubusercontent.com/aqiu384/megaten-fusion-tool/master/src/app/smt5/data/ven-demon-data.json",
+        "https://raw.githubusercontent.com/aqiu384/megaten-fusion-tool/master/src/app/smt5/data/demon-data.json"
+      ],
+      "format": "json",
+      "id": "key",
+      "name": "key",
+      "stats": {
+        "hp": "stats.0",
+        "mp": "stats.1",
+        "strength": "stats.2",
+        "vitality": "stats.3",
+        "magic": "stats.4",
+        "agility": "stats.5",
+        "luck": "stats.6"
+      },
+      "classes": "race",
+      "effects": [
+        "skills"
+      ],
+      "except": {
+        "key": [
+          "Demi-fiend",
+          "Demi-fiend A"
+        ]
+      }
+    }
+  ],
+  "slots": [
+    {
+      "id": "race",
+      "label": "Race",
+      "kind": "race",
+      "required": true
+    },
+    {
+      "id": "demon",
+      "label": "Demon",
+      "kind": "demon",
+      "required": true
+    }
+  ],
+  "subject": "race",
+  "limitations": [
+    "A build is one demon of one race, with the skills it knows on its own. It is not a party, a fusion path or a stock of demons.",
+    "Only the seven base stats are compared, at the level the file lists. Skills, innate skills, affinities, resistances and fusion recipes are not scored.",
+    "Base stats differ with level, so a higher-level demon usually ranks first. Level is not adjusted for.",
+    "Story-locked, subquest-only and downloadable demons are not marked or removed. Downloadable demons need the paid add-on.",
+    "Demi-fiend and Demi-fiend A, the player character's forms, are removed by hand because the files list them as demons. Their names are the only evidence used; they top the HP and MP columns at 999.",
+    "The files do not state the game version. The stat order was read from the repository's own compendium configuration, not from the game."
+  ]
+}
