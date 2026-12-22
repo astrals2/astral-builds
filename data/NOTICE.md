@@ -37,6 +37,7 @@ This project is free and non-commercial.
 | `shin-megami-tensei-iii-nocturne`, `shin-megami-tensei-iv`, `shin-megami-tensei-v`, `shin-megami-tensei-v-vengeance`, `soul-hackers-2` | [megaten-fusion-tool](https://github.com/aqiu384/megaten-fusion-tool) | The Unlicense | None required; credited and linked. Shin Megami Tensei and Soul Hackers © Atlus / SEGA; this project is not affiliated. No images. |
 | `dragon-quest-iii-hd-2d`, `dragon-quest-ix`, `dragon-quest-xi` | [Dragon Quest Wiki](https://dragon-quest.org), its contributors | CC BY-SA 3.0 | Credit and link, adapted data shared under the same licence. Changed by us: table rows converted to JSON by `scripts/ingest/html.ts`. Dragon Quest © Square Enix; this project is not affiliated. No images. |
 | `fire-emblem-three-houses` | [Fire Emblem Wiki](https://fireemblemwiki.org), its contributors | GFDL 1.3 (`licences/GFDL-1.3.txt`) | These files stay under GFDL 1.3, with no invariant sections or cover texts. Attribution and link. Changed by us: table rows converted to JSON by `scripts/ingest/html.ts`. Fire Emblem © Nintendo / Intelligent Systems; this project is not affiliated. No images. |
+| `stardew-valley` | [stardew-valley-data](https://github.com/chiefpansancolt/stardew-valley-data) | MIT | Copyright (c) 2026 Christopher Pezza. MIT permission notice applies. Only names and numbers are used; Stardew Valley © ConcernedApe; this project is not affiliated. No images. |
 
 ## Open point
 L2Solo is a fork of an older emulator. Whether its item tables came from a GPL data pack was not established.

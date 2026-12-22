@@ -1,0 +1,48 @@
+{
+  "slug": "stardew-valley",
+  "name": "Stardew Valley",
+  "section": "Survival and crafting",
+  "source": {
+    "name": "stardew-valley-data by Christopher Pezza (chiefpansancolt/stardew-valley-data), data/weapons.json and data/footwear.json",
+    "url": "https://raw.githubusercontent.com/chiefpansancolt/stardew-valley-data/main/data/weapons.json",
+    "licence": "MIT License, Copyright (c) 2026 Christopher Pezza, text at https://raw.githubusercontent.com/chiefpansancolt/stardew-valley-data/main/LICENSE (package.json of the same repository also says MIT). Stardew Valley and its game content belong to ConcernedApe; the repository's licence does not transfer the game's rights, so only item names and numbers are used here.",
+    "reliability": "medium",
+    "notes": "Structured JSON written by the repository author from the game's data. Weapon damage is given as a minimum and a maximum. The files state no game version and the values were not checked against the game."
+  },
+  "stats": {
+    "damage_min": "Damage (min)",
+    "damage_max": "Damage (max)",
+    "crit_chance": "Crit. chance",
+    "crit_power": "Crit. power",
+    "speed": "Attack speed modifier",
+    "defense": "Defense"
+  },
+  "tables": [
+    {
+      "kind": "weapon", "label": "Weapons", "url": "https://raw.githubusercontent.com/chiefpansancolt/stardew-valley-data/main/data/weapons.json",
+      "format": "json", "id": "id", "name": "name",
+      "stats": { "damage_min": "damageMin", "damage_max": "damageMax", "crit_chance": "critChance", "crit_power": "critPower", "speed": "speed", "defense": "defense" },
+      "where": { "type": ["sword", "dagger", "club"] },
+      "acquisition": "obtain"
+    },
+    {
+      "kind": "footwear", "label": "Footwear", "url": "https://raw.githubusercontent.com/chiefpansancolt/stardew-valley-data/main/data/footwear.json",
+      "format": "json", "id": "id", "name": "name",
+      "stats": { "defense": "defense" },
+      "acquisition": "obtain"
+    }
+  ],
+  "slots": [
+    { "id": "weapon", "label": "Weapon", "kind": "weapon", "required": true },
+    { "id": "footwear", "label": "Footwear", "kind": "footwear" }
+  ],
+  "limitations": [
+    "Only melee weapons are included: swords, daggers and clubs. Slingshots are removed because their file gives no melee damage to compare. Rings, hats and tools are not included because their data file has no numbers, only descriptions.",
+    "Weapons are the base item: level-ups, enchantments, forge results, the Galaxy and Infinity upgrade paths and the mastery of a weapon type are not applied.",
+    "Damage is the minimum and maximum from the file. No average damage, hit rate or damage per second is computed; the minimum and the maximum are compared as separate numbers.",
+    "Attack speed is the modifier of the file, not the final attack rate, which also depends on the weapon type and the player's skills.",
+    "Knockback, weight and the crit values of the player's skills are not counted. Only the numbers listed above are added together.",
+    "Effects and skills from professions, Combat level, buffs, food and the farm are not included, and nothing here is a tested or community-approved build.",
+    "Availability (chests, shops, festival stalls, Mines floors) is the text of the file. It is not checked in game, and the source does not state a version."
+  ]
+}
