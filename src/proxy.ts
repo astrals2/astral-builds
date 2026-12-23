@@ -8,4 +8,4 @@ export function proxy(req: NextRequest) {
   url.pathname = `/en${pathname === '/' ? '' : pathname}`
   return NextResponse.rewrite(url)
 }
-export const config = { matcher: ['/((?!_next/|api/|sitemaps/|.*\\.(?:png|svg|ico|txt|xml|webmanifest|js|woff2)$).*)'] }
+export const config = { matcher: ['/((?!_next/|api/|sitemaps/|.*\\.(?:png|svg|ico|txt|xml|webmanifest|js|woff2)$|google[0-9a-f]+\\.html$).*)'] }
