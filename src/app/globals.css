@@ -143,7 +143,7 @@
 .thumbnail { width:3rem; height:3rem; flex:none }
 .inventory, .sockets { display:grid; gap:.6rem; grid-template-columns:repeat(auto-fit,minmax(min(100%,9rem),1fr)) }
 .inventory { margin-top:1rem; grid-template-columns:repeat(auto-fill,minmax(min(100%,9rem),1fr)) }
-.socket, .choice { display:flex; flex-direction:column; min-width:0; background:var(--panel); border:1px solid var(--line-strong); border-radius:4px; overflow-wrap:anywhere; transition:border-color .16s,background .16s }
+.socket, .choice { display:flex; flex-direction:column; min-width:0; background:var(--panel); border:1px solid var(--line-strong); border-radius:4px; overflow-wrap:break-word; transition:border-color .16s,background .16s }
 
 .socket:focus-within, .socket:hover, .choice:is(:hover,:focus-visible,[aria-current]) { border-color:var(--accent); background:var(--raised) }
 .socket > .inspect { flex:1 }
@@ -153,11 +153,8 @@
 .socket-actions { display:flex; justify-content:end; border-top:1px solid var(--line) }
 .slot-art { width:100%; height:5rem }
 .slot-art img { padding:.2rem }
-.socket:only-child .slot-trigger, [data-layout=loadout] .slot-trigger { display:grid; grid-template-columns:30% 1fr; align-items:center; column-gap:.85rem }
-.socket:only-child .slot-art, [data-layout=loadout] .slot-art { grid-column:1; grid-row:1 / 3; height:6rem }
-[data-layout=loadout] .sockets { grid-template-columns:1fr }
-[data-layout=loadout] .socket { flex-direction:row; align-items:center }
-[data-layout=loadout] .socket-actions { flex-direction:column; border:0 }
+.socket:only-child .slot-trigger { display:grid; grid-template-columns:30% 1fr; align-items:center; column-gap:.85rem }
+.socket:only-child .slot-art { grid-column:1; grid-row:1 / 3; height:6rem }
 [data-layout=deck] .sockets { grid-template-columns:repeat(auto-fill,minmax(min(100%,7rem),1fr)) }
 [data-layout=deck] .slot-art { height:8rem }
 [data-layout=party] .slot-art { height:10rem }
@@ -310,12 +307,12 @@ main:has(> .tool-page) > :not(.sections,.banner) { grid-column:1/-1 }
 .equipment-stage [data-zone=side] .socket[data-filled=false] .slot-art { border-radius:50%; background:var(--raised) }
 
 .loadout-strip { display:flex; align-items:start; gap:3px; padding:.2rem; width:max-content; max-width:100%; background:var(--bg) }
-.loadout-strip a { position:relative; display:block; flex:none; text-align:center; color:var(--muted); font-size:.76rem; line-height:1.25; overflow-wrap:anywhere }
+.loadout-strip a { position:relative; display:block; flex:none; text-align:center; color:var(--muted); font-size:.76rem; line-height:1.25; overflow-wrap:break-word }
 .loadout-strip a:is(:hover,:focus-visible) { color:var(--accent); outline:1px solid var(--accent); outline-offset:0 }
 .loadout-strip .thumbnail { width:2.8rem; height:2.8rem; border-bottom:2px solid var(--line-strong) }
 .loadout-strip a:first-child .thumbnail { border-color:var(--accent) }
 .loadout-full { flex-wrap:wrap; width:100%; padding:.5rem; margin-block:.8rem; gap:.4rem }
-.loadout-full a { width:4rem }
+.loadout-full a { width:6.5rem }
 .loadout-full .thumbnail { width:100%; height:4rem; margin-bottom:.35rem }
 
 /* Let the weapon row size itself between the upper and lower armour pairs. */
@@ -679,3 +676,11 @@ footer .link { color:var(--muted); font-size:.89rem }
 .rack .cover-info > :last-child { margin-top:0 }
 .cover-info h3 { line-height:1.15 }
 .game-rail strong { line-height:1.15; min-height:2.3em }
+
+/* Text is never squeezed into a sliver: names keep a readable column and wide tables scroll inside their panel. */
+.data th[scope=row] { min-width:8.5rem }
+.panel:has(> .data) { overflow-x:auto }
+@media (max-width:32rem) {
+  :is([data-zone=armour],[data-zone=hands]) .sockets { column-gap:18% }
+  .equipment-stage :is([data-zone=armour],[data-zone=hands]) .slot-trigger strong { font-size:.82rem; line-height:1.2 }
+}
