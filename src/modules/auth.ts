@@ -5,7 +5,7 @@ import type { Db } from '@/db/client'
 
 export type Role = 'user' | 'contributor' | 'moderator' | 'admin'
 export interface SessionUser { id: string; handle: string; displayName: string; role: Role }
-export const SESSION_DAYS = 30
+export const SESSION_DAYS = 365
 const COST: ScryptOptions = { N: 2 ** 15, r: 8, p: 1, maxmem: 64 * 1024 * 1024 }
 
 const scrypt = (password: string, salt: Buffer) => new Promise<Buffer>((ok, no) => scryptCb(password.normalize('NFKC'), salt, 32, COST, (e, k) => (e ? no(e) : ok(k))))
@@ -60,6 +60,11 @@ export async function readSession(db: Db, token: string | undefined): Promise<Se
     `select u.id, u.role, p.handle, p.display_name as "displayName" from sessions s join users u on u.id = s.user_id join profiles p on p.user_id = u.id
      where s.token_hash = $1 and s.expires_at > now() and not u.suspended`, [sha(token)])
   return u ?? null
+}
+/** Pushes the end of a session in use forward, at most once a day. True when it did, so the cookie can follow. */
+export async function renewSession(db: Db, token: string): Promise<boolean> {
+  const rows = await db.system(`update sessions set expires_at = now() + make_interval(days => $2::int) where token_hash = $1 and expires_at > now() and expires_at < now() + make_interval(days => $2::int - 1) returning 1`, [sha(token), SESSION_DAYS])
+  return rows.length > 0
 }
 export const endSession = (db: Db, token: string) => db.system('delete from sessions where token_hash = $1', [sha(token)])
 

@@ -1,7 +1,7 @@
 import { afterAll, beforeAll, describe, expect, it } from 'vitest'
 import type { Db } from '@/db/client'
 import { statements } from '@/db/migrate'
-import { authenticate, createSession, deleteAccount, readSession, register, endSession, type SessionUser } from '@/modules/auth'
+import { authenticate, createSession, deleteAccount, renewSession, readSession, register, endSession, type SessionUser } from '@/modules/auth'
 import { deleteBuild, forkBuild, getBuild, listBuilds, restoreRevision, saveBuild } from '@/modules/builds'
 import { addComment, listComments, rateBuild, reportTarget, toggleFavorite, toggleFollow } from '@/modules/community'
 import { applyDataset } from '@/modules/ingestion'
@@ -52,6 +52,15 @@ describe('auth', () => {
     expect((await readSession(db, token))?.handle).toBe('ana')
     await endSession(db, token)
     expect(await readSession(db, token)).toBeNull()
+  })
+  it('renews a session in use, so it only ends after a year away', async () => {
+    const token = await createSession(db, ana.id), left = async () => (await db.system<{ days: number }>(`select extract(epoch from expires_at - now())::float / 86400 as days from sessions where user_id = $1 order by expires_at desc limit 1`, [ana.id]))[0]!.days
+    await db.system(`update sessions set expires_at = now() + interval '2 days' where user_id = $1`, [ana.id])
+    expect(await renewSession(db, token)).toBe(true)
+    expect(await left()).toBeGreaterThan(364)
+    // Nothing to write again the same day.
+    expect(await renewSession(db, token)).toBe(false)
+    await endSession(db, token)
   })
   it('ignores expired sessions and suspended accounts', async () => {
     const token = await createSession(db, bruno.id)

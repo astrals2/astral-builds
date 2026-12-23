@@ -2,7 +2,7 @@ import 'server-only'
 import { pseudonym } from '@/modules/rate-limit'
 import { cookies, headers } from 'next/headers'
 import { cache } from 'react'
-import { createSession, readSession, SESSION_DAYS } from '@/modules/auth'
+import { createSession, readSession, renewSession, SESSION_DAYS } from '@/modules/auth'
 import { getDb } from './db'
 
 const COOKIE = 'session'
@@ -13,7 +13,13 @@ export const currentUser = cache(async () => {
 })
 export async function startSession(userId: string) {
   const token = await createSession(await getDb(), userId)
-  ;(await cookies()).set(COOKIE, token, { httpOnly: true, sameSite: 'lax', secure: process.env.NODE_ENV === 'production', path: '/', maxAge: SESSION_DAYS * 86400 })
+  await keep(token)
+}
+const keep = async (token: string) => { (await cookies()).set(COOKIE, token, { httpOnly: true, sameSite: 'lax', secure: process.env.NODE_ENV === 'production', path: '/', maxAge: SESSION_DAYS * 86400 }) }
+/** Only route handlers and actions may write cookies, so renewal happens there and not while a page renders. */
+export async function keepSignedIn() {
+  const token = await sessionToken()
+  if (token && (await renewSession(await getDb(), token))) await keep(token)
 }
 export const clearSession = async () => { (await cookies()).delete(COOKIE) }
 

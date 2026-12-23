@@ -18,7 +18,7 @@ Secrets live only in environment variables without the `NEXT_PUBLIC_` prefix. Th
 
 ## Privacy
 
-No third-party analytics, advertising or cookies beyond sign-in. Page counts are daily totals with no visitor identifier. Rate limits use salted hashes of the address. People can export and delete their account in settings.
+No third-party analytics, advertising or cookies beyond sign-in and the chosen language. Page counts are daily totals with no visitor identifier. Rate limits use salted hashes of the address. People can export and delete their account in settings.
 
 ## Known limits
 

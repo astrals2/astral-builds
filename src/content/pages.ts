@@ -128,7 +128,7 @@ const privacy: Page = {
 
 - We store your email, a protected form of your password, your username, and what you publish or save.
 - Your email is never shown to other people.
-- One cookie keeps you signed in for up to 30 days. There are no advertising or tracking cookies.
+- One cookie keeps you signed in until a year passes without a visit, and another remembers your language. There are no advertising or tracking cookies.
 
 ## Your rights
 
@@ -146,7 +146,7 @@ In Settings you can correct your profile, download everything we hold about you,
 
 - Guardamos seu e-mail, uma forma protegida da sua senha, seu nome de usuário e o que você publica ou salva.
 - Seu e-mail nunca é mostrado a outras pessoas.
-- Um cookie mantém você conectado por até 30 dias. Não há cookies de publicidade ou rastreamento.
+- Um cookie mantém você conectado até passar um ano sem visita, e outro lembra o seu idioma. Não há cookies de publicidade ou rastreamento.
 
 ## Seus direitos (LGPD)
 
@@ -164,7 +164,7 @@ Em Configurações você pode corrigir seu perfil, baixar tudo o que temos sobre
 
 - Guardamos tu correo, una forma protegida de tu contraseña, tu nombre de usuario y lo que publicas o guardas.
 - Tu correo nunca se muestra a otras personas.
-- Una cookie mantiene tu sesión hasta 30 días. No hay cookies de publicidad ni de seguimiento.
+- Una cookie mantiene tu sesión hasta que pase un año sin visitas, y otra recuerda tu idioma. No hay cookies de publicidad ni de seguimiento.
 
 ## Tus derechos
 
