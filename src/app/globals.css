@@ -287,7 +287,7 @@ main:has(> .tool-page) > :not(.sections,.banner) { grid-column:1/-1 }
 .instruments tbody tr:nth-child(odd):not(:first-child) { background:color-mix(in srgb,var(--raised) 46%,transparent) }
 .instruments td:last-child,.instruments thead th:last-child { text-align:right }
 
-.rack { align-items:start; grid-template-columns:repeat(auto-fill,minmax(min(100%,11.5rem),1fr)) }
+.rack { align-items:stretch; grid-template-columns:repeat(auto-fill,minmax(min(100%,11.5rem),1fr)) }
 .cover .capsule { aspect-ratio:2/3 }
 .cover-quiet { border-block:1px solid var(--line); color:var(--muted) }
 .cover-quiet h3 { color:var(--ink); font-size:.96rem }
@@ -671,3 +671,11 @@ footer .link { color:var(--muted); font-size:.89rem }
 
 /* A missing item picture is filled by its game, dimmed, so no card is a grey box. */
 .art:not(.hero-art, .capsule):not(:has([data-ready]))::before { content:''; position:absolute; inset:0; z-index:-1; background:var(--game-art, none) center 25%/cover; opacity:.28 }
+
+/* Cards of a row share their lines (cover, title, status, version, counts), however long a title is. */
+.rack { row-gap:0 }
+.rack > .cover { display:grid; grid-template-rows:subgrid; grid-row:span 5; row-gap:0; margin-bottom:1.25rem }
+.rack > .cover > .cover-info { display:grid; grid-template-rows:subgrid; grid-row:2 / span 4; align-content:start; justify-items:start; row-gap:.5rem }
+.rack .cover-info > :last-child { margin-top:0 }
+.cover-info h3 { line-height:1.15 }
+.game-rail strong { line-height:1.15; min-height:2.3em }
