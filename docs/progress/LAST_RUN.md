@@ -1,9 +1,9 @@
 # Last automatic run
 
-- Ended: 2026-12-23T01:14:33.722Z
-- Reason: The weekly limit of the subscription is used up.
+- Ended: 2026-12-24T05:10:35.037Z
+- Reason: Stopped by the user.
 - Games with builds: 93
-- Commit: 06de403
+- Commit: 91fa016
 - Data integrity test: passed
 - Uncommitted files: 0
 
