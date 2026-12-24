@@ -1,0 +1,41 @@
+{
+  "slug": "battlefield-4",
+  "held": "The source has only maximum and minimum damage per hit, with many ties, no date or method and no sniper rifles. Ranking by it is not a useful build. Needs rate of fire, range or velocity data under a usable licence.",
+  "name": "Battlefield 4",
+  "section": "Shooters",
+  "source": {
+    "name": "AdKats weapon statistics file adkatsweaponstats.json, section BF4 (damage_max and damage_min per weapon)",
+    "url": "https://github.com/AdKats/AdKats",
+    "licence": "GNU General Public License version 3, the LICENSE file at the root of https://github.com/AdKats/AdKats (read from the raw file). Battlefield 4 is the property of Electronic Arts and DICE. Only weapon names and two damage numbers are used.",
+    "reliability": "low",
+    "notes": "The file is read from the raw master branch of the AdKats repository, a PRoCon admin plugin for Battlefield. The file has no date, patch version or stated method, and its values are not checked against the game. Only the BF4 section is used."
+  },
+  "stats": {
+    "damage_max": "Maximum damage per hit",
+    "damage_min": "Minimum damage per hit"
+  },
+  "tables": [
+    {
+      "kind": "weapon",
+      "label": "Weapons",
+      "url": "https://raw.githubusercontent.com/AdKats/AdKats/master/adkatsweaponstats.json",
+      "format": "json",
+      "at": "BF4",
+      "id": "id",
+      "name": "id",
+      "stats": {
+        "damage_max": "damage_max",
+        "damage_min": "damage_min"
+      }
+    }
+  ],
+  "slots": [
+    { "id": "weapon", "label": "Weapon", "kind": "weapon", "required": true }
+  ],
+  "limitations": [
+    "A build is one weapon. The source has no weapon class, attachments, sidearm or gadgets, so no combination is built.",
+    "Only the maximum and minimum damage per hit are compared, both where higher is better. Rate of fire, muzzle velocity, recoil, range and bullets to kill are not in the source and are not compared.",
+    "The source gives no date, patch or measurement method, and its values are not checked against the current game. A higher damage figure does not show that a weapon is better in play.",
+    "Names are the internal identifiers of the source, not the in-game names."
+  ]
+}

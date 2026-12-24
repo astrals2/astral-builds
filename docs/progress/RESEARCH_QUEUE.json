@@ -2524,13 +2524,6 @@
   "attempts": 1
  },
  {
-  "slug": "dragon-quest-builders-2",
-  "name": "Dragon Quest Builders 2",
-  "state": "Researching",
-  "reason": "Recipe works (dragon-quest.org, CC BY-SA 3.0) but gives one build, the strongest weapon, so it is held.",
-  "attempts": 1
- },
- {
   "slug": "dayz",
   "name": "DayZ",
   "state": "Researching",
@@ -2597,241 +2590,267 @@
   "slug": "astroneer",
   "name": "ASTRONEER",
   "state": "Researching",
-  "reason": "Only wiki.gg has item numbers; Fandom refuses the client. See research/astroneer.json."
+  "reason": "Only wiki.gg has item numbers; Fandom refuses the client. See research/astroneer.json.",
+  "attempts": 1
  },
  {
   "slug": "scum",
   "name": "SCUM",
   "state": "Researching",
-  "reason": "Fandom robots.txt answers 403; bloxodes.com has no damage; biligame pages are nearly empty; no licensed damage table found."
+  "reason": "Fandom robots.txt answers 403; bloxodes.com has no damage; biligame pages are nearly empty; no licensed damage table found.",
+  "attempts": 1
  },
  {
   "slug": "dinkum",
   "name": "Dinkum",
   "state": "Researching",
-  "reason": "Fandom refuses the client; guide sites have no licence. See research/dinkum.json."
+  "reason": "Fandom refuses the client; guide sites have no licence. See research/dinkum.json.",
+  "attempts": 1
  },
  {
   "slug": "overwatch-2",
   "name": "Overwatch 2",
   "state": "Researching",
-  "reason": "overfast-api is MIT code over data scraped from Blizzard pages; Fandom refuses; Wikipedia has no hero numbers."
+  "reason": "overfast-api is MIT code over data scraped from Blizzard pages; Fandom refuses; Wikipedia has no hero numbers.",
+  "attempts": 1
  },
  {
   "slug": "valorant",
   "name": "VALORANT",
   "state": "Researching",
-  "reason": "valorant-api.com states no licence; Liquipedia robots.txt blocks ClaudeBot; Fandom refuses."
+  "reason": "valorant-api.com states no licence; Liquipedia robots.txt blocks ClaudeBot; Fandom refuses.",
+  "attempts": 1
  },
  {
   "slug": "apex-legends",
   "name": "Apex Legends",
   "state": "Researching",
-  "reason": "Fandom refuses; Liquipedia robots.txt blocks ClaudeBot; wiki.gg off limits; lsl2978228732/apex-weapon-data has no licence."
+  "reason": "Fandom refuses; Liquipedia robots.txt blocks ClaudeBot; wiki.gg off limits; lsl2978228732/apex-weapon-data has no licence.",
+  "attempts": 1
  },
  {
   "slug": "fortnite",
   "name": "Fortnite",
   "state": "Researching",
-  "reason": "Fandom refuses; fortnite.gg terms unreadable (403); the only MIT dataset found is from 2018 and states no data source."
+  "reason": "Fandom refuses; fortnite.gg terms unreadable (403); the only MIT dataset found is from 2018 and states no data source.",
+  "attempts": 1
  },
  {
   "slug": "call-of-duty-warzone",
   "name": "Call of Duty: Warzone",
   "state": "Researching",
-  "reason": "Fandom refuses; codmunity.gg states no licence. See research/call-of-duty-warzone.json."
+  "reason": "Fandom refuses; codmunity.gg states no licence. See research/call-of-duty-warzone.json.",
+  "attempts": 1
  },
  {
   "slug": "call-of-duty-black-ops-6",
   "name": "Call of Duty: Black Ops 6",
   "state": "Researching",
-  "reason": "No licensed numeric table found. See research/call-of-duty-black-ops-6.json."
+  "reason": "No licensed numeric table found. See research/call-of-duty-black-ops-6.json.",
+  "attempts": 1
  },
  {
   "slug": "call-of-duty-modern-warfare-iii",
   "name": "Call of Duty: Modern Warfare III",
   "state": "Researching",
-  "reason": "Gfinity reserves all rights; press guides have no reuse licence; ate47/mwiii-source has no licence; Fandom refuses."
+  "reason": "Gfinity reserves all rights; press guides have no reuse licence; ate47/mwiii-source has no licence; Fandom refuses.",
+  "attempts": 1
  },
  {
   "slug": "call-of-duty-modern-warfare-2019",
   "name": "Call of Duty: Modern Warfare (2019)",
   "state": "Researching",
-  "reason": "Syampuuh/CoDMW19 has no licence; press guides are copyrighted; Fandom refuses."
+  "reason": "Syampuuh/CoDMW19 has no licence; press guides are copyrighted; Fandom refuses.",
+  "attempts": 1
  },
  {
   "slug": "call-of-duty-black-ops-cold-war",
   "name": "Call of Duty: Black Ops Cold War",
   "state": "Researching",
-  "reason": "No licensed table found; Fandom refuses. See research/call-of-duty-black-ops-cold-war-advanced-warfare.json."
+  "reason": "No licensed table found; Fandom refuses. See research/call-of-duty-black-ops-cold-war-advanced-warfare.json.",
+  "attempts": 1
  },
  {
   "slug": "call-of-duty-advanced-warfare",
   "name": "Call of Duty: Advanced Warfare",
   "state": "Researching",
-  "reason": "No licensed table found; Fandom refuses. See research/call-of-duty-black-ops-cold-war-advanced-warfare.json."
+  "reason": "No licensed table found; Fandom refuses. See research/call-of-duty-black-ops-cold-war-advanced-warfare.json.",
+  "attempts": 1
  },
  {
   "slug": "call-of-duty-mobile",
   "name": "Call of Duty: Mobile",
   "state": "Researching",
-  "reason": "The only CSV found states no licence; tzurbaev/codarmory.com (MIT) covers MW2, not Mobile; Fandom refuses."
+  "reason": "The only CSV found states no licence; tzurbaev/codarmory.com (MIT) covers MW2, not Mobile; Fandom refuses.",
+  "attempts": 1
  },
  {
   "slug": "team-fortress-2",
   "name": "Team Fortress 2",
   "state": "Researching",
-  "reason": "wiki.teamfortress.com grants personal use only; wiki.tf2classified.com states no licence. Damage is a range, which the recipe reader drops."
+  "reason": "wiki.teamfortress.com grants personal use only; wiki.tf2classified.com states no licence. Damage is a range, which the recipe reader drops.",
+  "attempts": 1
  },
  {
   "slug": "titanfall-2",
   "name": "Titanfall 2",
   "state": "Researching",
-  "reason": "Fandom refuses; wiki.gg off limits; no licensed repository found."
+  "reason": "Fandom refuses; wiki.gg off limits; no licensed repository found.",
+  "attempts": 1
  },
  {
   "slug": "bioshock",
   "name": "BioShock",
   "state": "Researching",
-  "reason": "Fandom refuses; StrategyWiki robots.txt blocks ClaudeBot; other sites have no open licence."
+  "reason": "Fandom refuses; StrategyWiki robots.txt blocks ClaudeBot; other sites have no open licence.",
+  "attempts": 1
  },
  {
   "slug": "bioshock-2",
   "name": "BioShock 2",
   "state": "Researching",
-  "reason": "Same sources as bioshock."
+  "reason": "Same sources as bioshock.",
+  "attempts": 1
  },
  {
   "slug": "bioshock-infinite",
   "name": "BioShock Infinite",
   "state": "Researching",
-  "reason": "Fandom and Giant Bomb refuse; no dataset with combat numbers. See research/bioshock-infinite.json."
+  "reason": "Fandom and Giant Bomb refuse; no dataset with combat numbers. See research/bioshock-infinite.json.",
+  "attempts": 1
  },
  {
   "slug": "prey-2017",
   "name": "Prey (2017)",
   "state": "Researching",
-  "reason": "Shere-Khan510/prey-save-editor (MIT) values only 35 neuromods as stat-name pairs and has no weapon numbers. See research/prey-2017.json."
+  "reason": "Shere-Khan510/prey-save-editor (MIT) values only 35 neuromods as stat-name pairs and has no weapon numbers. See research/prey-2017.json.",
+  "attempts": 1
  },
  {
   "slug": "deathloop",
   "name": "Deathloop",
-  "state": "Pending",
-  "reason": "No source checked yet."
+  "state": "Researching",
+  "reason": "No licensed table; Fandom could not be read. See research/deathloop.json.",
+  "attempts": 2
  },
  {
   "slug": "crysis",
   "name": "Crysis",
-  "state": "Pending",
-  "reason": "No source checked yet."
+  "state": "Researching",
+  "reason": "Only mod code with no weapon table; Fandom could not be read. See research/crysis.json.",
+  "attempts": 2
  },
  {
   "slug": "splatoon",
   "name": "Splatoon",
-  "state": "Pending",
-  "reason": "No source checked yet."
+  "state": "Researching",
+  "reason": "No licensed data file found.",
+  "attempts": 2
  },
  {
   "slug": "splatoon-2",
   "name": "Splatoon 2",
-  "state": "Pending",
-  "reason": "No source checked yet."
+  "state": "Researching",
+  "reason": "Lead: mntone/splatoon2-data (listed as MIT); the weapon file path was not found.",
+  "attempts": 2
  },
  {
   "slug": "splatoon-3",
   "name": "Splatoon 3",
-  "state": "Pending",
-  "reason": "No source checked yet."
+  "state": "Researching",
+  "reason": "Leanny/splat3 files not reached; sendou.ink (GPL-3.0) has weapon ids without numbers in the file read.",
+  "attempts": 2
  },
  {
   "slug": "marvel-rivals",
   "name": "Marvel Rivals",
-  "state": "Pending",
-  "reason": "No source checked yet."
- },
- {
-  "slug": "rainbow-six-siege",
-  "name": "Tom Clancy's Rainbow Six Siege",
-  "state": "Pending",
-  "reason": "No source checked yet."
+  "state": "Researching",
+  "reason": "Causalzap/rivalsvictory-assets has no LICENSE file; API wrapper licence covers code only.",
+  "attempts": 2
  },
  {
   "slug": "battlefield-1",
   "name": "Battlefield 1",
-  "state": "Pending",
-  "reason": "No source checked yet."
+  "state": "Researching",
+  "reason": "Repositories with numbers have no licence; Fandom terms forbid scraping. See research/battlefield-1.json.",
+  "attempts": 2
  },
  {
   "slug": "battlefield-3",
   "name": "Battlefield 3",
-  "state": "Pending",
-  "reason": "No source checked yet."
+  "state": "Researching",
+  "reason": "Recipe passes try.ts, held: AdKats (GPL-3.0) has only maximum and minimum damage, which does not give a useful build.",
+  "attempts": 2
  },
  {
   "slug": "battlefield-4",
   "name": "Battlefield 4",
-  "state": "Pending",
-  "reason": "No source checked yet."
+  "state": "Researching",
+  "reason": "Recipe passes try.ts, held: AdKats (GPL-3.0) has only maximum and minimum damage and no sniper rifles.",
+  "attempts": 2
  },
  {
   "slug": "battlefield-5",
   "name": "Battlefield V",
-  "state": "Pending",
-  "reason": "No source checked yet."
+  "state": "Researching",
+  "reason": "Rickyxstar/bfv-weapon-stats and sym.gg state no licence. See research/battlefield-5.json.",
+  "attempts": 2
  },
  {
   "slug": "battlefield-2042",
   "name": "Battlefield 2042",
-  "state": "Pending",
-  "reason": "No source checked yet."
- },
- {
-  "slug": "battlefield-6",
-  "name": "Battlefield 6",
-  "state": "Pending",
-  "reason": "No source checked yet."
+  "state": "Researching",
+  "reason": "GitHub has only unlicensed repositories and one without weapon numbers; Fandom could not be read.",
+  "attempts": 2
  },
  {
   "slug": "xdefiant",
   "name": "XDefiant",
-  "state": "Pending",
-  "reason": "No source checked yet."
+  "state": "Researching",
+  "reason": "No data repository found; Fandom could not be read.",
+  "attempts": 2
  },
  {
   "slug": "rogue-company",
   "name": "Rogue Company",
-  "state": "Pending",
-  "reason": "No source checked yet."
+  "state": "Researching",
+  "reason": "Jang0F377/RogueCompanyInfoApi has no licence; guides allow no reuse.",
+  "attempts": 2
  },
  {
   "slug": "quake-champions",
   "name": "Quake Champions",
-  "state": "Pending",
-  "reason": "No source checked yet."
+  "state": "Researching",
+  "reason": "Only Fandom lists champions and it could not be read; MIT API wrappers hold match data.",
+  "attempts": 2
  },
  {
   "slug": "garena-free-fire",
   "name": "Garena Free Fire",
-  "state": "Pending",
-  "reason": "No source checked yet."
+  "state": "Researching",
+  "reason": "Lead: SwitchbladeBot/freefire-static-data (MIT); the weapon file path was not found.",
+  "attempts": 2
  },
  {
   "slug": "pubg-battlegrounds",
   "name": "PUBG: Battlegrounds",
-  "state": "Pending",
-  "reason": "No source checked yet."
+  "state": "Researching",
+  "reason": "Recipe stays held: joalsebaey/PUBG-Weapon-Analysis-Dashboard (MIT) states no origin and has no attachments.",
+  "attempts": 3
  },
  {
   "slug": "paragon",
   "name": "Paragon",
-  "state": "Pending",
-  "reason": "No source checked yet."
+  "state": "Researching",
+  "reason": "rizzn/ParagonAPI has no licence; wikis could not be read.",
+  "attempts": 2
  },
  {
   "slug": "arena-of-valor",
   "name": "Arena of Valor",
-  "state": "Pending",
-  "reason": "No source checked yet."
+  "state": "Researching",
+  "reason": "No licensed item data; wikis and the official site could not be reached.",
+  "attempts": 2
  },
  {
   "slug": "dota-underlords",

@@ -1,0 +1,15 @@
+{
+  "slug": "crysis",
+  "state": "Researching",
+  "result": "No recipe. The only numeric sources found are Crytek game data with no licence covering it.",
+  "tried": [
+    "Fandom wiki https://crysis.fandom.com: the host does not resolve from the sandbox (getaddrinfo ENOTFOUND). Not on the allowlist.",
+    "https://github.com/EnergyNick/Crysis-Creative-Tools-Mod: MIT licence (copyright of the mod author, 2024) covers the modder's code, not Crytek's game scripts. The repo holds game scripts from the Crysis folders. No weapon stat table found. Rejected for data.",
+    "https://github.com/ccomrade/c1-mod-sdk: SDK for CryEngine 2; LICENSE not retrievable from raw.githubusercontent.com (404 on master and main). Not usable as a data licence.",
+    "Gist https://gist.github.com/root-cause/3f29d38179b12245a003fb4fff615335 ('v3717 Weapon Data.json'): a large JSON of game data, no licence stated. Rejected.",
+    "IMFDB (imfdb.org) pages: appearance lists, not stat tables. Not checked further.",
+    "Guides (Gameranx, AlteredGamer, Cyberly, SuperCheats FAQ): qualitative or copyrighted text, no open licence. Cyberly says its information cannot be reused without permission. Rejected.",
+    "Google Sheets results: no licence stated and not an allowed source. Rejected."
+  ],
+  "next": "Look for a Crysis dataset in a repository that states a licence over its own numbers, or a wiki on a reachable host with robots.txt and terms that allow reuse."
+}

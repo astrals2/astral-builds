@@ -1,0 +1,11 @@
+{
+  "slug": "battlefield-1",
+  "state": "Blocked",
+  "reason": "No usable source found. No recipe written.",
+  "tried": [
+    "GitHub repository search for BF1 weapon data (api.github.com search, read-only): JSchrtke/bf1_stat_calc has no licence; OxygenTrioxide/bf1-ballistic-ruler has no licence; DanielTweedy/BF1TextToHTML is GPL-3.0 but is a converter with no numbers (its input is a Reddit post of alpha stats).",
+    "Fandom BF1 wiki (battlefield1-archive.fandom.com): rejected. Fandom Terms of Use bar robots, spiders and scraping of content, so the CC BY-SA text licence does not allow automated reuse.",
+    "Community spreadsheets, PC Gamer, Windows Central, Player.One and GamePressure guides: no licence, and figures conflict across patches."
+  ],
+  "new_hosts": []
+}

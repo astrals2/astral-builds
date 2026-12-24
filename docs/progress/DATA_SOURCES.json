@@ -68,6 +68,17 @@
   "notes": "Default era recruit lists and unit files at commit de1a76fbda of the development branch."
  },
  {
+  "game": "battlefield-6",
+  "id": "recipe",
+  "name": "BF6 guns: weapon data (data.csv), bdeland/bf6_guns",
+  "url": "https://github.com/bdeland/bf6_guns",
+  "type": "public_dataset",
+  "licence": "MIT, from the LICENSE file of https://github.com/bdeland/bf6_guns (its copyright line names no holder). The README credits the numbers to a community spreadsheet, the 'BF6 Gun Analysis Spreadsheet' by u/Mastahamma, which states no licence in the repository. Battlefield 6 is the property of Electronic Arts and DICE.",
+  "reliability": "medium",
+  "verifiedAt": "2026-12-22",
+  "notes": "Community firing-range tests in a CSV file in the repository root, read from the raw file. The weapon classes are written in this recipe (AR, LMG, SMG, CRB), as they are the values of the 'Weapon Class' column. Only rate of fire, velocity, burst hits and burst accuracy are compared. Not checked against the game."
+ },
+ {
   "game": "borderlands-2",
   "id": "bl2skills",
   "name": "bl2skills.com by Joshua Seigler",
@@ -219,6 +230,17 @@
   "publishedAt": "2026-12-10",
   "verifiedAt": "2026-12-22",
   "notes": "Built from the game files. Items the patch notes list as removed or cycled out are left out."
+ },
+ {
+  "game": "dragon-quest-builders-2",
+  "id": "recipe",
+  "name": "Dragon Quest Wiki (dragon-quest.org), list of battle equipment in Dragon Quest Builders 2",
+  "url": "https://dragon-quest.org/wiki/List_of_battle_equipment_in_Dragon_Quest_Builders_2",
+  "type": "public_dataset",
+  "licence": "Text content is available under Creative Commons Attribution-ShareAlike License, as the footer of https://dragon-quest.org/wiki/List_of_battle_equipment_in_Dragon_Quest_Builders_2 states (licence link CC BY-SA 3.0, http://creativecommons.org/licenses/by-sa/3.0/). Dragon Quest Builders 2 is the property of Square Enix. Robots.txt of dragon-quest.org disallows only Special pages for all agents.",
+  "reliability": "medium",
+  "verifiedAt": "2026-12-22",
+  "notes": "Community wiki tables, read from the page HTML. Only the name, the Attack or Defence number inside the description, and the requirement are read. The page states no game version or platform."
  },
  {
   "game": "dragon-quest-iii-hd-2d",
@@ -807,6 +829,17 @@
   "publishedAt": "2026-12-03",
   "verifiedAt": "2026-12-22",
   "notes": "A community server emulator, not the official game. Values can differ on official servers. This data file is derived from GPL-3.0 files and stays under that licence."
+ },
+ {
+  "game": "rainbow-six-siege",
+  "id": "repository",
+  "name": "Rainbow Six Siege Weapon Statistics, hanslhansl/rainbow-six-siege-weapon-statistics",
+  "url": "https://github.com/hanslhansl/rainbow-six-siege-weapon-statistics",
+  "type": "public_dataset",
+  "licence": "CC BY-SA 4.0, from the LICENSE.md file of https://github.com/hanslhansl/rainbow-six-siege-weapon-statistics. Rainbow Six Siege is the property of Ubisoft.",
+  "reliability": "medium",
+  "verifiedAt": "2026-12-22",
+  "notes": "Measured by hand by the author in the in-game shooting range, as the README describes. Read from operators.json and one file for each weapon. Not checked against the game."
  },
  {
   "game": "shattered-pixel-dungeon",

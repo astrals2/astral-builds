@@ -1,0 +1,11 @@
+{
+  "slug": "battlefield-5",
+  "state": "Blocked",
+  "reason": "No usable source found. No recipe written.",
+  "tried": [
+    "GitHub repository search for BFV weapon data: Rickyxstar/bfv-weapon-stats has JSON weapon stats mined from BFV but no licence, so it cannot be used. khtran133/hitrater-script has no licence. dittis112/Battlefield5Legacy is an unlock tool, not data.",
+    "sym.gg BFV Weapon Mechanics page (sym.gg/legacy/pages/bfv/bfv_dataWeapon.html): host does not resolve from the sandbox, and it has no stated licence in any case.",
+    "Fandom and EA official pages: Fandom Terms of Use bar scraping; EA pages were not fetched because no licence permits reuse."
+  ],
+  "new_hosts": []
+}

@@ -1,11 +1,11 @@
 # Progress
 
-- Games with builds: 90
-- Builds: 15987
-- Games in the catalogue: 144
-- Waiting: 449
+- Games with builds: 93
+- Builds: 16024
+- Games in the catalogue: 147
+- Waiting: 446
 - Blocked: 9
-- Last commit: c418205
+- Last commit: a448a47
 
 ## Builds per game
 
@@ -15,6 +15,7 @@
 - assassins-creed-odyssey: 13
 - assassins-creed-valhalla: 5
 - battle-for-wesnoth: 28
+- battlefield-6: 12
 - borderlands-2: 136
 - cataclysm-dda: 31
 - dark-souls-ii: 112
@@ -28,6 +29,7 @@
 - diablo: 15
 - dofus: 100
 - dota-2: 356
+- dragon-quest-builders-2: 2
 - dragon-quest-iii-hd-2d: 20
 - dragon-quest-ix: 12
 - dragon-quest-xi: 10
@@ -74,6 +76,7 @@
 - pokemon-x-y: 382
 - punishing-gray-raven: 115
 - ragnarok-online: 92
+- rainbow-six-siege: 23
 - shattered-pixel-dungeon: 13
 - shin-megami-tensei-iii-nocturne: 13
 - shin-megami-tensei-iv: 12

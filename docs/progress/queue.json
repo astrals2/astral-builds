@@ -2152,5 +2152,103 @@
   "state": "Researching",
   "reason": "Shere-Khan510/prey-save-editor (MIT) values only 35 neuromods as stat-name pairs and has no weapon numbers. See research/prey-2017.json.",
   "attempts": 1
+ },
+ "rainbow-six-siege": {
+  "state": "Completed",
+  "reason": "Own importer and adapter, commit c418cda."
+ },
+ "battlefield-6": {
+  "state": "Completed",
+  "reason": "Recipe from bdeland/bf6_guns (MIT), commit 773e907."
+ },
+ "pubg-battlegrounds": {
+  "state": "Researching",
+  "reason": "Recipe stays held: joalsebaey/PUBG-Weapon-Analysis-Dashboard (MIT) states no origin and has no attachments.",
+  "attempts": 3
+ },
+ "battlefield-3": {
+  "state": "Researching",
+  "reason": "Recipe passes try.ts, held: AdKats (GPL-3.0) has only maximum and minimum damage, which does not give a useful build.",
+  "attempts": 2
+ },
+ "battlefield-4": {
+  "state": "Researching",
+  "reason": "Recipe passes try.ts, held: AdKats (GPL-3.0) has only maximum and minimum damage and no sniper rifles.",
+  "attempts": 2
+ },
+ "battlefield-1": {
+  "state": "Researching",
+  "reason": "Repositories with numbers have no licence; Fandom terms forbid scraping. See research/battlefield-1.json.",
+  "attempts": 2
+ },
+ "battlefield-5": {
+  "state": "Researching",
+  "reason": "Rickyxstar/bfv-weapon-stats and sym.gg state no licence. See research/battlefield-5.json.",
+  "attempts": 2
+ },
+ "battlefield-2042": {
+  "state": "Researching",
+  "reason": "GitHub has only unlicensed repositories and one without weapon numbers; Fandom could not be read.",
+  "attempts": 2
+ },
+ "splatoon": {
+  "state": "Researching",
+  "reason": "No licensed data file found.",
+  "attempts": 2
+ },
+ "splatoon-2": {
+  "state": "Researching",
+  "reason": "Lead: mntone/splatoon2-data (listed as MIT); the weapon file path was not found.",
+  "attempts": 2
+ },
+ "splatoon-3": {
+  "state": "Researching",
+  "reason": "Leanny/splat3 files not reached; sendou.ink (GPL-3.0) has weapon ids without numbers in the file read.",
+  "attempts": 2
+ },
+ "marvel-rivals": {
+  "state": "Researching",
+  "reason": "Causalzap/rivalsvictory-assets has no LICENSE file; API wrapper licence covers code only.",
+  "attempts": 2
+ },
+ "xdefiant": {
+  "state": "Researching",
+  "reason": "No data repository found; Fandom could not be read.",
+  "attempts": 2
+ },
+ "deathloop": {
+  "state": "Researching",
+  "reason": "No licensed table; Fandom could not be read. See research/deathloop.json.",
+  "attempts": 2
+ },
+ "crysis": {
+  "state": "Researching",
+  "reason": "Only mod code with no weapon table; Fandom could not be read. See research/crysis.json.",
+  "attempts": 2
+ },
+ "rogue-company": {
+  "state": "Researching",
+  "reason": "Jang0F377/RogueCompanyInfoApi has no licence; guides allow no reuse.",
+  "attempts": 2
+ },
+ "quake-champions": {
+  "state": "Researching",
+  "reason": "Only Fandom lists champions and it could not be read; MIT API wrappers hold match data.",
+  "attempts": 2
+ },
+ "garena-free-fire": {
+  "state": "Researching",
+  "reason": "Lead: SwitchbladeBot/freefire-static-data (MIT); the weapon file path was not found.",
+  "attempts": 2
+ },
+ "paragon": {
+  "state": "Researching",
+  "reason": "rizzn/ParagonAPI has no licence; wikis could not be read.",
+  "attempts": 2
+ },
+ "arena-of-valor": {
+  "state": "Researching",
+  "reason": "No licensed item data; wikis and the official site could not be reached.",
+  "attempts": 2
  }
 }

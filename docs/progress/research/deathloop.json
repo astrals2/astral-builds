@@ -1,0 +1,13 @@
+{
+  "slug": "deathloop",
+  "state": "Researching",
+  "result": "No recipe. No usable source found.",
+  "tried": [
+    "Fandom wiki https://deathloop.fandom.com/wiki/Weapons: the host does not resolve from the sandbox (getaddrinfo ENOTFOUND), so robots.txt, licence and tables could not be read. WebFetch also refused the page through the proxy. Fandom is not on the allowlist and was not added.",
+    "GitHub search for Deathloop weapon or item JSON/CSV under MIT, CC0 or CC-BY: nothing found. Two hits were trainers (no data).",
+    "https://github.com/Corasinth/Deathloop-Saves (README read): save files with weapons, no stat numbers and no licence stated. Rejected.",
+    "Guides (GamesRadar, GamingBolt, GameRant, Segmentnext, GGRecon): qualitative text, no full numeric table, no open licence. Rejected.",
+    "Google Sheets results: no licence stated and not an allowed source. Rejected."
+  ],
+  "next": "Check deathloop.fandom.com robots.txt and licence from a host that resolves, or a community dataset with a licence file."
+}

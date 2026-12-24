@@ -30,6 +30,11 @@
   "builds": 28
  },
  {
+  "slug": "battlefield-6",
+  "state": "Completed",
+  "builds": 12
+ },
+ {
   "slug": "borderlands-2",
   "state": "Completed",
   "builds": 136
@@ -93,6 +98,11 @@
   "slug": "dota-2",
   "state": "Completed",
   "builds": 356
+ },
+ {
+  "slug": "dragon-quest-builders-2",
+  "state": "Completed",
+  "builds": 2
  },
  {
   "slug": "dragon-quest-iii-hd-2d",
@@ -323,6 +333,11 @@
   "slug": "ragnarok-online",
   "state": "Completed",
   "builds": 92
+ },
+ {
+  "slug": "rainbow-six-siege",
+  "state": "Completed",
+  "builds": 23
  },
  {
   "slug": "shattered-pixel-dungeon",
