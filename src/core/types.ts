@@ -130,7 +130,10 @@ export interface GameAdapter {
   inputs: InputDef[]
   metrics: MetricDef[]
   formulas: FormulaDef[]
-  categories: { id: string; label: string }[]
+  /** `browse: false`: the label says nothing on its own, so the category gets no page. */
+  categories: { id: string; label: string; browse?: false }[]
+  /** Settings with a page of builds for each value, such as the class. The default is a setting called `class`. */
+  browseBy?: string[]
   kinds: Record<string, string>
   statLabels: Record<string, string>
   /** What this game's maths does not cover. Always shown to the reader. */

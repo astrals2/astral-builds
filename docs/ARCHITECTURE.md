@@ -24,7 +24,8 @@ The optimizer is a local search with restarts inside a Web Worker. Small searche
 
 ## Rendering
 
-- Game, build, item, guide and creator pages are generated on first request and cached for an hour. Changes revalidate them.
+- Game, build, item, class, series, guide and creator pages are generated on first request and cached for a week. A change empties the cache of its game only.
+- Titles, sitemaps and what may be indexed: `docs/SEO.md`.
 - Pages with filters or accounts are rendered per request.
 - Personal state on cached pages comes from `/api/me`, so a cached page never holds anybody's data.
 - The build does not open the database.

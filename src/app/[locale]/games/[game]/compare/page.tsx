@@ -6,7 +6,7 @@ import { currentUser } from '@/server/session'
 import { ToolPage } from '@/components/tool-page'
 import { loc, meta, one, playable, type Params, type Search } from '@/server/page'
 type P = { params: Params<'game'>; searchParams: Search }
-export async function generateMetadata({ params }: P) { const p = await params, t = loc(p.locale), { game } = await playable(p.game); return meta(t, `/games/${p.game}/compare`, { title: `${t('Compare')} (${game.name})`, description: t('Put up to four builds side by side.'), index: game.status === 'available' }) }
+export async function generateMetadata({ params }: P) { const p = await params, t = loc(p.locale), { game } = await playable(p.game); return meta(t, `/games/${p.game}/compare`, { title: t('{tool} for {game} Builds', { tool: t('Compare'), game: game.name }), description: t('Put up to four builds side by side.'), index: false }) }
 export default async function Page({ params, searchParams }: P) {
   const p = await params, t = loc(p.locale), s = await searchParams, { game, versionId } = await playable(p.game)
   void one

@@ -1,7 +1,8 @@
 import { createHash, timingSafeEqual } from 'node:crypto'
-import { revalidatePath } from 'next/cache'
+import { revalidatePath, revalidateTag } from 'next/cache'
 import { applyDataset } from '@/modules/ingestion'
 import { getDb } from '@/server/db'
+import { gameTag, SHARED_PAGES } from '@/server/page'
 import type { GameDataset } from '@/core/types'
 
 export const dynamic = 'force-dynamic'
@@ -18,6 +19,9 @@ export async function GET(req: Request) {
   for (const f of (await readdir(dir)).filter((x) => x.endsWith('.json'))) {
     try { out[f] = await applyDataset(db, JSON.parse(await readFile(join(dir, f), 'utf8')) as GameDataset) } catch (e) { console.error('ingest failed', f, e); out[f] = { status: 'error' } }
   }
-  revalidatePath('/', 'layout')
+  // Builds and data can also arrive through a script, so ask the database what changed since the last run.
+  const changed = await db.system<{ slug: string }>(`select g.slug from games g where g.updated_at > now() - interval '8 days' or exists (select 1 from builds b where b.game_slug = g.slug and b.updated_at > now() - interval '8 days')`)
+  for (const { slug } of changed) revalidateTag(gameTag(slug), { expire: 0 })
+  if (changed.length) for (const page of SHARED_PAGES) revalidatePath(page, 'page')
   return Response.json(out)
 }

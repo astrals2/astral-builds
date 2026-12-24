@@ -13,7 +13,11 @@ export default {
   experimental: { serverActions: { bodySizeLimit: '4mb' }, // dataset uploads by administrators
     optimizePackageImports: ['@phosphor-icons/react'] },
   // The scheduled import reads these files at run time.
+  // The embedded database is for development and refuses to run on Vercel. sharp is an option of the picture renderer that we do not use.
+  outputFileTracingExcludes: { '/**': ['./node_modules/@electric-sql/**', './node_modules/sharp/**', './node_modules/@img/**'] },
   outputFileTracingIncludes: { '/api/cron/ingest': ['./data/games/*.json'] },
+  // Share pictures used to have one address per language.
+  redirects: async () => [{ source: '/:locale(en|pt-br|es)?/games/:game/builds/:slug/opengraph-image:rest(.*)', destination: '/og/:game/:slug', permanent: true }],
   headers: async () => [{ source: '/:path*', headers: [
     { key: 'Content-Security-Policy', value: csp }, { key: 'X-Content-Type-Options', value: 'nosniff' }, { key: 'Referrer-Policy', value: 'strict-origin-when-cross-origin' },
     { key: 'Permissions-Policy', value: 'camera=(), microphone=(), geolocation=(), browsing-topics=()' }, { key: 'X-Frame-Options', value: 'DENY' },

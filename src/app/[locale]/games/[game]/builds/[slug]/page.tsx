@@ -4,32 +4,50 @@ import Link from 'next/link'
 import { notFound } from 'next/navigation'
 import { cache } from 'react'
 import { BuildActions } from '@/components/build-actions'
+import { BuildLinks } from '@/components/build-digest'
 import { Comments } from '@/components/comments'
 import { Issues } from '@/components/config-editor'
 import { MetricTable, Working } from '@/components/results'
 import { Cells, Crumbs, Delta, fmt, Freshness, JsonLd, Markdown, Note, Origin, Prov } from '@/components/ui'
 import { SITE_URL } from '@/lib/url'
-import { getBuild, listRevisions } from '@/modules/builds'
+import { facetsOf, subjectSlots } from '@/core/browse'
+import { getAdapter } from '@/games/registry'
+import { hubs } from '@/modules/browse'
+import { getBuild, listed, listRevisions, type BuildDetail } from '@/modules/builds'
+import { buildDescription } from '@/modules/seo'
+import { buildsOf, countsOf, namesOf, uses } from '@/server/browse'
 import { buildView } from '@/server/build-view'
 import { getDb } from '@/server/db'
 import { gameOr404, loc, meta, type Params } from '@/server/page'
-import { OwnDraft } from './own-draft'
 
 const load = cache(async (game: string, slug: string) => getBuild(await getDb(), null, game, slug))
 type P = { params: Params<'game' | 'slug'> }
+const picture = (b: BuildDetail) => ({ url: `${SITE_URL}/og/${b.game}/${b.slug}?v=${b.revision}`, width: 1200, height: 630, alt: b.title })
+/** Where the build belongs: the page of its class, or else of the character or weapon it is about. */
+async function place(b: BuildDetail) {
+  const a = getAdapter(b.game)!, base = `/games/${b.game}`, all = hubs(a, await countsOf(b.game)), value = (f: { from: string; id: string }) => (f.from === 'category' ? b.category : b.config.inputs[f.id])
+  // The narrowest list comes first, because it is the most alike.
+  const mine = facetsOf(a).flatMap((f) => all.filter((h) => h.facet.id === f.id && h.value.value === value(f))).sort((x, y) => x.n - y.n), names = await namesOf(b.game)
+  const subjects = subjectSlots(a).flatMap((s) => { const id = b.config.slots[s.id], name = id && names.get(id); return id && name ? [{ slot: s.id, id, name }] : [] }), setting = mine.find((h) => h.facet.from === 'inputs')
+  const parent: { label: string; path: string } | undefined = setting ? { label: setting.value.label, path: `${base}/builds/${setting.facet.id}/${setting.value.slug}` } : subjects[0] && { label: subjects[0].name, path: `${base}/items/${subjects[0].id}` }
+  const near = [...(subjects[0] ? await buildsOf(b.game, 'slots', subjects[0].slot, subjects[0].id) : []), ...(mine[0] ? await buildsOf(b.game, mine[0].facet.from, mine[0].facet.id, mine[0].value.value) : [])]
+  return { parent, hubs: mine, related: [...new Map(near.filter((x) => x.slug !== b.slug).map((x) => [x.slug, { slug: x.slug, title: x.title }])).values()].slice(0, 8) }
+}
 export async function generateMetadata({ params }: P) {
   const p = await params, t = loc(p.locale), g = await gameOr404(p.game), b = await load(p.game, p.slug)
-  return b ? meta(t, `/games/${g.slug}/builds/${b.slug}`, { title: `${b.title} (${g.name})`, description: b.summary || undefined, index: g.status === 'available' && ['current', 'awaiting_review'].includes(b.freshness) }) : { title: t('Build'), robots: { index: false } }
+  if (!b) return { title: t('Build') }
+  return meta(t, `/games/${g.slug}/builds/${b.slug}`, { title: t('{title} — {game} Build', { title: b.title, game: g.name }), description: buildDescription(t, b, g.name, uses(b.game, b.config.slots, await namesOf(b.game))), index: g.status === 'available' && listed(b), english: true, image: picture(b) })
 }
 export default async function Build({ params }: P) {
   const p = await params, t = loc(p.locale), g = await gameOr404(p.game), b = await load(p.game, p.slug)
-  // The cached page only knows public builds. Drafts are fetched in the browser for their author.
-  if (!b) { if (!g.versionId) notFound(); return <OwnDraft game={g.slug} slug={p.slug} /> }
+  // The cached page only knows public builds. The page for a missing one looks for a draft of the visitor.
+  if (!b) notFound()
+  const where = await place(b)
   const images = await itemImages(b.game)
   const v = await buildView(b.game, b.config, b.method?.objective), revisions = await listRevisions(await getDb(), null, b.id), { adapter } = v, path = `/games/${g.slug}/builds/${b.slug}`, worth = new Map(v.worth.map((w) => [w.slot, w.loss])), value = v.result.metrics[v.metric.id]
   return <article className="build-detail">
-    <Crumbs t={t} items={[[t('Games'), '/games'], [g.name, `/games/${g.slug}`], [t('Builds'), `/games/${g.slug}/builds`], [b.title]]} />
-    <JsonLd data={{ '@context': 'https://schema.org', '@type': 'Article', headline: b.title, description: b.summary, url: SITE_URL + t.href(path), datePublished: b.createdAt, dateModified: b.updatedAt, inLanguage: 'en', author: b.authorName ? { '@type': 'Person', name: b.authorName, url: SITE_URL + t.href(`/creators/${b.authorHandle}`) } : { '@type': 'Organization', name: 'Astral Builds' }, about: { '@type': 'VideoGame', name: g.name } }} />
+    <Crumbs t={t} items={[[t('Games'), '/games'], [g.name, `/games/${g.slug}`], [t('Builds'), `/games/${g.slug}/builds`], ...(where.parent ? [[t.any(where.parent.label), where.parent.path] as [string, string]] : []), [b.title]]} />
+    <JsonLd data={{ '@context': 'https://schema.org', '@type': 'Article', headline: b.title, description: b.summary, image: picture(b).url, url: SITE_URL + path, datePublished: b.createdAt, dateModified: b.updatedAt, inLanguage: 'en', author: b.authorName ? { '@type': 'Person', name: b.authorName, url: SITE_URL + t.href(`/creators/${b.authorHandle}`) } : { '@type': 'Organization', name: 'Astral Builds' }, about: { '@type': 'VideoGame', name: g.name } }} />
     <div className="build-lead"><div><h1>{b.title}</h1>{b.summary && <p className="mt-2 max-w-[70ch] text-lg">{b.summary}</p>}
     <div className="mt-3 mb-5 flex flex-wrap items-center gap-2"><Freshness t={t} f={b.freshness} /><Origin t={t} o={b.origin} /><span className="tag">{t.any(adapter.categories.find((c) => c.id === b.category)?.label ?? b.category)}</span>{b.difficulty && <span className="tag">{t('Difficulty {n} of 5', { n: b.difficulty })}</span>}<span className="muted text-sm">{b.authorHandle && <>{t('By')} <Link className="link" href={t.href(`/creators/${b.authorHandle}`)}>{b.authorName}</Link>, </>}{t('updated {date}', { date: t.date(b.updatedAt) })}, {b.versionLabel}</span></div>
     </div>
@@ -55,6 +73,7 @@ export default async function Build({ params }: P) {
           </li> })}</ul></section>
         {b.guide && <section>{t.locale !== 'en' && b.origin === 'platform' && <p className="muted mb-3 text-sm">{t('This text is available in English only.')}</p>}<Markdown text={b.guide} lang={b.origin === 'platform' ? 'en' : undefined} /></section>}
         <section><h2 className="mb-3">{t('Show the working')}</h2><Working game={adapter.slug} result={v.result} /></section>
+        {(where.related.length > 0 || where.hubs.length > 0) && <section><h2 className="mb-3">{t('Related builds')}</h2><BuildLinks t={t} game={b.game} rows={where.related} />{where.hubs.length > 0 && <ul className="browse-links mt-4">{where.hubs.map((h) => <li key={h.facet.id}><Link className="btn btn-sm" href={t.href(`/games/${b.game}/builds/${h.facet.id}/${h.value.slug}`)}>{t('All {name} builds', { name: t.any(h.value.label) })}</Link></li>)}</ul>}</section>}
         <Comments id={b.id} />
       </div>
       <aside className="flex min-w-0 flex-col gap-8">

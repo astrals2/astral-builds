@@ -6,6 +6,7 @@ import { BuildTable } from '@/components/build-table'
 import { Cells, Delta, fmt, Freshness, JsonLd, Prov } from '@/components/ui'
 import { SITE_URL } from '@/lib/url'
 import { newSeed, shuffle } from '@/lib/shuffle'
+import { homeTitle } from '@/modules/seo'
 import { getBuild, listBuilds } from '@/modules/builds'
 import { listGames } from '@/modules/items'
 import { buildView } from '@/server/build-view'
@@ -16,7 +17,7 @@ export const dynamic = 'force-dynamic'
 const EXAMPLE = ['warframe', 'soma-prime-sustained-damage'] as const
 export async function generateMetadata({ params }: { params: Params }) {
   const t = loc((await params).locale)
-  return { ...meta(t, '/', { title: 'Astral Builds', description: t('Game builds with the maths shown: what each item adds, where the data came from and how sure we are.') }), title: { absolute: `Astral Builds: ${t('Builds you can check')}` } }
+  return { ...meta(t, '/', { title: homeTitle(t), description: t('Game builds with the maths shown: what each item adds, where the data came from and how sure we are.') }), title: { absolute: homeTitle(t) } }
 }
 export default async function Home({ params }: { params: Params }) {
   const t = loc((await params).locale), db = await getDb()

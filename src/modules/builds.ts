@@ -5,6 +5,7 @@ import type { BuildConfig } from '@/core/types'
 import type { Db } from '@/db/client'
 import { getAdapter } from '@/games/registry'
 import { readNames } from './item-store'
+export { listed, LISTED } from './listed'
 import type { SessionUser } from './auth'
 import { calcData } from './items'
 

@@ -10,9 +10,9 @@ import { loc } from '@/server/page'
 
 export const metadata: Metadata = { metadataBase: new URL(SITE_URL), title: { default: 'Astral Builds', template: '%s | Astral Builds' } }
 export const viewport: Viewport = { themeColor: '#0b0d10' }
-/** Pages are built on first visit and then cached. The build itself never touches the database. */
+/** Pages are built on first visit and then cached for a week. A change empties the cache of its game: see gameTag. The build itself never touches the database. */
 export const generateStaticParams = () => []
-export const revalidate = 3600
+export const revalidate = 604800
 
 export default async function Layout({ children, params }: { children: ReactNode; params: Promise<{ locale: string }> }) {
   const t = loc((await params).locale)

@@ -5,8 +5,9 @@
 First version.
 
 - 51 games with builds. Added: the nine mainline Pokémon generations, Torchlight II, Ragnarok Online, Lineage II, Palworld, Terraria and the games listed in `docs/progress/COMPLETED_GAMES.json`.
+- Search engines: pages for classes, categories and series; character and weapon pages that show their builds; titles and descriptions made from the data; sitemaps by game that list only pages worth finding. See `docs/SEO.md`.
+- Fixed: a missing build answered 200, list links changed on every visit, and one saved build emptied the cache of every game.
 - Build origins are named Data optimized, Community verified and Experimental.
-- Build sitemaps are split into files of 5,000 addresses.
 - `npm run update-data` fetches the sources, keeps a report and rebuilds only the games that changed.
 - Fixed: a game that gained data stayed "awaiting data" in a database seeded earlier.
 - Candidate queue of games and licence notices for the data (`data/NOTICE.md`).

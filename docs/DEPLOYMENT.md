@@ -10,6 +10,10 @@ Nothing has been deployed. These steps have been checked only up to the producti
 
 `vercel.json` calls `/api/cron/ingest` every Monday to load merged datasets. Check that your plan allows its duration (up to 300 seconds); `npm run db:seed` does the same work by hand.
 
+`ignoreCommand` in `vercel.json` skips a deployment when only `docs`, `tests`, `.github`, `.agent-workspace` or Markdown changed since the last one.
+
+**Storage.** Vercel adds up the size of every deployment it keeps. `outputFileTracingExcludes` in `next.config.ts` leaves out the embedded database and sharp, which production never runs. To keep fewer old deployments, set a retention policy in Project Settings, Security, Deployment Retention.
+
 In the GitHub settings, allow Actions to create pull requests, or the weekly data workflow cannot propose changes.
 
 **Updating.** Run `npm run db:migrate` before deploying code that needs a new migration. Migrations only add; to undo one, write another. Back the database up first.

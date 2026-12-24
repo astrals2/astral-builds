@@ -2,7 +2,7 @@ import AxeBuilder from '@axe-core/playwright'
 import { expect, test } from './fixtures'
 
 const BUILD = '/games/warframe/builds/soma-prime-sustained-damage'
-const PAGES = ['/', '/games', '/builds', '/games/warframe', BUILD, '/games/elden-ring/simulator', '/games/monster-hunter-wilds/optimizer', '/games/warframe/compare', '/games/warframe/tier-list', '/games/warframe/items', '/games/warframe/items/serration', '/games/destiny-2/builder', '/games/path-of-exile-2', '/games/helldivers-2', '/games/genshin-impact/patches', '/games/elden-ring/guides/where-attribute-points-stop-paying', '/methodology', '/sources', '/contact', '/login', '/register', '/search?q=soma']
+const PAGES = ['/', '/games', '/builds', '/games/warframe', BUILD, '/games/elden-ring/simulator', '/games/monster-hunter-wilds/optimizer', '/games/warframe/compare', '/games/warframe/tier-list', '/games/warframe/items', '/games/warframe/items/serration', '/games/destiny-2/builder', '/games/path-of-exile-2', '/games/helldivers-2', '/games/genshin-impact/patches', '/games/elden-ring/guides/where-attribute-points-stop-paying', '/games/destiny-2/builds/class/hunter', '/games/pokemon-scarlet-violet/items/gengar', '/series/pokemon', '/series/pokemon/gengar', '/methodology', '/sources', '/contact', '/login', '/register', '/search?q=soma']
 
 for (const theme of ['dark', 'light']) for (const [i, group] of [PAGES.slice(0, 11), PAGES.slice(11)].entries()) test(`accessibility, ${theme}, part ${i + 1}`, async ({ page }) => {
   test.setTimeout(90_000)
@@ -43,7 +43,7 @@ test('the simulator shows signed changes and its link restores them', async ({ p
 test('items can be chosen with the keyboard', async ({ page }) => {
   await page.goto('/games/warframe/builder')
   await page.getByRole('button', { name: /^Mod 1/ }).press('Enter')
-  await page.getByPlaceholder('Filter by name or effect').fill('split chamber')
+  await page.getByPlaceholder('Filter by name or effect').fill('split chamber'); await expect(page.locator('button.choice').first()).toContainText('Split Chamber')
   await page.keyboard.press('Tab'); await page.keyboard.press('Tab'); await page.keyboard.press('Enter')
   await expect(page.getByRole('button', { name: /^Mod 1 ?Split Chamber/ })).toBeVisible()
 })

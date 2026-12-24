@@ -10,3 +10,11 @@ describe('proxy', () => {
     expect(runs('/games')).toBe(true)
   })
 })
+
+describe('proxy and share pictures', () => {
+  it('serves one share picture for every language', () => {
+    const runs = (path: string) => new RegExp(`^${config.matcher[0]}$`).test(path)
+    expect(runs('/og/warframe/soma-prime')).toBe(false)
+    expect(runs('/og.png')).toBe(false)
+  })
+})

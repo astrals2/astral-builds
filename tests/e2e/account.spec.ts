@@ -19,11 +19,16 @@ test('a build goes from draft to published, copied, discussed and moderated', as
   await expect(page.getByText('This is a draft. Only you can see it.')).toBeVisible()
   const url = page.url(), guest = await (await browser.newContext()).newPage()
   await guest.goto(url); await expect(guest.getByRole('heading', { name: 'This build is not public' })).toBeVisible()
+  const cached = async (p: string) => (await fetch(`http://localhost:3111${p}`)).headers.get('x-nextjs-cache'), listed = async () => (await (await fetch('http://localhost:3111/sitemaps/builds-warframe.xml')).text()).includes(new URL(url).pathname)
+  expect((await fetch(url)).status).toBe(404); expect(await listed()).toBe(false)
+  for (const p of ['/games/last-epoch', '/games/warframe/guides/which-mods-to-rank-first']) { await cached(p); expect(await cached(p), p).toBe('HIT') }
   await page.getByRole('link', { name: 'Continue editing' }).click(); await expect(page.getByLabel('Title')).toHaveValue(title); await page.getByLabel('What changed').fill('Ready'); await page.getByRole('button', { name: 'Publish' }).click()
   await expect(page.getByRole('heading', { level: 1, name: title })).toBeVisible()
   await expect(page.getByText('This is a draft. Only you can see it.')).toHaveCount(0); await expect(page.getByRole('heading', { name: 'Equipment' })).toBeVisible()
   await guest.goto(url); await expect(guest.getByRole('heading', { level: 1, name: title })).toBeVisible(); await expect(guest.getByText('<script>alert(1)</script>')).toBeVisible()
   await expect(page.getByRole('button', { name: '5 of 5' })).toHaveCount(0)
+  // Publishing puts the build in the sitemap and renews the pages of its game. The other games keep their cached pages.
+  expect((await fetch(url)).status).toBe(200); expect(await listed()).toBe(true); expect(await cached('/games/last-epoch')).toBe('HIT'); expect(await cached('/games/warframe/guides/which-mods-to-rank-first')).not.toBe('HIT')
 
   await guest.goto(`/creators/${handle}`); await expect(guest.getByRole('link', { name: title })).toBeVisible()
   const c2 = await browser.newContext({ extraHTTPHeaders: { 'x-real-ip': `10.77.${Date.now() % 250}.2` } }), other = await c2.newPage()

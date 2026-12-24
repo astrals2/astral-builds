@@ -684,3 +684,6 @@ footer .link { color:var(--muted); font-size:.89rem }
   :is([data-zone=armour],[data-zone=hands]) .sockets { column-gap:18% }
   .equipment-stage :is([data-zone=armour],[data-zone=hands]) .slot-trigger strong { font-size:.82rem; line-height:1.2 }
 }
+.link-columns { columns:15rem; column-gap:1.5rem }
+.link-columns li { break-inside:avoid; padding-block:.2rem; overflow-wrap:anywhere }
+.browse-links { display:flex; flex-wrap:wrap; gap:.5rem }

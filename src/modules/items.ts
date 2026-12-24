@@ -2,6 +2,7 @@ import { matcher } from '@/core/trigram'
 import type { GameDataset, GameItem, SourceRef } from '@/core/types'
 import type { Query } from '@/db/client'
 import { readItems } from './item-store'
+import { LISTED } from './listed'
 
 export interface GameRow { slug: string; name: string; section: string; status: 'available' | 'in_development' | 'awaiting_data' | 'legacy'; note: string; position: number; version: string | null; versionId: number | null; items: number; builds: number }
 const GAME = `select g.slug, g.name, g.section, g.status, g.status_note as note, g.position, v.label as version, v.id::int as "versionId",
@@ -52,7 +53,7 @@ export async function getItem(q: Query, game: string, id: string) {
     q<{ label: string; source: SourceRef | null }>(
       `select v.label, case when s.id is null then null else jsonb_build_object('id', s.id, 'name', s.name, 'url', s.url, 'licence', s.licence, 'reliability', s.reliability, 'verifiedAt', s.verified_at, 'type', s.type) end as source
        from game_versions v left join sources s on s.id = $2 where v.id = $1::int`, [row.version, row.source]),
-    q<{ slug: string; title: string; origin: string }>(`select b.slug, b.title, b.origin from builds b where b.game_slug = $1 and b.visibility = 'published' and exists (select 1 from jsonb_each_text(b.config->'slots') s where s.value = $2) order by b.title limit 20`, [game, id]),
+    q<{ slug: string; title: string; origin: string; freshness: string }>(`select b.slug, b.title, b.origin, b.freshness from builds b where b.game_slug = $1 and b.visibility = 'published' and exists (select 1 from jsonb_each_text(b.config->'slots') s where s.value = $2) order by (${LISTED}) desc, b.title limit 20`, [game, id]),
     q<ItemChangeRow>(`select c.change, c.item_id as "itemId", c.item_name as "itemName", c.fields, v.label as version, c.created_at as at from item_changes c join game_versions v on v.id = c.version_id where c.game_slug = $1 and c.item_id = $2 order by c.id desc limit 10`, [game, id]),
   ])
   const related = tag ? live.filter((i) => i.id !== id && i.tags.includes(tag)).map((i) => ({ id: i.id, name: i.name, kind: i.kind, near: near.similarity(i.name) })).sort((a, b) => b.near - a.near).slice(0, 12) : []

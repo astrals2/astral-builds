@@ -16,5 +16,6 @@
 | `metrics`, `formulas` | Labels, format, provenance, source |
 | `allocation` | A point budget the optimizer may move |
 | `limitations` | What the maths leaves out |
+| `browseBy` | Settings whose values get a page of builds. Default: a setting called `class` |
 
 `calculate` must be pure and fast: the optimizer calls it thousands of times. Return `null` for anything unknown. Bonuses that depend on a situation are off unless the reader turns the condition on. The pages, the optimizer and the search need no changes.

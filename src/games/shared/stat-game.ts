@@ -7,7 +7,7 @@ export interface SetDef { name: string; bonuses: Record<string, Totals> }
  * A game whose equipment adds plain numbers together. The adapter says which numbers exist and what follows from the totals.
  * Items may carry in `data`: `classes` (ids of the class items that can use it), `set` (a key of `aux.sets`), `unique` (a key or a list of keys; only one item may carry each).
  */
-export interface StatGame extends Pick<GameAdapter, 'slug' | 'adapterVersion' | 'slots' | 'kinds' | 'categories' | 'limitations'> {
+export interface StatGame extends Pick<GameAdapter, 'slug' | 'adapterVersion' | 'slots' | 'kinds' | 'categories' | 'limitations' | 'browseBy'> {
   sourceUrl: string
   inputs?: GameAdapter['inputs']
   /** Totals shown as they are. */
@@ -71,7 +71,7 @@ export function statGame(g: StatGame): GameAdapter {
     return t
   }
   return {
-    slug: g.slug, adapterVersion: g.adapterVersion, slots: g.slots, inputs: [...(g.inputs ?? []), ...(g.focus ? [{ id: 'focus', label: 'Focus', group: 'conditions' as const, type: 'select' as const, default: 'none', options: [{ value: 'none', label: 'None' }, ...Object.entries(g.focus).map(([value, f]) => ({ value, label: f.label }))], help: 'Counts equipped items whose text mentions it. It does not measure how strong they are.' }] : [])], kinds: g.kinds, categories: g.categories, limitations: g.limitations, metrics,
+    slug: g.slug, adapterVersion: g.adapterVersion, slots: g.slots, browseBy: g.browseBy, inputs: [...(g.inputs ?? []), ...(g.focus ? [{ id: 'focus', label: 'Focus', group: 'conditions' as const, type: 'select' as const, default: 'none', options: [{ value: 'none', label: 'None' }, ...Object.entries(g.focus).map(([value, f]) => ({ value, label: f.label }))], help: 'Counts equipped items whose text mentions it. It does not measure how strong they are.' }] : [])], kinds: g.kinds, categories: g.categories, limitations: g.limitations, metrics,
     formulas: [...(g.formulas ?? []), { id: 'total', name: 'Total', expression: 'Total = Σ items + set bonuses', provenance: 'calculated', sourceUrl: g.sourceUrl, variables: [{ symbol: 'Σ items', meaning: 'The value printed on each equipped item' }] }],
     statLabels: { ...Object.fromEntries(g.stats.map((s) => [s.id, s.label])), ...g.statLabels },
     ...(g.allocation && { allocation: g.allocation }),

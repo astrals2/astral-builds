@@ -10,7 +10,7 @@ import { getDb } from '@/server/db'
 import { loc, meta, type Params } from '@/server/page'
 type P = { params: Params<'handle'> }
 const load = cache(async (h: string) => getProfile(await getDb(), null, h))
-export async function generateMetadata({ params }: P) { const p = await params, t = loc(p.locale), u = await load(p.handle); return u ? meta(t, `/creators/${u.handle}`, { title: `${u.name} (@${u.handle})`, index: u.builds > 0 }) : {} }
+export async function generateMetadata({ params }: P) { const p = await params, t = loc(p.locale), u = await load(p.handle); return u ? meta(t, `/creators/${u.handle}`, { title: `${u.name} (@${u.handle})`, description: t('Builds by @{handle}', { handle: u.handle }), index: u.builds > 0 }) : {} }
 export default async function Creator({ params }: P) {
   const p = await params, t = loc(p.locale), u = await load(p.handle)
   if (!u) notFound()

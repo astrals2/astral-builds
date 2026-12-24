@@ -5,9 +5,9 @@ import { Crumbs, JsonLd, Markdown } from '@/components/ui'
 import { SITE_URL } from '@/lib/url'
 import { getGuide } from '@/modules/content'
 import { pub } from '@/server/db'
-import { gameOr404, loc, meta, type Params } from '@/server/page'
+import { gameImage, gameOr404, loc, meta, type Params } from '@/server/page'
 type P = { params: Params<'game' | 'slug'> }
-export async function generateMetadata({ params }: P) { const p = await params, t = loc(p.locale), g = await gameOr404(p.game), x = await pub((q) => getGuide(q, p.game, p.slug)); return x ? meta(t, `/games/${g.slug}/guides/${x.slug}`, { title: `${x.title} (${g.name})`, description: x.summary, index: g.status === 'available' && t.locale === 'en' }) : {} }
+export async function generateMetadata({ params }: P) { const p = await params, t = loc(p.locale), g = await gameOr404(p.game), x = await pub((q) => getGuide(q, p.game, p.slug)); return x ? meta(t, `/games/${g.slug}/guides/${x.slug}`, { title: `${x.title} — ${g.name}`, description: x.summary, index: g.status === 'available', english: true, image: gameImage(g.slug, g.name) }) : {} }
 export default async function Guide({ params }: P) {
   const p = await params, t = loc(p.locale), g = await gameOr404(p.game), x = await pub((q) => getGuide(q, p.game, p.slug))
   if (!x) notFound()

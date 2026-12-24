@@ -16,7 +16,7 @@ function matches(item: GameItem, inputs: Record<string, unknown>): string | null
   return null
 }
 export const destiny2: GameAdapter = {
-  slug: 'destiny-2', adapterVersion: '2.0.0',
+  slug: 'destiny-2', adapterVersion: '2.0.0', browseBy: ['class', 'subclass'],
   slots: [
     ...WEAPONS.map((id) => ({ id, label: `${cap(id)} exotic`, kinds: [id], group: 'Exotic weapon' })), ...ARMOUR.map((id) => ({ id, label: `${cap(id)} exotic`, kinds: [id], group: 'Exotic armour' })),
     { id: 'super', label: 'Super', kinds: ['super'], group: 'Subclass' }, ...ABILITIES.map(([id, label]) => ({ id, label, kinds: [id], group: 'Subclass' })), ...ASPECTS.map((id, i) => ({ id, label: `Aspect ${i + 1}`, kinds: ['aspect'], group: 'Subclass' })), ...FRAGMENTS.map((id, i) => ({ id, label: `Fragment ${i + 1}`, kinds: ['fragment'], group: 'Subclass' })),

@@ -30,7 +30,7 @@ const stat = (id: string, label: string, group: 'offence' | 'defence' | 'utility
 const metric = (id: string, label: string, group: 'offence' | 'defence' | 'utility', provenance: 'calculated' | 'community', formula: string) => ({ id, label, format: 'number' as const, group, higherIsBetter: true, provenance, digits: 0, objective: true, formula })
 
 export const diablo2Resurrected = statGame({
-  slug: 'diablo-ii-resurrected', adapterVersion: '1.0.0', sourceUrl: URL,
+  slug: 'diablo-ii-resurrected', adapterVersion: '1.0.0', browseBy: ['tree'], sourceUrl: URL,
   slots: [{ id: 'class', label: 'Class', kinds: ['class'], group: 'Character', required: true }, ...([['weapon', 'Weapon'], ['shield', 'Shield'], ['helm', 'Helm'], ['armor', 'Armour'], ['gloves', 'Gloves'], ['belt', 'Belt'], ['boots', 'Boots'], ['amulet', 'Amulet']] as const).map(([id, label]) => ({ id, label, kinds: [id], group: 'Equipment' })), ...numbered('ring', 'Ring', 2, ['ring'], 'Equipment'), ...numbered('charm', 'Unique charm', 3, ['charm'], 'Inventory')],
   kinds: { class: 'Classes', weapon: 'Weapons', shield: 'Shields', helm: 'Helms', armor: 'Body armour', gloves: 'Gloves', belt: 'Belts', boots: 'Boots', amulet: 'Amulets', ring: 'Rings', charm: 'Unique charms' },
   inputs: [

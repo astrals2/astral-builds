@@ -7,9 +7,9 @@ import { tierSpecs } from '@/games/tier-specs'
 import { listBuilds } from '@/modules/builds'
 import { getAux, itemsByKinds } from '@/modules/items'
 import { getDb, pub } from '@/server/db'
-import { loc, meta, one, playable, type Params, type Search } from '@/server/page'
+import { gameImage, loc, meta, one, playable, type Params, type Search } from '@/server/page'
 type P = { params: Params<'game'>; searchParams: Search }
-export async function generateMetadata({ params }: P) { const p = await params, t = loc(p.locale), { game } = await playable(p.game); return meta(t, `/games/${p.game}/tier-list`, { title: `${t('Tier list')} (${game.name})`, description: t('A ranking computed from one stated measure, not an opinion.'), index: game.status === 'available' && !!tierSpecs[p.game] }) }
+export async function generateMetadata({ params }: P) { const p = await params, t = loc(p.locale), { game } = await playable(p.game); return meta(t, `/games/${p.game}/tier-list`, { title: t('{game} Tier List', { game: game.name }), description: t('A ranking computed from one stated measure, not an opinion.'), index: game.status === 'available' && !!tierSpecs[p.game], image: gameImage(game.slug, game.name) }) }
 export default async function TierList({ params, searchParams }: P) {
   const p = await params, t = loc(p.locale), s = await searchParams, { game, adapter, versionId } = await playable(p.game), base = `/games/${game.slug}`, specs = tierSpecs[p.game] ?? [], spec = specs.find((x) => x.id === one(s.list)) ?? specs[0]
   const head = <><Crumbs t={t} items={[[t('Games'), '/games'], [game.name, base], [t('Tier list')]]} /><h1>{t('Tier list')}</h1></>

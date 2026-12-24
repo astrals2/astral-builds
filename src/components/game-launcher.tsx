@@ -27,7 +27,7 @@ export function GameLauncher({ games, backdrop }: { games: Entry[]; backdrop?: s
       {backdrop && <Art eager src={backdrop} />}
     </div>
     <div className="launch-copy">
-      <h1>{t('Choose a game')}</h1>
+      <h1>{t('Builds for the games you play')}</h1>
       <p>{t('Pick a game, equip your gear and see what changes.')}</p>
       <form action={t.href('/games')} className="launch-search">
         <MagnifyingGlass size={23} aria-hidden />

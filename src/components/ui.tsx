@@ -62,9 +62,12 @@ const Spans = ({ v }: { v: Inline[] }) => v.map((x, i) => x.type === 'link' ? <a
 export function Markdown({ text, lang }: { text: string; lang?: string }) {
   return <div className="prose" lang={lang}>{parseMarkdown(text).map((b, i) => b.type === 'ul' ? <ul key={i}>{b.items.map((x, j) => <li key={j}><Spans v={x} /></li>)}</ul> : b.type === 'p' ? <p key={i}><Spans v={b.inline} /></p> : b.type === 'h2' ? <h2 key={i}><Spans v={b.inline} /></h2> : <h3 key={i}><Spans v={b.inline} /></h3>)}</div>
 }
+/** The first and last pages and those around this one, so any page is a few clicks away. */
+const around = (page: number, pages: number) => [...new Set([1, page - 10, page - 2, page - 1, page, page + 1, page + 2, page + 10, pages])].filter((n) => n >= 1 && n <= pages).sort((a, b) => a - b)
 export function Pager({ t, page, pages, link }: { t: T; page: number; pages: number; link: (p: number) => string }) {
   if (pages <= 1) return null
-  return <nav aria-label={t('Pages')} className="pager mt-4 flex items-center gap-3">
+  return <nav aria-label={t('Pages')} className="pager mt-4 flex flex-wrap items-center gap-3">
     {page > 1 && <Link className="btn btn-sm" href={link(page - 1)} rel="prev">{t('Previous')}</Link>}<span className="muted text-sm">{t('Page {page} of {pages}', { page, pages })}</span>{page < pages && <Link className="btn btn-sm" href={link(page + 1)} rel="next">{t('Next')}</Link>}
+    <ul className="flex flex-wrap items-center gap-x-1 text-sm tabular-nums">{around(page, pages).map((n) => <li key={n}>{n === page ? <span aria-current="page" className="px-2 py-1.5 font-semibold">{t.num(n)}</span> : <Link className="link inline-block px-2 py-1.5" href={link(n)} aria-label={t('Go to page {page}', { page: n })}>{t.num(n)}</Link>}</li>)}</ul>
   </nav>
 }
