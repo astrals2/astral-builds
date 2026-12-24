@@ -1,0 +1,15 @@
+{
+  "slug": "titan-quest-ii",
+  "state": "Researching",
+  "date": "2026-12-24",
+  "result": "No usable source. No recipe written.",
+  "tried": [
+    {"url": "https://titanquest2.wiki.fextralife.com/Weapons", "finding": "No numeric weapon stats or tables; cards with names only."},
+    {"url": "https://titanquest2.wiki.fextralife.com/Items", "finding": "No tables and no numbers; rarity tiers only."},
+    {"url": "https://fextralife.com/wiki-license/", "finding": "Footer says 'Custom License' (Valnet Inc.). Page does not state reuse or scraping terms; points to Valnet terms of use, not checked. Not treated as a licence that covers reuse."},
+    {"url": "https://game8.co/games/Titan-Quest-2", "finding": "Commercial guide site; not searched for numbers, no licence seen in search snippets."},
+    {"url": "https://www.ludo.guide/guide/titan-quest-2/weapons-armor-and-rings-types", "finding": "Commercial guide; sample stat lines may be from Titan Quest 1; no licence."},
+    {"url": "web search: Titan Quest II wiki CC licence", "finding": "No wiki with a CC or open-data licence found."}
+  ],
+  "tool_calls": 9
+}

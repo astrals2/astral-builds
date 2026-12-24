@@ -1,0 +1,13 @@
+{
+  "slug": "albion-online",
+  "date": "2026-12-24",
+  "result": "No usable source. No recipe written.",
+  "tried": [
+    {"source": "albiondatabase.com (about, robots.txt)", "outcome": "About page returns 403. robots.txt allows general crawling but disallows AI bots by name only in some paths; no licence or terms page found. Licence does not cover data: rejected."},
+    {"source": "api.openalbion.com/terms-of-service", "outcome": "Says MIT for the service, data 'collected from the Albion Online Wiki and the game's public data dumps'. Licence does not clearly cover the data; the wiki origin is blocked. Rejected."},
+    {"source": "github.com/Triky313/AlbionOnline-StatisticsAnalysis (GPLv3)", "outcome": "GitHub fetch returns 403; no item stat data identified in search results. Rejected."},
+    {"source": "broderickhyman/ao-id-extractor, albion-online-data.com metadata", "outcome": "Only item IDs and names, no combat stats."},
+    {"source": "ao-bin-dumps forks, albiondata client", "outcome": "No licence (already ruled out) or no stats."}
+  ],
+  "new_hosts": []
+}

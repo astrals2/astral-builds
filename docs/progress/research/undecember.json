@@ -1,0 +1,15 @@
+{
+  "slug": "undecember",
+  "state": "Researching",
+  "date": "2026-12-24",
+  "result": "No usable source. No recipe written.",
+  "tried": [
+    {"url": "https://namu.wiki/w/언디셈버", "finding": "HTTP 403 for the fetch tool; namu.wiki not used."},
+    {"url": "https://www.vhpg.com/?p=35655 and https://www.vhpg.com/undecember-item-type/", "finding": "HTTP 404 for both pages in this session."},
+    {"url": "https://www.gamepressure.com/undecember/weapons-the-best-how-to-choose/z8104b1", "finding": "Commercial guide that explains gear tiers, no table, no licence."},
+    {"url": "https://www.gamezebo.com/walkthroughs/undecember-weapons/", "finding": "Commercial guide, pre-launch partial list, no licence."},
+    {"url": "https://gamesfuze.com/guides/undecember-equipment-guide-everything-you-need-to-know/", "finding": "Commercial guide, no table, no licence."},
+    {"url": "web search: Undecember wiki CC BY-SA / open data", "finding": "No Undecember database with a CC or open-data licence found."}
+  ],
+  "tool_calls": 10
+}

@@ -38,43 +38,43 @@
   "slug": "albion-online",
   "name": "Albion Online",
   "state": "Researching",
-  "reason": "ao-bin-dumps and albiondata-bin-dumper have no licence. OpenAlbion/api claims MIT but its LICENSE file answers 404 and the data is from the wiki and game dumps. wiki.albiononline.com robots.txt blocks ClaudeBot (2026-12-22). See research/b24-3.json.",
-  "attempts": 1
+  "reason": "ao-bin-dumps and albiondata-bin-dumper have no licence. OpenAlbion/api claims MIT but its LICENSE file answers 404 and the data is from the wiki and game dumps. wiki.albiononline.com robots.txt blocks ClaudeBot (2026-12-22). See research/b24-3.json. 2026-12-24: no other licensed source. See research/albion-online.json.",
+  "attempts": 2
  },
  {
   "slug": "runescape-3",
   "name": "RuneScape 3",
   "state": "Researching",
-  "reason": "runescape.wiki robots.txt blocks AI agents and disallows api.php. No other licensed RS3 data found. Jagex item database is disallowed by robots.txt and has no combat stats. See research/b24-4.json.",
-  "attempts": 1
+  "reason": "runescape.wiki robots.txt blocks AI agents and disallows api.php. No other licensed RS3 data found. Jagex item database is disallowed by robots.txt and has no combat stats. See research/b24-4.json. 2026-12-24: no other licensed source. See research/runescape-3.json.",
+  "attempts": 2
  },
  {
   "slug": "new-world-aeternum",
   "name": "New World: Aeternum",
   "state": "Researching",
-  "reason": "No open data project found. The game's closure was announced in 2025. Amazon's content policy does not name data. See research/b24-4.json.",
-  "attempts": 1
+  "reason": "No open data project found. The game's closure was announced in 2025. Amazon's content policy does not name data. See research/b24-4.json. 2026-12-24: no licensed source; new-world-tools/datasheets-json answered 403/404 and showed no licence.",
+  "attempts": 2
  },
  {
   "slug": "throne-and-liberty",
   "name": "Throne and Liberty",
   "state": "Researching",
-  "reason": "Official terms answered 403, no API found, and the repositories found hold no reusable item data. StrategyWiki blocks ClaudeBot. See research/b24-5.json.",
-  "attempts": 1
+  "reason": "Official terms answered 403, no API found, and the repositories found hold no reusable item data. StrategyWiki blocks ClaudeBot. See research/b24-5.json. 2026-12-24: minmax.wiki states CC BY-SA but has no item tables; no other source.",
+  "attempts": 2
  },
  {
   "slug": "star-wars-the-old-republic",
   "name": "Star Wars: The Old Republic",
   "state": "Researching",
-  "reason": "Data repositories found have no licence; publisher legal pages answered 404. Fandom robots.txt answered 403. See research/b24-5.json.",
-  "attempts": 1
+  "reason": "Data repositories found have no licence; publisher legal pages answered 404. Fandom robots.txt answered 403. See research/b24-5.json. 2026-12-24: no licensed source on GitHub, SourceForge, TORCommunity or dataset sites.",
+  "attempts": 2
  },
  {
   "slug": "maplestory",
   "name": "MapleStory",
   "state": "Researching",
-  "reason": "Nexon Open API terms limit retention to 30 days and bar redistribution; maplestory.io states no data licence. StrategyWiki, maplestorywiki.net and MeowDB refuse agents. See research/b24-6.json.",
-  "attempts": 1
+  "reason": "Nexon Open API terms limit retention to 30 days and bar redistribution; maplestory.io states no data licence. StrategyWiki, maplestorywiki.net and MeowDB refuse agents. See research/b24-6.json. 2026-12-24: Wikibooks weapons page (CC BY-SA) does not resolve through get.ts; no other source.",
+  "attempts": 2
  },
  {
   "slug": "eve-online",
@@ -87,64 +87,64 @@
   "slug": "blade-soul",
   "name": "Blade & Soul",
   "state": "Researching",
-  "reason": "No official data API; BladeSoulTool (GPL-2.0, 2016) says nothing about game data. Fandom and namu.wiki refused. See research/b24-6.json.",
-  "attempts": 1
+  "reason": "No official data API; BladeSoulTool (GPL-2.0, 2016) says nothing about game data. Fandom and namu.wiki refused. See research/b24-6.json. 2026-12-24: no other licensed source. See research/blade-soul-aion-2026-12-24.json.",
+  "attempts": 2
  },
  {
   "slug": "aion",
   "name": "Aion",
   "state": "Researching",
-  "reason": "No licence or permission for reuse of Aion data found; the official legal page was not read (redirect). Ask NCSoft/PLAYNC. No other source on 2026-12-22. See research/b24-7.json.",
-  "attempts": 1
+  "reason": "No licence or permission for reuse of Aion data found; the official legal page was not read (redirect). Ask NCSoft/PLAYNC. No other source on 2026-12-22. See research/b24-7.json. 2026-12-24: no other licensed source. See research/blade-soul-aion-2026-12-24.json.",
+  "attempts": 2
  },
  {
   "slug": "the-lord-of-the-rings-online",
   "name": "The Lord of the Rings Online",
   "state": "Researching",
-  "reason": "LotroCompanion repositories show no data licence (SourceForge lists Apache-2.0, for code); lotro-wiki licence unread behind a bot check. Other item databases found have no licence. See research/b24-7.json.",
-  "attempts": 1
+  "reason": "LotroCompanion repositories show no data licence (SourceForge lists Apache-2.0, for code); lotro-wiki licence unread behind a bot check. Other item databases found have no licence. See research/b24-7.json. 2026-12-24: no new source; a search snippet says the SSG Code of Conduct bars unapproved data gathering (page answered 403).",
+  "attempts": 2
  },
  {
   "slug": "mabinogi",
   "name": "Mabinogi",
   "state": "Researching",
-  "reason": "Nexon Open API terms bar transfer of derived data and it has no build data; Mabinogi World Wiki robots.txt blocks AI agents. No other source on 2026-12-22. See research/b24-8.json.",
-  "attempts": 1
+  "reason": "Nexon Open API terms bar transfer of derived data and it has no build data; Mabinogi World Wiki robots.txt blocks AI agents. No other source on 2026-12-22. See research/b24-8.json. 2026-12-24: no open-licence dataset; Fandom answered 402.",
+  "attempts": 2
  },
  {
   "slug": "grim-dawn",
   "name": "Grim Dawn",
   "state": "Researching",
-  "reason": "No Crate licence or policy for game data; community item dumps and repositories state no licence. No other source on 2026-12-22. See research/b24-8.json.",
-  "attempts": 1
+  "reason": "No Crate licence or policy for game data; community item dumps and repositories state no licence. No other source on 2026-12-22. See research/b24-8.json. 2026-12-24: no other licensed source; Fandom and wikiwiki.jp answered 403.",
+  "attempts": 2
  },
  {
   "slug": "torchlight-infinite",
   "name": "Torchlight: Infinite",
   "state": "Researching",
-  "reason": "XD EULA bars copying and redistribution (not confirmed to cover this game); the TLI Builder data licence bars rehosting. No other source on 2026-12-22. See research/b24-9.json.",
-  "attempts": 1
+  "reason": "XD EULA bars copying and redistribution (not confirmed to cover this game); the TLI Builder data licence bars rehosting. No other source on 2026-12-22. See research/b24-9.json. 2026-12-24: no other licensed source; Fandom robots.txt answered 403.",
+  "attempts": 2
  },
  {
   "slug": "titan-quest-ii",
   "name": "Titan Quest II",
   "state": "Researching",
-  "reason": "No open dataset found, only press and commercial guide sites. fonsleenaars/tqdb (MIT) covers Titan Quest Anniversary Edition, not this game. See research/b24-9.json.",
-  "attempts": 1
+  "reason": "No open dataset found, only press and commercial guide sites. fonsleenaars/tqdb (MIT) covers Titan Quest Anniversary Edition, not this game. See research/b24-9.json. 2026-12-24: no other licensed source. See research/titan-quest-ii.json.",
+  "attempts": 2
  },
  {
   "slug": "undecember",
   "name": "Undecember",
   "state": "Researching",
-  "reason": "No data repository found; the Fandom wiki licence and robots.txt could not be read (402/403). Nexon's IP guide requires written consent. See research/b24-10.json.",
-  "attempts": 1
+  "reason": "No data repository found; the Fandom wiki licence and robots.txt could not be read (402/403). Nexon's IP guide requires written consent. See research/b24-10.json. 2026-12-24: no other licensed source. See research/undecember.json.",
+  "attempts": 2
  },
  {
   "slug": "wolcen-lords-of-mayhem",
   "name": "Wolcen: Lords of Mayhem",
   "state": "Researching",
-  "reason": "Wolcen EULA art. 13.2(b) forbids copying or exporting game components; no licensed dataset found. Fextralife robots.txt blocks ClaudeBot. See research/b24-10.json.",
-  "attempts": 1
+  "reason": "Wolcen EULA art. 13.2(b) forbids copying or exporting game components; no licensed dataset found. Fextralife robots.txt blocks ClaudeBot. See research/b24-10.json. 2026-12-24: GitHub data is game-extracted (EULA); no other source.",
+  "attempts": 2
  },
  {
   "slug": "bloodborne",
@@ -315,36 +315,36 @@
   "slug": "blox-fruits",
   "name": "Blox Fruits",
   "state": "Researching",
-  "reason": "hnajid/blox-fruits-data has no licence and holds trading values only; Fandom answered 403/402.",
-  "attempts": 1
+  "reason": "hnajid/blox-fruits-data has no licence and holds trading values only; Fandom answered 403/402. 2026-12-24: the Fandom wiki is reported as CC BY-SA (bffr.fr footer) but is unreachable; no other source.",
+  "attempts": 2
  },
  {
   "slug": "deepwoken",
   "name": "Deepwoken",
   "state": "Researching",
-  "reason": "pocamind/data has the tables but no licence (checked 2026-12-22); the owner could ask its maintainer. Fandom robots.txt answered 403.",
-  "attempts": 1
+  "reason": "pocamind/data has the tables but no licence (checked 2026-12-22); the owner could ask its maintainer. Fandom robots.txt answered 403. 2026-12-24: still no licence. namu.moe not used: it mirrors namu.wiki, which refuses agents, and does not resolve here.",
+  "attempts": 2
  },
  {
   "slug": "type-soul",
   "name": "Type Soul",
   "state": "Researching",
-  "reason": "No licensed repository or table found; guide sites state no licence.",
-  "attempts": 1
+  "reason": "No licensed repository or table found; guide sites state no licence. 2026-12-24: only tier lists and guides without numbers.",
+  "attempts": 2
  },
  {
   "slug": "peroxide",
   "name": "Peroxide",
   "state": "Researching",
-  "reason": "No data repository found; the Trello board and guides state no reuse licence.",
-  "attempts": 1
+  "reason": "No data repository found; the Trello board and guides state no reuse licence. 2026-12-24: no repository; Fandom answered 403/402.",
+  "attempts": 2
  },
  {
   "slug": "jujutsu-infinite",
   "name": "Jujutsu Infinite",
   "state": "Researching",
-  "reason": "The community wiki found is All rights reserved with no numeric stats; the repository found is a script, not data.",
-  "attempts": 1
+  "reason": "The community wiki found is All rights reserved with no numeric stats; the repository found is a script, not data. 2026-12-24: only scripts and an unlicensed, unfinished calculator.",
+  "attempts": 2
  },
  {
   "slug": "grand-piece-online",

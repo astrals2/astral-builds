@@ -1,0 +1,29 @@
+{
+  "task": "Legitimate alternative sources for The Lord of the Rings Online and Mabinogi, as recipes (batch scout, 2026-12-24)",
+  "date": "2026-12-24",
+  "notes": "Findings come from WebSearch and WebFetch only. No downloads, no recipes, no game numbers taken. wiki.gg not used. Bot checks and robots.txt blocks not bypassed.",
+  "games": {
+    "the-lord-of-the-rings-online": {
+      "result": "no usable source",
+      "checked": [
+        { "url": "https://help.standingstonegames.com/hc/en-us/articles/4836378846355-LOTRO-Code-of-Conduct", "result": "HTTP 403; search snippet says third-party tools, including data gathering utilities, need express written permission from Standing Stone Games" },
+        { "url": "https://www.lotrointerface.com/downloads/info869.html and info870.html", "result": "HTTP 403; item database downloads (Galuhad) with no readable licence" },
+        { "url": "https://camelotherald.com/node/1498 and /article/official-item-database-download", "result": "Redirects to a Dark Age of Camelot domain; not LOTRO data" },
+        { "url": "https://wow.allakhazam.com/story.html?story=9159", "result": "Redirects to wowhead.com; no LOTRO terms found; Allakhazam terms not found by search" },
+        { "url": "https://lotro-wiki.com (licence and policy pages)", "result": "Bot check, not read (see earlier notes); not bypassed" },
+        { "url": "https://tolkiengateway.net and lotr.fandom.com", "result": "HTTP 403 and HTTP 402 in earlier checks" }
+      ],
+      "recommendation": "Do not build. No licence covers LOTRO item data. Ask Standing Stone Games for written permission, or keep LOTRO to user-entered data."
+    },
+    "mabinogi": {
+      "result": "no usable source",
+      "checked": [
+        { "url": "https://wiki.mabinogiworld.com (weapon pages, search results)", "result": "Blocked for this agent by robots.txt, and the wiki states Nexon asked it to stop using client-extracted data; not used" },
+        { "url": "https://mabinogi.fandom.com/wiki/Weapons", "result": "HTTP 402 Payment Required" },
+        { "url": "WebSearch: Mabinogi open-licence item datasets", "result": "No open-licence Mabinogi dataset found; the camelotherald lead is Dark Age of Camelot, not Mabinogi" }
+      ],
+      "recommendation": "Do not build. Nexon has granted no data licence (see b24-8.json). Keep Mabinogi to user-entered data or ask Nexon for written permission."
+    }
+  },
+  "new_hosts": []
+}

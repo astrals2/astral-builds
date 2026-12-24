@@ -1,0 +1,20 @@
+{
+  "task": "Legitimate alternative sources: peroxide, jujutsu-infinite (2026-12-24)",
+  "peroxide": {
+    "verdict": "no usable source",
+    "tried": [
+      "WebSearch for open-licence datasets and wikis: only guides (prose, no licence) and the official Trello board (licence unknown, already ruled out).",
+      "GitHub repository search (api.github.com via get.ts): zero repositories for Peroxide.",
+      "Fandom wiki peroxide-roblox.fandom.com: robots.txt returned 403 and the terms page returned 402 to WebFetch, so robots and licence could not be checked; not used.",
+      "mobilematters.gg wiki guide: 401, not retrieved."
+    ]
+  },
+  "jujutsu-infinite": {
+    "verdict": "no usable source",
+    "tried": [
+      "GitHub repository search (api.github.com via get.ts): 12 results, all scripts, hacks, codes or a damage calculator; the only MIT-licensed hit is for Jujutsu Shenanigans, a different game; the Jujutsu Infinite damage calculator (BlazetheGameYT/JJIDamageCalc) has no licence and is unfinished.",
+      "WebSearch for a data repository, open licence or Fandom wiki: found guides, code pages and scripts only; no Jujutsu Infinite wiki licence was stated.",
+      "Previously ruled out: community wiki is all rights reserved with no numbers."
+    ]
+  }
+}

@@ -1,0 +1,25 @@
+{
+  "date": "2026-12-24",
+  "games": {
+    "deepwoken": {
+      "state": "Researching",
+      "tried": [
+        "pocamind/data: LICENSE not found on raw.githubusercontent.com main (404); api.github.com license endpoint 403 from get.ts; github.com page 403 to WebFetch. Still no licence, so not used.",
+        "deepwoken.fandom.com/robots.txt: 403. Fandom not used.",
+        "Web search for open Deepwoken datasets: none with a licence; gists and tier lists only.",
+        "namu.moe (Korean wiki, Deepwoken page 'Deepwoken/무기' and 'Deepwoken'): footer says CC BY-NC-SA 2.0 Korea (\"이 저작물은 크리에이티브 커먼즈 저작자표시-비영리-동일조건변경허락 2.0 대한민국 라이선스에 따라 이용할 수 있습니다\"). namu.moe/robots.txt is User-agent * Allow /. Weapon table headings (무기 이름, 제한, 기본 대미지, 관통력, 스케일링, 무게, 사정거리, 공속, 변환 여부) exist, read by WebFetch only; the numbers were not downloaded.",
+        "get.ts on namu.moe: DNS lookup fails from the sandbox (ENOTFOUND namu.moe), and namu.moe is not on ALLOWED_HOSTS. Needs a decision by the main session (licence is non-commercial share-alike, as with Arknights/PRTS)."
+      ],
+      "reason": "Best lead is namu.moe, but the host cannot be reached from the sandbox and is not allowlisted. Also, a weapon-only recipe gives one slot, so there is no build of two parts yet; mantras and oaths (section 주요 능력, abilities) were not read. No recipe written."
+    },
+    "type-soul": {
+      "state": "Researching",
+      "tried": [
+        "Web searches for a Type Soul Fandom or Miraheze wiki and for CC BY-SA licences: only tier lists and guides (Escapist, Nerd Stash, Deltias, Droidgamers, Sportskeeda, Gamezebo), none with a licence or numeric tables.",
+        "namu.moe/w/Type%20Soul: HTTP 404, no page.",
+        "bloxinformer.com category page found in search: no licence text and only 3 entries; not used."
+      ],
+      "reason": "No licensed table with numbers found. Guides state no reuse licence."
+    }
+  }
+}

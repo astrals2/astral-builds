@@ -1,0 +1,29 @@
+{
+  "task": "Alternative legitimate sources for blade-soul and aion (recipe route)",
+  "date": "2026-12-24",
+  "notes": "No download, no recipe and no game numbers were taken. Findings come from WebSearch and WebFetch only. wiki.gg was not used. Earlier notes: b24-6.json (blade-soul), b24-7.json (aion).",
+  "games": {
+    "blade-soul": {
+      "result": "no usable source",
+      "checked": [
+        { "source": "WebSearch: open dataset / GitHub for Blade & Soul weapon stats", "result": "no dataset or repository found; a Google Sheets hit has no stated licence" },
+        { "source": "WebSearch: independent BnS wiki with CC BY-SA", "result": "no licence confirmed on any BnS wiki" },
+        { "source": "bladeandsoul.gamepedia.com/Weapons", "result": "redirects to bladeandsoul.fandom.com; Fandom already refused, not read" },
+        { "source": "bns.plaync.com/en/ (fetched)", "result": "302 to plaync 404 page; no terms or fan-content policy reached" },
+        { "source": "WebSearch: NCSOFT / PLAYNC fan content policy", "result": "only a NCSOFT Content Use Policy found, tied to Guild Wars 2 and NCSOFT-owned content; revocable permission, not a data licence; not applied" }
+      ],
+      "recommendation": "Keep blade-soul without build data. A written permission from NCSOFT/PLAYNC, or a licensed wiki, is needed."
+    },
+    "aion": {
+      "result": "no usable source",
+      "checked": [
+        { "source": "WebSearch: CC0 or open Aion Classic item database", "result": "no open-licence dataset found" },
+        { "source": "camelotherald.com item database (search hit)", "result": "not used: the site is a Dark Age of Camelot site, not Aion; no licence stated; its links redirect to a malformed host (darkageofcamelot.com without a slash), so not followed" },
+        { "source": "WebSearch: NCSOFT / PLAYNC fan content policy for Aion", "result": "no game-specific fan policy found; legal page not reached" }
+      ],
+      "recommendation": "Keep aion without build data. Ask NCSOFT/PLAYNC for permission, or keep Aion to user-entered data."
+    }
+  },
+  "new_hosts": [],
+  "recipes_written": []
+}

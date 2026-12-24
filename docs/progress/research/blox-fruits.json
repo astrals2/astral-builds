@@ -1,0 +1,15 @@
+{
+  "game": "Blox Fruits",
+  "slug": "blox-fruits",
+  "state": "Blocked",
+  "reason": "The only licensed source (Blox Fruits Wiki on Fandom, CC BY-SA, as cited by bffr.fr) is blocked for this agent; the other sites have no licence or no numeric damage and cooldown tables.",
+  "tried": [
+    "GitHub repository search (api.github.com): results are cheat scripts and auto-farm tools; a licence-filtered search (license:mit) returned 0 results.",
+    "Web search for MIT or CC data sets: no open numeric dataset found. blickrbdev/blox-fruits-script is MIT but a cheat script with no damage table.",
+    "bffr.fr/wiki/en: footer says factual data comes from the Blox Fruits Wiki (CC BY-SA); the page has no numeric damage or cooldown table, so not usable.",
+    "Other fan wikis and guide sites (bloxodes, thespike.gg, bloxmeta, rblxguide, bloxfruitsroblox.wiki and similar): no licence statement found; not used.",
+    "Fandom (blox-fruits Fandom wiki): earlier attempts returned 403/402; Fandom is not on the allowlist."
+  ],
+  "licence_checked": "bffr.fr footer only (CC BY-SA attributed to Fandom wiki, not opened)",
+  "new_hosts": []
+}

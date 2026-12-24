@@ -1,0 +1,13 @@
+{
+  "game": "Wolcen: Lords of Mayhem",
+  "slug": "wolcen-lords-of-mayhem",
+  "state": "Blocked",
+  "reason": "No licensed, non-game-extracted source with numeric tables found.",
+  "tried": [
+    "GitHub repository search (api.github.com): results are save editors, mod tools and datamine extractors (WolcenExtractor, WolcenDB by erosson and Empyrial) whose data comes from game files; excluded by the EULA art. 13.2(b) ruling.",
+    "Web search: Fextralife (blocked, excluded), Nexus Mods stats page (no data file, no licence), Steam guides and forum posts (user copyright, no licence), PC Gamer, Gamepressure, Gamertweak, ARPGs.net (prose, no licence).",
+    "Fandom archive wiki wolcenlordsofmayhem-archive.fandom.com/wiki/Affixes: HTTP 402. wolcen.fandom.com/robots.txt: HTTP 403. Fandom is not on the allowlist."
+  ],
+  "licence_checked": null,
+  "new_hosts": []
+}

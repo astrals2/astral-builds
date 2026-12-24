@@ -1,0 +1,14 @@
+{
+  "slug": "runescape-3",
+  "date": "2026-12-24",
+  "result": "No usable source. No recipe written.",
+  "tried": [
+    {"source": "services.runescape.com itemdb_rs API (Jagex)", "outcome": "Public price and catalogue endpoints only; no combat stats, no licence statement found. Already ruled out."},
+    {"source": "oanor.com RS3 Grand Exchange API", "outcome": "Prices and trends only, no combat stats; needs a key; no licence or terms in its description. Rejected."},
+    {"source": "runescape.wiki Bucket:Infobox_bonuses", "outcome": "Wiki blocks AI agents (already ruled out)."},
+    {"source": "osrsbox-db (MIT-style open data, JSON)", "outcome": "Covers Old School RuneScape, not RS3. Not the same game; not used."},
+    {"source": "rsc-data (2003scape)", "outcome": "RuneScape Classic data, not RS3 combat stats."},
+    {"source": "GitHub or open-data search for RS3 item stats", "outcome": "No RS3-specific repository with a licence was found."}
+  ],
+  "new_hosts": []
+}

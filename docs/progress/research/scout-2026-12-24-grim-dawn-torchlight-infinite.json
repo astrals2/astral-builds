@@ -1,0 +1,30 @@
+{
+  "date": "2026-12-24",
+  "games": {
+    "grim-dawn": {
+      "state": "Researching",
+      "result": "No usable source. No recipe written.",
+      "tried": [
+        {"source": "Web search: Grim Dawn item data open licence (GitHub, CSV, JSON)", "result": "Only Crate forum resources, camelotherald.com, GDLoot, gd-cli, solael/GrimDawn and iagd. None states a licence covering the data. Crate forum and b24-8 already rejected them."},
+        {"source": "https://grimdawn-archive.fandom.com and https://grimdawn.fandom.com (Fandom)", "result": "Rejected. robots.txt returns HTTP 403, so AI-agent access cannot be confirmed. Fandom terms page returned HTTP 402."},
+        {"source": "https://grimdawn.gamepedia.com", "result": "Rejected. Redirects to the Fandom host, same robots.txt block."},
+        {"source": "https://wikiwiki.jp/gdcrate/Items (Japanese fan wiki)", "result": "Rejected. Page returned HTTP 403 and no licence statement could be read. robots.txt allows article paths but does not state a content licence. Terms page returned HTTP 403."},
+        {"source": "Web search: Kaggle, Zenodo, Hugging Face Grim Dawn datasets", "result": "None found."}
+      ],
+      "reason": "No openly licensed Grim Dawn data. Community sources have no licence, the wikis cannot be read for robots.txt or terms, and the one with HTML tables is blocked."
+    },
+    "torchlight-infinite": {
+      "state": "Researching",
+      "result": "No usable source. No recipe written.",
+      "tried": [
+        {"source": "Web search: TLI wiki on Miraheze or others with open licence", "result": "None found. Results were StrategyWiki (covers original Torchlight), Maxroll (commercial), Steam and Apple listings."},
+        {"source": "https://torchlightinfinite.fandom.com/robots.txt", "result": "Rejected. HTTP 403, so robots.txt cannot be confirmed. Wiki pages returned HTTP 402 earlier (b24-9)."},
+        {"source": "https://www.vhpg.com (base types, affixes)", "result": "Rejected. Fan site with no licence; numbers look garbled in places."},
+        {"source": "GitHub search: TLI data extractors with MIT or CC0 licence", "result": "None found. Fenix (Electron tracker) reads the game log, so it is client-derived with no data licence shown."}
+      ],
+      "reason": "No openly licensed Torchlight Infinite dataset or wiki with stat tables. The only wiki is Fandom, with robots.txt blocked for this agent."
+    }
+  },
+  "new_hosts": [],
+  "recommendation": "Keep both games in Researching. Revisit only if the owner grants a licence or a Crate/XD permission statement covering data, or if a Fandom robots.txt becomes readable."
+}
