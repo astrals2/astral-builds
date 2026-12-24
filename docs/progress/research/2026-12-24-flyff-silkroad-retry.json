@@ -1,0 +1,28 @@
+{
+  "batch": "retry",
+  "date": "2026-12-24",
+  "games": {
+    "flyff": {
+      "state": "Researching",
+      "status": "blocked: no usable recipe source yet",
+      "tried": [
+        "Search for a Flyff Universe item table or repository with licence: nothing usable; a Scribd guide is All Rights Reserved.",
+        "Fan wiki flyff-wiki.gpotato.com.br (MediaWiki, footer: content under GNU Free Documentation License 1.2; robots.txt has only 'User-agent: *', so no disallow). Weapon pages (Swords, Special Weapons) and armour/shield pages are tables with columns Level, Icon, Name, 'Attack min-max' or 'Defense min-max' (plus 'Added bonus').",
+        "Recipe not written: the attack and defence numbers are ranges such as '3-4'. src/games/recipe number parsing (scripts/ingest/sources/recipe.ts, number()) reads '3-4' as not a number, so every stat would be dropped and the recipe would fail. Using the Level column as a stat would not be a combat statistic, so it was not used.",
+        "Host flyff-wiki.gpotato.com.br is not in ALLOWED_HOSTS (scripts/ingest/http.ts); get.ts stopped at the robots check with ENOTFOUND. Needs the main session to review the licence and add the host, and the parser to read min-max ranges (or a single-value column) before a recipe can pass."
+      ],
+      "licence_page": "https://flyff-wiki.gpotato.com.br/wiki/Weapons (footer: GNU Free Documentation License 1.2)",
+      "new_hosts": ["flyff-wiki.gpotato.com.br"]
+    },
+    "silkroad-online": {
+      "state": "Researching",
+      "status": "blocked: no source with a licence found",
+      "tried": [
+        "Four searches for a Silkroad Online item wiki, fandom, wikidot, item list or open data: only guild glossaries, Scribd fragments marked All Rights Reserved, and unrelated games.",
+        "No wiki or repository with a licence stating reuse was found. No download attempted."
+      ],
+      "licence_page": null,
+      "new_hosts": []
+    }
+  }
+}

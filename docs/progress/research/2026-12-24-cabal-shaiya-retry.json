@@ -1,0 +1,83 @@
+{
+  "date": "2026-12-24",
+  "note": "Bash was denied partway through this retry (don't-ask mode). After that, scripts/expansion/get.ts and scripts/expansion/try.ts could not run, so no recipe was written or validated. Downloads made before the denial are listed with their sizes. wiki.gg was not used. GitHub tree and blob pages returned HTTP 403 to WebFetch, so they were not used for collection.",
+  "games": {
+    "cabal-online": {
+      "state": "Researching, no usable source",
+      "sources": [
+        {
+          "name": "ubis/Freya (Go server emulator)",
+          "url": "https://github.com/ubis/Freya",
+          "licence": "MIT, Copyright (c) 2017 Jokubas Maciulaitis (LICENSE downloaded, 1062 bytes)",
+          "downloaded": "data/initial_data.yml (6048 bytes); data/ listing via api.github.com (4980 bytes)",
+          "contents": "data/ holds initial_data.yml (starting battlestyles: stats, starting equipment as kind ids, starting skills), mobs.yml (1.28 MB, creatures), warp.yml, world.yml, and world1/ world2/ world3/ folders that show size 0 in the listing. No item, equipment, skill or stat table for items exists in the files read.",
+          "licence_covers_data": "The MIT licence covers the emulator code. It does not state where the data files came from, and the item kinds are bare ids with no stat table, so nothing is usable for item numbers.",
+          "decision": "Rejected: no item or skill numbers in the readable files."
+        },
+        {
+          "name": "vn2746362/Minerva (C# server emulator)",
+          "url": "https://github.com/vn2746362/Minerva",
+          "licence": "GNU GPL v3 text in LICENSE (downloaded, 35831 bytes), but the file header reads 'Copyright 2010 The Divinity Project; 2013-2016 Dignity Team', with a ragezone.com link. The licence governs the code.",
+          "contents": "README per earlier notes: game data is in MariaDB and XML. The api.github.com listing returned HTTP 403, and the README page returned HTTP 403 to WebFetch. No data file was read.",
+          "licence_covers_data": "Not shown. A GPL on the code does not license Cabal's client-derived item data.",
+          "decision": "Not usable yet. Data files could not be listed or read. Next step if Bash returns: download a data XML from the repo and check its origin statement."
+        },
+        {
+          "name": "Camelot Herald item database download",
+          "url": "https://www.camelotherald.com/article/official-item-database-download",
+          "licence": "not stated",
+          "decision": "Rejected. Appears to be a different game's database and carries no licence."
+        },
+        {
+          "name": "Cabal wiki and guide sites (Fandom, wikiwiki.jp, Extocium gitbook, Mr. Wormy FAQ, StrategyWiki)",
+          "url": "https://cabal.fandom.com/wiki/Cabal_Wiki",
+          "licence": "not verified for any of them. Fandom robots.txt returned 403 earlier. The Mr. Wormy FAQ says its material comes from CABAL EU (GM Viral), so its origin is not the author's own.",
+          "decision": "Excluded: no licence or terms that allow reuse of numbers were found."
+        }
+      ],
+      "recipe": null,
+      "reason": "No repository with item, equipment or skill numbers and a licence covering that data was found. Freya's data has no item table. Minerva's data files could not be listed (HTTP 403), and its GPL covers code only. Bash was denied before the data files could be fetched."
+    },
+    "shaiya": {
+      "state": "Researching, no usable source",
+      "sources": [
+        {
+          "name": "7Power/Origin (GitHub)",
+          "url": "https://github.com/7Power/Origin",
+          "licence": "MIT, Copyright (c) 2018 Isac Sund (LICENSE.txt downloaded, 1052 bytes)",
+          "downloaded": "README.md (1628 bytes)",
+          "contents": "The README says the repository is no longer developed, the database tables are still being worked on, and users must make their own tables. It says to use the original Shaiya client plus a modified client from mega.nz. No item, equipment or skill data is included.",
+          "licence_covers_data": "No data to cover. The item data would come from the Shaiya client, which the README does not license.",
+          "decision": "Rejected: no item data in the repository."
+        },
+        {
+          "name": "Shaiya Skill and Build Planner (SourceForge, 7Power planner project)",
+          "url": "https://sourceforge.net/projects/shaiyaplanner/",
+          "licence": "GPLv2, stated on the project page (page downloaded, 96855 bytes)",
+          "contents": "Files: Planner.zip (6.8 MB, 2011), Icons.zip (1.8 MB), Data.zip (113.7 kB, 2011). No README or licence file is listed. Data.zip contents could not be read, because Bash was denied before the zip could be downloaded and listed.",
+          "licence_covers_data": "The GPLv2 is stated for the program. Whether it covers Data.zip is unknown, and Shaiya's item and skill data normally comes from the publisher's client, which a GPL does not license.",
+          "decision": "Not usable yet. Next step if Bash returns: download Data.zip into its own empty directory, list it with unzip -l, and read the origin statement in any file that names the source."
+        },
+        {
+          "name": "kurtekat/shaiya-episode-6 (GitHub)",
+          "url": "https://github.com/kurtekat/shaiya-episode-6",
+          "licence": "not stated in the earlier check",
+          "decision": "Rejected: server code, no item dataset."
+        },
+        {
+          "name": "Shaiya data editing (elitepvpers, Shaiya Data Edit)",
+          "url": "https://www.elitepvpers.com/forum/shaiya-pserver-development/659649-shay-data-edit-0-1b-4.html",
+          "licence": "none (forum post)",
+          "decision": "Rejected: maps, not items, and the forum post gives no licence."
+        }
+      ],
+      "recipe": null,
+      "reason": "The MIT repository has no item data. The GPLv2 planner's Data.zip is the only lead, and it could not be read because Bash was denied. Shaiya's data comes from the publisher's client, so a code licence would not cover it anyway."
+    }
+  },
+  "next_steps": [
+    "When Bash is allowed again, download Shaiya planner Data.zip into an empty directory and list it. Read any origin statement before using it.",
+    "Download Minerva data XML files, if their names can be found, and check their origin statement.",
+    "Ask the owner whether data extracted from the publisher's client is excluded. Under the current policy it is excluded, so both games stay open."
+  ]
+}

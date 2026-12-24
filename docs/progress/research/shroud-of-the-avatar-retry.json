@@ -1,0 +1,30 @@
+{
+  "game": "Shroud of the Avatar",
+  "slug": "shroud-of-the-avatar",
+  "verdict": "blocked: no recipe",
+  "recipe_written": false,
+  "reason": "The only community wiki with item pages (sotawiki.org, CC BY 3.0 footer) is not on ALLOWED_HOSTS in scripts/ingest/http.ts, so get.ts refuses it and the robots.txt check cannot run. Item pages checked through WebFetch (not for numbers): Iron Mace and Iron Two-handed Mace show only Weight and Value; Crafted One-Handed Sword has no infobox; Plate Armor has crafting tables with no stats; Leather Bandit Chest Armor has infobox lines for Durability, Weight, Damage Resistance and Damage Avoidance, but values such as '4 (Max 12%)' and '3 to 7 (increases with artifact's tier)' are not plain numbers. Most weapon pages seem to lack damage numbers, so the numbered items per slot are unknown.",
+  "source_candidates": [
+    {
+      "source": "https://sotawiki.org/sota/Category:Armor and https://sotawiki.org/sota/Category:Weapons",
+      "licence": "CC BY 3.0 per wiki footer ('Content is available under Creative Commons Attribution unless otherwise noted'), not checked on the licence page itself",
+      "robots": "https://sotawiki.org/robots.txt: User-agent * disallows /index.php, /api.php, /rest.php and Special pages; Crawl-delay 1; no AI-crawler rule seen. Wikitable API (api.php) is disallowed, so format wikitable is not usable.",
+      "status": "host not on ALLOWED_HOSTS; needs main-session review before any html or page recipe"
+    }
+  ],
+  "rejected": [
+    {
+      "source": "https://shrouded.tools/de/api/ (items.json, 3526 items)",
+      "reason": "Appears to be an Enshrouded tool (perks, bestiary, recipes), not Shroud of the Avatar. Website, not a repository; AGPL mentioned. Not fetched."
+    },
+    {
+      "source": "https://www.camelotherald.com/article/official-item-database-download",
+      "reason": "Redirects (301) to a malformed address on darkageofcamelot.com, a different game's site. Not followed; no licence or file format verified."
+    },
+    {
+      "source": "GitHub search for Shroud of the Avatar data exports",
+      "reason": "No repository found in two searches."
+    }
+  ],
+  "next_step": "Main session: review sotawiki.org licence and robots.txt, then add the host to ALLOWED_HOSTS if accepted. Then check whether a numbered table (infobox values as plain numbers, or a wikitable of armour stats in the Armor category) covers at least count+2 items per slot."
+}

@@ -1,0 +1,69 @@
+{
+  "date": "2026-12-24",
+  "status": "no usable licensed source for metin2 or tarisland; no downloads, no recipes written",
+  "metin2": {
+    "verdict": "blocked",
+    "reason": "Only item data sources found are the Gameforge wiki (all rights reserved) and format-only docs with no item table.",
+    "checked": [
+      {
+        "name": "Gameforge Metin2 wiki general disclaimer",
+        "url": "https://en-wiki.metin2.gameforge.com/index.php/metin2:General_disclaimer",
+        "finding": "Copyright reserved by Gameforge 4D GmbH over textual content and graphics; no reuse or licence grant."
+      },
+      {
+        "name": "Gameforge Metin2 wiki footer (Bonuses page)",
+        "url": "https://en-wiki.metin2.gameforge.com/index.php/Bonuses",
+        "finding": "No licence in footer; links only to privacy policy, about and disclaimers."
+      },
+      {
+        "name": "Metin2-Dev wiki Item Proto page",
+        "url": "https://metin2-dev.github.io/wiki-beta/pages/Topics/Formats/Protos/Item.html",
+        "finding": "Format documentation only; no table of real items with numbers. Copyright line only, licence section content not shown."
+      },
+      {
+        "name": "Metin2-Dev Wiki GitHub repository",
+        "url": "https://github.com/Metin2-Dev/Wiki",
+        "finding": "Returned HTTP 403 to automated fetch; licence not verified."
+      },
+      {
+        "name": "Metin2 fandom wiki",
+        "url": "https://metin2.fandom.com/wiki/Metin2_Wiki",
+        "finding": "Returned HTTP 402 Payment Required; not retried."
+      },
+      {
+        "name": "Owsap gem_shop_table gist and other gists",
+        "url": "https://gist.github.com/Owsap/ea09d9bc9da48b93360ff2d7d5a986ff",
+        "finding": "Not used: appears to be extracted server table files, which are excluded as leaked server files; no licence shown."
+      }
+    ],
+    "next_step": "Owner to decide whether to request permission from Gameforge for wiki item data."
+  },
+  "tarisland": {
+    "verdict": "blocked",
+    "reason": "No wiki, database or export with a licence covering item data was found. Guide sites are commercial and have no equipment stat tables.",
+    "checked": [
+      {
+        "name": "Tarisland fandom wiki",
+        "url": "https://tarisland.fandom.com/wiki/Equipment",
+        "finding": "Returned HTTP 402 Payment Required; not retried. No Tarisland fandom wiki found in search."
+      },
+      {
+        "name": "Tarisland global official site",
+        "url": "https://tarisglobal.com",
+        "finding": "Connection reset; no content read."
+      },
+      {
+        "name": "Level Infinite Tarisland page",
+        "url": "https://www.levelinfinite.com/game/tarisland/",
+        "finding": "HTTP 404."
+      },
+      {
+        "name": "PocketGamer Tarisland guide",
+        "url": "https://www.pocketgamer.com/tarisland/guide/",
+        "finding": "Class table only; no equipment stat numbers; terms linked but not reproduced."
+      }
+    ],
+    "next_step": "Look for a Tarisland data export or official in-game data source with an explicit licence; none found in this run."
+  },
+  "tool_calls_used": "about 20 across both games"
+}

@@ -1,0 +1,29 @@
+{
+  "date": "2026-12-24",
+  "games": {
+    "priston-tale": {
+      "status": "blocked, no licensed source found",
+      "tried": [
+        "WebSearch: item list, damage/defense table, licence and wiki queries; no Priston Tale item table in results",
+        "WebSearch: GitHub items.txt repository with MIT licence; none found",
+        "get.ts pristontale.fandom.com/robots.txt: DNS lookup failed (ENOTFOUND)",
+        "WebFetch pristontale.fandom.com/wiki/Items: HTTP 402, not worked around",
+        "Earlier batches: wiki.priston.com.br HTTP 403; itch.io blueprint unlicensed"
+      ],
+      "reason": "No item table with a stated licence covering reuse was found. Fandom wiki did not answer; no licence confirmed."
+    },
+    "knight-online": {
+      "status": "blocked, no licensed source found",
+      "tried": [
+        "kingofknight.com/about.html: copyright notice only, no licence or reuse permission (fan site, not affiliated with MGame)",
+        "nttgame.com/knight guide: HTTP 403",
+        "github.com/iKlotho/ko: HTTP 403 to WebFetch, licence not seen",
+        "earlyguides.com/knight-online/weapons: HTTP 404",
+        "WebSearch: item tables, CC BY-SA wikis, Kaggle/Zenodo datasets; nothing licensed found",
+        "Open-KO (HTTP 451) not retried; mdora7 fork not fetched because it is the same project"
+      ],
+      "reason": "Only fan-site or unlicensed sources exist. No licence covers item data."
+    }
+  },
+  "recipes_written": []
+}

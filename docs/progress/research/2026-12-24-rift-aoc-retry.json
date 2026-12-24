@@ -1,0 +1,30 @@
+{
+  "batch": "retry-rift-age-of-conan",
+  "date": "2026-12-24",
+  "note": "No recipe written. Nothing downloaded with get.ts: no source with a licence covering its numbers and a robots.txt that allows this agent. Refused or blocked hosts were not worked around. wiki.gg and Fandom were not used.",
+  "games": {
+    "rift": {
+      "status": "blocked, no usable licensed source",
+      "candidates": [
+        {"name": "Telara DB", "url": "https://www.trionworlds.com/rift/en/?p=4877", "result": "Fan spotlight only. No licence or data export found. Trion robots.txt and terms were refused in an earlier run (HTTP 403)."},
+        {"name": "Magelo RIFT database", "url": "https://rift.magelo.com/robots.txt", "result": "ClaudeBot and GPTBot are Disallow: /. Not used."},
+        {"name": "Allakhazam RIFT wiki", "url": "https://everquest.allakhazam.com/wiki/RIFT", "result": "Says content is used 'by permission under the terms of the Trion Rift FSK License', with no link to that licence. robots.txt disallows ClaudeBot, anthropic-ai and other AI agents. Not used."},
+        {"name": "Ghar Station wiki (Telara.db page)", "url": "https://thegharstation.com/gharwiki/index.php/Telara.db", "result": "Returned HTTP 409 to WebFetch. Not worked around. Its robots.txt allows crawling but has no data licence found."},
+        {"name": "Camelot Herald item database", "url": "https://camelotherald.com/node/1498", "result": "Redirects to darkageofcamelot.com. It is a Dark Age of Camelot database, not RIFT. Not used."},
+        {"name": "rifthead.com", "url": "https://rifthead.com/robots.txt", "result": "TLS error (self-signed certificate). Not used."},
+        {"name": "Project Telara Loot and nkItemLib (CurseForge)", "url": "https://www.curseforge.com/rift/addons/projecttelaraloot", "result": "In-game addon data, no licence shown, no export. Not used."}
+      ],
+      "next_step": "Owner decision: a permission request to Trion Worlds or to Telara DB, or a RIFT data project that states a licence."
+    },
+    "age-of-conan": {
+      "status": "blocked, no usable licensed source",
+      "candidates": [
+        {"name": "Age of Conan search (WebSearch, two queries)", "result": "No item database or GitHub repository for Age of Conan: Unchained found. Results were Conan Exiles or other games."},
+        {"name": "Gamerguides", "url": "https://www.gamerguides.com/robots.txt", "result": "ClaudeBot and GPTBot are Disallow: /. Its database covers Conan Exiles, a different game. Not used."},
+        {"name": "Camelot Herald", "url": "https://camelotherald.com/node/1498", "result": "Dark Age of Camelot data, not Age of Conan. Not used."},
+        {"name": "Age of Conan Wiki (aoc.fandom.com)", "result": "Fandom robots.txt refused in an earlier run. Not used."}
+      ],
+      "next_step": "Owner decision on the aoc.fandom.com wiki. Otherwise no source."
+    }
+  }
+}

@@ -1,0 +1,42 @@
+{
+  "batch": "retry-blue-protocol-pso2",
+  "date": "2026-12-24",
+  "status": "no usable source for blue-protocol or phantasy-star-online-2; no recipes written; no downloads with get.ts",
+  "allowlist_note": "scripts/ingest/http.ts ALLOWED_HOSTS only holds raw.githubusercontent.com, api.github.com and a few wikis. Any other host needs the main session to approve it first, so no new host was added or fetched through get.ts.",
+  "robots_and_access": {
+    "arks-visiphone.com/robots.txt": "User-agent * allows all; Content-Signal search=yes, ai-train=no, use=reference. Homepage fetch returned unrelated content ('DOOM'), so the site could not be verified. No licence or terms page was found.",
+    "wikiwiki.jp/robots.txt": "Disallows only query strings and '::' paths; /pso2ngs is not blocked.",
+    "wikiwiki.jp/pso2ngs/ and wikiwiki.jp/guide/terms": "HTTP 403 to WebFetch. Not worked around. Licence not read.",
+    "segaretro.org/Sega_Retro:Copyrights": "Anubis access-denied page. Not worked around.",
+    "phantasystar.fandom.com": "robots.txt HTTP 403 (from the earlier batch b11-b). Not retried."
+  },
+  "games": {
+    "phantasy-star-online-2": {
+      "verdict": "no usable source",
+      "tried": [
+        "GitHub search for PSO2 weapon or item JSON and CSV under MIT, CC0 or CC BY: nothing usable. PhotonBlue (Unlicense) is a reader for SEGA game files and holds no data table. PSO2DamageDump is archived and is a logging tool.",
+        "Almar's Guides and pscave.com weapon lists: cover the original PSO on Dreamcast and GameCube, not PSO2, and show no licence.",
+        "v2wiki.ragol.org: covers PSO Ver. 2 (2000), not PSO2, and no licence was seen.",
+        "Google Sheets item lists: not a licensed data file and no export licence was shown.",
+        "SEGA EULA: personal-use client licence, not a data licence."
+      ],
+      "blocked_hosts": ["wikiwiki.jp (403)", "segaretro.org (Anubis)", "phantasystar.fandom.com (403 earlier)"],
+      "recipe": null
+    },
+    "blue-protocol": {
+      "verdict": "no usable source",
+      "tried": [
+        "GitHub and web search for Blue Protocol or Star Resonance datamine or JSON data: none found.",
+        "rushkii/StarResonanceMetadata: a tool that extracts metadata from memory dumps of the game, with no data file and no stated data licence. Not used.",
+        "blueprotocol.gameslantern.com/weapons: a work-in-progress page that lists 5 weapon types and no numbers. No licence seen.",
+        "bapharia.pages.dev guides: prose guides with no licence seen. Not used.",
+        "Official site (blueprotocol.com): no data export or licence for item data."
+      ],
+      "recipe": null
+    }
+  },
+  "next_steps": [
+    "Main session: decide whether to approve wikiwiki.jp (PSO2NGS wiki) after reading its terms, since its robots.txt allows /pso2ngs. A licence that allows reuse of tables would be needed first.",
+    "Main session: check arks-visiphone.com terms once the homepage loads normally."
+  ]
+}

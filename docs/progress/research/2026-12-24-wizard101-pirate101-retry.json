@@ -1,0 +1,34 @@
+{
+  "date": "2026-12-24",
+  "note": "Bash was denied in this session, so get.ts and try.ts could not run. No recipe was written for either game, because none could be tested.",
+  "games": {
+    "wizard101": {
+      "state": "Researching",
+      "recipe": null,
+      "reason": "No source found with item or spell numbers under a licence that covers reuse. Wizard101 Central (wiki) is excluded by its robots.txt, as instructed, and was not read.",
+      "tried": [
+        "WebSearch for Wizard101 JSON/CSV exports: no official or licensed dataset found.",
+        "github.com/R-unic/WizWikiAPI: wiki-derived API (rejected earlier). GitHub HTML returned HTTP 403 to WebFetch, so its licence could not be read.",
+        "github.com/w101archives/w101archives (datamining guide site w101archives.github.io): guide only, no data tables, no licence stated on the site. Repository page returned HTTP 403 to WebFetch.",
+        "github.com/latelylk/On-Wiz and github.com/cedws/wizlib: reverse-engineering notes and a Go library; no item or spell tables seen in search snippets. Not fetched.",
+        "wizard101.com terms, fan-site and legal pages: redirect to play.wizard101.com or a 404, so the licence was not read. The sister site pirate101.com states All Rights Reserved and personal-use-only terms, which suggests the same limit, but this is not verified for Wizard101.",
+        "101universe.fandom.com: refused earlier, not retried."
+      ],
+      "next": "Needs a licence statement from KingsIsle for reuse of game data, or a dataset under an open licence. A datamine (WAD extraction) would be a gray area and is not a licensed source."
+    },
+    "pirate101": {
+      "state": "Researching",
+      "recipe": null,
+      "reason": "Official site terms forbid reuse. The official Player's Guide has ship stats, but the page has no HTML tables and its terms allow personal use only.",
+      "tried": [
+        "https://www.pirate101.com/free_game/players_guide/pirate_ships/stats: footer reads '© 2026 KingsIsle Entertainment, Inc. All Rights Reserved.' No HTML tables on the page.",
+        "https://www.pirate101.com/free_game/terms_of_use: 'You are authorized only to use the content on the Site for personal use'; copying or modifying needs prior written consent; no commercial reuse. This is not a licence that covers reuse.",
+        "https://www.pirate101.com/free_game/fan_sites/: describes fan sites and a Fan Site Kit; no reuse permission for game data stated.",
+        "robots.txt: Allow: / for all agents, no AI-specific block (read for this check only).",
+        "WebSearch for Pirate101 datamines and item data repositories: none found.",
+        "101universe.fandom.com/wiki/Pirate101: refused earlier, not retried."
+      ],
+      "next": "Needs written permission from KingsIsle (Pirate101 terms require prior written consent for copying) or a dataset under an open licence."
+    }
+  }
+}

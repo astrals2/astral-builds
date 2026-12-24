@@ -1,0 +1,52 @@
+{
+  "batch": "retry-vindictus-toram",
+  "date": "2026-12-24",
+  "status": "no usable source for either game; no recipes written",
+  "robots_note": "scripts/expansion/get.ts only fetches hosts on ALLOWED_HOSTS (scripts/ingest/http.ts). Neither vindictus.fandom.com nor any Toram host is on it. get.ts failed with DNS ENOTFOUND for vindictus.fandom.com in this sandbox, and WebFetch on vindictus.fandom.com/robots.txt returned HTTP 403, so robots.txt could not be read.",
+  "games": {
+    "vindictus": {
+      "verdict": "blocked: no reachable licensed table",
+      "candidates": [
+        {
+          "name": "Vindictus Wiki (Fandom)",
+          "url": "https://vindictus.fandom.com/wiki/Vindictus_Wiki",
+          "problem": "Weapon pages list Attack values, which fits the format, but robots.txt could not be read (403 from the tool) and the host is not on the ingestion allowlist. Fandom terms were not readable either (HTTP 402 from the tool), so the licence is unconfirmed. Needs the main session to check robots and terms and add the host."
+        },
+        {
+          "name": "Fextralife Vindictus Defying Fate wiki",
+          "url": "https://vindictusdefyingfate.wiki.fextralife.com/Weapons",
+          "problem": "Covers the spin-off Defying Fate, not the original game; no licence statement seen."
+        },
+        {
+          "name": "Nexon official site",
+          "url": "https://vindictus.nexon.net/",
+          "problem": "No item or weapon database found on the page returned."
+        }
+      ],
+      "rejected": [
+        {"name": "Nexon datamine repositories", "problem": "Nexon DMCA notice (2019) against Vindictus datamines, see docs/progress/research/b10-a.json."}
+      ]
+    },
+    "toram-online": {
+      "verdict": "no usable licensed source",
+      "candidates": [
+        {
+          "name": "Official site toram.jp",
+          "url": "https://toram.jp/outline/rule/",
+          "problem": "Terms Art. 7(2) and 7(4) forbid reproduction and use beyond private use; Art. 14(1)(a) forbids analysis through disassembly or other methods. Fan kit page (https://toram.jp/fankit/) allows only personal-device use and bans commercial use. No reuse licence. Excluded."
+        },
+        {
+          "name": "Toram Online Wiki (wikiwiki.jp/trm)",
+          "url": "https://wikiwiki.jp/trm/",
+          "problem": "Footer carries an Asobimo 'All rights reserved' copyright notice, no CC licence; the wiki has stopped updating. Excluded."
+        },
+        {
+          "name": "Coryn Club",
+          "url": "https://coryn.club/",
+          "problem": "Item database (about 8,000 items), but no licence stated; previously recorded. Excluded until the site grants permission."
+        }
+      ],
+      "searched": "Toram wiki, weapon ATK table, CC BY-SA and Japanese-language searches. No other Toram equipment table with a licence found."
+    }
+  }
+}
