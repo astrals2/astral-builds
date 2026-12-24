@@ -1,0 +1,16 @@
+{
+  "slug": "tower-heroes",
+  "state": "Researching",
+  "recipe": null,
+  "tried": [
+    "Web search for unit stats: tier lists and opinion articles only (no stat sheets). The Tower Heroes fan wiki (fandom) is excluded by policy.",
+    "GitHub repository searches (api.github.com via get.ts): results are macros, auto-farm scripts and script hubs. No data repository found. A search with an MIT filter returned nothing.",
+    "namu.moe Tower Heroes unit page (Korean fan wiki): usable candidate. robots.txt allows all (read with WebFetch). Footer licence: CC BY-NC-SA 2.0 Korea (creativecommons.org/licenses/by-nc-sa/2.0/kr/), which covers non-commercial reuse with share-alike and attribution. Unit tables exist with headings such as 피해량 (damage), 공격 속도 (attack speed), 사정거리 (range), 쿨타임 (cooldown). Blocker: get.ts cannot resolve namu.moe in this environment (ENOTFOUND), so no file was downloaded and no recipe was written."
+  ],
+  "blockers": [
+    "get.ts cannot reach namu.moe from this environment (DNS failure), so the html format could not be tested with try.ts.",
+    "namu.moe is not on ALLOWED_HOSTS; the main session would need to add it after checking the licence and robots.txt.",
+    "Its tables are per unit under many section headings, so a page format or a per-section html recipe would be needed. The licence is share-alike (NC-SA); the recipe would keep only names and numbers, with attribution."
+  ],
+  "next": "Retry get.ts for https://namu.moe/w/Tower%20Heroes/Tower from a host with DNS access. If it works, write a recipe with format html per unit section, and record the CC BY-NC-SA 2.0 KR licence in source.licence."
+}

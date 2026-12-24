@@ -1,0 +1,16 @@
+{
+  "slug": "universal-tower-defense",
+  "state": "Researching",
+  "recipe": null,
+  "tried": [
+    "Web search for a GitHub repository or data file with UTD unit stats: nothing usable.",
+    "GitHub repository search (api.github.com via get.ts): 3 results, all scripts or macros, or a template-based guide site.",
+    "github.com/kiraplane/universaltowerdefense-z: its LICENSE is the MkSaaS Personal/Team licence (a commercial starter-kit licence for code, not a data licence). Its README says the site is for Universal Tower Defense Z, a different game. Rejected.",
+    "utdwiki.com (fan wiki with unit stats): get.ts cannot resolve the host (ENOTFOUND), so robots.txt and terms could not be read with get.ts. WebFetch to its about page failed (proxy refused)."
+  ],
+  "blockers": [
+    "No repository with a data licence covering the unit numbers.",
+    "Only candidate fan wikis (utdwiki.com, bloxinformer.com) are not reachable by get.ts from this environment, and their terms are unverified."
+  ],
+  "next": "A main-session check of utdwiki.com robots.txt and terms. If it permits reuse of numbers and names, add the host to ALLOWED_HOSTS and use format html or page."
+}

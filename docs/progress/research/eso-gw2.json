@@ -1,0 +1,35 @@
+{
+  "games": {
+    "the-elder-scrolls-online": {
+      "state": "Researching",
+      "result": "No recipe written. No source with a licence that covers game data.",
+      "checked": [
+        "UESP ESO data (esodata.uesp.net): wiki text is CC BY-SA, but the UESP log viewer states that game-extracted data is owned by ZeniMax Online Studios (https://en.uesp.net/wiki/UESPWiki:Copyrights, found via search). Not covered.",
+        "ESO-Hub (eso-hub.com): HTTP 403 in the previous batch; no terms page found. Not retried.",
+        "AlcastHQ terms (https://alcasthq.com/terms-of-use/): forbids republishing database entries on other sites.",
+        "ZeniMax legal terms (https://www.zenimax.com/legal_terms): brand-use rules only, no reuse grant for game data.",
+        "Bethesda ToS (https://bethesda.net/data/tos/en.html): not a data licence.",
+        "Search for an openly licensed ESO item or stat dataset: none found."
+      ],
+      "blocker": "Every game-data source either is ZeniMax property under the owner's rule or is covered by terms that forbid reuse. Written permission from ZeniMax would be needed.",
+      "new_hosts": []
+    },
+    "guild-wars-2": {
+      "state": "Blocked",
+      "result": "No recipe written. The official ArenaNet terms could not be read, so reuse cannot be confirmed.",
+      "checked": [
+        "https://www.guildwars2.com/en/legal/guild-wars-2-content-terms-of-use/ (WebFetch: proxy refused the connection)",
+        "https://help.guildwars2.com/hc/en-us/articles/360013625034-Policy-Third-Party-Programs (WebFetch: proxy refused)",
+        "https://wiki.guildwars2.com/wiki/API:Terms_of_Use (WebFetch: proxy refused)",
+        "https://en-forum.guildwars2.com/topic/116282-app-development-and-copyright/ (WebFetch: proxy refused)",
+        "Search results only. Secondary copies (tosdr, Blish HUD legal page) say fan projects must be non-commercial and unofficial, and that ArenaNet can change terms. A forum post from the developers allows commercial apps, but it is older than the current terms and not verified.",
+        "https://api.guildwars2.com via scripts/expansion/get.ts: DNS lookup failed (ENOTFOUND). The host is also not in ALLOWED_HOSTS, so the ingest path would refuse it anyway."
+      ],
+      "blocker": "The owner's condition is not met: the current ArenaNet terms were not readable, so reuse of API data is unconfirmed. The API host is also unreachable from this environment and not on the allowlist.",
+      "new_hosts": [],
+      "request_for_owner": "If the owner reads the ArenaNet content terms and confirms they allow non-commercial reuse, api.guildwars2.com would need to be added to ALLOWED_HOSTS in scripts/ingest/http.ts by the main session, and the sandbox DNS must resolve it."
+    }
+  },
+  "recipes_written": [],
+  "tool_calls_used": {"the-elder-scrolls-online": 3, "guild-wars-2": 7}
+}

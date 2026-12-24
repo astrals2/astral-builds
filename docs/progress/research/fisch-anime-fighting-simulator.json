@@ -1,0 +1,75 @@
+{
+  "batch": "roblox-fisch-anime-fighting-simulator",
+  "date": "2026-12-24",
+  "branch": "feat/all-games",
+  "games": [
+    {
+      "slug": "fisch",
+      "name": "Fisch",
+      "verdict": "blocked",
+      "usable_sources": [],
+      "checked": [
+        {
+          "source": "GitHub repository search (api.github.com, via get.ts): 'fisch roblox rods', 'fisch roblox data license:mit', 'fisch fish json data', 'fisch rods license:cc-by-sa-4.0', 'roblox fishing game data license:cc0-1.0'",
+          "licence": "Only 14 repositories matched the first query. Licence field: null on 11 (scripts, macros, trackers); GPL-3.0 on one macro; MIT on one macOS macro. Later queries with a licence filter returned nothing.",
+          "content": "Macros, scripts, mods and rod trackers. No data file with numbers under an open licence.",
+          "decision": "Not used. Null licence means no reuse rights; GPL and MIT cover macro code, not the game's rod numbers."
+        },
+        {
+          "source": "toctizTgt/fisch-rod-index-2026, fisch-all-rods-showcase, fisch-wish-atlas, fisch-field-journal (GitHub)",
+          "licence": "null in the search metadata. LICENSE file at raw.githubusercontent.com/toctizTgt/fisch-rod-index-2026/main/LICENSE returned 404.",
+          "content": "Not read beyond the search metadata; the repository API returned 403 from this sandbox.",
+          "decision": "Not used. No licence, so reuse is not permitted."
+        },
+        {
+          "source": "rblxguide.com/games/fisch and bloxinformer.com/wikis/fisch",
+          "licence": "Third-party claim only (rblxguide says its data comes from the Fisch Wiki under CC BY-SA). Not on ALLOWED_HOSTS; not fetched.",
+          "content": "Not read.",
+          "decision": "Not used. Host not on the ingestion allowlist; the site's own licence was not confirmed."
+        },
+        {
+          "source": "fisch.fandom.com (Fishing Rods page, Fisch Wiki)",
+          "licence": "Fandom community content. Fandom terms prohibit scraping (see arsenal-phantom-forces.json). Host does not resolve from the sandbox.",
+          "content": "Rod pages exist; search snippet showed placeholder TBA entries.",
+          "decision": "Not used. Fandom host is not reachable and its terms prohibit scraping."
+        }
+      ],
+      "reason": "No GitHub repository with a data file under a licence that covers the game's numbers. The only licence-bearing repos are macros and scripts. The official-looking wiki is on Fandom, which is unreachable and restricted.",
+      "next_try": "Ask the owner whether a host with an open licence (for example a wiki with a CC BY-SA page and robots.txt the sandbox can read) may be added to ALLOWED_HOSTS. Without that, no recipe is possible."
+    },
+    {
+      "slug": "anime-fighting-simulator",
+      "name": "Anime Fighting Simulator",
+      "verdict": "blocked",
+      "usable_sources": [],
+      "checked": [
+        {
+          "source": "GitHub repository search (api.github.com, via get.ts): 'anime fighting simulator roblox', 'anime fighting simulator data license:mit', 'anime fighting simulator json stats'",
+          "licence": "Of 13 matches, licence null on about half; GPL-3.0 on scripts; 'Other' (NOASSERTION) on hubs; CC0-1.0 on a codes list; MIT on a calculator.",
+          "content": "Scripts, macros and a codes list. The codes list is CC0 but holds redeem codes, not stats.",
+          "decision": "Not used for the numbers."
+        },
+        {
+          "source": "github.com/cdg-hue/Anime-Fighting-Simulator-calculator (MIT, README and LICENSE read via raw.githubusercontent.com)",
+          "licence": "MIT License, Copyright 2024 Anime Fighting Simulator Tools Contributors. The README says the data is in game-data/*.json (stats, classes, champions, specials, bosses, codes), maintained by hand.",
+          "content": "Its own README describes it as Anime Fighting Simulator X (AFSX, Roblox game 11545598432), an unofficial tool for a different game. The data files were not downloaded (repository API returned 403; raw paths not guessed).",
+          "decision": "Not used for the 'anime-fighting-simulator' slug. The repository describes a different game (AFSX), so its numbers cannot be attributed to this game without a mapping that the sources do not give. It may suit a separate AFSX entry if the owner adds one."
+        },
+        {
+          "source": "anime-fighting-simulator-1xc.pages.dev (stats and fruits pages)",
+          "licence": "None stated. Mirror-style domain, not on ALLOWED_HOSTS.",
+          "content": "Six stats named; fruit table with tier and scaling; not read.",
+          "decision": "Not used. No licence, and the host is not on the ingestion allowlist."
+        },
+        {
+          "source": "Anime Fighting Simulator wiki (Fandom) and avergames.com FAQ (Endless version)",
+          "licence": "Fandom terms prohibit scraping. avergames FAQ has no reuse licence. Endless is a separate game.",
+          "content": "Not read.",
+          "decision": "Not used."
+        }
+      ],
+      "reason": "No licensed source for this game's numbers. The one MIT repository with game data covers a different game (AFSX), and the other numeric sites have no licence or are not on the allowlist.",
+      "next_try": "Ask the owner whether to add AFSX as its own catalogue entry (its MIT game-data files could then be a recipe), or whether a licensed wiki host may be allowlisted for this game."
+    }
+  ]
+}

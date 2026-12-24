@@ -1,0 +1,55 @@
+{
+  "date": "2026-12-24",
+  "games": {
+    "heroes-battlegrounds": {
+      "state": "Researching",
+      "result": "No usable source found. No recipe written.",
+      "checked": [
+        {
+          "source": "Heroes Battlegrounds Fandom wiki (heroes-battlegrounds.fandom.com)",
+          "verdict": "Fandom is not used (owner rule: does not resolve or refuses). Not fetched."
+        },
+        {
+          "source": "Heroes Battlegrounds Wiki (heroesbattleground.wiki/wiki/roster/)",
+          "url": "https://heroesbattleground.wiki/wiki/roster/",
+          "licence_or_terms": "Footer reads '© 2026 Heroes Battlegrounds Wiki. All rights reserved.' No reuse grant. Terms of Service linked but not read.",
+          "game_data_allowed": "No. Roster has no table with column headings; numbers appear only inside move text.",
+          "verdict": "Rejected: all rights reserved and no table."
+        },
+        {
+          "source": "GitHub search for Heroes Battlegrounds data",
+          "verdict": "Nothing found. Results were for other games (Heroes of the Storm, Dota 2, Deadlock)."
+        },
+        {
+          "source": "Tier-list sites (Deltia's Gaming, VideoGamer, Destructoid, Sportskeeda)",
+          "verdict": "Commercial editorial pages, no reuse terms, figures disagree. Rejected."
+        }
+      ]
+    },
+    "final-fantasy-xiv": {
+      "state": "Researching",
+      "result": "No new legitimate source. No recipe written.",
+      "checked": [
+        {
+          "source": "FFXIV community wiki (ffxiv.consolegameswiki.com) disclaimer and copyright notice",
+          "url": "https://ffxiv.consolegameswiki.com/wiki/FFXIV_Wiki:General_disclaimer",
+          "licence_or_terms": "Says the content is unofficial, not licensed under GFDL, and that Square Enix keeps rights to its content.",
+          "verdict": "Rejected: no reuse grant for game data."
+        },
+        {
+          "source": "Square Enix Materials Usage License (Lodestone)",
+          "verdict": "Covers official art, text, screenshots, videos and music only; no game data. Rejected (same as b24-1)."
+        },
+        {
+          "source": "Previously checked in b24-1",
+          "verdict": "Square Enix policy, Square Enix West policy, Garland Tools, XIVDATA, XIVAPI, EXDSchema, Novus. Not repeated."
+        }
+      ]
+    }
+  },
+  "notes": [
+    "Fandom and wiki.gg not used.",
+    "New host seen only in search results, not fetched with get.ts: heroesbattleground.wiki (WebFetch only, for terms). Not added to ALLOWED_HOSTS.",
+    "No recipe file was created, so none to delete."
+  ]
+}
