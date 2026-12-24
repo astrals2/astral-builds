@@ -3,36 +3,36 @@
   "slug": "final-fantasy-xiv",
   "name": "Final Fantasy XIV",
   "state": "Researching",
-  "reason": "No reuse grant for the data on XIVAPI, ffxiv-datamining or EXDSchema; their licences cover code. Square Enix's Materials Usage Policy never mentions game data (2026-12-22). See research/b24-1.json.",
-  "attempts": 1
+  "reason": "No reuse grant for the data on XIVAPI, ffxiv-datamining or EXDSchema; their licences cover code. Square Enix's Materials Usage Policy never mentions game data (2026-12-22). See research/b24-1.json. 2026-12-24: no new source. See research/b25-ffxiv-hbg.json.",
+  "attempts": 3
  },
  {
   "slug": "the-elder-scrolls-online",
   "name": "The Elder Scrolls Online",
   "state": "Researching",
-  "reason": "UESP text is reported as CC BY-SA 2.5 (search snippets only); its copyright page and esoapi.uesp.net answered 403, and game-extracted data belongs to ZeniMax. ESO-Hub answered 403, AlcastHQ forbids republishing (2026-12-22). See research/b24-1.json.",
-  "attempts": 1
+  "reason": "UESP text is reported as CC BY-SA 2.5 (search snippets only); its copyright page and esoapi.uesp.net answered 403, and game-extracted data belongs to ZeniMax. ESO-Hub answered 403, AlcastHQ forbids republishing (2026-12-22). See research/b24-1.json. 2026-12-24: no new source. See research/eso-gw2.json.",
+  "attempts": 3
  },
  {
   "slug": "guild-wars-2",
   "name": "Guild Wars 2",
   "state": "Researching",
-  "reason": "Official API works without a key, but ArenaNet's current terms could not be read (empty page, 403). Needs a reading of them before import. Retried 2026-12-22: official terms and wiki still 403/404. See research/b24-2.json.",
-  "attempts": 1
+  "reason": "Official API works without a key, but ArenaNet's current terms could not be read (empty page, 403). Needs a reading of them before import. Retried 2026-12-22: official terms and wiki still 403/404. See research/b24-2.json. 2026-12-24: still unreadable and api.guildwars2.com does not resolve. See research/eso-gw2.json.",
+  "attempts": 3
  },
  {
   "slug": "black-desert-online",
   "name": "Black Desert Online",
   "state": "Researching",
-  "reason": "BDO-REST-API (MIT) covers code only and bdo-data-extractor has no data licence. Pearl Abyss terms bar distributing game data. See research/b24-2.json.",
-  "attempts": 1
+  "reason": "BDO-REST-API (MIT) covers code only and bdo-data-extractor has no data licence. Pearl Abyss terms bar distributing game data. See research/b24-2.json. 2026-12-24: no written permission or other source found.",
+  "attempts": 3
  },
  {
   "slug": "lost-ark",
   "name": "Lost Ark",
   "state": "Researching",
-  "reason": "Official developer API exists (developer-lostark.game.onstove.com), but its terms page was not read and it needs a key. Engraving simulators found have no licence. Read 2026-12-22: the API agreement forbids storing data and passing it on. See research/b24-3.json.",
-  "attempts": 1
+  "reason": "Official developer API exists (developer-lostark.game.onstove.com), but its terms page was not read and it needs a key. Engraving simulators found have no licence. Read 2026-12-22: the API agreement forbids storing data and passing it on. See research/b24-3.json. 2026-12-24: no other licensed source; Fextralife blocks AI agents.",
+  "attempts": 3
  },
  {
   "slug": "albion-online",
@@ -80,8 +80,8 @@
   "slug": "eve-online",
   "name": "EVE Online",
   "state": "Source verified",
-  "reason": "EVE SDE, non-commercial use. Needs developers.eveonline.com on the allowlist and a ship fitting model (slots, CPU, powergrid).",
-  "attempts": 1
+  "reason": "EVE SDE, non-commercial use. Needs developers.eveonline.com on the allowlist and a ship fitting model (slots, CPU, powergrid). 2026-12-24: the proxy refused developers.eveonline.com, so neither the licence nor the data could be read.",
+  "attempts": 3
  },
  {
   "slug": "blade-soul",
@@ -2174,8 +2174,8 @@
   "slug": "magic-the-gathering-arena",
   "name": "Magic: The Gathering Arena",
   "state": "Source verified",
-  "reason": "Scryfall API (terms allow reuse). Needs api.scryfall.com on the allowlist and a way to group decks that the data itself supports; cards have no archetype field.",
-  "attempts": 1
+  "reason": "Scryfall API (terms allow reuse). Needs api.scryfall.com on the allowlist and a way to group decks that the data itself supports; cards have no archetype field. 2026-12-24: the proxy refused mtgjson.com, a possible source of official deck lists.",
+  "attempts": 3
  },
  {
   "slug": "shadowverse",
@@ -2857,218 +2857,231 @@
   "name": "Dota Underlords",
   "state": "Researching",
   "reason": "Fandom does not resolve from the sandbox; odota/underlordsconstants (MIT) does not version its data; theikkila/dota_underlords_graphql has no licence; baltazarparra/underlords-data is GPL-3.0 and was not used.",
-  "attempts": 1
+  "attempts": 2
  },
  {
   "slug": "teamfight-tactics",
   "name": "Teamfight Tactics",
   "state": "Researching",
   "reason": "Data Dragon and CommunityDragon do not resolve. ngocleek/tft-assets (MIT, set 7 only) does not clearly cover Riot data: owner decision.",
-  "attempts": 1
+  "attempts": 2
  },
  {
   "slug": "vainglory",
   "name": "Vainglory",
   "state": "Researching",
   "reason": "vainglorygame.com and Fandom do not resolve; no openly licensed hero tables found.",
-  "attempts": 1
+  "attempts": 2
  },
  {
   "slug": "paladins",
   "name": "Paladins",
   "state": "Researching",
   "reason": "Fandom does not resolve from the sandbox; no openly licensed champion dataset found.",
-  "attempts": 1
+  "attempts": 2
  },
  {
   "slug": "eternal-return",
   "name": "Eternal Return",
   "state": "Researching",
   "reason": "Nimble Neuron IP policy forbids copying or storing its content and API data (support.playeternalreturn.com, article 14113869294873).",
-  "attempts": 1
+  "attempts": 2
  },
  {
   "slug": "pet-simulator-99",
   "name": "Pet Simulator 99",
   "state": "Researching",
   "reason": "BIG Games terms (db.biggames.io/legal/terms, seen only as a search snippet) bar bulk extraction outside the Player API and grant no reuse; Fandom does not resolve.",
-  "attempts": 1
+  "attempts": 2
  },
  {
   "slug": "pet-simulator-x",
   "name": "Pet Simulator X",
   "state": "Researching",
   "reason": "Fandom does not resolve from the sandbox; no licensed data file found.",
-  "attempts": 1
+  "attempts": 2
  },
  {
   "slug": "adopt-me",
   "name": "Adopt Me!",
   "state": "Researching",
   "reason": "Fandom does not resolve; what is published is rarity and trade value, not stats that form a build.",
-  "attempts": 1
+  "attempts": 2
  },
  {
   "slug": "arsenal",
   "name": "Arsenal",
   "state": "Researching",
   "reason": "Fandom does not resolve; guides carry no licence and no numbers.",
-  "attempts": 1
+  "attempts": 2
  },
  {
   "slug": "phantom-forces",
   "name": "Phantom Forces",
   "state": "Researching",
   "reason": "Fandom does not resolve; the weapon-number gist (DET171) and the community spreadsheet have no visible licence.",
-  "attempts": 1
+  "attempts": 2
  },
  {
   "slug": "bedwars",
   "name": "Bedwars",
   "state": "Researching",
   "reason": "bloxodes.com does not resolve and its licence is unread; no kit data file found.",
-  "attempts": 1
+  "attempts": 2
  },
  {
   "slug": "murder-mystery-2",
   "name": "Murder Mystery 2",
   "state": "Researching",
   "reason": "Fandom does not resolve; only prices and rarity found, and roles are random, so there is no build to form.",
-  "attempts": 1
+  "attempts": 2
  },
  {
   "slug": "dungeon-quest",
   "name": "Dungeon Quest",
   "state": "Researching",
   "reason": "bloxodes.com states no licence and was unreachable; guides are all rights reserved.",
-  "attempts": 1
+  "attempts": 2
  },
  {
   "slug": "anime-adventures",
   "name": "Anime Adventures",
   "state": "Researching",
   "reason": "Fandom does not resolve; the GitHub repositories found have no licence.",
-  "attempts": 1
+  "attempts": 2
  },
  {
   "slug": "all-star-tower-defense",
   "name": "All Star Tower Defense",
   "state": "Researching",
   "reason": "Fandom does not resolve; Paisty/ASTD-UIAS (MIT) holds only wiki URLs, no numbers.",
-  "attempts": 1
+  "attempts": 2
  },
  {
   "slug": "the-strongest-battlegrounds",
   "name": "The Strongest Battlegrounds",
   "state": "Researching",
   "reason": "Fandom does not resolve; no licensed data file found.",
-  "attempts": 1
+  "attempts": 2
  },
  {
   "slug": "jujutsu-shenanigans",
   "name": "Jujutsu Shenanigans",
   "state": "Researching",
   "reason": "Fandom does not resolve; FormunaGit/libjjs (MIT) is code, not game numbers.",
-  "attempts": 1
+  "attempts": 2
  },
  {
   "slug": "a-universal-time",
   "name": "A Universal Time",
   "state": "Researching",
   "reason": "MilkFrame/MilkBox has no licence file; no wiki or other data found.",
-  "attempts": 1
+  "attempts": 2
  },
  {
   "slug": "mad-city",
   "name": "Mad City",
   "state": "Researching",
   "reason": "Fandom does not resolve; only an unlicensed third-party guide found.",
-  "attempts": 1
+  "attempts": 2
  },
  {
   "slug": "tower-defense-simulator",
   "name": "Tower Defense Simulator",
   "state": "Researching",
   "reason": "Fandom does not resolve; only unlicensed articles found.",
-  "attempts": 1
+  "attempts": 2
  },
  {
   "slug": "king-legacy",
   "name": "King Legacy",
-  "state": "Pending",
-  "reason": "No source checked yet."
+  "state": "Researching",
+  "reason": "GitHub has only scripts and macros; Fandom unusable; bloxodes.com does not resolve (2026-12-24).",
+  "attempts": 2
  },
  {
   "slug": "bee-swarm-simulator",
   "name": "Bee Swarm Simulator",
-  "state": "Pending",
-  "reason": "No source checked yet."
+  "state": "Researching",
+  "reason": "GitHub has macros (licences cover code); wiki is on Fandom; GitHub tree and code search answered 403 (2026-12-24).",
+  "attempts": 2
  },
  {
   "slug": "fisch",
   "name": "Fisch",
-  "state": "Pending",
-  "reason": "No source checked yet."
+  "state": "Researching",
+  "reason": "GitHub has macros and trackers only; wiki is on Fandom. See research/fisch-anime-fighting-simulator.json.",
+  "attempts": 2
  },
  {
   "slug": "anime-fighting-simulator",
   "name": "Anime Fighting Simulator",
-  "state": "Pending",
-  "reason": "No source checked yet."
+  "state": "Researching",
+  "reason": "The only MIT data found is for Anime Fighting Simulator X, a different game. See research/fisch-anime-fighting-simulator.json.",
+  "attempts": 2
  },
  {
   "slug": "anime-defenders",
   "name": "Anime Defenders",
-  "state": "Pending",
-  "reason": "No source checked yet."
+  "state": "Researching",
+  "reason": "Only unlicensed guides and cheat scripts found (2026-12-24).",
+  "attempts": 2
  },
  {
   "slug": "ro-ghoul",
   "name": "Ro-Ghoul",
-  "state": "Pending",
-  "reason": "No source checked yet."
+  "state": "Researching",
+  "reason": "Only the Fandom wiki has tables; no licensed data elsewhere (2026-12-24).",
+  "attempts": 2
  },
  {
   "slug": "project-slayers",
   "name": "Project Slayers",
-  "state": "Pending",
-  "reason": "No source checked yet."
+  "state": "Researching",
+  "reason": "Only unlicensed guides and an exploit script found (2026-12-24).",
+  "attempts": 2
  },
  {
   "slug": "combat-warriors",
   "name": "Combat Warriors",
-  "state": "Pending",
-  "reason": "No source checked yet."
+  "state": "Researching",
+  "reason": "Only unlicensed tier lists and cheat scripts found (2026-12-24).",
+  "attempts": 2
  },
  {
   "slug": "rogue-lineage",
   "name": "Rogue Lineage",
-  "state": "Pending",
-  "reason": "No source checked yet."
+  "state": "Researching",
+  "reason": "roguelineage.wiki terms restrict scraping; roguelineage-wiki.wiki has no tables; NamuWiki answered 403 (2026-12-24).",
+  "attempts": 2
  },
  {
   "slug": "rivals",
   "name": "Rivals",
-  "state": "Pending",
-  "reason": "No source checked yet."
+  "state": "Researching",
+  "reason": "rivalwiki.com forbids scraping; the Miraheze wiki answered 403; Fandom unusable (2026-12-24).",
+  "attempts": 2
  },
  {
   "slug": "universal-tower-defense",
   "name": "Universal Tower Defense",
-  "state": "Pending",
-  "reason": "No source checked yet."
+  "state": "Researching",
+  "reason": "No licensed data; utdwiki.com does not resolve. See research/universal-tower-defense.json.",
+  "attempts": 2
  },
  {
   "slug": "heroes-battlegrounds",
   "name": "Heroes Battlegrounds",
-  "state": "Pending",
-  "reason": "No source checked yet."
+  "state": "Researching",
+  "reason": "The one non-Fandom wiki says all rights reserved and has no tables. See research/b25-ffxiv-hbg.json.",
+  "attempts": 2
  },
  {
   "slug": "tower-heroes",
   "name": "Tower Heroes",
-  "state": "Pending",
-  "reason": "No source checked yet."
+  "state": "Researching",
+  "reason": "namu.moe/w/Tower%20Heroes/Tower is CC BY-NC-SA 2.0 KR and robots.txt allows it, but the host does not resolve for get.ts. Retry. See research/tower-heroes.json.",
+  "attempts": 2
  },
  {
   "slug": "deadcells",
