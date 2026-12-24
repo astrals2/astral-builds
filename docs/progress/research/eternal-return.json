@@ -1,0 +1,12 @@
+{
+  "slug": "eternal-return",
+  "result": "No recipe written. No usable source found.",
+  "checked": [
+    {"what": "Fandom wiki eternalreturn.fandom.com (Weapon, Statistics, Character pages)", "outcome": "Text only; no licence statement seen in search results; direct fetch and robots.txt refused by proxy. Fandom refuses automated access (see queue notes for other games)."},
+    {"what": "risonakamo/er-builds on GitHub", "outcome": "HTTP 403 on fetch; host not on allowlist; licence unknown."},
+    {"what": "Nimble Neuron IP Usage Policy and Open API terms (support.playeternalreturn.com)", "outcome": "All content and API data belongs to the company; copying, downloading or storing content is a violation. No reuse grant for game data."},
+    {"what": "npm/GitHub API wrappers (er-api MIT, erbs-client, erbs-wiki-api)", "outcome": "Code licences only; no data file with licence and numbers found."},
+    {"what": "Overwolf game events API", "outcome": "Live match events, not a stat table."}
+  ],
+  "next_step": "Owner decision on whether Nimble Neuron terms permit reuse of game numbers, or a licensed wiki with HTML tables and an allowed robots.txt."
+}

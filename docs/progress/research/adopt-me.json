@@ -1,0 +1,7 @@
+{
+  "slug": "adopt-me",
+  "state": "Researching",
+  "reason": "No usable source reachable. The source page is https://adoptme.fandom.com/wiki/Pets (pet table grouped by rarity, plus Robux pet tables). Downloads with get.ts fail: getaddrinfo ENOTFOUND for adoptme.fandom.com, and the WebFetch proxy refused the connection. Licence not verified: the only licence text found is the Adopt Me! Wiki help page, which says CC-BY-SA, but that does not confirm the pet tables. Commercial guide sites (eldorado.gg, gameboost.com) disagree on the pet count and have no licence, so they are not used. Even with the page, the numbers are rarity and value, not combat or build stats, so a build would be a pet choice without a stat sum. A GitHub search found no MIT or CC0 Adopt Me dataset.",
+  "tried": ["get.ts adoptme.fandom.com/wiki/Pets (fetch failed, DNS)", "WebFetch adoptme.fandom.com (proxy refused)", "WebSearch for GitHub or open datasets (none)"],
+  "hosts_new": []
+}

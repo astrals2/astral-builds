@@ -1,0 +1,28 @@
+{
+  "slug": "all-star-tower-defense",
+  "name": "All Star Tower Defense",
+  "state": "Researching",
+  "recipe": null,
+  "tried": [
+    {
+      "what": "Web search for unit stats data, CSV or GitHub",
+      "result": "Found ASTD-UIAS (github.com/Paisty/ASTD-UIAS). Its code is MIT, but the MIT licence covers code only. Its unitList.txt holds only URLs of allstartd.fandom.com unit pages, and its README says the data is scraped from that wiki. The repository holds no numbers, so nothing to ingest from it."
+    },
+    {
+      "what": "Fandom wiki allstartd.fandom.com (robots.txt and unit pages)",
+      "result": "DNS lookup fails from the sandbox (ENOTFOUND). Host is not on ALLOWED_HOSTS. Robots.txt and the wiki licence were not checked, because the page could not be read. Fandom wikis are commonly CC BY-SA, but that is not verified here."
+    },
+    {
+      "what": "GitHub repository search for All Star Tower Defense",
+      "result": "Results are Roblox script hubs and exploit scripts (no licence, no data). Not used."
+    },
+    {
+      "what": "Tier list sites (ProGameGuides, Sportskeeda, Destructoid and others)",
+      "result": "Opinion articles, not data files. Not used as a numeric source."
+    }
+  ],
+  "blocker": "The only source of unit numbers is the Fandom wiki allstartd.fandom.com. The sandbox cannot resolve it and it is not on the allowlist. The wiki licence and robots.txt still need checking by the session owner before the host is added. The ASTD-UIAS MIT licence does not cover the wiki data.",
+  "new_hosts": [],
+  "licence_checked": null,
+  "licence_candidates": ["https://github.com/Paisty/ASTD-UIAS/blob/main/LICENSE.md (code only)"]
+}

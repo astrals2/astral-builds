@@ -2250,5 +2250,105 @@
   "state": "Researching",
   "reason": "No licensed item data; wikis and the official site could not be reached.",
   "attempts": 2
+ },
+ "dota-underlords": {
+  "state": "Researching",
+  "reason": "Fandom does not resolve from the sandbox; odota/underlordsconstants (MIT) does not version its data; theikkila/dota_underlords_graphql has no licence; baltazarparra/underlords-data is GPL-3.0 and was not used.",
+  "attempts": 2
+ },
+ "teamfight-tactics": {
+  "state": "Researching",
+  "reason": "Data Dragon and CommunityDragon do not resolve. ngocleek/tft-assets (MIT, set 7 only) does not clearly cover Riot data: owner decision.",
+  "attempts": 2
+ },
+ "vainglory": {
+  "state": "Researching",
+  "reason": "vainglorygame.com and Fandom do not resolve; no openly licensed hero tables found.",
+  "attempts": 2
+ },
+ "paladins": {
+  "state": "Researching",
+  "reason": "Fandom does not resolve from the sandbox; no openly licensed champion dataset found.",
+  "attempts": 2
+ },
+ "eternal-return": {
+  "state": "Researching",
+  "reason": "Nimble Neuron IP policy forbids copying or storing its content and API data (support.playeternalreturn.com, article 14113869294873).",
+  "attempts": 2
+ },
+ "pet-simulator-99": {
+  "state": "Researching",
+  "reason": "BIG Games terms (db.biggames.io/legal/terms, seen only as a search snippet) bar bulk extraction outside the Player API and grant no reuse; Fandom does not resolve.",
+  "attempts": 2
+ },
+ "pet-simulator-x": {
+  "state": "Researching",
+  "reason": "Fandom does not resolve from the sandbox; no licensed data file found.",
+  "attempts": 2
+ },
+ "adopt-me": {
+  "state": "Researching",
+  "reason": "Fandom does not resolve; what is published is rarity and trade value, not stats that form a build.",
+  "attempts": 2
+ },
+ "arsenal": {
+  "state": "Researching",
+  "reason": "Fandom does not resolve; guides carry no licence and no numbers.",
+  "attempts": 2
+ },
+ "phantom-forces": {
+  "state": "Researching",
+  "reason": "Fandom does not resolve; the weapon-number gist (DET171) and the community spreadsheet have no visible licence.",
+  "attempts": 2
+ },
+ "bedwars": {
+  "state": "Researching",
+  "reason": "bloxodes.com does not resolve and its licence is unread; no kit data file found.",
+  "attempts": 2
+ },
+ "murder-mystery-2": {
+  "state": "Researching",
+  "reason": "Fandom does not resolve; only prices and rarity found, and roles are random, so there is no build to form.",
+  "attempts": 2
+ },
+ "dungeon-quest": {
+  "state": "Researching",
+  "reason": "bloxodes.com states no licence and was unreachable; guides are all rights reserved.",
+  "attempts": 2
+ },
+ "anime-adventures": {
+  "state": "Researching",
+  "reason": "Fandom does not resolve; the GitHub repositories found have no licence.",
+  "attempts": 2
+ },
+ "all-star-tower-defense": {
+  "state": "Researching",
+  "reason": "Fandom does not resolve; Paisty/ASTD-UIAS (MIT) holds only wiki URLs, no numbers.",
+  "attempts": 2
+ },
+ "the-strongest-battlegrounds": {
+  "state": "Researching",
+  "reason": "Fandom does not resolve; no licensed data file found.",
+  "attempts": 2
+ },
+ "jujutsu-shenanigans": {
+  "state": "Researching",
+  "reason": "Fandom does not resolve; FormunaGit/libjjs (MIT) is code, not game numbers.",
+  "attempts": 2
+ },
+ "a-universal-time": {
+  "state": "Researching",
+  "reason": "MilkFrame/MilkBox has no licence file; no wiki or other data found.",
+  "attempts": 2
+ },
+ "mad-city": {
+  "state": "Researching",
+  "reason": "Fandom does not resolve; only an unlicensed third-party guide found.",
+  "attempts": 2
+ },
+ "tower-defense-simulator": {
+  "state": "Researching",
+  "reason": "Fandom does not resolve; only unlicensed articles found.",
+  "attempts": 2
  }
 }

@@ -1,0 +1,7 @@
+{
+  "slug": "murder-mystery-2",
+  "state": "Researching",
+  "reason": "No usable source reachable, and no build-forming numbers found. The wiki is https://murder-mystery-2.fandom.com. Downloads with get.ts fail (fetch failed, DNS), and the WebFetch proxy refused the connection. Search found weapon shop prices, rarity tiers and a count of Godly weapons, but no damage or stat table, so there is no stat sum to build from. Roles are random in this game, which makes a build a random outcome. Guide sites (sportskeeda, progameguides, eldorado.gg, pocketgamer) are commercial with no licence, so they are not used. A GitHub search found no MIT, CC0 or CC-BY MM2 weapon dataset.",
+  "tried": ["get.ts murder-mystery-2.fandom.com/wiki/Godly_Weapons (fetch failed, DNS)", "WebFetch murder-mystery-2.fandom.com (proxy refused)", "WebSearch fandom and GitHub (no stat table, no open licence)"],
+  "hosts_new": []
+}

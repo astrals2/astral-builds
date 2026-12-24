@@ -1,0 +1,12 @@
+{
+  "slug": "dungeon-quest",
+  "result": "No recipe written. No licensed source with numbers found.",
+  "checked": [
+    {"what": "Bloxodes Dungeon Quest wiki (bloxodes.com/wiki/dungeon-quest)", "outcome": "Lists Physical and Spell values per weapon, but the site states no licence (same finding as other bloxodes pages in queue.json). Fetch refused by proxy. Not used."},
+    {"what": "Fandom or other Dungeon Quest wikis", "outcome": "None found in search results; no licence stated."},
+    {"what": "Guide sites (Gamezebo, ProGameGuides, Earnaldo, Sportskeeda, Roonby)", "outcome": "Copyrighted guides; numbers are rankings or partial, not a table with a reuse licence. Not used."},
+    {"what": "GitHub repositories", "outcome": "No Dungeon Quest data repository found; results were other games."},
+    {"what": "Official game", "outcome": "The in-game item card is the only stated source of exact stats (per bloxodes); no official data export."}
+  ],
+  "next_step": "Owner decision, or a Dungeon Quest data repository with a clear licence, or a licensed wiki with HTML tables."
+}

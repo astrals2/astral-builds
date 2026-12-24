@@ -2855,122 +2855,142 @@
  {
   "slug": "dota-underlords",
   "name": "Dota Underlords",
-  "state": "Pending",
-  "reason": "No source checked yet."
+  "state": "Researching",
+  "reason": "Fandom does not resolve from the sandbox; odota/underlordsconstants (MIT) does not version its data; theikkila/dota_underlords_graphql has no licence; baltazarparra/underlords-data is GPL-3.0 and was not used.",
+  "attempts": 1
  },
  {
   "slug": "teamfight-tactics",
   "name": "Teamfight Tactics",
-  "state": "Pending",
-  "reason": "No source checked yet."
+  "state": "Researching",
+  "reason": "Data Dragon and CommunityDragon do not resolve. ngocleek/tft-assets (MIT, set 7 only) does not clearly cover Riot data: owner decision.",
+  "attempts": 1
  },
  {
   "slug": "vainglory",
   "name": "Vainglory",
-  "state": "Pending",
-  "reason": "No source checked yet."
+  "state": "Researching",
+  "reason": "vainglorygame.com and Fandom do not resolve; no openly licensed hero tables found.",
+  "attempts": 1
  },
  {
   "slug": "paladins",
   "name": "Paladins",
-  "state": "Pending",
-  "reason": "No source checked yet."
+  "state": "Researching",
+  "reason": "Fandom does not resolve from the sandbox; no openly licensed champion dataset found.",
+  "attempts": 1
  },
  {
   "slug": "eternal-return",
   "name": "Eternal Return",
-  "state": "Pending",
-  "reason": "No source checked yet."
+  "state": "Researching",
+  "reason": "Nimble Neuron IP policy forbids copying or storing its content and API data (support.playeternalreturn.com, article 14113869294873).",
+  "attempts": 1
  },
  {
   "slug": "pet-simulator-99",
   "name": "Pet Simulator 99",
-  "state": "Pending",
-  "reason": "No source checked yet."
+  "state": "Researching",
+  "reason": "BIG Games terms (db.biggames.io/legal/terms, seen only as a search snippet) bar bulk extraction outside the Player API and grant no reuse; Fandom does not resolve.",
+  "attempts": 1
  },
  {
   "slug": "pet-simulator-x",
   "name": "Pet Simulator X",
-  "state": "Pending",
-  "reason": "No source checked yet."
+  "state": "Researching",
+  "reason": "Fandom does not resolve from the sandbox; no licensed data file found.",
+  "attempts": 1
  },
  {
   "slug": "adopt-me",
   "name": "Adopt Me!",
-  "state": "Pending",
-  "reason": "No source checked yet."
+  "state": "Researching",
+  "reason": "Fandom does not resolve; what is published is rarity and trade value, not stats that form a build.",
+  "attempts": 1
  },
  {
   "slug": "arsenal",
   "name": "Arsenal",
-  "state": "Pending",
-  "reason": "No source checked yet."
+  "state": "Researching",
+  "reason": "Fandom does not resolve; guides carry no licence and no numbers.",
+  "attempts": 1
  },
  {
   "slug": "phantom-forces",
   "name": "Phantom Forces",
-  "state": "Pending",
-  "reason": "No source checked yet."
+  "state": "Researching",
+  "reason": "Fandom does not resolve; the weapon-number gist (DET171) and the community spreadsheet have no visible licence.",
+  "attempts": 1
  },
  {
   "slug": "bedwars",
   "name": "Bedwars",
-  "state": "Pending",
-  "reason": "No source checked yet."
+  "state": "Researching",
+  "reason": "bloxodes.com does not resolve and its licence is unread; no kit data file found.",
+  "attempts": 1
  },
  {
   "slug": "murder-mystery-2",
   "name": "Murder Mystery 2",
-  "state": "Pending",
-  "reason": "No source checked yet."
+  "state": "Researching",
+  "reason": "Fandom does not resolve; only prices and rarity found, and roles are random, so there is no build to form.",
+  "attempts": 1
  },
  {
   "slug": "dungeon-quest",
   "name": "Dungeon Quest",
-  "state": "Pending",
-  "reason": "No source checked yet."
+  "state": "Researching",
+  "reason": "bloxodes.com states no licence and was unreachable; guides are all rights reserved.",
+  "attempts": 1
  },
  {
   "slug": "anime-adventures",
   "name": "Anime Adventures",
-  "state": "Pending",
-  "reason": "No source checked yet."
+  "state": "Researching",
+  "reason": "Fandom does not resolve; the GitHub repositories found have no licence.",
+  "attempts": 1
  },
  {
   "slug": "all-star-tower-defense",
   "name": "All Star Tower Defense",
-  "state": "Pending",
-  "reason": "No source checked yet."
+  "state": "Researching",
+  "reason": "Fandom does not resolve; Paisty/ASTD-UIAS (MIT) holds only wiki URLs, no numbers.",
+  "attempts": 1
  },
  {
   "slug": "the-strongest-battlegrounds",
   "name": "The Strongest Battlegrounds",
-  "state": "Pending",
-  "reason": "No source checked yet."
+  "state": "Researching",
+  "reason": "Fandom does not resolve; no licensed data file found.",
+  "attempts": 1
  },
  {
   "slug": "jujutsu-shenanigans",
   "name": "Jujutsu Shenanigans",
-  "state": "Pending",
-  "reason": "No source checked yet."
+  "state": "Researching",
+  "reason": "Fandom does not resolve; FormunaGit/libjjs (MIT) is code, not game numbers.",
+  "attempts": 1
  },
  {
   "slug": "a-universal-time",
   "name": "A Universal Time",
-  "state": "Pending",
-  "reason": "No source checked yet."
+  "state": "Researching",
+  "reason": "MilkFrame/MilkBox has no licence file; no wiki or other data found.",
+  "attempts": 1
  },
  {
   "slug": "mad-city",
   "name": "Mad City",
-  "state": "Pending",
-  "reason": "No source checked yet."
+  "state": "Researching",
+  "reason": "Fandom does not resolve; only an unlicensed third-party guide found.",
+  "attempts": 1
  },
  {
   "slug": "tower-defense-simulator",
   "name": "Tower Defense Simulator",
-  "state": "Pending",
-  "reason": "No source checked yet."
+  "state": "Researching",
+  "reason": "Fandom does not resolve; only unlicensed articles found.",
+  "attempts": 1
  },
  {
   "slug": "king-legacy",

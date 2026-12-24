@@ -1,0 +1,18 @@
+{
+  "slug": "pet-simulator-99",
+  "name": "Pet Simulator 99",
+  "state": "Blocked",
+  "recipe": null,
+  "reason": "No usable licensed source reached. The official BIG Games terms (db.biggames.io/legal/terms, reported via search snippet, page not fetchable) bar scraping, crawling or bulk extraction outside the Player API, and grant no reuse licence for game data. The ps99 public API docs (github.com/BIG-Games-LLC/ps99-public-api-docs) returned 403 to every route tried. The community wiki roblox.fandom.com is not reachable from the sandbox and its host is not on ALLOWED_HOSTS. bloxodes.com/wiki/pet-simulator-99/pets has a 2,514-item pets listing but no licence found and the host is refused by the proxy.",
+  "attempted": [
+    "get.ts pet-simulator-99.fandom.com robots.txt and pets page: DNS ENOTFOUND",
+    "get.ts raw.githubusercontent.com docs README and LICENSE: 404",
+    "get.ts api.github.com docs readme and license: 403",
+    "WebFetch db.biggames.io/legal/terms: proxy refused",
+    "WebFetch github.com docs repo: 403",
+    "WebFetch bloxodes.com pets page: proxy refused",
+    "Search: Dalk21/ps99 GitHub is an API wrapper with conflicting licence (MIT vs GPLv3), not a data set"
+  ],
+  "licence": { "status": "not found", "page": "https://db.biggames.io/legal/terms" },
+  "new_hosts_needed": ["pet-simulator-99.fandom.com or roblox.fandom.com (licence CC BY-SA expected, to verify; robots.txt not checked)", "ps99.biggamesapi.io (only if BIG Games terms permit it; not verified)"]
+}

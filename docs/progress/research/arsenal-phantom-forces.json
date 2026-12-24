@@ -1,0 +1,81 @@
+{
+  "batch": "roblox-arsenal-phantom-forces",
+  "date": "2026-12-24",
+  "branch": "feat/all-games",
+  "games": [
+    {
+      "slug": "arsenal",
+      "name": "Arsenal",
+      "verdict": "blocked",
+      "usable_sources": [],
+      "checked": [
+        {
+          "source": "Arsenal Fandom wiki (not found by search; fandom hosts)",
+          "licence": "Fandom community content is usually CC BY-SA, but Fandom terms as quoted by third-party copies prohibit robots and scraping.",
+          "content": null,
+          "decision": "Not used. Hostnames under fandom.com do not resolve from the research sandbox (ENOTFOUND for roblox-phantom-forces.fandom.com, roblox.fandom.com, www.fandom.com). Terms also prohibit scraping."
+        },
+        {
+          "source": "progameguides.com Arsenal gun guides",
+          "licence": null,
+          "content": "Qualitative pros and cons (high damage, low accuracy, fast reload). No numeric table.",
+          "decision": "Not used. No licence, and the content is not numeric."
+        },
+        {
+          "source": "GitHub or gist Arsenal weapon data",
+          "licence": null,
+          "content": null,
+          "decision": "Not found. Searches returned only other games (Valorant, Helldivers, Warframe, Rivals)."
+        },
+        {
+          "source": "supercheats.com Arsenal guide",
+          "licence": null,
+          "content": "States that skins do not change performance. No numbers.",
+          "decision": "Not used. No licence and no numeric data."
+        }
+      ],
+      "reason": "No source with numeric weapon stats and a licence that allows reuse. The community wiki is on Fandom and cannot be reached from the sandbox, and its terms prohibit scraping. Guides have no licence and no numbers.",
+      "next_try": "Find a GitHub repository with a LICENSE file that includes Arsenal weapon stats, or ask the owner whether a Fandom wiki may be used. Then add the host to ALLOWED_HOSTS after the licence and robots.txt check."
+    },
+    {
+      "slug": "phantom-forces",
+      "name": "Phantom Forces",
+      "verdict": "blocked",
+      "usable_sources": [],
+      "checked": [
+        {
+          "source": "roblox-phantom-forces.fandom.com (Phantom Forces wiki)",
+          "licence": "Fandom community content, usually CC BY-SA, but Fandom terms as quoted by third-party copies prohibit robots and scraping. robots.txt and terms were not read.",
+          "content": "Weapon pages exist; the search only showed file pages with a version banner (Current Game Version 10.1.1).",
+          "decision": "Not used. The host does not resolve from the research sandbox (ENOTFOUND), and the terms prohibit scraping."
+        },
+        {
+          "source": "gist.github.com/DET171/25079304790686bb47c5cc7c3d6f6a41 (PF Gun list in JSON)",
+          "licence": "None stated. The gist page has no licence text, and the only match for 'license' is in page navigation.",
+          "content": "A JSON gun list with damage, rate of fire and magazine fields, last active 2021.",
+          "decision": "Not used. No licence, so reuse is not permitted. It is also a 2021 copy of unknown origin, so the numbers are unverified."
+        },
+        {
+          "source": "docs.google.com community stats spreadsheet by The CEOs (Advanced Information Spreadsheet)",
+          "licence": "None seen in search results. Not fetched: the get script failed on the Google Docs URL.",
+          "content": "Weapons, attachments and ranks, as described in search results.",
+          "decision": "Not used. No licence and not reachable from the sandbox. Google Sheets is not a permitted host, and the sheet is not an HTML table."
+        },
+        {
+          "source": "progameguides.com and itemlevel.net guides",
+          "licence": null,
+          "content": "Partial numbers in prose (BFG 50 highest muzzle velocity, one pistol 68 damage within 40 studs). Old, and the game was rebalanced.",
+          "decision": "Not used. No licence and only scattered numbers, not a table."
+        },
+        {
+          "source": "imfdb.org/wiki/Phantom_Forces",
+          "licence": "Not read.",
+          "content": "Film and media appearances of firearms, not game stats.",
+          "decision": "Not used. Does not contain the needed numbers."
+        }
+      ],
+      "reason": "No licensed, reachable table of weapon numbers. The community wiki and stats sheet are the best sources but are blocked (fandom DNS) or unlicensed (sheet, gist).",
+      "next_try": "Find a GitHub repository with a LICENSE that includes Phantom Forces weapon data, or ask the owner about the Fandom wiki's terms and whether it may be added to ALLOWED_HOSTS."
+    }
+  ]
+}

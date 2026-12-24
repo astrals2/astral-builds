@@ -1,0 +1,31 @@
+{
+  "games": [
+    {
+      "slug": "dota-underlords",
+      "result": "no recipe",
+      "reason": "No source with numbers and a licence that covers them. odota/underlordsconstants (MIT) has no data in git: its build/ folder is generated and absent. theikkila/dota_underlords_graphql has a data folder but no LICENSE file. baltazarparra/underlords-data is GPL-3.0 (copyleft) and was not used. Fandom wiki (dotaunderlords.fandom.com) could not be resolved from the sandbox, and its robots.txt was not readable.",
+      "tried": [
+        "https://raw.githubusercontent.com/odota/underlordsconstants/master/LICENSE (MIT, 2022)",
+        "https://raw.githubusercontent.com/odota/underlordsconstants/master/index.js (requires build/*.json, absent)",
+        "https://api.github.com/repos/theikkila/dota_underlords_graphql/contents (no licence file)",
+        "https://api.github.com/search/repositories?q=underlords+data (repository list)",
+        "https://dotaunderlords.fandom.com/robots.txt (DNS failure)"
+      ],
+      "licence_page": null,
+      "new_hosts": []
+    },
+    {
+      "slug": "teamfight-tactics",
+      "result": "no recipe",
+      "reason": "Riot does not publish TFT static data in Data Dragon (hextechdocs and the repository README say so). The only ready file set found is ngocleek/tft-assets: MIT (Copyright 2022 Ryan Le) covers that author's files, not Riot's game data, and the repository holds only set7 (stale). Riot's developer policy asks for supported services for data ingestion. Owner decision needed on whether the MIT copy of Riot data is acceptable; the same rule was applied to dota-2 (game data owned by Valve).",
+      "tried": [
+        "https://ddragon.leagueoflegends.com/api/versions.json (host not resolvable from sandbox)",
+        "https://raw.githubusercontent.com/ngocleek/tft-assets/master/LICENSE (MIT, Ryan Le 2022)",
+        "https://raw.githubusercontent.com/ngocleek/tft-assets/master/README.md (Data Dragon for TFT no longer released)",
+        "https://api.github.com/repos/ngocleek/tft-assets/contents/set7 (augments.json, champions.json, items.json, traits.json present; no newer sets)"
+      ],
+      "licence_page": "https://raw.githubusercontent.com/ngocleek/tft-assets/master/LICENSE",
+      "new_hosts": []
+    }
+  ]
+}

@@ -1,0 +1,64 @@
+{
+  "task": "Licensed build data: the-strongest-battlegrounds, jujutsu-shenanigans",
+  "date": "2026-12-24",
+  "notes": "Bash was denied twice in don't-ask mode for piping and cd, so the search output was read with Grep. WebFetch to rblxguide.com and to the Fandom wiki returned 'proxy refused the connection'. get.ts to the Fandom robots.txt failed with ENOTFOUND, so the wiki host does not resolve from this sandbox. wiki.gg was not used. No recipe file was written, because no source with a licence covering the game's numbers was found.",
+  "games": {
+    "the-strongest-battlegrounds": {
+      "status": "no_licensed_source_found",
+      "searched": "WebSearch for data repositories and wiki licences; GitHub repository search via api.github.com (get.ts); GitHub repository search filtered to MIT, CC-BY-SA or CC0 licences.",
+      "candidate_sources_seen": [
+        {
+          "name": "The Strongest Battlegrounds Rblx Wiki (the-strongest-battlegrounds-rblx.fandom.com)",
+          "url": "https://the-strongest-battlegrounds-rblx.fandom.com/",
+          "licence_for_data": "Not read. A third-party site (rblxguide.com) says CC BY-SA. The wiki's own licence page could not be fetched.",
+          "status": "rejected",
+          "reason": "Host does not resolve from the sandbox and is not on ALLOWED_HOSTS; robots.txt and terms could not be read. Fandom terms returned 402 in earlier runs."
+        },
+        {
+          "name": "rblxguide.com TSB wiki",
+          "url": "https://rblxguide.com/games/the-strongest-battlegrounds",
+          "licence_for_data": "Third-party claim only: CC BY-SA, data said to come from the Rblx wiki. Not confirmed on the site itself.",
+          "status": "rejected",
+          "reason": "Proxy refused the connection, so no page or robots.txt could be read."
+        },
+        {
+          "name": "GitHub repositories named or described as The Strongest Battlegrounds",
+          "url": "https://api.github.com/search/repositories?q=the+strongest+battlegrounds",
+          "licence_for_data": "Licence null on scripts and hacks; 'Other' (NOASSERTION) on script-store repos.",
+          "status": "rejected",
+          "reason": "Scripts and exploit hubs, not data files. No open licence covers game numbers."
+        }
+      ]
+    },
+    "jujutsu-shenanigans": {
+      "status": "no_licensed_source_found",
+      "searched": "WebSearch for wiki and licence; GitHub repository search via api.github.com (get.ts); GitHub repository search filtered to MIT, CC-BY-SA or CC0 licences.",
+      "candidate_sources_seen": [
+        {
+          "name": "Jujutsu Shenanigans Wiki (Fandom) and bloxodes.com moves page",
+          "url": "https://bloxodes.com/wiki/jujutsu-shenanigans/moves",
+          "licence_for_data": "Not stated in the results. rblxguide.com claims CC BY-SA for the Fandom wiki, which is a third-party claim.",
+          "status": "rejected",
+          "reason": "Licence and robots.txt not readable from the sandbox; Fandom host not resolvable; bloxodes.com not on ALLOWED_HOSTS."
+        },
+        {
+          "name": "FormunaGit/libjjs",
+          "url": "https://github.com/FormunaGit/libjjs",
+          "licence_for_data": "MIT, for the library code only.",
+          "status": "rejected",
+          "reason": "A Python library for creating movesets. MIT does not grant rights to the game's numbers, which belong to the game's creators."
+        },
+        {
+          "name": "GitHub repositories named or described as Jujutsu Shenanigans",
+          "url": "https://api.github.com/search/repositories?q=jujutsu+shenanigans",
+          "licence_for_data": "Null on scripts and macros; 'Other' on script-store repos; MIT on a piano bot.",
+          "status": "rejected",
+          "reason": "Scripts, macros and bots, not data files."
+        }
+      ]
+    }
+  },
+  "alternatives": {
+    "needed_to_proceed": "A host with a stated open licence for the game wiki (for example a Fandom CC BY-SA licence page and robots.txt the sandbox can reach), added to ALLOWED_HOSTS by the main session after its licence and robots.txt are checked."
+  }
+}

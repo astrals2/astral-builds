@@ -1,0 +1,15 @@
+{
+  "slug": "pet-simulator-x",
+  "name": "Pet Simulator X",
+  "state": "Blocked",
+  "recipe": null,
+  "reason": "No licensed, downloadable source reached. The only community wiki found is pet-simulator.fandom.com; the sandbox cannot resolve it (DNS ENOTFOUND) and its host is not on ALLOWED_HOSTS, and WebFetch was refused by the proxy. Its Titanic Pets page reportedly hides stats. Guide sites (pocketgamer, progameguides, gfinityesports, earnaldo) have no stated reuse licence and are not data files. No GitHub repository with a pets data file and a licence was found. No BIG Games public API is documented for this game.",
+  "attempted": [
+    "get.ts pet-simulator.fandom.com robots.txt: DNS ENOTFOUND",
+    "WebFetch pet-simulator.fandom.com wiki page and fandom.com terms: proxy refused",
+    "Search: GitHub pets.json for Pet Simulator X: nothing relevant",
+    "Search: Pet Simulator X pets and value lists: guide sites only, no reuse licence"
+  ],
+  "licence": { "status": "not found", "page": null },
+  "new_hosts_needed": ["pet-simulator.fandom.com (licence CC BY-SA expected for Fandom community content, to verify; robots.txt not checked)"]
+}

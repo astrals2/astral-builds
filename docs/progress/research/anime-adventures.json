@@ -1,0 +1,27 @@
+{
+  "slug": "anime-adventures",
+  "name": "Anime Adventures",
+  "state": "Researching",
+  "recipe": null,
+  "tried": [
+    {
+      "what": "Web search for a repository, JSON or CSV of unit stats",
+      "result": "No data file found. Guide sites only (Bloxodes, Power Up Gaming, Pro Game Guides, Primagames)."
+    },
+    {
+      "what": "GitHub repository search (api.github.com/search/repositories)",
+      "result": "Two repositories. MildDandy/Anime-Adventure-Stats (last pushed 2023, a unit stats tracker) and jon1224/anime-adventures-helper (an in-game companion, pushed 2026-12-24). Both have license null in the GitHub API, so no reuse licence is granted. Not used."
+    },
+    {
+      "what": "Anime Adventures Fandom wiki (animeadventures.fandom.com), named as the data source by guide sites",
+      "result": "Not reachable from the sandbox (fetch failed). Host is not on ALLOWED_HOSTS. Licence not checked, because the page could not be read."
+    },
+    {
+      "what": "Bloxodes units page (bloxodes.com/wiki/anime-adventures/units)",
+      "result": "Not reachable from the sandbox (fetch failed). Terms and robots.txt not checked."
+    }
+  ],
+  "blocker": "No source with a reuse licence that can be downloaded. The only wiki with the numbers is a Fandom wiki that the sandbox cannot reach and that is not on the allowlist. Needs the session owner to check the Fandom licence and robots.txt and allow the host, or a licensed alternative.",
+  "new_hosts": [],
+  "licence_checked": null
+}
