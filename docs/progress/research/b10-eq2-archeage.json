@@ -1,0 +1,74 @@
+{
+  "task": "Second attempt: everquest-2, archeage (recipes only if a source is usable)",
+  "date": "2026-12-24",
+  "result": "no recipe written for either game",
+  "games": {
+    "everquest-2": {
+      "status": "no_usable_source",
+      "checked": [
+        {
+          "name": "Daybreak Census API (census.daybreakgames.com)",
+          "licence": "No open licence. Policy states Daybreak 'reserves all rights and title to its games, game data, and intellectual property'. Requires an applied-for service ID, not to be shared. Use of game data must follow the policy and ToS; third-party content needs permission.",
+          "status": "rejected",
+          "reason": "The terms do not cover reuse of the data in a published build site."
+        },
+        {
+          "name": "archeage.fandom.com / eq2 Fandom wiki",
+          "status": "not_reached",
+          "reason": "Fandom hosts returned HTTP 403 (robots) and 402 (terms) to automated fetches. Not circumvented."
+        },
+        {
+          "name": "everquest.allakhazam.com (ZAM)",
+          "licence": "ZAM says only wiki page text is GFDL; database content remains copyrighted.",
+          "status": "rejected",
+          "reason": "No licence covering the item database."
+        },
+        {
+          "name": "Camelot Herald item database",
+          "status": "rejected",
+          "reason": "Covers Dark Age of Camelot, not EQ2; no licence shown."
+        }
+      ],
+      "hosts_new": []
+    },
+    "archeage": {
+      "status": "no_usable_source",
+      "checked": [
+        {
+          "name": "archeage.fandom.com",
+          "status": "not_reached",
+          "reason": "robots.txt returned 403, terms 402 to automated fetches. Not circumvented."
+        },
+        {
+          "name": "thegameswiki.com/archeage-chronicles",
+          "licence": "CC BY-NC-SA 4.0 (footer), robots.txt allows crawling",
+          "status": "rejected",
+          "reason": "Covers ArcheAge Chronicles, a different 2026 Early Access game, not classic ArcheAge. Weapon and class pages have no damage, defence or attack-speed numbers. No armour stat table found. Share-alike would also need the owner's decision."
+        },
+        {
+          "name": "gist 85a1877195410847ea3bd3586d05485a",
+          "licence": "none stated, anonymous author",
+          "status": "rejected",
+          "reason": "Forum text with ID and level columns; stat columns empty."
+        },
+        {
+          "name": "metaforge.app/archeage-chronicles",
+          "status": "not_reached",
+          "reason": "HTTP 403 to automated fetch. Also Chronicles only."
+        },
+        {
+          "name": "Ingramz/archeage, Coyenn/AAEmu",
+          "status": "rejected",
+          "reason": "Tools and server code, previously checked."
+        },
+        {
+          "name": "Camelot Herald item database",
+          "status": "rejected",
+          "reason": "Covers Dark Age of Camelot, not ArcheAge."
+        }
+      ],
+      "hosts_new": []
+    }
+  },
+  "notes": "Downloads by get.ts failed at DNS for archeage.fandom.com and eq2.fandom.com, so the hosts are not reachable from this environment. No host was added to ALLOWED_HOSTS. Queue entries were not changed."
+}

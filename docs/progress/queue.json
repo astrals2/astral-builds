@@ -716,38 +716,38 @@
  },
  "grand-piece-online": {
   "state": "Researching",
-  "reason": "Repositories found are macros; guide sites state no licence.",
-  "attempts": 1
+  "reason": "Second try: GitHub has macros and scripts; the one data repository found (AshenDary/GPO-Market-Signal) has no licence.",
+  "attempts": 2
  },
  "shindo-life": {
   "state": "Researching",
-  "reason": "Repositories found are scripts with no data licence.",
-  "attempts": 1
+  "reason": "Second try: guides contradict each other; GitHub has only autofarm scripts.",
+  "attempts": 2
  },
  "anime-vanguards": {
   "state": "Researching",
-  "reason": "Repositories found are macros; the terms of the stat sites (animevanguardsunitstats.pages.dev, bloxodes.com) were not read; Fandom answered 402.",
-  "attempts": 1
+  "reason": "Second try: bloxodes.com terms (section 8) forbid republishing; animevanguardsunitstats.pages.dev has no stat table and no terms.",
+  "attempts": 2
  },
  "world-zero": {
   "state": "Researching",
-  "reason": "Repositories found are unlicensed scripts; no weapon stat table with a licence found.",
-  "attempts": 1
+  "reason": "Second try: only scripts and guides without a stat table or licence.",
+  "attempts": 2
  },
  "final-fantasy-xi": {
   "state": "Researching",
-  "reason": "LandSandBoat/server sql tables (code GPL-3.0; no stated licence for the game-derived data) lack modifier names and official item names. Needs a licence decision and custom code.",
-  "attempts": 1
+  "reason": "Second try: Windower/Resources is BSD-3 but its data is Lua, which recipes do not read, and coverage of game data is unstated; BG-Wiki answered 403. LandSandBoat still needs a licence decision.",
+  "attempts": 2
  },
  "guild-wars": {
   "state": "Researching",
-  "reason": "build-wars/gw-skilldata (MIT) has skills but no builds; PvXwiki licence unverified (Fandom robots.txt answered 403); wiki.guildwars.com answered 403.",
-  "attempts": 1
+  "reason": "Second try: ToraenN/buildpacks and GWToolbox++ give no usable licensed build data; PvXwiki and the official wiki answer 403.",
+  "attempts": 2
  },
  "black-desert-mobile": {
   "state": "Researching",
-  "reason": "No licensed data found (web search only).",
-  "attempts": 1
+  "reason": "Second try: Pearl Abyss terms forbid copying or distributing game data.",
+  "attempts": 2
  },
  "new-world": {
   "state": "Blocked",
@@ -761,28 +761,28 @@
  },
  "lineage-2-revolution": {
   "state": "Researching",
-  "reason": "No licensed data found (web search only).",
-  "attempts": 1
+  "reason": "Second try: the fan wiki answered 403 on robots.txt; no official tables found.",
+  "attempts": 2
  },
  "lineage-m": {
   "state": "Researching",
-  "reason": "No licensed data found (web search only).",
-  "attempts": 1
+  "reason": "Second try: fan calculators have no licence; sites with data reserve all rights or forbid reproduction.",
+  "attempts": 2
  },
  "blade-soul-2": {
   "state": "Researching",
-  "reason": "No licensed data found (web search only).",
-  "attempts": 1
+  "reason": "Second try: appmedia.jp forbids reproduction; no licensed stat table found.",
+  "attempts": 2
  },
  "tera": {
   "state": "Researching",
-  "reason": "Repositories found hold packet definitions or tools, with no data licence.",
-  "attempts": 1
+  "reason": "Second try: Allakhazam blocks AI crawlers, Fandom refused, wikiwiki.jp says the data belongs to the publishers.",
+  "attempts": 2
  },
  "dungeon-and-fighter": {
   "state": "Researching",
-  "reason": "Neople API policy bars storing or distributing result data beyond the permitted scope.",
-  "attempts": 1
+  "reason": "Second try: StrategyWiki and wikiwiki.jp answered 403; no dataset found. Neople API policy still bars reuse.",
+  "attempts": 2
  },
  "dark-age-of-camelot": {
   "state": "Source found",
@@ -796,43 +796,43 @@
  },
  "everquest-2": {
   "state": "Researching",
-  "reason": "No data source with a stated licence found; the tools found are server or asset code.",
-  "attempts": 1
+  "reason": "Second try: Daybreak reserves its game data; Fandom refused automated access.",
+  "attempts": 2
  },
  "archeage": {
   "state": "Researching",
-  "reason": "Ingramz/archeage (Unlicense) holds tools, not data tables; AAEmu is LGPL code. No licensed data found.",
-  "attempts": 1
+  "reason": "Second try: only ArcheAge Chronicles (a different game) has a licensed wiki, without equipment numbers.",
+  "attempts": 2
  },
  "wildstar": {
   "state": "Researching",
-  "reason": "codemasher/wildstar-database is MIT code for client extraction, not licensed data.",
-  "attempts": 1
+  "reason": "Second try: no data file; the Fandom wiki refused automated access.",
+  "attempts": 2
  },
  "tree-of-savior": {
   "state": "Researching",
-  "reason": "vyne1/tos-mechanics is CC0 but has no data tables; IES extraction tools give client data with no licence.",
-  "attempts": 1
+  "reason": "Second try: extraction tools only; the fan databases tried gave no licence or refused access.",
+  "attempts": 2
  },
  "city-of-heroes": {
   "state": "Researching",
-  "reason": "Mids Reborn is GPL-3.0 code; n15g/coh-content-db-homecoming is Unlicense but states no data origin and its bundle.json was not found.",
-  "attempts": 1
+  "reason": "Second try: coh-content-db-homecoming bundle.json (Unlicense) has no powers or enhancements.",
+  "attempts": 2
  },
  "star-trek-online": {
   "state": "Researching",
-  "reason": "STOCD/SETS-Data is a backup of stowiki.net content with no licence; stowiki.net/robots.txt answered 403.",
-  "attempts": 1
+  "reason": "Second try: STOWiki copyright policy is not an open licence; no licensed spreadsheet found.",
+  "attempts": 2
  },
  "dc-universe-online": {
   "state": "Researching",
-  "reason": "The Daybreak Census API has characters and items owned, not an ability catalogue, and grants no licence to redistribute game data.",
-  "attempts": 1
+  "reason": "Second try, incomplete (Bash denied to the scout): Fandom refused robots.txt; no licence checked.",
+  "attempts": 2
  },
  "warhammer-online": {
   "state": "Researching",
-  "reason": "dalen/rorbuilder shows no data file or licence; ask the Return of Reckoning team about their data.",
-  "attempts": 1
+  "reason": "Second try, incomplete (Bash denied to the scout): only old guides without a reuse licence found.",
+  "attempts": 2
  },
  "rift": {
   "state": "Researching",

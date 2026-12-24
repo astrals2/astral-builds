@@ -39,3 +39,4 @@
 - **Delete `data/games/dragon-quest-builders-2.json` and `data/builds/dragon-quest-builders-2.json`** (not in git). They were generated to review a recipe that is now `held`, and `rm` was denied. While they exist, 5 tests fail in `datasets.test.ts` and `builds.test.ts`.
 - Batch 31: Bash was denied to some scouts, and the main session was denied `node -e` and `rm`.
 - Batch 32: no source for any of the 20 games (mostly shooters). Fandom refused or could not be checked; owner may ask for permission. The main session was again denied `rm` on the Dragon Quest Builders 2 files.
+- Batch 37: no source for any of the 20 games. Bash was denied to some scouts (DC Universe Online and Warhammer Online were only partly researched), and scouts reported that `get.ts` fails with a DNS error outside GitHub. Owner should check the automatic session's permissions and network.

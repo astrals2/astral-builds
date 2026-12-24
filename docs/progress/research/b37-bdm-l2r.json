@@ -1,0 +1,23 @@
+{
+  "task": "Game data for black-desert-mobile and lineage-2-revolution (second attempt, web search and official/fan sites only)",
+  "date": "2026-12-24",
+  "notes": "No file was downloaded with get.ts. wiki.gg was not used. No recipe was written because no source with a licence that covers reuse was found.",
+  "games": {
+    "black-desert-mobile": {
+      "status": "no_usable_source",
+      "tried": [
+        "Official NA/EU wiki (www.naeu.playblackdesert.com): robots.txt allows /Wiki, but the Pearl Abyss terms (https://blackdesert.pearlabyss.com/asia/en-US/Policy?_policyNo=39, Article 23 and Article 15 para 6) forbid third parties from copying, publishing or distributing information and game data obtained through the service. Reuse is not permitted.",
+        "NA/EU terms page policyNo=76: the fetched text had no IP clause.",
+        "GitHub datasets for BDM: ddoapps/data (another game), emudevs/BDDatabase, man90es/BDO-REST-API, bdo-data-extractor, rexxtd/BDOStuff. All cover PC Black Desert Online, not mobile, or are tools. No mobile data repo with a licence was found."
+      ]
+    },
+    "lineage-2-revolution": {
+      "status": "no_usable_source",
+      "tried": [
+        "Fan wiki l2revolution.fandom.com (the former gamepedia address redirects there): robots.txt returned HTTP 403 to the fetch, so automated access is blocked. Not retried or bypassed.",
+        "Netmarble or official L2 Revolution skills and equipment tables: none found in search; terms not located.",
+        "GitHub search: only Lineage 2 PC emulators or data (NodeL2, L2PT, l2query-api for Classic, L2Homage for Gracia Epilogue). None is Revolution data with a licence covering it."
+      ]
+    }
+  }
+}

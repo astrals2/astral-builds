@@ -1,0 +1,37 @@
+{
+  "date": "2026-12-24",
+  "note": "Bash was denied in this session, so get.ts and try.ts could not run. No recipe was written.",
+  "city-of-heroes": {
+    "state": "Blocked",
+    "sources": [
+      {
+        "name": "coh-content-db-homecoming bundle.json",
+        "url": "https://n15g.github.io/coh-content-db-homecoming/bundle.json",
+        "licence": "Unlicense (npm and jsDelivr metadata for coh-content-db-homecoming 2.3.2)",
+        "origin": "header.description: 'Content data for the CoH: Homecoming server.' repositoryUrl: https://github.com/n15g/coh-content-db-homecoming",
+        "top_level_keys": ["header", "servers", "archetypes", "zones", "contacts", "missions", "badges"],
+        "fit": "No powers, enhancements or set bonuses found, so builds cannot be summed from it."
+      },
+      {
+        "name": "Mids Reborn",
+        "licence": "GPLv3 per a Homecoming forum post; LICENSE file not reachable (raw.githubusercontent.com returned 404)",
+        "fit": "Not used: the data files are not reachable from here."
+      }
+    ],
+    "blocked_by": ["GitHub returned 403 to WebFetch", "no numeric power or enhancement table in the Unlicense bundle"]
+  },
+  "star-trek-online": {
+    "state": "Blocked",
+    "sources": [
+      {
+        "name": "STOWiki copyright policy (sto.fandom.com)",
+        "licence": "Policy says reproducing Cryptic content requires Cryptic permission or fair use. Not an open licence. The page returned HTTP 402."
+      },
+      {
+        "name": "Fan spreadsheets (Google Sheets, forum posts)",
+        "licence": "No open licence found in search results."
+      }
+    ],
+    "blocked_by": ["stowiki.net 403 (not bypassed)", "sto.fandom.com robots.txt returned 403", "no licence covering the game data"]
+  }
+}

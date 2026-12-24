@@ -1,0 +1,24 @@
+{
+  "date": "2026-12-24",
+  "games": ["final-fantasy-xi", "guild-wars"],
+  "outcome": "no recipe; neither game has a usable source",
+  "final-fantasy-xi": {
+    "tried": [
+      "Windower/Resources (github.com/Windower/Resources): LICENSE is BSD 3-clause, 'Copyright 2014 Windower Team' (https://raw.githubusercontent.com/Windower/Resources/master/LICENSE). The README says the repo holds the resource files as Lua only, produced by ResourceExtractor from FFXI's DAT files. No JSON, CSV or YAML export. The licence covers the repo's files, but whether it covers game-derived data is not stated. The recipe reader does not read Lua.",
+      "LandSandBoat/server: GPL-3.0 code, no stated licence for game data (already recorded).",
+      "bg-wiki.com robots.txt and BG-Wiki:Copyrights: HTTP 403 to WebFetch. Not retried.",
+      "Web search: Camelot Herald item database (zip of JSON, licence not stated); FFWebGoAPI (game JSON not included in repo)."
+    ],
+    "why_not": "The only open-licensed source is Lua. The licence for the data is unclear. The wiki with item tables is blocked."
+  },
+  "guild-wars": {
+    "tried": [
+      "build-wars/gw-skilldata: skills only, no builds (already recorded).",
+      "ToraenN/buildpacks (github.com/ToraenN/buildpacks): a Python script that builds PvX build packs. No LICENSE file in the root, no data file in the repo, and it reads from the PvXwiki, which is blocked.",
+      "3vcloud.github.io/GWToolboxpp/builds: GWToolbox++ documentation. No build data, no licence statement.",
+      "PvXwiki (gwpvx.fandom.com) and wiki.guildwars.com: blocked (403), as recorded before. Not retried.",
+      "Web search: no openly licensed GW1 build-template dataset found."
+    ],
+    "why_not": "Builds exist only on the blocked PvXwiki, and the open repositories hold skills without builds or scrape the blocked wiki."
+  }
+}

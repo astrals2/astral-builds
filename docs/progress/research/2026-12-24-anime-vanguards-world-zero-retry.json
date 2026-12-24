@@ -1,0 +1,22 @@
+{
+  "task": "Retry: anime-vanguards, world-zero",
+  "date": "2026-12-24",
+  "games": {
+    "anime-vanguards": {
+      "status": "no_usable_source",
+      "checked": [
+        {"source": "https://animevanguardsunitstats.pages.dev (home, /posts/)", "robots": "User-agent * with empty Disallow (all allowed)", "licence": "Footer only: '© 2026 Anime Vanguards Unit Stats'. No terms, licence or data-source statement.", "content": "No HTML table. Only two hypothetical example units in prose; no real unit values.", "decision": "Not used. No numbers to read, and no reuse licence."},
+        {"source": "https://bloxodes.com/wiki/anime-vanguards/units", "robots": "Allow /; Disallow /api/ and /admin", "terms": "/terms-of-service Section 8: 'may not republish, resell, mirror, or commercially exploit substantial Bloxodes content'; personal non-commercial use only. Section 6 restricts scraping.", "content": "No table; unit numbers are individual card fields.", "decision": "Not used. Terms forbid republishing substantial content, so this project cannot take it."},
+        {"source": "WebSearch for open dataset / GitHub licence", "decision": "Nothing found. Guide sites (earlygame, pockettactics, progameguides, ginx, escapist) are commercial with no reuse licence."}
+      ]
+    },
+    "world-zero": {
+      "status": "no_usable_source",
+      "checked": [
+        {"source": "WebSearch for open JSON/GitHub weapon data", "decision": "No World // Zero data found. Hits were for other games."},
+        {"source": "WebSearch for wiki with weapon damage tables", "decision": "No wiki or table found."},
+        {"source": "WebSearch for Fandom or wiki of World // Zero", "decision": "No official wiki returned. Results are commercial guides (sportskeeda, destructoid, gamerempire and others) with no reuse licence and only class lists or tiers, no stat tables."}
+      ]
+    }
+  }
+}

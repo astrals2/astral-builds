@@ -1,0 +1,30 @@
+{
+  "task": "Second attempt: lineage-m and blade-soul-2 (recipe route)",
+  "date": "2026-12-24",
+  "notes": "No download, no recipe and no game numbers were taken. wiki.gg not used. Findings come from WebSearch, WebFetch and the GitHub search API only.",
+  "games": {
+    "lineage-m": {
+      "result": "no usable source",
+      "checked": [
+        { "source": "WebSearch and GitHub API search: Lineage M weapon data (English, Korean, Chinese)", "result": "no repository with Lineage M numbers; hits are plugins, bots and calculators with no licence (null)" },
+        { "source": "GitHub API: retro-hive/Lineage-2M (Unlicense)", "result": "Lineage 2M, a different game; not used" },
+        { "source": "m-s-y.com/lineage-m (weapon category index)", "result": "All rights reserved, AI-use link notice, no per-weapon stats on the page; robots.txt blocks Bytespider and other agents" },
+        { "source": "appmedia.jp Lineage M weapon list (search hit)", "result": "not used: site forbids unauthorised reuse and reprint (無断転載 notice)" },
+        { "source": "Inven (Korean), wikiwiki.jp (Japanese)", "result": "not used: Inven pages are copyrighted community posts; wikiwiki.jp terms do not allow reuse (see dungeon-of-the-endless note)" }
+      ],
+      "recommendation": "Keep lineage-m without build data. Needs a licensed table or NCSOFT/PLAYNC permission."
+    },
+    "blade-soul-2": {
+      "result": "no usable source",
+      "checked": [
+        { "source": "WebSearch and GitHub API search: Blade & Soul 2 data", "result": "no data repository; hits are cheats, emulators, launchers and localisation text" },
+        { "source": "Holastor/Blade-and-Soul-2-Localization (Apache-2.0, search hit)", "result": "GitHub returned 403 for the page; localisation text is not a stat table" },
+        { "source": "appmedia.jp/bns2 (Japanese list with attack, spirit and penetration numbers)", "result": "not used: page says all rights reserved and forbids unauthorised reuse and reprint (無断転載); guide no longer updated" },
+        { "source": "WebSearch: NCSOFT / PLAYNC fan content policy", "result": "not found for this game; only generic policies from other companies" }
+      ],
+      "recommendation": "Keep blade-soul-2 without build data. Needs a licensed table or NCSOFT/PLAYNC permission."
+    }
+  },
+  "new_hosts": [],
+  "recipes_written": []
+}

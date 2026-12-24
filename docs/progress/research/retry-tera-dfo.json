@@ -1,0 +1,26 @@
+{
+  "batch": "retry-tera-dfo",
+  "date": "2026-12-24",
+  "outcome": "no usable source for tera or dungeon-and-fighter; no recipe written",
+  "games": {
+    "tera": {
+      "tried": [
+        "everquest.allakhazam.com TERA category: CC-less footer (Fanbyte LLC), no licence; robots.txt names ClaudeBot/anthropic-ai with Disallow: / (blocked)",
+        "tera-archive.fandom.com: robots.txt and Skills page returned 403/402 (blocked)",
+        "breezewiki.com/tera mirror of a Fandom wiki: Fandom content, no licence, not used",
+        "wikiwiki.jp TERA wiki: states images and data belong to NHN Japan and Bluehole, no reuse without permission",
+        "github reiv/tera-data, trini0n/tera-data, Theme97/tera-data, Gl0/TeraDataTools, novadrop: packet definitions or tools, no item, skill or class tables; licences unclear or absent"
+      ],
+      "recipe_written": false
+    },
+    "dungeon-and-fighter": {
+      "tried": [
+        "strategywiki.org DFO table of contents: 403 on fetch; commercial walkthrough site, no licence shown",
+        "wikiwiki.jp/dnjeng/EQUIPMENT: 403 on fetch; robots.txt has no AI-specific group, but no licence or reuse terms could be read",
+        "dfoarchive.blogspot.com and dfoinsider blogs: blog patch notes, no item tables, no licence",
+        "github and web search for DNF item/skill datasets: none found"
+      ],
+      "recipe_written": false
+    }
+  }
+}
