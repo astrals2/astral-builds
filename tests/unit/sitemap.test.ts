@@ -3,15 +3,13 @@ import type { Db } from '@/db/client'
 import { register } from '@/modules/auth'
 import { listed, saveBuild } from '@/modules/builds'
 import { facetCounts, buildsWith } from '@/modules/browse'
-import { applyDataset } from '@/modules/ingestion'
 import { sitemapEntries, sitemapNames, toIndex, toUrlset } from '@/modules/sitemap'
 import { getAdapter } from '@/games/registry'
-import { smallDataset, testDb } from '../db'
+import { publish, smallDataset, testDb } from '../db'
 
 let db: Db, user: Awaited<ReturnType<typeof register>>
-const run = <T,>(fn: Parameters<Db['as']>[1]) => db.as(null, fn) as Promise<T>
-const names = () => run<string[]>((q) => sitemapNames(q))
-const paths = async (n: string) => ((await run<{ path: string }[] | null>((q) => sitemapEntries(q, n))) ?? []).map((e) => e.path)
+const names = () => sitemapNames(db)
+const paths = async (n: string) => ((await sitemapEntries(db, n)) ?? []).map((e) => e.path)
 const save = (game: string, title: string, slots: Record<string, string>, inputs = {}, visibility: 'draft' | 'published' = 'published', category = game === 'warframe' ? 'critical' : 'ability') =>
   saveBuild(db, user, { game, title, category, visibility, config: { slots, inputs } })
 
@@ -37,7 +35,7 @@ describe('sitemaps', () => {
   })
   it('takes in a new game, its class pages and its builds with no other change', async () => {
     expect(await names()).not.toContain('builds-destiny-2')
-    await applyDataset(db, smallDataset('destiny-2', ['travelers-chosen', 'hunters-trance']))
+    await publish(db, smallDataset('destiny-2', ['travelers-chosen', 'hunters-trance']))
     expect(await names()).not.toContain('builds-destiny-2')
     const gun = { kinetic: 'travelers-chosen' }
     await save('destiny-2', 'Hunter one', gun, { class: 'Hunter', subclass: 'Void' }); await save('destiny-2', 'Hunter two', gun, { class: 'Hunter', subclass: 'Solar' }); await save('destiny-2', 'Titan one', gun, { class: 'Titan', subclass: 'Void' })
@@ -50,24 +48,24 @@ describe('sitemaps', () => {
     expect(browse).not.toContain('/games/destiny-2/builds/category/ability')
   })
   it('counts and finds the builds of a value', async () => {
-    const a = getAdapter('destiny-2')!, counts = await run<Awaited<ReturnType<typeof facetCounts>>>((q) => facetCounts(q, a))
+    const a = getAdapter('destiny-2')!, counts = await facetCounts(db, a)
     expect(counts.total).toBe(3); expect(counts.of('class', 'Hunter')).toBe(2)
-    const rows = await run<Awaited<ReturnType<typeof buildsWith>>>((q) => buildsWith(q, 'destiny-2', { id: 'class', from: 'inputs' }, 'Hunter'))
+    const rows = await buildsWith(db, 'destiny-2', { id: 'class', from: 'inputs' }, 'Hunter')
     expect(rows.map((r) => r.title)).toEqual(['Hunter one', 'Hunter two'])
   })
   it('leaves out items that have only numbers and no build', async () => {
     const list = await paths('items-warframe')
     expect(list).toContain('/games/warframe/items/soma-prime')
-    expect(await run((q) => sitemapEntries(q, 'items-nope'))).toBeNull()
-    expect(await run((q) => sitemapEntries(q, 'items-warframe_9'))).toBeNull()
+    expect(await sitemapEntries(db, 'items-nope')).toBeNull()
+    expect(await sitemapEntries(db, 'items-warframe_9')).toBeNull()
   })
   it('dates an item only when its data really changed', async () => {
-    const of = async () => (await run<{ path: string; at?: Date }[]>((q) => sitemapEntries(q, 'items-warframe'))).find((e) => e.path.endsWith('/soma-prime'))!
+    const of = async () => (await sitemapEntries(db, 'items-warframe'))!.find((e) => e.path.endsWith('/soma-prime'))!
     expect((await of()).at).toBeUndefined()
     const d = smallDataset('warframe', ['soma-prime', 'serration']), items = d.items.map((i) => (i.id === 'soma-prime' ? { ...i, effects: [...i.effects, 'Something new'] } : i))
-    await applyDataset(db, { ...d, items })
+    await publish(db, { ...d, items })
     expect((await of()).at).toBeInstanceOf(Date)
-    expect((await run<{ path: string; at?: Date }[]>((q) => sitemapEntries(q, 'items-warframe'))).find((e) => e.path.endsWith('/serration'))?.at).toBeUndefined()
+    expect((await sitemapEntries(db, 'items-warframe'))!.find((e) => e.path.endsWith('/serration'))?.at).toBeUndefined()
   })
 })
 describe('sitemap XML', () => {

@@ -10,12 +10,11 @@ const csp = [
 export default {
   poweredByHeader: false,
   serverExternalPackages: ['@electric-sql/pglite', 'postgres'],
-  experimental: { serverActions: { bodySizeLimit: '4mb' }, // dataset uploads by administrators
-    optimizePackageImports: ['@phosphor-icons/react'] },
-  // The scheduled import reads these files at run time.
+  experimental: { optimizePackageImports: ['@phosphor-icons/react'] },
+  // The catalogue is read from these files at run time.
   // The embedded database is for development and refuses to run on Vercel. sharp is an option of the picture renderer that we do not use.
   outputFileTracingExcludes: { '/**': ['./node_modules/@electric-sql/**', './node_modules/sharp/**', './node_modules/@img/**'] },
-  outputFileTracingIncludes: { '/api/cron/ingest': ['./data/games/*.json'] },
+  outputFileTracingIncludes: { '/**': ['./data/games/*.json', './data/builds/*.json', './data/generated/*.json', './data/guides.json'] },
   // Share pictures used to have one address per language.
   redirects: async () => [{ source: '/:locale(en|pt-br|es)?/games/:game/builds/:slug/opengraph-image:rest(.*)', destination: '/og/:game/:slug', permanent: true }],
   headers: async () => [{ source: '/:path*', headers: [

@@ -20,18 +20,6 @@ export function UserRow({ handle, role, suspended }: { handle: string; role: str
   const t = useT()
   return <div className="flex flex-wrap gap-3"><Act label={t('Set role')} run={(f) => api.setRole(handle, val(f, 'role') as 'user')}><select name="role" className="field w-auto" defaultValue={role} aria-label={t('Role')}>{['user', 'contributor', 'moderator', 'admin'].map((r) => <option key={r}>{r}</option>)}</select></Act><Act label={suspended ? t('Restore') : t('Suspend')} run={() => api.setSuspended(handle, !suspended)} /></div>
 }
-export function GameStatusForm({ games }: { games: { slug: string; name: string }[] }) {
-  const t = useT()
-  return <Act label={t('Save status')} run={(f) => api.setGameStatus(val(f, 'slug'), val(f, 'status') as 'legacy', val(f, 'note'))}><select name="slug" className="field w-64" aria-label={t('Game')}>{games.map((g) => <option key={g.slug} value={g.slug}>{g.name}</option>)}</select><select name="status" className="field w-auto" aria-label={t('Status')}><option value="available">{t('Available')}</option><option value="in_development">{t('In development')}</option><option value="awaiting_data">{t('Awaiting data')}</option><option value="legacy">{t('Legacy')}</option></select><input name="note" className="field w-72" maxLength={300} placeholder={t('Reason shown to visitors')} aria-label={t('Reason shown to visitors')} /></Act>
-}
-export function AddGame({ sections }: { sections: string[] }) {
-  const t = useT()
-  return <Act label={t('Add game')} run={(f) => api.addGame({ slug: val(f, 'slug'), name: val(f, 'name'), section: val(f, 'section') })}><input name="name" required className="field w-56" placeholder={t('Name')} aria-label={t('Name')} /><input name="slug" required className="field w-48" placeholder={t('Address')} aria-label={t('Address')} /><select name="section" className="field w-auto" aria-label={t('Section')}>{sections.map((s) => <option key={s}>{s}</option>)}</select></Act>
-}
-export function ImportData() {
-  const t = useT()
-  return <Act label={t('Import')} run={async (f) => { const file = f.get('file'); return file instanceof File ? api.importDataset(await file.text()) : { ok: false, error: 'Choose a file.' } }}><input type="file" name="file" accept="application/json,.json" required className="field w-80" aria-label={t('Dataset file')} /></Act>
-}
 export function GuideForm({ games, canPublish }: { games: { slug: string; name: string }[]; canPublish: boolean }) {
   const t = useT()
   return <Act label={t('Save guide')} className="max-w-3xl" run={(f) => api.saveGuide({ game: val(f, 'game'), slug: val(f, 'slug'), title: val(f, 'title'), summary: val(f, 'summary'), stage: val(f, 'stage') as 'early', body: val(f, 'body'), published: f.get('published') === 'on' })}>

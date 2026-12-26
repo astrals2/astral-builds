@@ -4,6 +4,7 @@
 
 First version.
 
+- Fixed: the site stopped opening when the database reached its transfer limit. Games, items, platform builds and guides are now read from files; the database holds only accounts and what people publish. The administrator's dataset upload, game status and "add game" forms are gone: the catalogue changes through Git.
 - 51 games with builds. Added: the nine mainline Pokémon generations, Torchlight II, Ragnarok Online, Lineage II, Palworld, Terraria and the games listed in `docs/progress/COMPLETED_GAMES.json`.
 - Search engines: pages for classes, categories and series; character and weapon pages that show their builds; titles and descriptions made from the data; sitemaps by game that list only pages worth finding. See `docs/SEO.md`.
 - Fixed: a missing build answered 200, list links changed on every visit, and one saved build emptied the cache of every game.

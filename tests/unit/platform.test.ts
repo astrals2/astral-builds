@@ -3,14 +3,15 @@ import type { Db } from '@/db/client'
 import { statements } from '@/db/migrate'
 import { authenticate, createSession, deleteAccount, renewSession, readSession, register, endSession, type SessionUser } from '@/modules/auth'
 import { deleteBuild, forkBuild, getBuild, listBuilds, restoreRevision, saveBuild } from '@/modules/builds'
-import { addComment, listComments, rateBuild, reportTarget, toggleFavorite, toggleFollow } from '@/modules/community'
-import { applyDataset } from '@/modules/ingestion'
-import { seedBuilds, type SeedBuild } from '@/modules/seed'
-import { hideBuild, hideComment, listReports, saveGuide, setSuspended, resolveReport, setGameStatus, setRole, verifyBuild } from '@/modules/admin'
+import { addComment, listComments, myBuildState, rateBuild, reportTarget, toggleFavorite, toggleFollow } from '@/modules/community'
+import type { SeedBuild } from '@/modules/catalogue'
+import { hideBuild, hideComment, listReports, saveGuide, setSuspended, resolveReport, setRole, verifyBuild } from '@/modules/admin'
 import { search } from '@/modules/search'
+import { listGuides } from '@/modules/content'
+import { listGames } from '@/modules/items'
 import { hitLimit } from '@/modules/rate-limit'
 import { catalog } from '@/games/catalog'
-import { smallDataset, testDb, WF } from '../db'
+import { publish, ship, smallDataset, testDb, WF } from '../db'
 
 let db: Db, ana: SessionUser, bruno: SessionUser, admin: SessionUser
 const draft = (over = {}) => ({ game: 'warframe', title: 'Soma crit rifle', summary: 'Test', guide: '', category: 'critical', difficulty: 2, visibility: 'published' as const,
@@ -200,9 +201,6 @@ describe('moderation', () => {
     expect((await db.system("select title from guides where slug = 'own-draft'"))[0]).toEqual({ title: 'Second try' })
     await setRole(db, admin, 'bruno', 'user')
   })
-  it('refuses to mark a game available without data', async () => {
-    await expect(setGameStatus(db, admin, 'deepwoken', 'available', '')).rejects.toThrow(/data/i)
-  })
 })
 
 describe('patches', () => {
@@ -210,28 +208,28 @@ describe('patches', () => {
     const hit = await saveBuild(db, ana, draft({ title: 'Uses Serration' })), miss = await saveBuild(db, ana, draft({ title: 'No Serration', config: { slots: { weapon: 'soma-prime' }, inputs: {} } }))
     const next = smallDataset('warframe', WF)
     next.version = 'nerf test'; next.items = next.items.map((i) => (i.id === 'serration' ? { ...i, effects: ['+100% Damage'] } : i))
-    const r = await applyDataset(db, next)
+    const r = await publish(db, next)
     expect(r.changed).toBe(1)
     expect((await getBuild(db, null, 'warframe', hit.slug))!.freshness).toBe('awaiting_review')
     expect((await getBuild(db, null, 'warframe', miss.slug))!.freshness).toBe('current')
     expect(await db.system('select 1 from notifications where user_id = $1 and kind = $2', [ana.id, 'patch'])).not.toHaveLength(0)
-    expect((await applyDataset(db, next)).status).toBe('unchanged')
+    expect((await publish(db, next)).status).toBe('unchanged')
   })
   it('marks builds outdated when an item is removed', async () => {
     const b = await saveBuild(db, ana, draft({ title: 'Uses Point Strike', config: { slots: { weapon: 'soma-prime', 'mod-1': 'point-strike' }, inputs: {} } }))
-    await applyDataset(db, { ...smallDataset('warframe', WF.filter((i) => i !== 'point-strike')), version: 'removal test' })
+    await publish(db, { ...smallDataset('warframe', WF.filter((i) => i !== 'point-strike')), version: 'removal test' })
     expect((await getBuild(db, null, 'warframe', b.slug))!.freshness).toBe('outdated')
     // A later import neither softens the status nor writes to the author again.
     const told = async () => (await db.system('select 1 from notifications where user_id = $1', [ana.id])).length, before = await told()
     const again = smallDataset('warframe', WF.filter((i) => i !== 'point-strike'))
-    await applyDataset(db, { ...again, version: 'later', items: again.items.map((i) => (i.id === 'hellfire' ? { ...i, description: 'New text' } : i)) })
+    await publish(db, { ...again, version: 'later', items: again.items.map((i) => (i.id === 'hellfire' ? { ...i, description: 'New text' } : i)) })
     expect((await getBuild(db, null, 'warframe', b.slug))!.freshness).toBe('outdated')
     expect(await told()).toBe(before)
     await expect(verifyBuild(db, admin, b.id)).rejects.toThrow(/no longer|do not exist/i)
   })
   it('asks for a review when an equipped item changes, even if no number moves', async () => {
     const b = await saveBuild(db, ana, draft({ title: 'Has Rhino', config: { slots: { weapon: 'soma-prime', warframe: 'rhino-prime' }, inputs: {} } })), set = smallDataset('warframe', WF.filter((i) => i !== 'point-strike'))
-    await applyDataset(db, { ...set, version: 'rework', items: set.items.map((i) => (i.id === 'rhino-prime' ? { ...i, effects: ['Reworked ability'] } : i)) })
+    await publish(db, { ...set, version: 'rework', items: set.items.map((i) => (i.id === 'rhino-prime' ? { ...i, effects: ['Reworked ability'] } : i)) })
     expect((await getBuild(db, null, 'warframe', b.slug))!).toMatchObject({ freshness: 'awaiting_review' })
     // Marking it as current recalculates it on the live version.
     await db.system(`update builds set metrics = '{}', version_id = (select min(id) from game_versions where game_slug = 'warframe') where id = $1`, [b.id])
@@ -239,31 +237,11 @@ describe('patches', () => {
     const [row] = await db.system<{ live: boolean; dps: number; freshness: string }>(`select b.version_id = g.current_version_id as live, (b.metrics->>'burst_dps')::float8 as dps, b.freshness from builds b join games g on g.slug = b.game_slug where b.id = $1`, [b.id])
     expect(row).toMatchObject({ live: true, freshness: 'current' }); expect(row!.dps).toBeGreaterThan(0)
   })
-  it('does not call a seeded build current again just because the seed ran', async () => {
-    const set = smallDataset('warframe', WF.filter((i) => i !== 'point-strike')), sets = new Map([['warframe', set]])
-    const seed: SeedBuild = { game: 'warframe', slug: 'seeded', title: 'Seeded', category: 'primary', difficulty: 1, summary: 'x', guide: '', config: { slots: { weapon: 'soma-prime', 'mod-1': 'serration' }, inputs: {} }, method: { evaluations: 1 } }
-    const state = async () => (await db.system<{ freshness: string }>("select freshness from builds where slug = 'seeded'"))[0]!.freshness
-    await applyDataset(db, set); await seedBuilds(db, [seed], sets); expect(await state()).toBe('current')
-    const nerf = { ...set, version: 'nerf', items: set.items.map((i) => (i.id === 'serration' ? { ...i, effects: ['+50% Damage'] } : i)) }
-    await applyDataset(db, nerf); await seedBuilds(db, [seed], new Map([['warframe', nerf]])); expect(await state()).toBe('awaiting_review')
-    await seedBuilds(db, [{ ...seed, method: { evaluations: 2 } }], new Map([['warframe', nerf]])); expect(await state()).toBe('current')
-  })
-  it('deletes platform builds that left the list, and only those', async () => {
-    const set = smallDataset('warframe', WF), sets = new Map([['warframe', set]])
-    const seed = (slug: string): SeedBuild => ({ game: 'warframe', slug, title: slug, category: 'primary', difficulty: 1, summary: 'x', guide: '', config: { slots: { weapon: 'soma-prime' }, inputs: {} }, method: {} })
-    const slugs = async () => (await db.system<{ slug: string }>("select slug from builds where game_slug = 'warframe' and origin = 'platform'")).map((r) => r.slug).sort()
-    const mine = await saveBuild(db, ana, draft({ title: 'Mine stays' }))
-    await applyDataset(db, set); await seedBuilds(db, [seed('keep'), seed('drop')], sets)
-    expect(await slugs()).toEqual(expect.arrayContaining(['drop', 'keep']))
-    await seedBuilds(db, [seed('keep')], sets); expect(await slugs()).toEqual(['keep'])
-    // A list without a game says nothing about that game.
-    await seedBuilds(db, [], sets); expect(await slugs()).toEqual(['keep'])
-    expect(await db.system('select 1 from builds where id = $1', [mine.id])).toHaveLength(1)
-  })
 })
 
 describe('search', () => {
   it('tolerates typos and finds aliases', async () => {
+    ship([smallDataset('warframe', WF)])
     expect((await search(db, 'serraton')).some((r) => r.type === 'item' && r.title === 'Serration')).toBe(true)
     expect((await search(db, 'warfrme')).some((r) => r.type === 'game' && r.title === 'Warframe')).toBe(true)
     // A game with no data yet is not offered.
@@ -303,5 +281,52 @@ describe('privacy', () => {
     await hitLimit(db, 'old:key', 3, 60); await db.system("update rate_limits set expires_at = now() - interval '1 hour' where key = 'old:key'")
     await hitLimit(db, 'new:key', 3, 60)
     expect(await db.system("select 1 from rate_limits where key = 'old:key'")).toEqual([])
+  })
+})
+
+describe('platform builds come with the site', () => {
+  const shipped: SeedBuild = { game: 'warframe', slug: 'shipped', title: 'Shipped Soma', category: 'critical', difficulty: 1, summary: 'From the files', guide: 'Guide text', config: { slots: { weapon: 'soma-prime', 'mod-1': 'serration' }, inputs: {} }, method: { objective: 'burst_dps' } }
+  const rows = () => db.system("select id from builds where slug = 'shipped'")
+  beforeAll(() => ship([smallDataset('warframe', WF)], [shipped]))
+
+  it('lists and opens them with no row in the database', async () => {
+    expect((await listBuilds(db, null, { game: 'warframe', q: 'shipped' })).rows.map((b) => b.slug)).toEqual(['shipped'])
+    const b = (await getBuild(db, null, 'warframe', 'shipped'))!
+    expect(b).toMatchObject({ origin: 'platform', guide: 'Guide text', authorId: null })
+    expect(b.metrics.burst_dps).toBeGreaterThan(0)
+    expect(b.preview?.map((i) => i.name)).toEqual(['Soma Prime', 'Serration'])
+    expect((await search(db, 'Shipped Soma')).some((r) => r.type === 'build')).toBe(true)
+    expect(await listComments(db, null, b.id)).toEqual([])
+    expect(await myBuildState(db, bruno, b.id)).toMatchObject({ favorite: false, score: null })
+    expect(await rows()).toEqual([])
+  })
+  it('adds the row when someone first uses one, and shows the rating on it', async () => {
+    const { id } = (await getBuild(db, null, 'warframe', 'shipped'))!
+    await rateBuild(db, bruno, id, 4)
+    expect(await toggleFavorite(db, ana, id)).toBe(true)
+    await addComment(db, bruno, id, 'Works well')
+    expect(await rows()).toHaveLength(1)
+    expect(await getBuild(db, null, 'warframe', 'shipped')).toMatchObject({ id, ratingAverage: 4, ratingCount: 1 })
+    expect(await listComments(db, null, id)).toHaveLength(1)
+    expect((await myBuildState(db, ana, id)).favorite).toBe(true)
+    expect((await listBuilds(db, ana.id, { favoritesOf: ana.id })).rows.map((b) => b.slug)).toContain('shipped')
+    // Once, however many times it is listed.
+    expect((await listBuilds(db, null, { game: 'warframe', q: 'shipped' })).total).toBe(1)
+  })
+  it('copies one, and hides one a moderator removes', async () => {
+    const copy = await forkBuild(db, bruno, 'warframe', 'shipped')
+    expect((await getBuild(db, bruno.id, 'warframe', copy.slug))!.forkedFrom?.slug).toBe('shipped')
+    await hideBuild(db, admin, (await getBuild(db, null, 'warframe', 'shipped'))!.id, 'wrong numbers')
+    expect(await getBuild(db, null, 'warframe', 'shipped')).toBeNull()
+    expect((await listBuilds(db, null, { game: 'warframe', q: 'shipped' })).total).toBe(0)
+  })
+  it('still shows them when the database does not answer', async () => {
+    const down = async () => { throw new Error('exceeded the data transfer quota') }
+    const broken = { system: down, tx: down, as: down, close: down } as unknown as Db
+    expect((await listBuilds(broken, null, { game: 'warframe', q: 'shipped' })).total).toBe(1)
+    expect(await getBuild(broken, null, 'warframe', 'shipped')).toMatchObject({ title: 'Shipped Soma' })
+    expect((await search(broken, 'Shipped Soma')).map((r) => r.type)).toContain('build')
+    expect(await listGuides(broken, 'warframe')).toEqual([])
+    expect(listGames().find((g) => g.slug === 'warframe')).toMatchObject({ builds: 1 })
   })
 })

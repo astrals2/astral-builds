@@ -4,7 +4,7 @@ Postgres 15 or later with `pg_trgm`. Migrations are SQL files in `src/db/migrati
 
 | Area | Tables |
 |---|---|
-| Game data | `games`, `game_versions`, `sources`, `items`, `item_changes` |
+| Game data, only what community builds and history refer to (the site reads the catalogue from `data/`) | `games`, `game_versions`, `sources`, `game_items`, `item_changes` |
 | Builds | `builds`, `build_items`, `build_revisions`, `guides` |
 | People | `users`, `profiles`, `sessions` |
 | Community | `ratings`, `favorites`, `collections`, `collection_builds`, `follows`, `comments`, `reports`, `notifications` |
@@ -20,7 +20,7 @@ Every table has it on. `db.as(userId, fn)` opens a transaction, sets `app.user_i
 
 ## Freshness
 
-A build stores the data version and adapter version it was calculated with. When an import changes an item, builds that use it move to "awaiting review" and authors are told. Editing the date of a build never makes it current; only recalculating against the current version does. "Mark as current" recalculates too, and refuses a build that no longer works.
+This applies to community builds; platform builds come recalculated with each deployment. A build stores the data version and adapter version it was calculated with. When an import changes an item, builds that use it move to "awaiting review" and authors are told. Editing the date of a build never makes it current; only recalculating against the current version does. "Mark as current" recalculates too, and refuses a build that no longer works.
 
 ## Embedded database
 

@@ -3,12 +3,12 @@
 Nothing has been deployed. These steps have been checked only up to the production build and the Postgres driver.
 
 1. Create a Postgres 15+ database (Supabase works). Use the transaction pooler address for the site.
-2. Load it from your machine, with a direct connection: `DATABASE_URL=... npm run db:seed`.
+2. Load it from your machine, with a direct connection: `DATABASE_URL=... npm run db:seed`. It creates the tables and records the games; the site reads the catalogue itself from the files it is deployed with.
 3. Import the repository in Vercel and set `DATABASE_URL`, `NEXT_PUBLIC_SITE_URL`, `CRON_SECRET` and `RATE_LIMIT_SALT` (see `.env.example`). Use long random values for the last two.
 4. Deploy, create your account, then `DATABASE_URL=... npm run user:role -- <username> admin`.
 5. Check `/api/health`, `/sitemap.xml` and one page per game.
 
-`vercel.json` calls `/api/cron/ingest` every Monday to load merged datasets. Check that your plan allows its duration (up to 300 seconds); `npm run db:seed` does the same work by hand.
+`vercel.json` calls `/api/cron/ingest` every Monday to re-check community builds against changed datasets. Check that your plan allows its duration (up to 300 seconds); `npm run db:seed` does the same work by
 
 `ignoreCommand` in `vercel.json` skips a deployment when only `docs`, `tests`, `.github`, `.agent-workspace` or Markdown changed since the last one.
 

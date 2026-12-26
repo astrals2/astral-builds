@@ -1,4 +1,3 @@
-import { createHash } from 'node:crypto'
 import { datasetSchema } from '@/core/dataset-schema'
 import { diffDatasets } from '@/core/diff'
 import { evaluate, sanitizeConfig } from '@/core/engine'
@@ -6,6 +5,7 @@ import type { BuildConfig, GameDataset, GameItem } from '@/core/types'
 import type { Db, Query } from '@/db/client'
 import { catalog } from '@/games/catalog'
 import { getAdapter } from '@/games/registry'
+import { checksumOf } from './catalogue'
 import { readItems, tidy, writeItems, type StoredItem } from './item-store'
 
 /** Add catalogue games that are missing. Never overwrites what an admin changed. */
@@ -27,7 +27,7 @@ export interface ApplyResult { status: 'ok' | 'unchanged'; added: number; remove
 export async function applyDataset(db: Db, input: GameDataset): Promise<ApplyResult> {
   const dataset = datasetSchema.parse(input) as GameDataset, adapter = getAdapter(dataset.game)
   if (!adapter) throw new Error(`No adapter is registered for ${dataset.game}`)
-  const checksum = createHash('sha256').update(JSON.stringify([dataset.items, dataset.aux])).digest('hex')
+  const checksum = checksumOf(dataset)
   const result = await db.tx(async (q): Promise<ApplyResult> => {
     const [current] = await q<{ id: number; checksum: string; adapter: string }>('select v.id::int as id, v.checksum, v.adapter_version as adapter from games g join game_versions v on v.id = g.current_version_id where g.slug = $1 for update of g', [dataset.game])
     if (current?.checksum === checksum && current.adapter === adapter.adapterVersion) return { status: 'unchanged', added: 0, removed: 0, changed: 0, affectedBuilds: 0 }

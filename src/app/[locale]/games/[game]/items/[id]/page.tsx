@@ -16,10 +16,10 @@ import { listed } from '@/modules/builds'
 import { getItem } from '@/modules/items'
 import { buildNoun, itemDescription, itemTitle, subjectDescription } from '@/modules/seo'
 import { buildsOf, membersOf, namesOf, uses } from '@/server/browse'
-import { pub } from '@/server/db'
+import { getDb } from '@/server/db'
 import { gameImage, gameOr404, loc, meta, type Params } from '@/server/page'
 type P = { params: Params<'game' | 'id'> }
-const load = cache((game: string, id: string) => pub((q) => getItem(q, game, id)))
+const load = cache(async (game: string, id: string) => getItem(await getDb(), game, id))
 /** Builds the item is the subject of, such as those of a character. An ordinary part of many builds has none. */
 const about = cache(async (game: string, id: string, kind: string) => {
   const a = getAdapter(game), slots = a ? subjectSlots(a).filter((s) => s.kinds.includes(kind)) : []

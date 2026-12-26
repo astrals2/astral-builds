@@ -1,4 +1,5 @@
 import { z } from 'zod'
+import { optional } from '@/db/optional'
 import { count } from '@/modules/analytics'
 import { hitLimit } from '@/modules/rate-limit'
 import { getDb } from '@/server/db'
@@ -9,6 +10,7 @@ export async function POST(req: Request) {
   if (!sameOrigin(req)) return new Response(null, { status: 403 })
   const parsed = body.safeParse(await req.json().catch(() => null)), db = await getDb()
   if (!parsed.success) return new Response(null, { status: 400 })
-  if (await hitLimit(db, `track:${await visitorKey(req.headers)}`, 60, 60)) await count(db, parsed.data.event, parsed.data.subject)
+  const key = `track:${await visitorKey(req.headers)}`
+  if (await optional(() => hitLimit(db, key, 60, 60), false)) await count(db, parsed.data.event, parsed.data.subject)
   return new Response(null, { status: 204 })
 }

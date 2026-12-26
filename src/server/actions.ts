@@ -1,14 +1,13 @@
 'use server'
 import { revalidatePath, updateTag } from 'next/cache'
 import { UserError } from '@/core/errors'
-import type { GameStatus } from '@/core/types'
 import type { Db } from '@/db/client'
-import { getAdapter } from '@/games/registry'
 import { count } from '@/modules/analytics'
 import * as admin from '@/modules/admin'
 import * as auth from '@/modules/auth'
 import * as builds from '@/modules/builds'
 import * as community from '@/modules/community'
+import { rowId } from '@/modules/public-builds'
 import { hitLimit, pseudonym } from '@/modules/rate-limit'
 import { getDb } from './db'
 import { gameTag, SHARED_PAGES } from './page'
@@ -33,7 +32,7 @@ const asUser = <T>(name: string, perMinute: number, fn: (db: Db, user: auth.Sess
 const guard = async (db: Db, name: string, limit: number, seconds: number) => { if (!(await hitLimit(db, `${name}:${await visitorKey()}`, limit, seconds))) throw new UserError('Too many attempts. Wait a minute and try again.') }
 /** Empties the cache of these games and of the pages that gather several games. Other games keep theirs. */
 const refreshGames = (...slugs: string[]) => { for (const slug of new Set(slugs)) updateTag(gameTag(slug)); for (const page of SHARED_PAGES) revalidatePath(page, 'page') }
-const gameOf = async (db: Db, id: unknown) => (await db.system<{ game: string }>('select game_slug as game from builds where id::text = $1', [str(id)])).map((b) => b.game)
+const gameOf = async (db: Db, id: unknown) => (await db.system<{ game: string }>('select game_slug as game from builds where id::text = $1', [await rowId(db, str(id))])).map((b) => b.game)
 const str = (v: unknown) => (typeof v === 'string' ? v : '')
 
 export const signUp = async (input: { email: string; password: string; handle: string; displayName: string }) => run(async (db) => {
@@ -77,19 +76,4 @@ export const hideComment = async (id: string) => asUser('mod', 60, (db, u) => ad
 export const resolveReport = async (id: string, status: 'resolved' | 'dismissed', note: string) => asUser('mod', 60, (db, u) => admin.resolveReport(db, u, str(id), status === 'resolved' ? 'resolved' : 'dismissed', str(note)))
 export const setRole = async (handle: string, role: auth.Role) => asUser('admin', 30, (db, u) => admin.setRole(db, u, str(handle), role))
 export const setSuspended = async (handle: string, suspended: boolean) => asUser('admin', 30, (db, u) => admin.setSuspended(db, u, str(handle), suspended === true))
-export const setGameStatus = async (slug: string, status: GameStatus, note: string) => asUser('admin', 30, async (db, u) => { if (!['available', 'in_development', 'awaiting_data', 'legacy'].includes(status)) throw new UserError('Unknown status.'); await admin.setGameStatus(db, u, str(slug), status, str(note)); refreshGames(str(slug)) })
-export const addGame = async (input: { slug: string; name: string; section: string }) => asUser('admin', 30, async (db, u) => { await admin.addGame(db, u, input); refreshGames(str(input.slug)) })
 export const saveGuide = async (input: Parameters<typeof admin.saveGuide>[2]) => asUser('guide', 20, async (db, u) => { await admin.saveGuide(db, u, input); refreshGames(str(input.game)) })
-/** Upload a dataset file. It passes the same validation as an automatic import. */
-export const importDataset = async (json: string) => asUser('import', 3, async (db, u) => {
-  if (!admin.can(u, 'admin')) throw new UserError('You do not have permission to do that.')
-  let data: unknown
-  try { data = JSON.parse(str(json)) } catch { throw new UserError('That file is not valid JSON.') }
-  const { datasetSchema } = await import('@/core/dataset-schema'), { applyDataset } = await import('@/modules/ingestion')
-  const parsed = datasetSchema.safeParse(data)
-  if (!parsed.success) throw new UserError(`${parsed.error.issues[0]!.path.join('.')}: ${parsed.error.issues[0]!.message}`)
-  if (!getAdapter(parsed.data.game)) throw new UserError('Builds are not supported for this game yet.')
-  const r = await applyDataset(db, parsed.data as never)
-  await admin.logImport(db, u, parsed.data.game, r); refreshGames(parsed.data.game)
-  return r
-})

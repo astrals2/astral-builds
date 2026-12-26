@@ -2,6 +2,17 @@
 
 One Next.js application and one Postgres database. Calculations are pure functions shared by the server, the browser, the worker and the tests.
 
+## Where data lives
+
+| What | Where |
+|---|---|
+| Games, items, sources, platform builds, shipped guides | Files in `data/`, deployed with the site (`src/modules/catalogue.ts`) |
+| Accounts, community builds, ratings, comments, favourites, collections, moderation, import history | Postgres |
+
+`npm run build` writes `data/generated/` (not in Git): the metrics and card of every platform build, and item names for search. `src/modules/public-builds.ts` puts platform and community builds together. A platform build gets a database row only when someone rates, saves, copies, comments on or reports it, or a moderator hides it.
+
+Public pages open without the database: what it would add is left out (`src/db/optional.ts`).
+
 ```
 data/games/*.json   reviewed datasets, one per game
 scripts/ingest      reads outside sources, writes data/games
@@ -29,6 +40,7 @@ The optimizer is a local search with restarts inside a Web Worker. Small searche
 - Pages with filters or accounts are rendered per request.
 - Personal state on cached pages comes from `/api/me`, so a cached page never holds anybody's data.
 - The build does not open the database.
+- A page generated while the database is unreachable stays without ratings and community builds until its cache is emptied: a change in that game, the weekly job or a new deployment.
 
 ## Languages
 
@@ -43,5 +55,5 @@ English has no prefix; `/pt-br` and `/es` do. `src/proxy.ts` rewrites plain addr
 | Datasets in Git | Every data change is reviewed as a diff | Files of several megabytes |
 | Plain SQL, no ORM | Policies and queries stay visible | Row types are written by hand |
 | Policy without a nonce for scripts | Cached pages cannot carry a per-request nonce | `unsafe-inline` for scripts; user text is always rendered as text |
-| Items kept as one compressed row for each game (`game_items`, `src/modules/item-store.ts`) | The items of a game are read together, and take about a twentieth of the space of one row each. Removed items stay in the pack, marked | SQL cannot look inside: filters and item search run in the application, on packs kept in memory |
-| Search in Postgres (`pg_trgm`) | Typo tolerance with no extra service | A dedicated engine may be needed at a much larger scale |
+| The catalogue is read from files, not the database | Reading it from Postgres used up the data transfer of the hosting plan and took the whole site down | A data change needs a deployment; removed items are no longer shown; every server holds the index in memory |
+| Search in the application | It covers files and database alike, with the measures of `pg_trgm` (`src/core/trigram.ts`) | It reads every name on each search; a dedicated engine may be needed at a much larger scale |

@@ -6,7 +6,7 @@ import { rankTiers, TIERS } from '@/core/tiers'
 import { tierSpecs } from '@/games/tier-specs'
 import { listBuilds } from '@/modules/builds'
 import { getAux, itemsByKinds } from '@/modules/items'
-import { getDb, pub } from '@/server/db'
+import { getDb } from '@/server/db'
 import { gameImage, loc, meta, one, playable, type Params, type Search } from '@/server/page'
 type P = { params: Params<'game'>; searchParams: Search }
 export async function generateMetadata({ params }: P) { const p = await params, t = loc(p.locale), { game } = await playable(p.game); return meta(t, `/games/${p.game}/tier-list`, { title: t('{game} Tier List', { game: game.name }), description: t('A ranking computed from one stated measure, not an opinion.'), index: game.status === 'available' && !!tierSpecs[p.game], image: gameImage(game.slug, game.name) }) }
@@ -16,7 +16,7 @@ export default async function TierList({ params, searchParams }: P) {
   const rated = versionId ? (await listBuilds(await getDb(), null, { game: p.game, sort: 'rating' })).rows.filter((b) => b.ratingCount >= 5) : []
   const community = <section className="mt-12"><h2 className="mb-2">{t('Community ranking')}</h2>{rated.length ? <ol className="list-decimal ps-6">{rated.map((b) => <li key={b.id}><Link className="link" href={t.href(`${base}/builds/${b.slug}`)}>{b.title}</Link> <span className="muted tabular-nums">{t.num(b.ratingAverage!)} ({b.ratingCount})</span></li>)}</ol> : <p className="muted max-w-[70ch]">{t('No build has five ratings yet. This list stays empty until there are enough votes to mean something.')}</p>}</section>
   if (!adapter || !spec) return <>{head}<div className="mt-6"><Empty title={t('There is no computed ranking for this game')}>{t('The data does not support a fair one: the best choice depends on effects our calculations do not cover.')}</Empty></div>{versionId && community}</>
-  const metric = adapter.metrics.find((m) => m.id === spec.metric)!, rows = await pub(async (q) => spec.rows(await itemsByKinds(q, p.game, adapter.slots.find((x) => x.required)!.kinds), await getAux(q, p.game))), groups = [...new Set(rows.map((r) => r.group))].sort(), group = groups.includes(one(s.type)) ? one(s.type) : groups.length > 1 ? groups[0]! : ''
+  const metric = adapter.metrics.find((m) => m.id === spec.metric)!, rows = spec.rows(itemsByKinds(p.game, adapter.slots.find((x) => x.required)!.kinds), getAux(p.game)), groups = [...new Set(rows.map((r) => r.group))].sort(), group = groups.includes(one(s.type)) ? one(s.type) : groups.length > 1 ? groups[0]! : ''
   const images = await itemImages(p.game)
   const ranked = rankTiers(rows.filter((r) => !group || r.group === group))
   return <>{head}<div className="mt-4"><Note><strong>{t.any(metric.label)}</strong> <Prov t={t} p={metric.provenance} /> <span lang="en">{spec.criteria}</span> {t('Tiers are positions: S is the top 5%, A up to 20%, B up to 50%, C up to 80%. Items with equal scores share a tier.')}</Note></div>

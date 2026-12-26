@@ -1,13 +1,16 @@
 import { z } from 'zod'
+import { createHash } from 'node:crypto'
 import { evaluate, sanitizeConfig } from '@/core/engine'
 import { UserError } from '@/core/errors'
 import type { BuildConfig } from '@/core/types'
 import type { Db } from '@/db/client'
+import { optional } from '@/db/optional'
 import { getAdapter } from '@/games/registry'
-import { readNames } from './item-store'
 export { listed, LISTED } from './listed'
 import type { SessionUser } from './auth'
+import { writtenBuild } from './catalogue'
 import { calcData } from './items'
+import { ensureGame, marks, platformBuild, previewOf, publicBuilds, rowId, type PublicBuild } from './public-builds'
 
 export const buildInput = z.object({
   id: z.uuid().optional(), game: z.string().max(80), title: z.string().trim().min(3, 'Give the build a title of at least 3 characters.').max(100), summary: z.string().trim().max(300).default(''),
@@ -33,43 +36,55 @@ const FROM = `from builds b join games g on g.slug = b.game_slug join game_versi
 
 export interface BuildFilter { game?: string; category?: string; origin?: string; freshness?: string; author?: string; q?: string; sort?: 'recent' | 'rating' | 'mixed'; seed?: string; page?: number; ids?: string[]; mine?: boolean; favoritesOf?: string; collection?: string }
 const PER_PAGE = 30
-/** Every game gets one build before any gets its second. The seed keeps pages stable; it is reduced to letters and digits, so it is safe in the text. */
-const mixed = (seed: string) => {
-  const s = seed.replace(/[^a-z0-9]/gi, '').slice(0, 8)
-  return `row_number() over (partition by b.game_slug order by md5(b.id::text || '${s}')), md5(b.game_slug || '${s}')`
+const md5 = (s: string) => createHash('md5').update(s).digest('hex')
+type Order = (a: PublicBuild, b: PublicBuild) => number
+const compare = (a: string, b: string) => (a < b ? -1 : a > b ? 1 : 0)
+const recent: Order = (a, b) => b.updatedAt.getTime() - a.updatedAt.getTime() || compare(a.id, b.id)
+/** Bayesian average: a single 5-star vote should not outrank many good ones. */
+const score = (b: PublicBuild) => ((b.ratingAverage ?? 0) * b.ratingCount + 3 * 5) / (b.ratingCount + 5)
+/** Every game gets one build before any gets its second. The seed keeps pages stable. */
+function mixed(list: PublicBuild[], seed: string) {
+  const s = seed.replace(/[^a-z0-9]/gi, '').slice(0, 8), turn = new Map<PublicBuild, number>(), seen = new Map<string, number>(), games = new Map<string, string>()
+  for (const [b] of list.map((b) => [b, md5(b.id + s)] as const).sort((x, y) => compare(x[1], y[1]))) { const n = (seen.get(b.game) ?? 0) + 1; seen.set(b.game, n); turn.set(b, n) }
+  for (const game of seen.keys()) games.set(game, md5(game + s))
+  return list.sort((a, b) => turn.get(a)! - turn.get(b)! || compare(games.get(a.game)!, games.get(b.game)!))
 }
+const paged = (rows: BuildCard[], total: number, page: number) => ({ rows, total, page, pages: Math.max(1, Math.ceil(total / PER_PAGE)) })
+
+/** Published builds come from the catalogue and the database together. A person's own lists are all in the database. */
 export async function listBuilds(db: Db, userId: string | null, f: BuildFilter) {
+  if (f.mine || f.favoritesOf || f.collection) return listStored(db, userId, f)
+  const term = f.q?.slice(0, 80).toLowerCase(), ids = f.ids && new Set(f.ids), page = Math.max(1, f.page ?? 1)
+  const found = (await publicBuilds(db, f.game)).filter((b) => (!f.category || b.category === f.category) && (!f.origin || b.origin === f.origin) && (!f.freshness || b.freshness === f.freshness)
+    && (!f.author || b.authorHandle === f.author) && (!term || b.title.toLowerCase().includes(term) || b.summary.toLowerCase().includes(term)) && (!ids || ids.has(b.id)))
+  const sorted = f.sort === 'mixed' ? mixed(found, f.seed ?? '') : found.sort(f.sort === 'rating' ? (a, b) => score(b) - score(a) || recent(a, b) : recent)
+  return paged(sorted.slice((page - 1) * PER_PAGE, page * PER_PAGE), found.length, page)
+}
+async function listStored(db: Db, userId: string | null, f: BuildFilter) {
   const params: unknown[] = [], where: string[] = [f.mine ? 'b.author_id = app_uid()' : `b.visibility = 'published'`]
   const add = (sql: string, v: unknown) => { params.push(v); where.push(sql.replaceAll('?', `$${params.length}`)) }
-  if (f.game) add('b.game_slug = ?', f.game)
-  if (f.category) add('b.category = ?', f.category)
-  if (f.origin) add('b.origin::text = ?', f.origin)
-  if (f.freshness) add('b.freshness::text = ?', f.freshness)
-  if (f.author) add('p.handle = ?', f.author)
-  if (f.q) add(`(b.title ilike '%' || ? || '%' or b.summary ilike '%' || ? || '%')`, f.q.replace(/[\\%_]/g, '\\$&').slice(0, 80))
-  if (f.ids) add('b.id::text in (select jsonb_array_elements_text(?::text::jsonb))', JSON.stringify(f.ids))
   if (f.favoritesOf) add('exists (select 1 from favorites x where x.build_id = b.id and x.user_id = ?::text::uuid)', f.favoritesOf)
   if (f.collection) add('exists (select 1 from collection_builds x where x.build_id = b.id and x.collection_id = ?::text::uuid)', f.collection)
-  // Bayesian average: a single 5-star vote should not outrank many good ones.
-  const order = f.sort === 'mixed' ? mixed(f.seed ?? '') : f.sort === 'rating' ? '(coalesce(r.average, 0) * coalesce(r.count, 0) + 3 * 5) / (coalesce(r.count, 0) + 5) desc, b.updated_at desc' : 'b.updated_at desc, b.id'
   const page = Math.max(1, f.page ?? 1), clause = where.join(' and ')
   return db.as(userId, async (q) => {
-    const found = await q<BuildCard & { slots: BuildConfig['slots'] }>(`select ${CARD}, 0 as favorites, b.config->'slots' as slots ${FROM} where ${clause} order by ${order} limit ${PER_PAGE} offset ${(page - 1) * PER_PAGE}`, params)
+    const found = await q<BuildCard & { slots: BuildConfig['slots'] }>(`select ${CARD}, 0 as favorites, b.config->'slots' as slots ${FROM} where ${clause} order by b.updated_at desc, b.id limit ${PER_PAGE} offset ${(page - 1) * PER_PAGE}`, params)
     const [n] = await q<{ n: number }>(`select count(*)::int as n ${FROM} where ${clause}`, params)
-    const names = new Map<string, Map<string, { id: string; name: string; kind: string }>>()
-    for (const game of new Set(found.map((b) => b.game))) names.set(game, new Map((await readNames(q, game))[0]?.list.map(({ id, name, kind }) => [id, { id, name, kind }])))
-    const rows: BuildCard[] = found.map(({ slots, ...b }) => ({ ...b, preview: (getAdapter(b.game)?.slots ?? []).flatMap((s) => names.get(b.game)!.get(slots?.[s.id] ?? '') ?? []).slice(0, 3) }))
-    return { rows, total: n!.n, page, pages: Math.max(1, Math.ceil(n!.n / PER_PAGE)) }
+    return paged(found.map(({ slots, ...b }) => ({ ...b, preview: previewOf(b.game, slots) })), n!.n, page)
   })
 }
 export async function getBuild(db: Db, userId: string | null, game: string, slug: string): Promise<BuildDetail | null> {
+  const written = writtenBuild(game, slug)
+  if (written) {
+    const card = platformBuild(game, slug, (await marks(db, game)).get(`${game}/${slug}`))
+    return card && { ...card, authorId: null, guide: written.guide, freshnessNote: '', adapterVersion: getAdapter(game)!.adapterVersion, revision: 1, createdAt: card.updatedAt, verifiedAt: null, method: written.method as BuildDetail['method'], forkedFrom: null }
+  }
   const [b] = await db.as(userId, (q) => q<BuildDetail>(
     `select ${CARD}, 0 as favorites, b.author_id as "authorId", b.guide, b.config, b.freshness_note as "freshnessNote", b.adapter_version as "adapterVersion", b.revision, b.created_at as "createdAt", b.verified_at as "verifiedAt", b.method,
-      (select jsonb_build_object('slug', f.slug, 'title', f.title) from builds f where f.id = b.forked_from) as "forkedFrom" ${FROM} where b.game_slug = $1 and b.slug = $2`, [game, slug]))
+      (select jsonb_build_object('slug', f.slug, 'title', f.title) from builds f where f.id = b.forked_from) as "forkedFrom" ${FROM} where b.game_slug = $1 and b.slug = $2 and b.author_id is not null`, [game, slug]))
   return b ?? null
 }
-export const listRevisions = (db: Db, userId: string | null, buildId: string) => db.as(userId, (q) => q<{ revision: number; note: string; at: Date; snapshot: { title: string; config: BuildConfig } }>(
-  'select revision, note, created_at as at, snapshot from build_revisions where build_id = $1 order by revision desc limit 50', [buildId]))
+export const listRevisions = (db: Db, userId: string | null, buildId: string) => optional(() => db.as(userId, (q) => q<{ revision: number; note: string; at: Date; snapshot: { title: string; config: BuildConfig } }>(
+  'select revision, note, created_at as at, snapshot from build_revisions where build_id = $1 order by revision desc limit 50', [buildId])), [])
 
 const slugify = (s: string) => s.normalize('NFKD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '').slice(0, 60) || 'build'
 const suffix = () => Array.from(crypto.getRandomValues(new Uint8Array(5)), (b) => 'abcdefghjkmnpqrstuvwxyz23456789'[b % 31]).join('')
@@ -81,10 +96,11 @@ export async function saveBuild(db: Db, user: SessionUser, raw: BuildInput): Pro
   if (!adapter) throw new UserError('Builds are not supported for this game yet.')
   if (!adapter.categories.some((c) => c.id === v.category)) throw new UserError('Choose a category.')
   const config = sanitizeConfig(adapter, v.config), ids = Object.values(config.slots).filter((s): s is string => !!s)
+  await ensureGame(db, v.game)
   const saved = await db.as(user.id, async (q) => {
     const [version] = await q<{ id: number }>('select current_version_id::int as id from games where slug = $1', [v.game])
     if (!version?.id) throw new UserError('This game has no data yet.')
-    const data = await calcData(q, v.game, ids), { issues, result } = evaluate(adapter, config, data.items, data.aux)
+    const data = calcData(v.game, ids), { issues, result } = evaluate(adapter, config, data.items, data.aux)
     const missing = ids.filter((id) => !data.items.some((i) => i.id === id))
     if (missing.length) throw new UserError(`These items do not exist: ${missing.join(', ')}.`)
     if (v.visibility === 'published') {
@@ -121,7 +137,7 @@ export async function forkBuild(db: Db, user: SessionUser, game: string, slug: s
   const b = await getBuild(db, user.id, game, slug)
   if (!b) throw new UserError('That build was not found.')
   const copy = await saveBuild(db, user, { game, title: `${b.title} (copy)`.slice(0, 100), summary: b.summary, guide: b.guide, category: b.category, difficulty: b.difficulty, visibility: 'draft', config: b.config, note: `Copied from ${b.slug}` })
-  await db.system('update builds set forked_from = $2 where id = $1', [copy.id, b.id])
+  await db.system('update builds set forked_from = $2 where id = $1', [copy.id, await rowId(db, b.id, true)])
   return copy
 }
 export async function deleteBuild(db: Db, user: SessionUser, id: string) {

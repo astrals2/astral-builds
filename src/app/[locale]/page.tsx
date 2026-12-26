@@ -10,7 +10,7 @@ import { homeTitle } from '@/modules/seo'
 import { getBuild, listBuilds } from '@/modules/builds'
 import { listGames } from '@/modules/items'
 import { buildView } from '@/server/build-view'
-import { getDb, pub } from '@/server/db'
+import { getDb } from '@/server/db'
 import { loc, meta, type Params } from '@/server/page'
 
 export const dynamic = 'force-dynamic'
@@ -21,7 +21,7 @@ export async function generateMetadata({ params }: { params: Params }) {
 }
 export default async function Home({ params }: { params: Params }) {
   const t = loc((await params).locale), db = await getDb()
-  const [games, build, recent] = await Promise.all([pub(listGames), getBuild(db, null, ...EXAMPLE), listBuilds(db, null, { sort: 'mixed', seed: newSeed() })])
+  const games = listGames(), [build, recent] = await Promise.all([getBuild(db, null, ...EXAMPLE), listBuilds(db, null, { sort: 'mixed', seed: newSeed() })])
   const ready = shuffle(games.filter((g) => g.versionId)), v = build && (await buildView(build.game, build.config, build.method?.objective))
   const images = build ? await itemImages(build.game) : {}
   return <div className="flex min-w-0 flex-col gap-10">

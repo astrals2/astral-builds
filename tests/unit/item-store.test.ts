@@ -6,8 +6,9 @@ import { fold, matcher, similarity, wordSimilarity } from '@/core/trigram'
 import { openEmbedded, type Db } from '@/db/client'
 import { migrate } from '@/db/migrate'
 import { applyDataset, syncCatalog } from '@/modules/ingestion'
-import { browseItems, getGame, getItem, itemsByIds, itemsByKinds } from '@/modules/items'
-import { smallDataset, WF } from '../db'
+import { browseItems, getItem } from '@/modules/items'
+import { readItems } from '@/modules/item-store'
+import { ship, smallDataset, WF } from '../db'
 
 let db: Db
 const old = mkdtempSync(join(tmpdir(), 'migrations-'))
@@ -26,32 +27,33 @@ beforeAll(async () => {
 afterAll(async () => { await db.close(); rmSync(old, { recursive: true }) })
 
 it('carries every field of every item over, removed ones included', async () => {
-  const kept = (await db.as(null, (q) => getItem(q, 'warframe', 'kept')))!, gone = (await db.as(null, (q) => getItem(q, 'warframe', 'gone')))!
+  const { all, live } = await readItems(db.system, 'warframe'), kept = all.get('kept')!, gone = all.get('gone')!
   expect(kept.item).toEqual({ id: 'kept', kind: 'mod', name: 'Kept', type: 'Rifle', description: 'Text', stats: { a: 1.5 }, effects: ['Does <b>this</b>'], tags: ['x', 'y'], sourceUrl: 'https://example.test/k', data: { deep: { n: [1, 2] } } })
-  expect(kept).toMatchObject({ removed: false, versionLabel: 'Version 1', updatedAt: new Date('2026-01-02T03:04:05Z'), source: { id: 'old-source', name: 'Old' } })
-  expect(gone).toMatchObject({ removed: true, updatedAt: new Date('2025-01-02T03:04:05Z'), source: null })
-  expect((await db.as(null, (q) => itemsByKinds(q, 'warframe', ['mod']))).map((i) => i.id)).toEqual(['kept'])
-  expect((await getGame(db.system, 'warframe'))!.items).toBe(1)
+  expect(kept).toMatchObject({ at: Date.parse('2026-01-02T03:04:05Z'), source: 'old-source' })
+  expect(kept.removed).toBeUndefined()
+  expect(gone).toMatchObject({ removed: true, at: Date.parse('2025-01-02T03:04:05Z'), source: null })
+  expect(live.map((i) => i.id)).toEqual(['kept'])
 })
 it('keeps an item that an update removes, with its history, and brings it back', async () => {
   const all = smallDataset('warframe', WF), less = { ...all, items: all.items.filter((i) => i.id !== 'serration') }
+  const stored = async (id: string) => (await readItems(db.system, 'warframe')).all.get(id)!
   await applyDataset(db, all)
   expect(await applyDataset(db, less)).toMatchObject({ added: 0, removed: 1, changed: 0 })
-  const x = (await getItem(db.system, 'warframe', 'serration'))!
-  expect(x).toMatchObject({ removed: true, item: { name: 'Serration' } })
-  expect(x.changes[0]).toMatchObject({ change: 'removed' })
-  expect(await getItem(db.system, 'warframe', 'gone')).toMatchObject({ removed: true })
-  expect(await itemsByIds(db.system, 'warframe', ['serration', 'soma-prime'])).toHaveLength(1)
+  expect(await stored('serration')).toMatchObject({ removed: true, item: { name: 'Serration' } })
+  expect(await stored('gone')).toMatchObject({ removed: true })
+  expect(await db.system("select change from item_changes where item_id = 'serration' order by id desc limit 1")).toEqual([{ change: 'removed' }])
   expect(await applyDataset(db, all)).toMatchObject({ added: 1, removed: 0 })
-  expect((await getItem(db.system, 'warframe', 'serration'))!.removed).toBe(false)
+  expect((await stored('serration')).removed).toBeUndefined()
+  ship([all])
+  expect((await getItem(db, 'warframe', 'serration'))!.changes[0]).toMatchObject({ change: 'added' })
 })
 it('filters, sorts and forgives a typo when browsing', async () => {
-  const ids = async (f: object) => (await browseItems(db.system, { game: 'warframe', ...f })).rows.map((i) => i.id)
+  const ids = async (f: object) => browseItems({ game: 'warframe', ...f }).rows.map((i) => i.id)
   expect(await ids({ q: 'SERRAT' })).toEqual(['serration'])
   expect(await ids({ q: 'serraton' })).toContain('serration')
   expect(await ids({ q: '100%_' })).toEqual([])
   expect((await ids({ kind: 'primary' }))).toEqual(['soma-prime'])
-  expect((await browseItems(db.system, { game: 'warframe', page: 99 })).rows).toEqual([])
+  expect(browseItems({ game: 'warframe', page: 99 }).rows).toEqual([])
 })
 it('scores text as pg_trgm does', async () => {
   for (const [a, b] of [['serraton', 'Serration'], ['soma prme', 'Soma Prime'], ['split', "Split-Chamber's  Edge"], ['épée', 'Épée longue'], ['ab', 'zz'], ['prime soma', 'Soma Prime Riven'], ['aaa', 'aaaa aaa']] as const) {

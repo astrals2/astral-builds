@@ -9,7 +9,6 @@ import { getT, HTML_LANG, isLocale, LOCALES, localePath, type Locale, type T } f
 import { SITE_URL } from '@/lib/url'
 import { getAdapter } from '@/games/registry'
 import { getGame } from '@/modules/items'
-import { pub } from './db'
 import { currentUser } from './session'
 
 export type Search = Promise<Record<string, string | string[] | undefined>>
@@ -49,7 +48,7 @@ export const SHARED_PAGES = ['/[locale]/creators/[handle]', '/[locale]/guides', 
 const RUN = process.env.VERCEL_DEPLOYMENT_ID ?? String(process.pid)
 export const gameOr404 = cache(async (slug: string) => {
   if (!/^[a-z0-9-]{1,80}$/.test(slug)) notFound()
-  const g = await unstable_cache(() => pub((q) => getGame(q, slug)), ['game', RUN, slug], { tags: [gameTag(slug)], revalidate: 604_800 })()
+  const g = await unstable_cache(async () => getGame(slug), ['game', RUN, slug], { tags: [gameTag(slug)], revalidate: 604_800 })()
   if (!g) notFound()
   return g
 })

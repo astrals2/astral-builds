@@ -13,7 +13,7 @@ import { listGuides } from '@/modules/content'
 import { facets, listSources } from '@/modules/items'
 import { buildNoun, gameDescription, gameTitle } from '@/modules/seo'
 import { countsOf, namesOf } from '@/server/browse'
-import { getDb, pub } from '@/server/db'
+import { getDb } from '@/server/db'
 import { gameImage, gameOr404, loc, meta, type Params } from '@/server/page'
 
 /** The characters, weapons or classes with most builds. The rest are in the lists. */
@@ -29,7 +29,7 @@ export async function generateMetadata({ params }: { params: Params<'game'> }) {
 export default async function Game({ params }: { params: Params<'game'> }) {
   const p = await params, t = loc(p.locale), g = await gameOr404(p.game), a = getAdapter(g.slug), base = `/games/${g.slug}`, crumbs = <Crumbs t={t} items={[[t('Games'), '/games'], [g.name]]} />
   if (!g.versionId || !a) return <>{crumbs}<h1 className="sr-only">{g.name}</h1><Empty title={g.status === 'legacy' ? t('This game is discontinued') : t('There is no data for this game yet')} action={<><Link className="btn" href={t.href('/games?status=available')}>{t('See available games')}</Link><Link className="btn" href={t.href('/contact')}>{t('Suggest a source')}</Link></>}><p>{t.any(g.note)}</p><p className="mt-2">{t('We do not publish builds or numbers without a source we can check.')}</p></Empty></>
-  const series = seriesOf(g.slug), [counts, top, builds, guides, f, sources] = await Promise.all([countsOf(g.slug), subjects(g.slug), listBuilds(await getDb(), null, { game: g.slug }), pub((q) => listGuides(q, g.slug)), pub((q) => facets(q, g.slug)), pub((q) => listSources(q, g.slug))])
+  const series = seriesOf(g.slug), [counts, top, builds, guides, f, sources] = await Promise.all([countsOf(g.slug), subjects(g.slug), listBuilds(await getDb(), null, { game: g.slug }), listGuides(await getDb(), g.slug), facets(g.slug), listSources(g.slug)])
   const tools = [['/builder', 'Builder', 'Put a build together and see every number as you go.'], ['/simulator', 'Simulator', 'Change one thing and see what it does to the result.'], ['/optimizer', 'Optimizer', 'Let a search find the best setup for a goal, using only items you own if you like.'], ['/compare', 'Compare', 'Put up to four builds side by side.']] as const
   const all = hubs(a, counts)
   return <><JsonLd data={{ '@context': 'https://schema.org', '@type': 'CollectionPage', name: t('{game} builds and tools', { game: g.name }), url: SITE_URL + t.href(base), about: { '@type': 'VideoGame', name: g.name, url: SITE_URL + t.href(base) } }} /><Track event="game_view" subject={g.slug} />{crumbs}<div className="flex flex-wrap items-center justify-between gap-4"><h1>{t('{game} builds and tools', { game: g.name })}</h1><Link className="btn btn-main" href={t.href(base + '/builder')}>{t('Builder')}</Link></div>

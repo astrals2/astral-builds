@@ -2,6 +2,7 @@ import 'server-only'
 import { pseudonym } from '@/modules/rate-limit'
 import { cookies, headers } from 'next/headers'
 import { cache } from 'react'
+import { optional } from '@/db/optional'
 import { createSession, readSession, renewSession, SESSION_DAYS } from '@/modules/auth'
 import { getDb } from './db'
 
@@ -9,7 +10,8 @@ const COOKIE = 'session'
 export const sessionToken = async () => (await cookies()).get(COOKIE)?.value
 export const currentUser = cache(async () => {
   const token = await sessionToken()
-  return token ? readSession(await getDb(), token) : null
+  // A page that only wants to know who is looking must still open without the database.
+  return token ? optional(async () => readSession(await getDb(), token), null) : null
 })
 export async function startSession(userId: string) {
   const token = await createSession(await getDb(), userId)

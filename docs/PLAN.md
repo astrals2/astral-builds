@@ -26,6 +26,8 @@ The specification is the founding brief of 2026-12-21. `PRODUCT.md` summarises i
 - Ruling: content policy without a nonce, to keep cached pages. Cost if wrong: weaker protection if an injection bug appears.
 - Ruling: the visual direction was chosen without a round of options with the owner. Cost if wrong: restyling; colours are tokens in one file.
 
+- Ruling (2026-12-26): the catalogue is read from the deployed files; the database holds only what people create. The owner asked for it after the hosting plan's data transfer limit took the site down. Cost if wrong: data changes need a deployment.
+
 ## Independent review (2026-12-21)
 
 A reviewer with no part in the work read the branch. No critical findings; eleven important ones, all fixed. Each has a test that failed first, except the wider cache refresh, the upload limit, the draft deletion and the paging, which browser tests now cover, and the data workflow, which has not run.

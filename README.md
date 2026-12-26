@@ -8,7 +8,7 @@ Needs Node 22 or later. No database server is required: development uses an embe
 
 ```sh
 npm install
-npm run db:seed      # migrates and loads the catalogue, datasets, builds and guides
+npm run db:seed      # migrates and records the games; the catalogue is read from data/
 npm run dev          # http://localhost:3000
 ```
 

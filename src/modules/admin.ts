@@ -1,11 +1,12 @@
 import { z } from 'zod'
 import { UserError } from '@/core/errors'
 import { evaluate, sanitizeConfig } from '@/core/engine'
-import type { BuildConfig, GameStatus } from '@/core/types'
+import type { BuildConfig } from '@/core/types'
 import type { Db, Query } from '@/db/client'
 import { getAdapter } from '@/games/registry'
 import type { Role, SessionUser } from './auth'
 import { calcData } from './items'
+import { ensureGame, rowId } from './public-builds'
 
 const RANK: Record<Role, number> = { user: 0, contributor: 1, moderator: 2, admin: 3 }
 export const can = (user: SessionUser | null, role: Role) => !!user && RANK[user.role] >= RANK[role]
@@ -18,6 +19,7 @@ const log = (q: Query, user: SessionUser, action: string, target: string, detail
 
 export async function hideBuild(db: Db, user: SessionUser, id: string, reason: string) {
   await requireRole(db, user, 'moderator')
+  id = (await rowId(db, id, true))!
   await db.tx(async (q) => {
     const [b] = await q<{ author_id: string | null; title: string }>(`update builds set visibility = 'hidden', freshness_note = $2 where id = $1 returning author_id, title`, [id, reason.slice(0, 300)])
     if (!b) throw new UserError('That build was not found.')
@@ -28,11 +30,12 @@ export async function hideBuild(db: Db, user: SessionUser, id: string, reason: s
 /** Vouch for a build. It is recalculated first: a build that no longer works on live data cannot be called current. */
 export async function verifyBuild(db: Db, user: SessionUser, id: string) {
   await requireRole(db, user, 'moderator')
+  id = (await rowId(db, id, true))!
   await db.tx(async (q) => {
     const [b] = await q<{ game: string; config: BuildConfig; version: number }>(`select b.game_slug as game, b.config, g.current_version_id::int as version from builds b join games g on g.slug = b.game_slug where b.id = $1 and b.visibility = 'published' for update of b for share of g`, [id])
     const adapter = b && getAdapter(b.game)
     if (!adapter) throw new UserError('Only published builds can be verified.')
-    const config = sanitizeConfig(adapter, b.config), ids = Object.values(config.slots).filter((s): s is string => !!s), data = await calcData(q, b.game, ids)
+    const config = sanitizeConfig(adapter, b.config), ids = Object.values(config.slots).filter((s): s is string => !!s), data = calcData(b.game, ids)
     const gone = ids.filter((x) => !data.items.some((i) => i.id === x))
     if (gone.length) throw new UserError(`These items are no longer in the game data: ${gone.join(', ')}.`)
     const { issues, result } = evaluate(adapter, config, data.items, data.aux), error = issues.find((i) => i.level === 'error')
@@ -83,26 +86,6 @@ export async function setSuspended(db: Db, user: SessionUser, handle: string, su
     await log(q, user, suspended ? 'user.suspend' : 'user.restore', t.id)
   })
 }
-export async function setGameStatus(db: Db, user: SessionUser, slug: string, status: GameStatus, note: string) {
-  await requireRole(db, user, 'admin')
-  await db.tx(async (q) => {
-    const [g] = await q<{ version: number | null }>('select current_version_id::int as version from games where slug = $1', [slug])
-    if (!g) throw new UserError('That game was not found.')
-    if (status === 'available' && !g.version) throw new UserError('Import data for this game before making it available.')
-    await q('update games set status = $2::text::game_status, status_note = $3, updated_at = now() where slug = $1', [slug, status, note.slice(0, 300)]); await log(q, user, 'game.status', slug, { status, note })
-  })
-}
-const gameSchema = z.object({ slug: z.string().regex(/^[a-z0-9-]{2,60}$/, 'Use lowercase letters, numbers and dashes for the address.'), name: z.string().trim().min(2).max(80), section: z.string().trim().min(2).max(60) })
-export async function addGame(db: Db, user: SessionUser, raw: z.input<typeof gameSchema>) {
-  await requireRole(db, user, 'admin')
-  const p = gameSchema.safeParse(raw)
-  if (!p.success) throw new UserError(p.error.issues[0]!.message)
-  await db.tx(async (q) => {
-    const rows = await q(`insert into games (slug, name, section, position, status_note) select $1, $2, $3, coalesce(max(position), 0) + 1, 'Added by an administrator; no data yet.' from games on conflict do nothing returning slug`, [p.data.slug, p.data.name, p.data.section])
-    if (!rows.length) throw new UserError('A game with that address already exists.')
-    await log(q, user, 'game.add', p.data.slug)
-  })
-}
 const guideSchema = z.object({ game: z.string(), slug: z.string().regex(/^[a-z0-9-]{3,80}$/, 'Use lowercase letters, numbers and dashes for the address.'), title: z.string().trim().min(3).max(120), summary: z.string().trim().min(3).max(300), stage: z.enum(['fundamentals', 'early', 'mid', 'endgame']), body: z.string().trim().min(20).max(40_000), published: z.boolean() })
 export async function saveGuide(db: Db, user: SessionUser, raw: z.input<typeof guideSchema>) {
   await requireRole(db, user, 'contributor')
@@ -112,6 +95,7 @@ export async function saveGuide(db: Db, user: SessionUser, raw: z.input<typeof g
   // Contributors draft; publishing needs a moderator.
   const mayReplace = await requireRole(db, user, 'moderator').then(() => true, () => false)
   if (g.published && !mayReplace) throw new UserError('You do not have permission to do that.')
+  await ensureGame(db, g.game)
   await db.tx(async (q) => {
     if (!(await q('select 1 from games where slug = $1', [g.game])).length) throw new UserError('That game was not found.')
     const rows = await q(`insert into guides (game_slug, slug, title, summary, stage, body, published, version_id, author_id) select $1, $2, $3, $4, $5, $6, $7, current_version_id, $8 from games where slug = $1

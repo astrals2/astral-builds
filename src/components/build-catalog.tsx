@@ -3,7 +3,7 @@ import { getAdapter } from '@/games/registry'
 import type { T } from '@/lib/i18n'
 import { listBuilds } from '@/modules/builds'
 import { listGames } from '@/modules/items'
-import { getDb, pub } from '@/server/db'
+import { getDb } from '@/server/db'
 import { listing } from '@/core/browse'
 import { one } from '@/server/page'
 import { notFound } from 'next/navigation'
@@ -20,7 +20,7 @@ export async function BuildCatalog({ t, s, game, path }: { t: T; s: Record<strin
   const f = { q: one(s.q).trim(), game: game ?? one(s.game), category: one(s.category), origin: one(s.origin), author: one(s.author), freshness: one(s.freshness), sort: one(s.sort) === 'rating' ? 'rating' as const : one(s.sort) === 'recent' ? 'recent' as const : 'mixed' as const }
   // The order of a game never changes, so the pages of its list keep their builds. Across games it changes once a day.
   const seed = game ?? new Date().toISOString().slice(0, 10), { page } = listing(s, FILTERS)
-  const [r, games] = await Promise.all([listBuilds(await getDb(), null, { ...f, seed, page }), game ? [] : pub(listGames)]), cats = game ? getAdapter(game)?.categories ?? [] : []
+  const r = await listBuilds(await getDb(), null, { ...f, seed, page }), games = game ? [] : listGames(), cats = game ? getAdapter(game)?.categories ?? [] : []
   if (page > r.pages) notFound()
   const link = (n: number) => { const query = new URLSearchParams({ ...Object.fromEntries(Object.entries(f).filter(([k, v]) => v && v !== 'mixed' && !(game && k === 'game'))), ...(n > 1 && { page: String(n) }) }).toString(); return t.href(path) + (query && `?${query}`) }
   return <>{f.author && <p className="mt-4">{t('Builds by @{handle}', { handle: f.author })} <Link className="link" href={t.href(path)}>{t('See all builds')}</Link></p>}<LiveForm className="filter-bar mt-6 mb-4 flex flex-wrap items-end gap-3">{f.author && <input type="hidden" name="author" value={f.author} />}<div className="w-56"><label className="label" htmlFor="q">{t('Title or summary')}</label><input id="q" name="q" className="field" defaultValue={f.q} /></div>

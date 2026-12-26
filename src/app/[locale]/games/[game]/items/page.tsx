@@ -6,7 +6,6 @@ import { Crumbs, Empty, Pager } from '@/components/ui'
 import { listing } from '@/core/browse'
 import { getAdapter } from '@/games/registry'
 import { browseItems, facets } from '@/modules/items'
-import { pub } from '@/server/db'
 import { gameImage, gameOr404, loc, meta, one, type Params, type Search } from '@/server/page'
 const FILTERS = ['kind', 'type', 'rarity', 'q', 'sort']
 type P = { params: Params<'game'>; searchParams: Search }
@@ -18,7 +17,7 @@ export default async function Items({ params, searchParams }: P) {
   const p = await params, t = loc(p.locale), g = await gameOr404(p.game), a = getAdapter(g.slug), s = await searchParams, path = `/games/${g.slug}/items`
   const images = await itemImages(g.slug)
   const f = { kind: one(s.kind), type: one(s.type), rarity: one(s.rarity), q: one(s.q).trim(), sort: a && Object.hasOwn(a.statLabels, one(s.sort)) ? one(s.sort) : '' }
-  const [r, x] = await Promise.all([pub((q) => browseItems(q, { game: g.slug, ...f, page: listing(s, FILTERS).page })), pub((q) => facets(q, g.slug, f.kind))]), counts = new Map<string, number>()
+  const r = browseItems({ game: g.slug, ...f, page: listing(s, FILTERS).page }), x = facets(g.slug, f.kind), counts = new Map<string, number>()
   if (r.page > r.pages) notFound()
   for (const i of r.rows) for (const k of Object.keys(i.stats)) counts.set(k, (counts.get(k) ?? 0) + 1)
   const cols = [...new Set([...(f.sort ? [f.sort] : []), ...[...counts].sort((m, n) => n[1] - m[1]).map(([k]) => k)])].slice(0, 5), qs = (o: Record<string, string>) => { const query = new URLSearchParams(Object.entries({ ...f, ...o }).filter(([, v]) => v)).toString(); return t.href(path) + (query && `?${query}`) }
