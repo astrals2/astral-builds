@@ -34,7 +34,7 @@ const CARD = `b.id, b.game_slug as game, g.name as "gameName", b.slug, b.title, 
 const FROM = `from builds b join games g on g.slug = b.game_slug join game_versions v on v.id = b.version_id left join profiles p on p.user_id = b.author_id
   left join lateral (select avg(score)::float as average, count(*)::int as count from ratings where build_id = b.id) r on true`
 
-export interface BuildFilter { game?: string; category?: string; origin?: string; freshness?: string; author?: string; q?: string; sort?: 'recent' | 'rating' | 'mixed'; seed?: string; page?: number; ids?: string[]; mine?: boolean; favoritesOf?: string; collection?: string }
+export interface BuildFilter { game?: string; category?: string; origin?: string; freshness?: string; author?: string; q?: string; sort?: 'recent' | 'rating' | 'mixed'; seed?: string; page?: number; ids?: string[]; catalogueOnly?: boolean; mine?: boolean; favoritesOf?: string; collection?: string }
 const PER_PAGE = 30
 const md5 = (s: string) => createHash('md5').update(s).digest('hex')
 type Order = (a: PublicBuild, b: PublicBuild) => number
@@ -55,7 +55,7 @@ const paged = (rows: BuildCard[], total: number, page: number) => ({ rows, total
 export async function listBuilds(db: Db, userId: string | null, f: BuildFilter) {
   if (f.mine || f.favoritesOf || f.collection) return listStored(db, userId, f)
   const term = f.q?.slice(0, 80).toLowerCase(), ids = f.ids && new Set(f.ids), page = Math.max(1, f.page ?? 1)
-  const found = (await publicBuilds(db, f.game)).filter((b) => (!f.category || b.category === f.category) && (!f.origin || b.origin === f.origin) && (!f.freshness || b.freshness === f.freshness)
+  const found = (await publicBuilds(db, f.game, f.catalogueOnly)).filter((b) => (!f.category || b.category === f.category) && (!f.origin || b.origin === f.origin) && (!f.freshness || b.freshness === f.freshness)
     && (!f.author || b.authorHandle === f.author) && (!term || b.title.toLowerCase().includes(term) || b.summary.toLowerCase().includes(term)) && (!ids || ids.has(b.id)))
   const sorted = f.sort === 'mixed' ? mixed(found, f.seed ?? '') : found.sort(f.sort === 'rating' ? (a, b) => score(b) - score(a) || recent(a, b) : recent)
   return paged(sorted.slice((page - 1) * PER_PAGE, page * PER_PAGE), found.length, page)
@@ -78,9 +78,9 @@ export async function getBuild(db: Db, userId: string | null, game: string, slug
     const card = platformBuild(game, slug, (await marks(db, game)).get(`${game}/${slug}`))
     return card && { ...card, authorId: null, guide: written.guide, freshnessNote: '', adapterVersion: getAdapter(game)!.adapterVersion, revision: 1, createdAt: card.updatedAt, verifiedAt: null, method: written.method as BuildDetail['method'], forkedFrom: null }
   }
-  const [b] = await db.as(userId, (q) => q<BuildDetail>(
+  const [b] = await optional(() => db.as(userId, (q) => q<BuildDetail>(
     `select ${CARD}, 0 as favorites, b.author_id as "authorId", b.guide, b.config, b.freshness_note as "freshnessNote", b.adapter_version as "adapterVersion", b.revision, b.created_at as "createdAt", b.verified_at as "verifiedAt", b.method,
-      (select jsonb_build_object('slug', f.slug, 'title', f.title) from builds f where f.id = b.forked_from) as "forkedFrom" ${FROM} where b.game_slug = $1 and b.slug = $2 and b.author_id is not null`, [game, slug]))
+      (select jsonb_build_object('slug', f.slug, 'title', f.title) from builds f where f.id = b.forked_from) as "forkedFrom" ${FROM} where b.game_slug = $1 and b.slug = $2 and b.author_id is not null`, [game, slug])), [])
   return b ?? null
 }
 export const listRevisions = (db: Db, userId: string | null, buildId: string) => optional(() => db.as(userId, (q) => q<{ revision: number; note: string; at: Date; snapshot: { title: string; config: BuildConfig } }>(

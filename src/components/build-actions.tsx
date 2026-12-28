@@ -1,6 +1,6 @@
 'use client'
 import { Copy, Flag, FolderPlus, Heart, PencilSimple, SealCheck, Star, Trash } from '@phosphor-icons/react'
-import Link from 'next/link'
+import Link from '@/components/link'
 import { useRouter } from 'next/navigation'
 import { useEffect, useState, useTransition } from 'react'
 import * as api from '@/server/actions'

@@ -1,5 +1,5 @@
 'use client'
-import Link from 'next/link'
+import Link from '@/components/link'
 import { useT } from '@/components/i18n'
 export default function NotFound() {
   const t = useT()

@@ -1,6 +1,6 @@
 'use client'
 import { ArrowRight, CaretLeft, CaretRight, MagnifyingGlass } from '@phosphor-icons/react'
-import Link from 'next/link'
+import Link from '@/components/link'
 import { useRef, useState } from 'react'
 import { Art } from './art'
 import { useT } from './i18n'

@@ -1,6 +1,6 @@
 import { gameArt } from '@/assets'
 import { Art } from '@/components/art'
-import Link from 'next/link'
+import Link from '@/components/link'
 import type { CSSProperties, ReactNode } from 'react'
 import { GameNav } from '@/components/game-nav'
 import { Note, Status } from '@/components/ui'

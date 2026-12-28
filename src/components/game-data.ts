@@ -19,6 +19,7 @@ export function useGameData(game: string, version: number): { data: GameData | n
 }
 /** Counts one use. Honours Do Not Track and Global Privacy Control. */
 export function track(event: string, subject = '') {
+  if (process.env.NEXT_PUBLIC_ANALYTICS === 'off') return
   const nav = navigator as Navigator & { globalPrivacyControl?: boolean }
   if (nav.doNotTrack === '1' || nav.globalPrivacyControl) return
   void fetch('/api/track', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ event, subject }), keepalive: true }).catch(() => undefined)

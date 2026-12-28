@@ -1,4 +1,4 @@
-import Link from 'next/link'
+import Link from '@/components/link'
 import { CollectionForm, DeleteCollection } from '@/components/account'
 import { listCollections } from '@/modules/community'
 import { getDb } from '@/server/db'

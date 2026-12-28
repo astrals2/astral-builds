@@ -1,4 +1,4 @@
-import Link from 'next/link'
+import Link from '@/components/link'
 import { getAdapter } from '@/games/registry'
 import type { T } from '@/lib/i18n'
 import type { Digest, Hub } from '@/modules/browse'

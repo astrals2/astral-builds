@@ -1,4 +1,4 @@
-import Link from 'next/link'
+import Link from '@/components/link'
 import { BuildCatalog, FILTERS } from '@/components/build-catalog'
 import { BrowseLinks } from '@/components/build-digest'
 import { Crumbs } from '@/components/ui'

@@ -27,8 +27,8 @@ test('a build goes from draft to published, copied, discussed and moderated', as
   await expect(page.getByText('This is a draft. Only you can see it.')).toHaveCount(0); await expect(page.getByRole('heading', { name: 'Equipment' })).toBeVisible()
   await guest.goto(url); await expect(guest.getByRole('heading', { level: 1, name: title })).toBeVisible(); await expect(guest.getByText('<script>alert(1)</script>')).toBeVisible()
   await expect(page.getByRole('button', { name: '5 of 5' })).toHaveCount(0)
-  // Publishing puts the build in the sitemap and renews the pages of its game. The other games keep their cached pages.
-  expect((await fetch(url)).status).toBe(200); expect(await listed()).toBe(true); expect(await cached('/games/last-epoch')).toBe('HIT'); expect(await cached('/games/warframe/guides/which-mods-to-rank-first')).not.toBe('HIT')
+  // Publishing puts the build in the sitemap and renews its own pages. Everything else keeps its cache.
+  expect((await fetch(url)).status).toBe(200); expect(await listed()).toBe(true); expect(await cached('/games/last-epoch')).toBe('HIT'); expect(await cached('/games/warframe/guides/which-mods-to-rank-first')).toBe('HIT')
 
   await guest.goto(`/creators/${handle}`); await expect(guest.getByRole('link', { name: title })).toBeVisible()
   const c2 = await browser.newContext({ extraHTTPHeaders: { 'x-real-ip': `10.77.${Date.now() % 250}.2` } }), other = await c2.newPage()

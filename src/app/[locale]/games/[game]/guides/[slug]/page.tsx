@@ -1,4 +1,4 @@
-import Link from 'next/link'
+import Link from '@/components/link'
 import { notFound } from 'next/navigation'
 import { STAGE } from '@/components/guide-list'
 import { Crumbs, JsonLd, Markdown } from '@/components/ui'

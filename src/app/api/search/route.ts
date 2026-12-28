@@ -12,5 +12,5 @@ export async function GET(req: NextRequest) {
   if (!(await optional(() => hitLimit(db, key, 120, 60), true))) return NextResponse.json({ error: 'Too many requests' }, { status: 429, headers: { 'retry-after': '60' } })
   const hits = await search(db, q, 12)
   if (!hits.length && q.trim().length > 2) await count(db, 'search_empty')
-  return NextResponse.json(hits, { headers: { 'cache-control': 'public, max-age=60' } })
+  return NextResponse.json(hits, { headers: { 'cache-control': 'public, max-age=60, s-maxage=300' } })
 }

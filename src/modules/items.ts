@@ -43,13 +43,13 @@ export function facets(game: string, kind?: string) {
   return { kinds: count(live, 'kind'), types: count(some, 'type').slice(0, 60), rarities: count(some, 'rarity') }
 }
 export interface ItemChangeRow { change: string; itemId: string; itemName: string; fields: { field: string; before: unknown; after: unknown }[]; version: string; at: Date }
-export async function getItem(db: Db, game: string, id: string) {
+export async function getItem(db: Db, game: string, id: string, { catalogueOnly = false } = {}) {
   const data = gameData(game), item = data?.byId.get(id)
   if (!data || !item) return null
   const x = gameIndex(game)!, tag = item.tags[0], near = matcher(item.name)
   const [builds, changes] = await Promise.all([
-    publicBuilds(db, game),
-    optional(() => db.as(null, (q) => q<ItemChangeRow>(`select c.change, c.item_id as "itemId", c.item_name as "itemName", c.fields, v.label as version, c.created_at as at from item_changes c join game_versions v on v.id = c.version_id where c.game_slug = $1 and c.item_id = $2 order by c.id desc limit 10`, [game, id])), []),
+    publicBuilds(db, game, catalogueOnly),
+    catalogueOnly ? ([] as ItemChangeRow[]) : optional(() => db.as(null, (q) => q<ItemChangeRow>(`select c.change, c.item_id as "itemId", c.item_name as "itemName", c.fields, v.label as version, c.created_at as at from item_changes c join game_versions v on v.id = c.version_id where c.game_slug = $1 and c.item_id = $2 order by c.id desc limit 10`, [game, id])), []),
   ])
   const usedBy = builds.filter((b) => Object.values(b.config.slots).includes(id)).sort((a, b) => Number(listed(b)) - Number(listed(a)) || a.title.localeCompare(b.title, 'en')).slice(0, 20)
     .map(({ slug, title, origin, freshness }) => ({ slug, title, origin, freshness }))

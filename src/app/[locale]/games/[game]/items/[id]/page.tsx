@@ -1,6 +1,6 @@
 import { itemImages } from '@/assets'
 import { Art } from '@/components/art'
-import Link from 'next/link'
+import Link from '@/components/link'
 import { notFound } from 'next/navigation'
 import { cache } from 'react'
 import { ReportButton } from '@/components/build-actions'
@@ -19,7 +19,7 @@ import { buildsOf, membersOf, namesOf, uses } from '@/server/browse'
 import { getDb } from '@/server/db'
 import { gameImage, gameOr404, loc, meta, type Params } from '@/server/page'
 type P = { params: Params<'game' | 'id'> }
-const load = cache(async (game: string, id: string) => getItem(await getDb(), game, id))
+const load = cache(async (game: string, id: string) => getItem(await getDb(), game, id, { catalogueOnly: true }))
 /** Builds the item is the subject of, such as those of a character. An ordinary part of many builds has none. */
 const about = cache(async (game: string, id: string, kind: string) => {
   const a = getAdapter(game), slots = a ? subjectSlots(a).filter((s) => s.kinds.includes(kind)) : []

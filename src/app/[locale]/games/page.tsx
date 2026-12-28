@@ -1,5 +1,5 @@
 import { GameCover, coverOrder } from '@/components/game-cover'
-import Link from 'next/link'
+import Link from '@/components/link'
 import { STATUS } from '@/components/ui'
 import { listing } from '@/core/browse'
 import { seriesList } from '@/games/series'

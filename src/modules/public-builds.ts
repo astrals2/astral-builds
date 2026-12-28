@@ -1,6 +1,7 @@
 /**
  * Every published build: platform builds from the catalogue files, community builds from the database.
  * A platform build gets a row only when someone rates, saves or comments on it, or a moderator acts.
+ * Cached public pages show the catalogue only: from the database they need just what a moderator hid.
  */
 import { createHash } from 'node:crypto'
 import type { BuildConfig } from '@/core/types'
@@ -8,6 +9,7 @@ import type { Db } from '@/db/client'
 import { optional } from '@/db/optional'
 import { catalog } from '@/games/catalog'
 import { getAdapter } from '@/games/registry'
+import listedHidden from '../../data/hidden.json'
 import { catalogueIndex, gameData, gameIndex, itemNames, writtenBuild, type Card, type GameIndex, type Preview } from './catalogue'
 import type { BuildCard } from './builds'
 
@@ -27,12 +29,24 @@ const fromCard = (game: string, g: GameIndex, c: Card): PublicBuild => ({
 
 /** What the database adds to platform builds: ratings, and the ones a moderator hid. Most have nothing. */
 export interface Mark { game: string; slug: string; visibility: string; ratingAverage: number | null; ratingCount: number }
+/** What was hidden at the last answer, for when the next one does not come. */
+const lastHidden = new Set<string>()
+const hiddenMark = (key: string): [string, Mark] => { const [game, slug] = key.split('/') as [string, string]; return [key, { game, slug, visibility: 'hidden', ratingAverage: null, ratingCount: 0 }] }
+/**
+ * A hidden build must not come back because the database stopped answering: `data/hidden.json`
+ * holds those that have to stay hidden on a server that never reached it.
+ */
 export async function marks(db: Db, game = ''): Promise<Map<string, Mark>> {
-  const rows = await optional(() => db.system<Mark>(
+  const rows = await optional<Mark[] | null>(() => db.system<Mark>(
     `select b.game_slug as game, b.slug, b.visibility, r.average as "ratingAverage", coalesce(r.count, 0) as "ratingCount"
      from builds b left join (select build_id, avg(score)::float as average, count(*)::int as count from ratings group by build_id) r on r.build_id = b.id
-     where b.author_id is null and ($1 = '' or b.game_slug = $1) and (b.visibility <> 'published' or r.count > 0)`, [game]), [])
-  return new Map(rows.map((r) => [`${r.game}/${r.slug}`, r]))
+     where b.author_id is null and ($1 = '' or b.game_slug = $1) and (b.visibility <> 'published' or r.count > 0)`, [game]), null)
+  if (rows) {
+    for (const key of lastHidden) if (!game || key.startsWith(`${game}/`)) lastHidden.delete(key)
+    for (const x of rows) if (x.visibility === 'hidden') lastHidden.add(`${x.game}/${x.slug}`)
+  }
+  const kept = [...(listedHidden as string[]), ...lastHidden].filter((k) => !game || k.startsWith(`${game}/`))
+  return new Map([...(rows ?? []).map((x): [string, Mark] => [`${x.game}/${x.slug}`, x]), ...kept.map(hiddenMark)])
 }
 
 export function platformBuild(game: string, slug: string, mark?: Mark): PublicBuild | null {
@@ -55,15 +69,16 @@ export function previewOf(game: string, slots: BuildConfig['slots']): Preview[] 
   return (getAdapter(game)?.slots ?? []).flatMap((s) => byId.get(slots?.[s.id] ?? '') ?? []).slice(0, 3)
 }
 
-export async function publicBuilds(db: Db, game = ''): Promise<PublicBuild[]> {
-  const [mark, others] = await Promise.all([marks(db, game), community(db, game)])
+/** `catalogueOnly` is for cached public pages: no community builds and no ratings. */
+export async function publicBuilds(db: Db, game = '', catalogueOnly = false): Promise<PublicBuild[]> {
+  const [mark, others] = await Promise.all([marks(db, game), catalogueOnly ? [] : community(db, game)])
   const games = game ? [game] : Object.keys(catalogueIndex().games)
   const platform = games.flatMap((slug) => {
     const g = gameIndex(slug)
     return (g?.builds ?? []).flatMap((c) => {
       const m = mark.get(`${slug}/${c.slug}`)
       if (m?.visibility === 'hidden') return []
-      return [{ ...fromCard(slug, g!, c), ...(m && { ratingAverage: m.ratingAverage, ratingCount: m.ratingCount }) }]
+      return [{ ...fromCard(slug, g!, c), ...(m && !catalogueOnly && { ratingAverage: m.ratingAverage, ratingCount: m.ratingCount }) }]
     })
   })
   return [...platform, ...others]

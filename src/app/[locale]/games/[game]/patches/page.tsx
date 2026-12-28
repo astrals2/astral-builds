@@ -1,4 +1,4 @@
-import Link from 'next/link'
+import Link from '@/components/link'
 import { Crumbs, Empty, Freshness } from '@/components/ui'
 import { getAdapter } from '@/games/registry'
 import { affectedBuilds, listChanges, listVersions } from '@/modules/content'

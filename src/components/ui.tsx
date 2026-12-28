@@ -1,5 +1,5 @@
 import { CaretRight, CheckCircle, Clock, Flask, Info, Seal, SealCheck, Warning, WarningOctagon } from '@phosphor-icons/react/dist/ssr'
-import Link from 'next/link'
+import Link from '@/components/link'
 import type { ReactNode } from 'react'
 import { formatValue } from '@/core/engine'
 import type { GameStatus, MetricDef, Provenance } from '@/core/types'

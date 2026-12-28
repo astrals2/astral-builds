@@ -1,6 +1,6 @@
 import { itemImages } from '@/assets'
 import { Art } from '@/components/art'
-import Link from 'next/link'
+import Link from '@/components/link'
 import { notFound } from 'next/navigation'
 import { cache } from 'react'
 import { BuildActions } from '@/components/build-actions'
@@ -11,9 +11,11 @@ import { MetricTable, Working } from '@/components/results'
 import { Cells, Crumbs, Delta, fmt, Freshness, JsonLd, Markdown, Note, Origin, Prov } from '@/components/ui'
 import { SITE_URL } from '@/lib/url'
 import { facetsOf, subjectSlots } from '@/core/browse'
+import { unavailable } from '@/db/optional'
 import { getAdapter } from '@/games/registry'
 import { hubs } from '@/modules/browse'
 import { getBuild, listed, listRevisions, type BuildDetail } from '@/modules/builds'
+import { writtenBuild } from '@/modules/catalogue'
 import { buildDescription } from '@/modules/seo'
 import { buildsOf, countsOf, namesOf, uses } from '@/server/browse'
 import { buildView } from '@/server/build-view'
@@ -41,10 +43,14 @@ export async function generateMetadata({ params }: P) {
 export default async function Build({ params }: P) {
   const p = await params, t = loc(p.locale), g = await gameOr404(p.game), b = await load(p.game, p.slug)
   // The cached page only knows public builds. The page for a missing one looks for a draft of the visitor.
-  if (!b) notFound()
+  if (!b) {
+    // Without the database a community build cannot be told from a missing one. An error is not cached; "not found" would be.
+    if (unavailable() && !writtenBuild(p.game, p.slug)) throw new Error('This build cannot be read right now.')
+    notFound()
+  }
   const where = await place(b)
   const images = await itemImages(b.game)
-  const v = await buildView(b.game, b.config, b.method?.objective), revisions = await listRevisions(await getDb(), null, b.id), { adapter } = v, path = `/games/${g.slug}/builds/${b.slug}`, worth = new Map(v.worth.map((w) => [w.slot, w.loss])), value = v.result.metrics[v.metric.id]
+  const v = await buildView(b.game, b.config, b.method?.objective), revisions = b.authorId ? await listRevisions(await getDb(), null, b.id) : [], { adapter } = v, path = `/games/${g.slug}/builds/${b.slug}`, worth = new Map(v.worth.map((w) => [w.slot, w.loss])), value = v.result.metrics[v.metric.id]
   return <article className="build-detail">
     <Crumbs t={t} items={[[t('Games'), '/games'], [g.name, `/games/${g.slug}`], [t('Builds'), `/games/${g.slug}/builds`], ...(where.parent ? [[t.any(where.parent.label), where.parent.path] as [string, string]] : []), [b.title]]} />
     <JsonLd data={{ '@context': 'https://schema.org', '@type': 'Article', headline: b.title, description: b.summary, image: picture(b).url, url: SITE_URL + path, datePublished: b.createdAt, dateModified: b.updatedAt, inLanguage: 'en', author: b.authorName ? { '@type': 'Person', name: b.authorName, url: SITE_URL + t.href(`/creators/${b.authorHandle}`) } : { '@type': 'Organization', name: 'Astral Builds' }, about: { '@type': 'VideoGame', name: g.name } }} />

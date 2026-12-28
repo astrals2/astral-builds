@@ -1,5 +1,5 @@
 'use client'
-import Link from 'next/link'
+import Link from '@/components/link'
 import { useEffect, useRef, useState, useTransition } from 'react'
 import * as api from '@/server/actions'
 import { ReportButton } from './build-actions'

@@ -1,7 +1,7 @@
 import { gameArt, itemImages } from '@/assets'
 import { Art } from '@/components/art'
 import { GameLauncher } from '@/components/game-launcher'
-import Link from 'next/link'
+import Link from '@/components/link'
 import { BuildTable } from '@/components/build-table'
 import { Cells, Delta, fmt, Freshness, JsonLd, Prov } from '@/components/ui'
 import { SITE_URL } from '@/lib/url'
@@ -13,7 +13,8 @@ import { buildView } from '@/server/build-view'
 import { getDb } from '@/server/db'
 import { loc, meta, type Params } from '@/server/page'
 
-export const dynamic = 'force-dynamic'
+/** Cached for a day, which is also how often the mix of builds changes. */
+export const revalidate = 86400
 const EXAMPLE = ['warframe', 'soma-prime-sustained-damage'] as const
 export async function generateMetadata({ params }: { params: Params }) {
   const t = loc((await params).locale)
@@ -21,7 +22,7 @@ export async function generateMetadata({ params }: { params: Params }) {
 }
 export default async function Home({ params }: { params: Params }) {
   const t = loc((await params).locale), db = await getDb()
-  const games = listGames(), [build, recent] = await Promise.all([getBuild(db, null, ...EXAMPLE), listBuilds(db, null, { sort: 'mixed', seed: newSeed() })])
+  const games = listGames(), [build, recent] = await Promise.all([getBuild(db, null, ...EXAMPLE), listBuilds(db, null, { sort: 'mixed', seed: newSeed(), catalogueOnly: true })])
   const ready = shuffle(games.filter((g) => g.versionId)), v = build && (await buildView(build.game, build.config, build.method?.objective))
   const images = build ? await itemImages(build.game) : {}
   return <div className="flex min-w-0 flex-col gap-10">

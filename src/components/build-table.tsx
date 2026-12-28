@@ -1,7 +1,7 @@
 import { gameArt, itemImages } from '@/assets'
 import { Art } from '@/components/art'
 import { Star } from '@phosphor-icons/react/dist/ssr'
-import Link from 'next/link'
+import Link from '@/components/link'
 import { getAdapter } from '@/games/registry'
 import type { BuildCard } from '@/modules/builds'
 import type { T } from '@/lib/i18n'

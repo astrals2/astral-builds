@@ -1,6 +1,7 @@
 'use server'
 import { revalidatePath, updateTag } from 'next/cache'
 import { UserError } from '@/core/errors'
+import { LOCALES } from '@/lib/i18n'
 import type { Db } from '@/db/client'
 import { count } from '@/modules/analytics'
 import * as admin from '@/modules/admin'
@@ -32,7 +33,11 @@ const asUser = <T>(name: string, perMinute: number, fn: (db: Db, user: auth.Sess
 const guard = async (db: Db, name: string, limit: number, seconds: number) => { if (!(await hitLimit(db, `${name}:${await visitorKey()}`, limit, seconds))) throw new UserError('Too many attempts. Wait a minute and try again.') }
 /** Empties the cache of these games and of the pages that gather several games. Other games keep theirs. */
 const refreshGames = (...slugs: string[]) => { for (const slug of new Set(slugs)) updateTag(gameTag(slug)); for (const page of SHARED_PAGES) revalidatePath(page, 'page') }
-const gameOf = async (db: Db, id: unknown) => (await db.system<{ game: string }>('select game_slug as game from builds where id::text = $1', [await rowId(db, str(id))])).map((b) => b.game)
+const WHERE = 'select b.game_slug as game, b.slug, p.handle from builds b left join profiles p on p.user_id = b.author_id'
+type At = { game: string; slug: string; handle: string | null }
+const buildAt = async (db: Db, id: unknown) => db.system<At>(`${WHERE} where b.id::text = $1`, [await rowId(db, str(id))])
+/** A change to one build empties its own page and its author's, in each language. Cached lists show the catalogue only. */
+const refreshBuilds = (rows: At[]) => { for (const l of LOCALES) for (const b of rows) { revalidatePath(`/${l}/games/${b.game}/builds/${b.slug}`); if (b.handle) revalidatePath(`/${l}/creators/${b.handle}`) } }
 const str = (v: unknown) => (typeof v === 'string' ? v : '')
 
 export const signUp = async (input: { email: string; password: string; handle: string; displayName: string }) => run(async (db) => {
@@ -48,18 +53,18 @@ export const signIn = async (email: string, password: string) => run(async (db) 
   await startSession(user.id)
 })
 export const signOut = async () => run(async (db) => { const t = await sessionToken(); if (t) await auth.endSession(db, t); await clearSession() })
-export const updateProfile = async (name: string, bio: string) => asUser('profile', 10, async (db, u) => { await community.updateProfile(db, u, str(name), str(bio)); revalidatePath('/[locale]/creators/[handle]', 'page') })
+export const updateProfile = async (name: string, bio: string) => asUser('profile', 10, async (db, u) => { await community.updateProfile(db, u, str(name), str(bio)); for (const l of LOCALES) revalidatePath(`/${l}/creators/${u.handle}`) })
 export const changePassword = async (current: string, next: string) => asUser('password', 5, async (db, u) => { await auth.changePassword(db, u, str(current), str(next)); await startSession(u.id) })
 export const deleteAccount = async (password: string) => asUser('delete-account', 5, async (db, u) => {
-  const games = await db.system<{ game: string }>('select distinct game_slug as game from builds where author_id = $1::text::uuid', [u.id])
-  await auth.deleteAccount(db, u, str(password)); await clearSession(); refreshGames(...games.map((g) => g.game))
+  const theirs = await db.system<At>(`${WHERE} where b.author_id = $1::text::uuid`, [u.id])
+  await auth.deleteAccount(db, u, str(password)); await clearSession(); refreshBuilds(theirs)
 })
 
-export const saveBuild = async (input: builds.BuildInput) => asUser('save', 20, async (db, u) => { const r = await builds.saveBuild(db, u, input); refreshGames(...(await gameOf(db, r.id))); return r })
+export const saveBuild = async (input: builds.BuildInput) => asUser('save', 20, async (db, u) => { const r = await builds.saveBuild(db, u, input); refreshBuilds(await buildAt(db, r.id)); return r })
 export const forkBuild = async (game: string, slug: string) => asUser('fork', 10, (db, u) => builds.forkBuild(db, u, str(game), str(slug)))
-export const deleteBuild = async (id: string) => asUser('delete', 20, async (db, u) => { const games = await gameOf(db, id); await builds.deleteBuild(db, u, str(id)); refreshGames(...games) })
-export const restoreRevision = async (id: string, revision: number) => asUser('save', 20, async (db, u) => { const r = await builds.restoreRevision(db, u, str(id), Number(revision)); refreshGames(...(await gameOf(db, id))); return r })
-export const rateBuild = async (id: string, score: number) => asUser('rate', 30, async (db, u) => { await community.rateBuild(db, u, str(id), Number(score)); refreshGames(...(await gameOf(db, id))) })
+export const deleteBuild = async (id: string) => asUser('delete', 20, async (db, u) => { const at = await buildAt(db, id); await builds.deleteBuild(db, u, str(id)); refreshBuilds(at) })
+export const restoreRevision = async (id: string, revision: number) => asUser('save', 20, async (db, u) => { const r = await builds.restoreRevision(db, u, str(id), Number(revision)); refreshBuilds(await buildAt(db, id)); return r })
+export const rateBuild = async (id: string, score: number) => asUser('rate', 30, async (db, u) => { await community.rateBuild(db, u, str(id), Number(score)); refreshBuilds(await buildAt(db, id)) })
 export const toggleFavorite = async (id: string) => asUser('favorite', 60, (db, u) => community.toggleFavorite(db, u, str(id)))
 export const toggleFollow = async (handle: string) => asUser('follow', 30, (db, u) => community.toggleFollow(db, u, str(handle)))
 export const addComment = async (id: string, body: string) => asUser('comment', 5, async (db, u) => { await community.addComment(db, u, str(id), str(body)); return community.listComments(db, u.id, str(id)) })
@@ -70,8 +75,12 @@ export const toggleInCollection = async (id: string, buildId: string) => asUser(
 export const markAllRead = async () => asUser('read', 30, async (db, u) => { await community.markAllRead(db, u) })
 export const sendReport = async (input: { type: 'build' | 'item' | 'comment' | 'contact'; id: string; reason: 'incorrect' | 'outdated' | 'abuse' | 'spam' | 'other'; details: string }) => run(async (db) => { await guard(db, 'report', 5, 3600); await community.reportTarget(db, await currentUser(), input) })
 
-export const hideBuild = async (id: string, reason: string) => asUser('mod', 60, async (db, u) => { await admin.hideBuild(db, u, str(id), str(reason)); refreshGames(...(await gameOf(db, id))) })
-export const verifyBuild = async (id: string) => asUser('mod', 60, async (db, u) => { await admin.verifyBuild(db, u, str(id)); refreshGames(...(await gameOf(db, id))) })
+export const hideBuild = async (id: string, reason: string) => asUser('mod', 60, async (db, u) => { await admin.hideBuild(db, u, str(id), str(reason))
+  const at = await buildAt(db, id); refreshBuilds(at)
+  // A hidden catalogue build also has to leave the lists, items and series that show it.
+  const platform = at.filter((b) => !b.handle).map((b) => b.game)
+  if (platform.length) { refreshGames(...platform); revalidatePath('/[locale]', 'page') } })
+export const verifyBuild = async (id: string) => asUser('mod', 60, async (db, u) => { await admin.verifyBuild(db, u, str(id)); refreshBuilds(await buildAt(db, id)) })
 export const hideComment = async (id: string) => asUser('mod', 60, (db, u) => admin.hideComment(db, u, str(id)))
 export const resolveReport = async (id: string, status: 'resolved' | 'dismissed', note: string) => asUser('mod', 60, (db, u) => admin.resolveReport(db, u, str(id), status === 'resolved' ? 'resolved' : 'dismissed', str(note)))
 export const setRole = async (handle: string, role: auth.Role) => asUser('admin', 30, (db, u) => admin.setRole(db, u, str(handle), role))

@@ -11,7 +11,11 @@ One Next.js application and one Postgres database. Calculations are pure functio
 
 `npm run build` writes `data/generated/` (not in Git): the metrics and card of every platform build, and item names for search. `src/modules/public-builds.ts` puts platform and community builds together. A platform build gets a database row only when someone rates, saves, copies, comments on or reports it, or a moderator hides it.
 
-Public pages open without the database: what it would add is left out (`src/db/optional.ts`).
+Cached public pages (home, game, hubs, items, series, platform builds, sitemaps) show the catalogue only: from the database they ask just which platform builds a moderator hid. Community builds and ratings appear in the pages rendered per request, on their own pages and, as addresses, in the sitemap. Without the database all of that is left out (`src/db/optional.ts`).
+
+`data/hidden.json` lists `game/slug` of platform builds that must stay hidden on a server that cannot ask the database. Add a build there when a moderator hides it.
+
+`DATABASE_OFF=1` stops optional reads and counting while the database is blocked. `NEXT_PUBLIC_ANALYTICS=off` stops counting only.
 
 ```
 data/games/*.json   reviewed datasets, one per game
@@ -35,12 +39,13 @@ The optimizer is a local search with restarts inside a Web Worker. Small searche
 
 ## Rendering
 
-- Game, build, item, class, series, guide and creator pages are generated on first request and cached for a week. A change empties the cache of its game only.
+- Game, build, item, class, series, guide and creator pages are generated on first request and cached for a month; the home page for a day. A change to a community build or a rating empties that build's page and its author's. Hiding a platform build empties its game.
+- Links do not prefetch (`src/components/link.tsx`): a list would otherwise render every page it names.
 - Titles, sitemaps and what may be indexed: `docs/SEO.md`.
 - Pages with filters or accounts are rendered per request.
 - Personal state on cached pages comes from `/api/me`, so a cached page never holds anybody's data.
 - The build does not open the database.
-- A page generated while the database is unreachable stays without ratings and community builds until its cache is emptied: a change in that game, the weekly job or a new deployment.
+- A platform build page generated while the database is unreachable stays without its rating until its cache is emptied: a change to it, a month, or a new deployment.
 
 ## Languages
 

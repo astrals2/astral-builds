@@ -1,6 +1,6 @@
 import { gameArt } from '@/assets'
 import { Art } from './art'
-import Link from 'next/link'
+import Link from '@/components/link'
 import type { T } from '@/lib/i18n'
 import type { GuideRow } from '@/modules/content'
 export const STAGE = { fundamentals: 'Fundamentals', early: 'Early game', mid: 'Mid game', endgame: 'Endgame' } as const

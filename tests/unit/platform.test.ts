@@ -320,13 +320,17 @@ describe('platform builds come with the site', () => {
     expect(await getBuild(db, null, 'warframe', 'shipped')).toBeNull()
     expect((await listBuilds(db, null, { game: 'warframe', q: 'shipped' })).total).toBe(0)
   })
-  it('still shows them when the database does not answer', async () => {
+  it('when the database does not answer, keeps the catalogue and leaves what a moderator hid hidden', async () => {
     const down = async () => { throw new Error('exceeded the data transfer quota') }
     const broken = { system: down, tx: down, as: down, close: down } as unknown as Db
-    expect((await listBuilds(broken, null, { game: 'warframe', q: 'shipped' })).total).toBe(1)
-    expect(await getBuild(broken, null, 'warframe', 'shipped')).toMatchObject({ title: 'Shipped Soma' })
-    expect((await search(broken, 'Shipped Soma')).map((r) => r.type)).toContain('build')
+    ship([smallDataset('warframe', WF)], [shipped, { ...shipped, slug: 'other', title: 'Shipped Other' }])
+    expect((await listBuilds(broken, null, { game: 'warframe', q: 'shipped' })).rows.map((b) => b.slug)).toEqual(['other'])
+    expect(await getBuild(broken, null, 'warframe', 'shipped')).toBeNull()
+    expect(await getBuild(broken, null, 'warframe', 'other')).toMatchObject({ title: 'Shipped Other', ratingCount: 0 })
+    // A community build is simply absent, not an error.
+    expect(await getBuild(broken, null, 'warframe', 'somebody-elses')).toBeNull()
+    expect((await search(broken, 'Shipped Other')).map((r) => r.type)).toContain('build')
     expect(await listGuides(broken, 'warframe')).toEqual([])
-    expect(listGames().find((g) => g.slug === 'warframe')).toMatchObject({ builds: 1 })
+    expect(listGames().find((g) => g.slug === 'warframe')).toMatchObject({ builds: 2 })
   })
 })

@@ -2,7 +2,7 @@
 import { Inspect, ItemArt } from './equipment'
 
 import { ArrowCounterClockwise, FloppyDisk, LinkSimple, PushPin } from '@phosphor-icons/react'
-import Link from 'next/link'
+import Link from '@/components/link'
 import { useEffect, useMemo, useState } from 'react'
 import { contributions, marginals } from '@/core/analysis'
 import { contextFrom, decodeBuild, defaultConfig, encodeBuild, evaluateContext, sanitizeConfig } from '@/core/engine'

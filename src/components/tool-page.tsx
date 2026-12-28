@@ -1,6 +1,6 @@
 import { gameArt } from '@/assets'
 import type { CSSProperties } from 'react'
-import Link from 'next/link'
+import Link from '@/components/link'
 import type { ReactNode } from 'react'
 import type { T } from '@/lib/i18n'
 import { Crumbs, Empty } from './ui'

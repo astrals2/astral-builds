@@ -1,4 +1,4 @@
-import Link from 'next/link'
+import Link from '@/components/link'
 import { notFound } from 'next/navigation'
 import { HideComment, ResolveReport, VerifyBuild } from '@/components/admin'
 import { Freshness } from '@/components/ui'

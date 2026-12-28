@@ -1,7 +1,7 @@
 'use client'
 import { Inspect, ItemArt } from './equipment'
 
-import Link from 'next/link'
+import Link from '@/components/link'
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { contextFrom, decodeBuild, encodeBuild, evaluateContext, sanitizeConfig } from '@/core/engine'
 import type { OptimizeResult } from '@/core/optimizer'

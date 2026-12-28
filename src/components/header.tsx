@@ -1,6 +1,6 @@
 'use client'
 import { Bell, GameController, SquaresFour, List, MagnifyingGlass, Moon, Sun, X } from '@phosphor-icons/react'
-import Link from 'next/link'
+import Link from '@/components/link'
 import { usePathname } from 'next/navigation'
 import { useEffect, useState } from 'react'
 import { LOCALE_NAMES, LOCALES, localePath, splitLocale } from '@/lib/i18n'

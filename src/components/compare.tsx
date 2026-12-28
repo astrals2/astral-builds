@@ -2,7 +2,7 @@
 import { Inspect, ItemArt } from './equipment'
 
 import { Plus, X } from '@phosphor-icons/react'
-import Link from 'next/link'
+import Link from '@/components/link'
 import { useEffect, useMemo, useState } from 'react'
 import { contextFrom, evaluateContext, sanitizeConfig } from '@/core/engine'
 import type { BuildConfig } from '@/core/types'

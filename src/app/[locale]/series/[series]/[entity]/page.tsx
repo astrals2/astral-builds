@@ -10,7 +10,7 @@ import { spansGames } from '@/modules/browse'
 import { buildNoun, clip } from '@/modules/seo'
 import { buildsOf, membersOf } from '@/server/browse'
 import { gameOr404, loc, meta, type Params } from '@/server/page'
-import Link from 'next/link'
+import Link from '@/components/link'
 import { notFound } from 'next/navigation'
 
 /** One character and its builds in every game of the series. */

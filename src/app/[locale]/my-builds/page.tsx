@@ -1,4 +1,4 @@
-import Link from 'next/link'
+import Link from '@/components/link'
 import { NoFade } from '@/components/no-fade'
 import { BuildTable } from '@/components/build-table'
 import { Empty, Pager } from '@/components/ui'

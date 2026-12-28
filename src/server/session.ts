@@ -2,7 +2,6 @@ import 'server-only'
 import { pseudonym } from '@/modules/rate-limit'
 import { cookies, headers } from 'next/headers'
 import { cache } from 'react'
-import { optional } from '@/db/optional'
 import { createSession, readSession, renewSession, SESSION_DAYS } from '@/modules/auth'
 import { getDb } from './db'
 
@@ -11,7 +10,8 @@ export const sessionToken = async () => (await cookies()).get(COOKIE)?.value
 export const currentUser = cache(async () => {
   const token = await sessionToken()
   // A page that only wants to know who is looking must still open without the database.
-  return token ? optional(async () => readSession(await getDb(), token), null) : null
+  // Not through `optional`: its pause and the DATABASE_OFF switch are for public reads, never for signing in.
+  return token ? getDb().then((db) => readSession(db, token)).catch((e) => { console.error('session unavailable', e); return null }) : null
 })
 export async function startSession(userId: string) {
   const token = await createSession(await getDb(), userId)

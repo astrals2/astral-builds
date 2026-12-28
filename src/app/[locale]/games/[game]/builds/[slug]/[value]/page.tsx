@@ -1,4 +1,4 @@
-import Link from 'next/link'
+import Link from '@/components/link'
 import { notFound } from 'next/navigation'
 import { facetsOf, facetValue, isHub } from '@/core/browse'
 import { BrowseLinks, BuildDigests } from '@/components/build-digest'

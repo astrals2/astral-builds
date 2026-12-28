@@ -28,6 +28,9 @@ The specification is the founding brief of 2026-12-21. `PRODUCT.md` summarises i
 
 - Ruling (2026-12-26): the catalogue is read from the deployed files; the database holds only what people create. The owner asked for it after the hosting plan's data transfer limit took the site down. Cost if wrong: data changes need a deployment.
 
+- Ruling (2026-12-28): cached public pages no longer read community builds, ratings or item history, after the Neon and Vercel quotas ran out. Cost if wrong: community builds are harder to find on game, item and series pages.
+- Ruling (2026-12-28): without the database the catalogue stays and everything people wrote disappears; platform builds hidden by a moderator stay hidden from the server's last answer and from `data/hidden.json`. Cost if wrong: a hidden build missing from that file returns on a new server.
+
 ## Independent review (2026-12-21)
 
 A reviewer with no part in the work read the branch. No critical findings; eleven important ones, all fixed. Each has a test that failed first, except the wider cache refresh, the upload limit, the draft deletion and the paging, which browser tests now cover, and the data workflow, which has not run.

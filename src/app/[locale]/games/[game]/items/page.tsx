@@ -1,6 +1,6 @@
 import { itemImages } from '@/assets'
 import { Art } from '@/components/art'
-import Link from 'next/link'
+import Link from '@/components/link'
 import { notFound } from 'next/navigation'
 import { Crumbs, Empty, Pager } from '@/components/ui'
 import { listing } from '@/core/browse'

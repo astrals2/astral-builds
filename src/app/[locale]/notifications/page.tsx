@@ -1,4 +1,4 @@
-import Link from 'next/link'
+import Link from '@/components/link'
 import { MarkRead } from '@/components/account'
 import { listNotifications } from '@/modules/community'
 import { getDb } from '@/server/db'

@@ -14,8 +14,9 @@ const written = (game: string): GuideRow[] => catalogueIndex().guides.filter((g)
 const shared = (db: Db, game: string) => optional(() => db.as(null, (q) => q<GuideRow>(
   `select x.game_slug as game, g.name as "gameName", x.slug, x.title, x.summary, x.stage, x.body, x.published, v.label as version, x.updated_at as "updatedAt" from guides x join games g on g.slug = x.game_slug left join game_versions v on v.id = x.version_id
    where x.published and x.author_id is not null and ($1 = '' or x.game_slug = $1)`, [game])), [])
-export async function listGuides(db: Db, game = '') {
-  const all = new Map([...written(game), ...await shared(db, game)].map((g) => [`${g.game}/${g.slug}`, g])), position = (slug: string) => getGame(slug)?.position ?? 0
+/** `db` null: the shipped guides only, for cached public pages. */
+export async function listGuides(db: Db | null, game = '') {
+  const all = new Map([...written(game), ...(db ? await shared(db, game) : [])].map((g) => [`${g.game}/${g.slug}`, g])), position = (slug: string) => getGame(slug)?.position ?? 0
   return [...all.values()].sort((a, b) => position(a.game) - position(b.game) || STAGES.indexOf(a.stage) - STAGES.indexOf(b.stage) || a.title.localeCompare(b.title, 'en'))
 }
 export const getGuide = async (db: Db, game: string, slug: string) => (await listGuides(db, game)).find((g) => g.game === game && g.slug === slug) ?? null

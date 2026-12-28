@@ -1,4 +1,4 @@
-import Link from 'next/link'
+import Link from '@/components/link'
 import { gameArt } from '@/assets'
 import type { T } from '@/lib/i18n'
 import type { GameRow } from '@/modules/items'

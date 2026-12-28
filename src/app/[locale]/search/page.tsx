@@ -1,4 +1,4 @@
-import Link from 'next/link'
+import Link from '@/components/link'
 import { HIT } from '@/components/hit'
 import { LiveForm } from '@/components/live-form'
 import { search } from '@/modules/search'

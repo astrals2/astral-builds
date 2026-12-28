@@ -10,14 +10,14 @@ import { publicBuilds, type PublicBuild } from './public-builds'
 
 /** The value of one key of a build, as text. */
 const at = (b: PublicBuild, k: Key): string | null => { const v = k.from === 'category' ? b.category : b.config[k.from]?.[k.id]; return v == null ? null : String(v) }
-const open = async (db: Db, game: string) => (await publicBuilds(db, game)).filter(listed)
+const open = async (db: Db, game: string, catalogueOnly: boolean) => (await publicBuilds(db, game, catalogueOnly)).filter(listed)
 const newer = (a: Date | undefined, b: Date) => (!a || b > a ? b : a)
 
 export interface Counts { total: number; at?: Date; of(id: string, value: string): number; changed(id: string, value: string): Date | undefined; entries(id: string): { value: string; n: number }[] }
 /** How many listed builds each value has. */
-export async function facetCounts(db: Db, a: GameAdapter): Promise<Counts> {
+export async function facetCounts(db: Db, a: GameAdapter, catalogueOnly = false): Promise<Counts> {
   const keys: Key[] = [...facetsOf(a), ...subjectSlots(a).map((s) => ({ id: s.id, from: 'slots' as const }))].map(({ id, from }) => ({ id, from }))
-  const builds = await open(db, a.slug), counts = new Map(keys.map((k) => [k.id, new Map<string, { n: number; at: Date }>()]))
+  const builds = await open(db, a.slug, catalogueOnly), counts = new Map(keys.map((k) => [k.id, new Map<string, { n: number; at: Date }>()]))
   let last: Date | undefined
   for (const b of builds) {
     last = newer(last, b.updatedAt)
@@ -35,18 +35,18 @@ export const hubs = (a: GameAdapter, c: Counts): Hub[] => facetsOf(a).flatMap((f
 
 export interface Digest { slug: string; title: string; summary: string; category: string; origin: string; freshness: string; versionLabel: string; updatedAt: Date; metrics: Record<string, number | null>; objective: string | null; config: BuildConfig }
 /** Listed builds with this value, the ones people verified first. */
-export const buildsWith = async (db: Db, game: string, k: Key, value: string, limit = 240): Promise<Digest[]> => (await open(db, game)).filter((b) => at(b, k) === value)
+export const buildsWith = async (db: Db, game: string, k: Key, value: string, limit = 240, catalogueOnly = false): Promise<Digest[]> => (await open(db, game, catalogueOnly)).filter((b) => at(b, k) === value)
   .sort((a, b) => Number(b.origin === 'verified') - Number(a.origin === 'verified') || a.title.localeCompare(b.title, 'en') || (a.slug < b.slug ? -1 : 1)).slice(0, limit)
 
 /** Items of `kind` that builds are about: for each, where it stands and how many builds it has. */
 export interface Member { id: string; name: string; games: { game: string; n: number; at: Date }[] }
-export async function seriesMembers(db: Db, s: Series, only?: string): Promise<Member[]> {
+export async function seriesMembers(db: Db, s: Series, only?: string, catalogueOnly = false): Promise<Member[]> {
   const found = new Map<string, Member>()
   for (const game of s.games) {
     const slot = getAdapter(game) && subjectSlots(getAdapter(game)!).find((x) => x.kinds.includes(s.kind))
     if (!slot || getGame(game)?.status !== 'available') continue
     const names = new Map(itemNames(game).map(([id, , name]) => [id, name])), here = new Map<string, { n: number; at: Date }>()
-    for (const b of await open(db, game)) {
+    for (const b of await open(db, game, catalogueOnly)) {
       const id = b.config.slots[slot.id]
       if (id && (!only || id === only)) here.set(id, { n: (here.get(id)?.n ?? 0) + 1, at: newer(here.get(id)?.at, b.updatedAt) })
     }

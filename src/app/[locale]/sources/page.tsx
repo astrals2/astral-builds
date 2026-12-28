@@ -1,4 +1,4 @@
-import Link from 'next/link'
+import Link from '@/components/link'
 import { listSources } from '@/modules/items'
 import { loc, meta, type Params } from '@/server/page'
 export async function generateMetadata({ params }: { params: Params }) { const t = loc((await params).locale); return meta(t, '/sources', { title: t('Sources'), description: t('Where every number comes from, under which licence, and when we last checked.') }) }

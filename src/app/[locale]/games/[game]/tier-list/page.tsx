@@ -1,6 +1,6 @@
 import { itemImages } from '@/assets'
 import { Art } from '@/components/art'
-import Link from 'next/link'
+import Link from '@/components/link'
 import { Crumbs, Empty, fmt, Note, Prov } from '@/components/ui'
 import { rankTiers, TIERS } from '@/core/tiers'
 import { tierSpecs } from '@/games/tier-specs'
